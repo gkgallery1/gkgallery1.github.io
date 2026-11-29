@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="GK Gallery · Handmade paintings">
+<meta property="og:description" content="Hand-painted, relief and carpet calligraphy pieces, ready to ship or made to order.">
+<meta property="og:image" content="https://gkgallery1.github.io/images/hero.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#22211f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2322211f'/%3E%3Crect x='14' y='14' width='36' height='36' fill='none' stroke='%23c9a55c' stroke-width='2.5' transform='rotate(45 32 32)'/%3E%3Ctext x='32' y='39' font-family='Georgia,serif' font-size='18' fill='%23e7cb8d' text-anchor='middle'%3EGK%3C/text%3E%3C/svg%3E">
+<title>GK Gallery</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Handmade Islamic calligraphy on Turkish carpet. Ready-to-ship pieces and custom orders from GK Gallery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Italiana&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: a dark gallery wall. Pieces hang in an even grid inside thin gold frame lines; one gold accent, everything else quiet. */
+:root{
+  --ink:#22211f;        /* the wall: dark warm gray */
+  --wall:#2b2a27;       /* raised surfaces */
+  --wall-2:#34322e;
+  --ivory:#f1e9da;      /* text */
+  --muted:#b3ab9b;
+  --gold:#c9a55c;       /* logo gold */
+  --gold-hi:#e7cb8d;
+  --line:rgba(201,165,92,.26);
+  --line-soft:rgba(241,233,218,.12);
+  --sold:#8c5a4a;
+  --f-display:"Italiana","Didot","Bodoni 72",Georgia,serif;
+  --f-body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-ar:"Amiri","Geeza Pro","Traditional Arabic",serif;
+  --gutter-l:max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--ink);color:var(--ivory);font-family:var(--f-body);font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+a{color:inherit}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:1.5px solid var(--gold-hi);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.ar{font-family:var(--f-ar);direction:rtl}
+.eyebrow{font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.05}
+p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;padding:.85em 1.5em;border:1px solid var(--gold);background:transparent;color:var(--gold-hi);text-decoration:none;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;cursor:pointer;transition:background .25s,color .25s;border-radius:0}
+.btn:hover{background:rgba(201,165,92,.1)}
+.btn.solid{background:var(--gold);color:#16120a;border-color:var(--gold)}
+.btn.solid:hover{background:var(--gold-hi);border-color:var(--gold-hi)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(34,33,31,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:72px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.mono{width:42px;height:42px;border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--f-display);color:var(--gold-hi);font-size:1.25rem;letter-spacing:-.04em;transform:rotate(45deg)}
+.mono span{transform:rotate(-45deg)}
+.mark b{font-family:var(--f-display);font-weight:400;font-size:1.35rem;letter-spacing:.2em;color:var(--gold-hi)}
+.mark small{display:block;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:-2px}
+nav.links{display:flex;gap:26px;margin-left:auto}
+nav.links a{text-decoration:none;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);transition:color .2s}
+nav.links a:hover{color:var(--gold-hi)}
+.bag-btn{position:relative;background:none;border:1px solid var(--line);width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:var(--gold-hi);flex:none}
+.bag-btn svg{width:20px;height:20px}
+.bag-count{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--gold);color:#16120a;font-size:.7rem;font-weight:600;display:grid;place-items:center}
+@media (max-width:860px){nav.links{display:none}.bag-btn{margin-left:auto}}
+
+/* hero */
+.hero{padding-block:clamp(40px,7vw,96px) clamp(48px,7vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(2.9rem,7vw,5.6rem);line-height:.98;margin:.35em 0 .3em}
+.hero h1 em{font-style:normal;color:var(--gold-hi)}
+.hero .lede{color:var(--muted);max-width:34em;font-size:1.06rem}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line-soft)}
+.facts div{font-size:.8rem;color:var(--muted);letter-spacing:.06em}
+.facts b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.7rem;color:var(--ivory);letter-spacing:0;line-height:1.1}
+.hero-art{position:relative;padding:18px;border:1px solid var(--line)}
+.hero-art img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.hero-art .tag{position:absolute;left:-1px;bottom:34px;background:var(--ink);border:1px solid var(--line);border-left:0;padding:10px 16px 10px 18px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero-art .tag .ar{display:block;font-size:1.2rem;color:var(--gold-hi);letter-spacing:0;text-transform:none;line-height:1.4}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:460px}}
+
+/* ornament divider: an eight-pointed star between two hairlines */
+.orn{display:flex;align-items:center;gap:14px;color:var(--gold);margin:0 auto}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line))}
+.orn::after{background:linear-gradient(90deg,var(--line),transparent)}
+.orn svg{width:20px;height:20px}
+
+section{scroll-margin-top:84px}
+.sec{padding-block:clamp(56px,8vw,104px)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px;margin-bottom:36px}
+.sec-head p{color:var(--muted);max-width:30em}
+
+/* gallery */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--line-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:none;border:1px solid var(--line-soft);padding:.5em 1.05em;font-size:.78rem;letter-spacing:.08em;color:var(--muted);cursor:pointer;transition:all .2s}
+.chip:hover{color:var(--ivory);border-color:var(--line)}
+.chip[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-hi);background:rgba(201,165,92,.08)}
+.sort{display:flex;align-items:center;gap:10px;font-size:.78rem;color:var(--muted);letter-spacing:.08em}
+select{background:var(--wall);border:1px solid var(--line-soft);padding:.5em 2em .5em .8em;border-radius:0;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(14px,2.2vw,28px)}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:none;border:0;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;min-width:0}
+.frame{position:relative;padding:10px;border:1px solid var(--line-soft);transition:border-color .3s;background:var(--wall)}
+.card:hover .frame{border-color:var(--gold)}
+.frame img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s ease}
+.frame .clip{overflow:hidden}
+.card:hover .frame img{transform:scale(1.035)}
+.badge{position:absolute;top:18px;left:18px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;padding:.4em .7em;background:rgba(34,33,31,.82);color:var(--gold-hi);border:1px solid var(--line)}
+.badge.sold{color:#e6b9a8;border-color:rgba(230,185,168,.35)}
+.card .info{padding:14px 2px 0;display:grid;gap:3px}
+.card .ar{font-size:1.06rem;color:var(--gold-hi);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card h3{font-family:var(--f-body);font-weight:400;font-size:.98rem;letter-spacing:.02em}
+.card .meta{display:flex;justify-content:space-between;gap:8px;font-size:.84rem;color:var(--muted);flex-wrap:wrap}
+.card .price{color:var(--ivory);font-weight:500}
+.card.is-sold img{filter:grayscale(.7) brightness(.7)}
+.empty{grid-column:1/-1;padding:48px 0;text-align:center;color:var(--muted)}
+
+/* rooms strip */
+.rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rooms img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.rooms figure{margin:0}
+.rooms figcaption{font-size:.74rem;color:var(--muted);letter-spacing:.08em;margin-top:8px}
+@media (max-width:760px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* materials */
+.mat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.mat div{background:var(--ink);padding:32px 28px;display:grid;gap:10px;align-content:start}
+.mat h3{font-size:1.7rem;color:var(--gold-hi)}
+.mat p{color:var(--muted);font-size:.95rem}
+@media (max-width:760px){.mat{grid-template-columns:1fr}}
+
+/* custom builder */
+.custom{background:var(--wall);border-block:1px solid var(--line-soft)}
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+@media (max-width:860px){.builder{grid-template-columns:1fr}}
+form.cfg{display:grid;gap:22px}
+.field{display:grid;gap:8px;min-width:0}
+.field label,.field legend{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.field input[type=text],.field textarea,.field select{width:100%;background:var(--ink);border:1px solid var(--line-soft);padding:.8em .9em;border-radius:0}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold);outline:none}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-soft);padding:.55em 1em;font-size:.86rem;cursor:pointer;color:var(--muted);transition:all .2s}
+.opt input:checked+span{border-color:var(--gold);color:var(--ivory);background:rgba(201,165,92,.08)}
+.opt input:focus-visible+span{outline:1.5px solid var(--gold-hi);outline-offset:2px}
+.sw{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:480px){.two{grid-template-columns:1fr}}
+.ref{display:grid;gap:10px;padding:18px;border:1px dashed var(--line)}
+.ref .ig-link{justify-self:start}
+.ig-band{margin-top:40px;padding:28px;border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.ig-band p{color:var(--muted);max-width:40em}
+.ig-band b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.6rem;color:var(--ivory)}
+.summary{position:sticky;top:96px;border:1px solid var(--line);padding:28px;display:grid;gap:18px;background:var(--ink)}
+.summary dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0;font-size:.92rem}
+.summary dt{color:var(--muted)}
+.summary dd{margin:0;text-align:right;min-width:0;overflow-wrap:anywhere}
+.est{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line-soft);padding-top:16px}
+.est b{font-family:var(--f-display);font-weight:400;font-size:2.2rem;color:var(--gold-hi)}
+.note{font-size:.8rem;color:var(--muted)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s}
+.steps li{list-style:none;display:grid;gap:10px;padding-top:20px;border-top:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);font-family:var(--f-display);font-size:2.6rem;color:var(--gold);line-height:1}
+.steps h3{font-family:var(--f-body);font-weight:500;font-size:1.02rem}
+.steps p{color:var(--muted);font-size:.94rem}
+.steps ol{margin:0;padding:0}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* faq */
+.faq{display:grid;gap:0;border-top:1px solid var(--line-soft)}
+.faq details{border-bottom:1px solid var(--line-soft)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-size:1.02rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-size:1.4rem;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--muted);padding:0 0 22px;max-width:44em}
+
+/* visit / contact */
+.visit{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+@media (max-width:860px){.visit{grid-template-columns:1fr}}
+.visit img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line-soft)}
+.contacts{display:grid;gap:12px;margin-top:28px}
+.crow{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line-soft);text-decoration:none;transition:border-color .2s;min-width:0}
+a.crow:hover{border-color:var(--gold)}
+.crow svg{width:22px;height:22px;color:var(--gold);flex:none}
+.crow div{min-width:0;flex:1}
+.crow small{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.crow span{overflow-wrap:anywhere}
+.copy{background:none;border:1px solid var(--line-soft);color:var(--muted);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:.45em .8em;cursor:pointer;flex:none}
+.copy:hover{color:var(--gold-hi);border-color:var(--line)}
+
+footer{border-top:1px solid var(--line-soft);padding-block:36px calc(36px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;color:var(--muted);font-size:.82rem}
+
+/* floating whatsapp */
+.fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;border-radius:50%;background:var(--gold);color:#16120a;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);text-decoration:none;transition:transform .2s}
+.fab:hover{transform:translateY(-2px)}
+.fab svg{width:28px;height:28px}
+
+/* overlays */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(5,4,3,.78);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal{position:fixed;z-index:80;inset:0;display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) var(--gutter-r) calc(16px + env(safe-area-inset-bottom,0px)) var(--gutter-l);pointer-events:none}
+.modal-box{pointer-events:auto;background:var(--wall);border:1px solid var(--line);width:min(1040px,100%);max-height:100%;overflow:auto;display:grid;grid-template-columns:1.1fr .9fr;position:relative}
+.modal-box .pic{background:#1a1917;display:grid;place-items:center;padding:16px;min-height:0}
+.modal-box .pic img{max-height:78vh;width:auto;object-fit:contain}
+.modal-box .body{padding:clamp(24px,3.5vw,40px);display:grid;gap:18px;align-content:start;min-width:0}
+.modal-box .ar{font-size:1.7rem;color:var(--gold-hi);line-height:1.6}
+.modal-box h3{font-size:2.1rem;line-height:1.1}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin:0;font-size:.94rem;border-block:1px solid var(--line-soft);padding-block:16px}
+.specs dt{color:var(--muted)}
+.specs dd{margin:0}
+.big-price{font-family:var(--f-display);font-size:2.4rem;color:var(--ivory);line-height:1}
+.big-price small{font-family:var(--f-body);font-size:.85rem;color:var(--muted);margin-left:6px}
+.actions{display:grid;gap:10px}
+.x{position:absolute;top:10px;right:10px;width:40px;height:40px;background:rgba(34,33,31,.8);border:1px solid var(--line);color:var(--gold-hi);cursor:pointer;font-size:1.4rem;line-height:1;z-index:2}
+@media (max-width:760px){.modal-box{grid-template-columns:1fr}.modal-box .pic img{max-height:52vh}}
+
+.drawer{position:fixed;z-index:80;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--wall);border-left:1px solid var(--line);display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) 22px}
+.drawer header{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line-soft)}
+.drawer h3{font-size:1.8rem}
+.drawer .x{position:static}
+.items{flex:1;overflow:auto;display:grid;gap:14px;align-content:start;padding-block:16px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center}
+.item img{width:64px;height:80px;object-fit:cover;border:1px solid var(--line-soft)}
+.item div{min-width:0}
+.item b{display:block;font-weight:400}
+.item small{color:var(--muted)}
+.rm{background:none;border:0;color:var(--muted);cursor:pointer;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px}
+.drawer footer{border-top:1px solid var(--line-soft);padding:16px 0 0;display:grid;gap:12px}
+.total{display:flex;justify-content:space-between;align-items:baseline}
+.total b{font-family:var(--f-display);font-weight:400;font-size:1.9rem;color:var(--gold-hi)}
+.step{flex:1;display:flex;flex-direction:column;min-height:0}
+.drawer .items{gap:16px}
+.mini{display:grid;gap:6px;font-size:.86rem;color:var(--muted);padding:14px;border:1px solid var(--line-soft)}
+.mini div{display:flex;justify-content:space-between;gap:12px}
+.mini b{font-weight:500;color:var(--ivory)}
+.err{color:#e6b9a8;font-size:.86rem}
+.field input[aria-invalid="true"]{border-color:#e6b9a8}
+.link-btn{background:none;border:0;color:var(--muted);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:4px;justify-self:center}
+.done{text-align:center;justify-items:center;align-content:center}
+.done p{max-width:30em;color:var(--muted)}
+.seal{width:72px;height:72px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold-hi);transform:rotate(45deg)}
+.seal svg{width:34px;height:34px;transform:rotate(-45deg)}
+.order-no{font-family:var(--f-display);font-size:2.4rem;color:var(--gold-hi);line-height:1;margin-top:-8px}
+.done .mini{width:100%;text-align:left}
+.btn.big{padding:1.1em 1.5em;font-size:.9rem}
+.drawer .field input{width:100%;background:var(--ink);border:1px solid var(--line-soft);padding:.7em .8em}
+
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;background:var(--ivory);color:#16120a;padding:.7em 1.2em;font-size:.86rem;max-width:calc(100% - 32px)}
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.4 21v-7.6h2.6l.4-3h-3V8.5c0-.87.25-1.46 1.5-1.46h1.6V4.36A21 21 0 0 0 14.2 4.2c-2.3 0-3.86 1.4-3.86 3.97v2.23H7.74v3h2.6V21h3.06Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M6.6 3.5h2.6l1.5 4-1.9 1.3a11 11 0 0 0 6.4 6.4l1.3-1.9 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M5 8h14l-1 13H6L5 8Zm3.5 0V6.5a3.5 3.5 0 0 1 7 0V8"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="5.5" y="5.5" width="13" height="13"/><rect x="5.5" y="5.5" width="13" height="13" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2.2"/></g></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="GK Gallery home">
+      <div class="mono"><span>GK</span></div>
+      <div><b>GK GALLERY</b><small>Handmade paintings</small></div>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#gallery">Gallery</a>
+      <a href="#custom">Custom order</a>
+      <a href="#materials">Materials</a>
+      <a href="#visit">Contact</a>
+    </nav>
+    <button class="bag-btn" id="bagBtn" type="button" aria-label="Open your selection">
+      <svg><use href="#i-bag"/></svg>
+      <span class="bag-count num" id="bagCount" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Handmade paintings · Egypt</p>
+        <h1>Art made by <em>hand</em>, for the walls you live with.</h1>
+        <p class="lede">Hand-painted canvases, sculpted relief and calligraphy on Turkish carpet. Pick a piece that's ready to hang today, or design your own size, colours and text.</p>
+        <div class="ctas">
+          <a class="btn solid" href="#gallery">Shop ready pieces</a>
+          <a class="btn" href="#custom">Design your own</a>
+        </div>
+        <div class="facts">
+          <div><b class="num" id="factCount">18</b>pieces ready now</div>
+          <div><b>3</b>ways we make</div>
+          <div><b>Any</b>size, text &amp; colour</div>
+        </div>
+      </div>
+      <figure class="hero-art" style="margin:0">
+        <img id="heroImg" alt="Close-up of raised gold calligraphy on a textured blue background with the GK Gallery plaque">
+        <figcaption class="tag"><span class="ar">صُنع باليد</span>Made by hand</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="orn"><svg><use href="#i-star"/></svg></div></div>
+
+  <section class="sec" id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">In the gallery now</p>
+          <h2>Ready to take home</h2>
+        </div>
+        <p>These are finished pieces in the gallery, priced and ready to ship. Tap any piece for details, then order it on WhatsApp.</p>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="Filter by style"></div>
+        <label class="sort" for="sortSel">Sort
+          <select id="sortSel">
+            <option value="featured">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="size">Size: small to large</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid" id="grid"><p class="empty">Loading the gallery…</p></div>
+      <div class="ig-band" id="igBand">
+        <p><b>Want something you don't see here?</b>Browse our full work on Instagram. Send us any piece you like and tell us the size and colours you want.</p>
+        <div class="ctas" style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn" id="igBand-link" href="#" target="_blank" rel="noopener" hidden><svg><use href="#i-ig"/></svg>Our Instagram</a>
+          <a class="btn solid" href="#custom">Order a custom piece</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">On real walls</p>
+          <h2>How they live at home</h2>
+        </div>
+      </div>
+      <div class="rooms" id="rooms">
+
+      </div>
+    </div>
+  </section>
+
+  <section class="sec custom" id="custom">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Made to order</p>
+          <h2>Design your own piece</h2>
+        </div>
+        <p>Start from scratch, or from any piece you saw on our Instagram. Tell us the size, colours and words you want, and we'll send you a design preview on WhatsApp before we start.</p>
+      </div>
+      <div class="builder">
+        <form class="cfg" id="cfg" novalidate>
+          <fieldset class="field">
+            <legend>Style</legend>
+            <div class="opts" id="styleOpts"></div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Size</legend>
+            <div class="opts" id="sizeOpts"></div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Frame colour</legend>
+            <div class="opts" id="frameOpts"></div>
+          </fieldset>
+          <div class="field">
+            <label for="cText">Text or verse</label>
+            <textarea id="cText" dir="auto" placeholder="e.g. اللهم بارك أهل هذا البيت ومن زاره"></textarea>
+          </div>
+          <fieldset class="field ref">
+            <legend>Saw a design you like?</legend>
+            <p class="note">Copy the post link from our Instagram, or a screenshot works too: attach it in the WhatsApp chat after you tap Send.</p>
+            <input type="text" id="cRef" inputmode="url" placeholder="Paste the Instagram post link (optional)">
+            <textarea id="cChanges" dir="auto" placeholder="What should we change? e.g. same design in navy, 100 × 150 cm, different text"></textarea>
+            <a class="btn ig-link" id="igBrowse" href="#" target="_blank" rel="noopener" hidden><svg><use href="#i-ig"/></svg>Browse designs on Instagram</a>
+          </fieldset>
+          <div class="two">
+            <div class="field">
+              <label for="cColour">Colours</label>
+              <input type="text" id="cColour" placeholder="e.g. burgundy, navy, beige">
+            </div>
+            <div class="field">
+              <label for="cLetters">Letter colour</label>
+              <select id="cLetters">
+                <option>Gold</option><option>Black</option><option>White</option><option>Silver</option>
+              </select>
+            </div>
+          </div>
+        </form>
+        <aside class="summary" aria-live="polite">
+          <p class="eyebrow">Your piece</p>
+          <dl id="sumList"></dl>
+          <div class="est"><span class="note">Starting price</span><b class="num" id="sumPrice">—</b></div>
+          <a class="btn solid" id="sendCustom" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Send design on WhatsApp</a>
+          <p class="note">Final price is confirmed with you before work starts. Have a screenshot? Attach it in the WhatsApp chat once it opens.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="materials">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Our work</p>
+          <h2>Three ways we make</h2>
+        </div>
+      </div>
+      <div class="mat">
+        <div><h3>Hand-painted</h3><p>Original paintings on canvas: florals, abstracts and calligraphy, finished with gold leaf and texture.</p></div>
+        <div><h3>Relief</h3><p>Sculpted, raised surfaces you can feel, with letters and patterns that catch the light.</p></div>
+        <div><h3>Carpet</h3><p>A soft Turkish carpet background, a durable wooden frame in five colours, and calligraphy cut from wood. Easy to clean.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow">Ordering</p><h2>How it works</h2></div></div>
+      <ol class="steps">
+        <li><h3>Choose</h3><p>Pick a ready piece from the gallery, or set up a custom design above.</p></li>
+        <li><h3>Confirm</h3><p>Check out, add your details and confirm. Your order opens in WhatsApp, written out and ready to send.</p></li>
+        <li><h3>Confirm &amp; receive</h3><p>We confirm availability, price and delivery to your area, then your piece is on its way.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow">Questions</p><h2>Good to know</h2></div></div>
+      <div class="faq">
+        <details><summary>Can I change the text on a piece I like?</summary><p>Yes. Any piece can be remade with your own verse, name or phrase. Send us the piece code and the text you want.</p></details>
+        <details><summary>Can I order a size that isn't listed?</summary><p>Yes. Sizes, colours and designs are all customisable. Send us your wall measurements and we'll suggest the right size and price.</p></details>
+        <details><summary>How do I clean it?</summary><p>The carpet background is easy to clean. A soft brush or a light vacuum keeps it fresh. Avoid soaking it with water.</p></details>
+        <details><summary>Do you deliver?</summary><p>Message us on WhatsApp with your area and we'll confirm the delivery time and cost before you pay.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec custom" id="visit">
+    <div class="wrap visit">
+      <img id="storeImg" alt="The GK Gallery storefront with calligraphy pieces displayed on the steps" loading="lazy">
+      <div>
+        <p class="eyebrow">Visit or message us</p>
+        <h2>See them in person</h2>
+        <p style="color:var(--muted);margin-top:14px;max-width:32em">Every piece looks better in real light. Visit the gallery, or reach us on any of these and we'll reply with photos and videos.</p>
+        <div class="contacts" id="contacts"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span class="num" id="yr">2026</span> GK Gallery · Handmade paintings</span>
+    <span class="ar" style="color:var(--gold)">فن إسلامي مصنوع باليد</span>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<!-- piece detail -->
+<div class="scrim" id="scrim" hidden></div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-box">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <div class="pic"><img id="mImg" alt=""></div>
+    <div class="body">
+      <p class="eyebrow" id="mCode"></p>
+      <p class="ar" id="mAr"></p>
+      <h3 id="mTitle"></h3>
+      <p id="mDesc" style="color:var(--muted)"></p>
+      <dl class="specs">
+        <dt>Style</dt><dd id="mStyle"></dd>
+        <dt>Size</dt><dd class="num" id="mSize"></dd>
+        <dt>Frame</dt><dd id="mFrame"></dd>
+        <dt>Status</dt><dd id="mStatus"></dd>
+      </dl>
+      <p class="big-price num" id="mPrice"></p>
+      <div class="actions">
+        <button class="btn solid" type="button" id="mBuy">Buy now</button>
+        <button class="btn" type="button" id="mAdd">Add to selection</button>
+        <a class="btn" id="mWa" href="#" target="_blank" rel="noopener" hidden><svg><use href="#i-wa"/></svg>Ask for one like it</a>
+      </div>
+      <p class="note">Want it in another size or with different text? Mention it in your message.</p>
+    </div>
+  </div>
+</div>
+
+<!-- selection drawer -->
+<aside class="drawer" id="drawer" hidden aria-label="Your order">
+  <header>
+    <div><p class="eyebrow" id="stepLbl">Step 1 of 3</p><h3 id="stepTitle">Your selection</h3></div>
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+  </header>
+
+  <!-- step 1: selection -->
+  <div class="step" id="step1">
+    <div class="items" id="items"></div>
+    <footer>
+      <div class="total"><span class="note">Total</span><b class="num" id="bagTotal">0 EGP</b></div>
+      <button class="btn solid" type="button" id="toDetails">Checkout</button>
+    </footer>
+  </div>
+
+  <!-- step 2: details -->
+  <form class="step" id="step2" hidden novalidate>
+    <div class="items">
+      <div class="mini" id="mini"></div>
+      <div class="field"><label for="bName">Full name *</label><input type="text" id="bName" autocomplete="name" required></div>
+      <div class="field"><label for="bPhone">Phone number *</label><input type="text" id="bPhone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></div>
+      <div class="field"><label for="bArea">City / area *</label><input type="text" id="bArea" placeholder="e.g. Nasr City, Cairo" required></div>
+      <div class="field"><label for="bAddr">Address</label><input type="text" id="bAddr" autocomplete="street-address" placeholder="Street, building, floor"></div>
+      <div class="field"><label for="bNotes">Notes</label><input type="text" id="bNotes" placeholder="Best time to call, gift wrapping…"></div>
+      <p class="err" id="formErr" hidden></p>
+    </div>
+    <footer>
+      <div class="total"><span class="note">Total</span><b class="num" id="bagTotal2">0 EGP</b></div>
+      <button class="btn solid" type="submit">Confirm order</button>
+      <button class="link-btn" type="button" id="backSel">Back to selection</button>
+    </footer>
+  </form>
+
+  <!-- step 3: confirmed -->
+  <div class="step" id="step3" hidden>
+    <div class="items done">
+      <div class="seal"><svg><use href="#i-star"/></svg></div>
+      <p class="eyebrow">Order number</p>
+      <p class="order-no num" id="orderNo"></p>
+      <p>Your order is ready. Tap the button below to send it to us on WhatsApp, and we'll reply to arrange payment and delivery.</p>
+      <div class="mini" id="mini3"></div>
+    </div>
+    <footer>
+      <a class="btn solid big" id="bagSend" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Send order on WhatsApp</a>
+      <p class="note">WhatsApp didn't open? Message us on <span id="fallbackNums"></span> with your order number.</p>
+      <button class="link-btn" type="button" id="newOrder">Start a new order</button>
+    </footer>
+  </div>
+</aside>
+
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+/* ===== Gallery data lives in data/pieces.json and data/site.json (edited with Pages CMS) ===== */
+function boot(STATE){
+const CONFIG = STATE.config;
+const PIECES = STATE.pieces.filter(p => p.status !== "hidden").map(p => ({...p, sold: p.status === "sold"}));
+const safeImg = src => (typeof src === "string" && (/^data:image\/(jpeg|png|webp|gif);base64,/.test(src) || /^\/?images\//.test(src) || /^https:\/\//.test(src))) ? src : "";
+
+/* ===== Custom order price list (carpet prices from the catalogue; null = price on request) ===== */
+const CUSTOM = {
+  "Carpet":       [[50,70,1150],[100,70,2250],[100,80,2350],[100,100,2700],[80,120,2700],[70,140,3100],[100,150,3450]],
+  "Half & Half":  [[100,70,2450],[100,100,2900],[80,120,2900]],
+  "Relief":       [[100,70,null],[100,100,null],[80,120,null],[100,150,null]],
+  "Hand-painted": [[100,70,null],[100,100,null],[80,120,null],[100,150,null]]
+};
+const FRAMES = [["Gold","#c9a55c"],["Black","#111"],["White","#f3f0ea"],["Silver","#b9bcc0"],["Champagne","#d9c29a"]];
+
+/* ===== helpers ===== */
+const $ = s => document.querySelector(s);
+const fmt = n => n == null ? "On request" : n.toLocaleString("en-US") + " " + CONFIG.currency;
+const waLink = text => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let toastT;
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2200); }
+
+/* ===== gallery ===== */
+const STYLES = ["All", "Hand-painted", "Relief", "Carpet"];
+let filter = "All", sort = "featured";
+function renderChips(){
+  $("#chips").innerHTML = STYLES.map(s => {
+    const n = s === "All" ? PIECES.length : PIECES.filter(p => p.style === s).length;
+    return `<button class="chip" type="button" aria-pressed="${s === filter}" data-s="${esc(s)}">${esc(s)} <span class="num">(${n})</span></button>`;
+  }).join("");
+}
+function renderGrid(){
+  let list = PIECES.filter(p => filter === "All" || p.style === filter);
+  if (sort === "low") list = [...list].sort((a,b) => a.price - b.price);
+  if (sort === "high") list = [...list].sort((a,b) => b.price - a.price);
+  if (sort === "size") list = [...list].sort((a,b) => a.w*a.h - b.w*b.h);
+  $("#grid").innerHTML = list.length ? list.map(p => `
+    <button class="card${p.sold ? " is-sold" : ""}" type="button" data-code="${p.code}" aria-label="${esc(p.title)}, ${p.w} by ${p.h} cm, ${p.sold ? "sold" : fmt(p.price)}">
+      <div class="frame">
+        <div class="clip"><img src="${safeImg(p.img)}" alt="" loading="lazy"></div>
+        <span class="badge${p.sold ? " sold" : ""}">${p.sold ? "Sold" : "Ready to ship"}</span>
+      </div>
+      <div class="info">
+        <span class="ar">${esc(p.ar)}</span>
+        <h3>${esc(p.title)}</h3>
+        <div class="meta"><span class="num">${p.w} × ${p.h} cm</span><span class="price num">${p.sold ? "Sold" : fmt(p.price)}</span></div>
+      </div>
+    </button>`).join("") : `<p class="empty">No pieces in this style right now. Ask us for a custom one.</p>`;
+  $("#factCount").textContent = PIECES.filter(p => !p.sold).length;
+}
+$("#chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; filter = b.dataset.s; renderChips(); renderGrid(); });
+$("#sortSel").addEventListener("change", e => { sort = e.target.value; renderGrid(); });
+$("#grid").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openPiece(c.dataset.code); });
+
+/* ===== overlays ===== */
+let lastFocus = null, current = null;
+function showOverlay(el){ lastFocus = document.activeElement; $("#scrim").hidden = false; el.hidden = false; document.body.style.overflow = "hidden"; const f = el.querySelector("[data-close]"); f && f.focus(); }
+function closeAll(){ ["#modal","#drawer","#scrim"].forEach(s => $(s).hidden = true); document.body.style.overflow = ""; lastFocus && lastFocus.focus && lastFocus.focus(); }
+document.addEventListener("click", e => { if (e.target.closest("[data-close]") || e.target === $("#scrim") || e.target === $("#modal")) closeAll(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
+
+function openPiece(code){
+  const p = PIECES.find(x => x.code === code); if (!p) return; current = p;
+  $("#mImg").src = safeImg(p.img); $("#mImg").alt = `${p.title}, ${p.style.toLowerCase()} piece`;
+  $("#mCode").textContent = p.code; $("#mAr").textContent = p.ar; $("#mTitle").textContent = p.title; $("#mDesc").textContent = p.desc;
+  $("#mStyle").textContent = p.style; $("#mSize").textContent = `${p.w} × ${p.h} cm`; $("#mFrame").textContent = p.frame;
+  $("#mStatus").textContent = p.sold ? "Sold. We can make one like it." : "In the gallery, ready to ship";
+  $("#mPrice").innerHTML = p.sold ? "Sold" : `${p.price.toLocaleString("en-US")}<small>${CONFIG.currency}</small>`;
+  $("#mWa").href = waLink(`Hello GK Gallery, ${p.code} (${p.title}) is sold. Can you make one like it?`);
+  $("#mWa").hidden = !p.sold;
+  const inBag = bag.includes(p.code);
+  $("#mAdd").hidden = !!p.sold; $("#mBuy").hidden = !!p.sold;
+  $("#mAdd").textContent = inBag ? "In your selection ✓" : "Add to selection";
+  showOverlay($("#modal"));
+}
+
+/* ===== selection (bag) + checkout ===== */
+let bag = store.get("gk-bag", []).filter(c => PIECES.some(p => p.code === c && !p.sold));
+const bagItems = () => bag.map(c => PIECES.find(p => p.code === c));
+const bagTotal = () => bagItems().reduce((s,p) => s + p.price, 0);
+const miniHtml = () => bagItems().map(p => `<div><span>${p.code} · ${esc(p.title)} <span class="num">(${p.w}×${p.h})</span></span><span class="num">${fmt(p.price)}</span></div>`).join("") + `<div><b>Total</b><b class="num">${fmt(bagTotal())}</b></div>`;
+const STEP_T = {1:"Your selection", 2:"Your details", 3:"Send your order"};
+function goStep(n){
+  [1,2,3].forEach(i => $("#step"+i).hidden = i !== n);
+  $("#stepLbl").textContent = `Step ${n} of 3`; $("#stepTitle").textContent = STEP_T[n];
+  if (n === 2){ $("#mini").innerHTML = miniHtml(); setTimeout(() => $("#bName").focus(), 30); }
+}
+function renderBag(){
+  const items = bagItems(), n = items.length;
+  $("#bagCount").hidden = !n; $("#bagCount").textContent = n;
+  $("#items").innerHTML = n ? items.map(p => `
+    <div class="item"><img src="${safeImg(p.img)}" alt="">
+      <div><b>${esc(p.title)}</b><small class="num">${p.code} · ${p.w}×${p.h} cm · ${fmt(p.price)}</small></div>
+      <button class="rm" type="button" data-rm="${p.code}">Remove</button></div>`).join("")
+    : `<p class="note" style="padding:24px 0">Nothing here yet. Add pieces from the gallery and order them together.</p>`;
+  $("#bagTotal").textContent = $("#bagTotal2").textContent = fmt(bagTotal());
+  $("#toDetails").disabled = !n;
+  store.set("gk-bag", bag);
+}
+function openBag(step){ if (!bag.length) step = 1; goStep(step || 1); showOverlay($("#drawer")); }
+$("#items").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (!b) return; bag = bag.filter(c => c !== b.dataset.rm); renderBag(); });
+$("#toDetails").addEventListener("click", () => bag.length && goStep(2));
+$("#backSel").addEventListener("click", () => goStep(1));
+$("#step2").addEventListener("submit", e => {
+  e.preventDefault();
+  const req = [["#bName","your name"],["#bPhone","a phone number"],["#bArea","your city or area"]];
+  const missing = req.filter(([id]) => !$(id).value.trim());
+  req.forEach(([id]) => $(id).setAttribute("aria-invalid", !$(id).value.trim()));
+  const phone = $("#bPhone").value.replace(/[\s-]/g,"");
+  const badPhone = phone && !/^\+?\d{8,15}$/.test(phone);
+  if (badPhone) $("#bPhone").setAttribute("aria-invalid","true");
+  if (missing.length || badPhone){
+    $("#formErr").textContent = missing.length ? "Please add " + missing.map(m => m[1]).join(", ") + "." : "Please check the phone number. Use digits only, e.g. 01012345678.";
+    $("#formErr").hidden = false; return;
+  }
+  $("#formErr").hidden = true;
+  const d = new Date(), no = `GK-${String(d.getFullYear()).slice(2)}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}-${String(Math.floor(Math.random()*9000)+1000)}`;
+  const lines = bagItems().map(p => `• ${p.code} · ${p.title} · ${p.w}×${p.h} cm · ${p.frame} frame · ${fmt(p.price)}`);
+  let msg = `Hello GK Gallery, I'd like to confirm my order.\nOrder no: ${no}\n\n${lines.join("\n")}\nTotal: ${fmt(bagTotal())}\n\nName: ${$("#bName").value.trim()}\nPhone: ${phone}\nArea: ${$("#bArea").value.trim()}`;
+  if ($("#bAddr").value.trim()) msg += `\nAddress: ${$("#bAddr").value.trim()}`;
+  if ($("#bNotes").value.trim()) msg += `\nNotes: ${$("#bNotes").value.trim()}`;
+  $("#orderNo").textContent = no;
+  $("#mini3").innerHTML = miniHtml();
+  $("#bagSend").href = waLink(msg);
+  goStep(3);
+  setTimeout(() => $("#bagSend").focus(), 30);
+});
+$("#newOrder").addEventListener("click", () => { bag = []; renderBag(); ["#bAddr","#bNotes"].forEach(i => $(i).value = ""); goStep(1); closeAll(); });
+["#bName","#bPhone","#bArea"].forEach(id => $(id).addEventListener("input", () => $(id).removeAttribute("aria-invalid")));
+$("#mAdd").addEventListener("click", () => {
+  if (!current) return;
+  if (!bag.includes(current.code)) { bag.push(current.code); renderBag(); toast("Added to your selection"); }
+  $("#mAdd").textContent = "In your selection ✓";
+});
+$("#mBuy").addEventListener("click", () => {
+  if (!current) return;
+  if (!bag.includes(current.code)) { bag.push(current.code); renderBag(); }
+  $("#modal").hidden = true; openBag(2);
+});
+$("#bagBtn").addEventListener("click", () => openBag(1));
+
+/* ===== custom builder ===== */
+const cfg = { style:"Carpet", size:"100×100", frame:"Gold" };
+function radio(name, value, label, checked, extra=""){
+  const id = `${name}-${value}`.replace(/[^a-z0-9-]/gi,"");
+  return `<label class="opt" for="${id}"><input type="radio" id="${id}" name="${name}" value="${esc(value)}"${checked ? " checked" : ""}><span>${extra}${esc(label)}</span></label>`;
+}
+function renderCfg(){
+  $("#styleOpts").innerHTML = Object.keys(CUSTOM).map(s => radio("style", s, s, s === cfg.style)).join("");
+  const sizes = CUSTOM[cfg.style];
+  if (!sizes.some(([w,h]) => `${w}×${h}` === cfg.size)) cfg.size = `${sizes[0][0]}×${sizes[0][1]}`;
+  $("#sizeOpts").innerHTML = sizes.map(([w,h]) => radio("size", `${w}×${h}`, `${w} × ${h} cm`, `${w}×${h}` === cfg.size)).join("") + radio("size", "Other", "Other size", cfg.size === "Other");
+  $("#frameOpts").innerHTML = FRAMES.map(([f,c]) => radio("frame", f, f, f === cfg.frame, `<i class="sw" style="background:${c}"></i>`)).join("");
+  renderSummary();
+}
+function customPrice(){
+  const row = CUSTOM[cfg.style].find(([w,h]) => `${w}×${h}` === cfg.size);
+  return row ? row[2] : null;
+}
+function renderSummary(){
+  const text = $("#cText").value.trim(), colour = $("#cColour").value.trim(), letters = $("#cLetters").value;
+  const ref = $("#cRef").value.trim(), changes = $("#cChanges").value.trim();
+  const rows = [["Style", cfg.style],["Size", cfg.size === "Other" ? "Tell us your size" : cfg.size + " cm"],["Frame", cfg.frame],["Letters", letters],["Colours", colour || "Your choice"],["Text", text || "Not written yet"]];
+  if (ref) rows.push(["Reference", ref]);
+  if (changes) rows.push(["Changes", changes]);
+  $("#sumList").innerHTML = rows.map(([k,v]) => `<dt>${k}</dt><dd${k === "Text" ? ' class="ar" style="direction:auto;font-size:1.1rem"' : ""}>${esc(v)}</dd>`).join("");
+  const price = customPrice();
+  $("#sumPrice").textContent = fmt(price);
+  const msg = `Hello GK Gallery, I'd like a custom piece:\nStyle: ${cfg.style}\nSize: ${cfg.size === "Other" ? "custom (I'll send measurements)" : cfg.size + " cm"}\nFrame: ${cfg.frame}\nLetters: ${letters}\nColours: ${colour || "open to suggestions"}\nText: ${text || "to discuss"}` + (ref ? `\nReference design: ${ref}` : "") + (changes ? `\nChanges I want: ${changes}` : "") + (price ? `\nListed price: ${fmt(price)}` : "");
+  $("#sendCustom").href = waLink(msg);
+}
+$("#cfg").addEventListener("change", e => {
+  if (e.target.name === "style"){ cfg.style = e.target.value; renderCfg(); return; }
+  if (e.target.name === "size") cfg.size = e.target.value;
+  if (e.target.name === "frame") cfg.frame = e.target.value;
+  renderSummary();
+});
+$("#cfg").addEventListener("input", renderSummary);
+$("#cfg").addEventListener("submit", e => e.preventDefault());
+
+/* ===== contacts ===== */
+function renderContacts(){
+  const rows = [];
+  rows.push(`<a class="crow" href="${waLink("Hello GK Gallery")}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><div><small>WhatsApp</small><span class="num">${esc(CONFIG.phones[0] || CONFIG.whatsapp)}</span></div></a>`);
+  CONFIG.phones.filter(Boolean).forEach(ph => rows.push(`<div class="crow"><svg><use href="#i-phone"/></svg><div><small>Call</small><span class="num" style="user-select:all">${esc(ph)}</span></div><button class="copy" type="button" data-copy="${esc(ph)}">Copy</button></div>`));
+  if (/^https:\/\//.test(CONFIG.instagram || "")) rows.push(`<a class="crow" href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><div><small>Instagram</small><span>${esc(CONFIG.instagram.replace(/^https?:\/\/(www\.)?/,""))}</span></div></a>`);
+  if (/^https:\/\//.test(CONFIG.facebook || "")) rows.push(`<a class="crow" href="${esc(CONFIG.facebook)}" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg><div><small>Facebook</small><span>${esc(CONFIG.facebook.replace(/^https?:\/\/(www\.)?/,""))}</span></div></a>`);
+  $("#contacts").innerHTML = rows.join("");
+}
+$("#contacts").addEventListener("click", e => {
+  const b = e.target.closest("[data-copy]"); if (!b) return;
+  const v = b.dataset.copy;
+  const fallback = () => { const s = b.previousElementSibling.querySelector("span"); const r = document.createRange(); r.selectNodeContents(s); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); toast("Number selected. Copy it from here."); };
+  try { navigator.clipboard.writeText(v).then(() => toast("Number copied"), fallback); } catch(err){ fallback(); }
+});
+
+if (/^https:\/\//.test(CONFIG.instagram || "")) ["#igBrowse","#igBand-link"].forEach(s => { $(s).href = CONFIG.instagram; $(s).hidden = false; });
+$("#fab").href = waLink("Hello GK Gallery, I have a question about your paintings.");
+$("#yr").textContent = new Date().getFullYear();
+function renderSite(){
+  const site = STATE.site || {};
+  $("#heroImg").src = safeImg(site.hero);
+  $("#storeImg").src = safeImg(site.store);
+  const rooms = (site.rooms || []).filter(r => safeImg(r.img));
+  $("#rooms").innerHTML = rooms.map(r => `<figure><img src="${safeImg(r.img)}" alt="${esc(r.caption || "A GK Gallery piece at home")}" loading="lazy"><figcaption>${esc(r.caption || "")}</figcaption></figure>`).join("");
+  $("#rooms").closest("section").hidden = !rooms.length;
+  $("#fallbackNums").innerHTML = CONFIG.phones.filter(Boolean).map(p => `<span class="num" style="user-select:all">${esc(p)}</span>`).join(" or ");
+}
+renderSite(); renderChips(); renderGrid(); renderBag(); renderCfg(); renderContacts();
+}
+/* load data, then start */
+(function(){
+  const v = "?v=" + Date.now();
+  const get = u => fetch(u + v, {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+  Promise.all([get("data/pieces.json"), get("data/site.json")]).then(([pd, s]) => {
+    const pieces = (pd.pieces || []).filter(p => p && p.code && p.img).map(p => ({...p, w: +p.w || 0, h: +p.h || 0, price: +p.price || 0, status: p.status || "available", style: p.style || "Carpet", frame: p.frame || "Gold"}));
+    const wa = String(s.whatsapp || "").replace(/\D/g, "");
+    boot({
+      config: {whatsapp: wa, phones: [s.phone1, s.phone2].map(x => String(x || "").trim()).filter(Boolean), instagram: s.instagram || "", facebook: s.facebook || "", currency: "EGP"},
+      pieces,
+      site: {hero: s.hero, store: s.store, rooms: s.rooms || []}
+    });
+    document.documentElement.classList.remove("loading");
+  }).catch(() => {
+    document.getElementById("grid").innerHTML = '<p class="empty">The gallery couldn\'t load. Check your connection and refresh the page.</p>';
+  });
+})();
+</script>
+
+</body>
+</html>

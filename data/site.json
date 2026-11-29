@@ -1,0 +1,27 @@
+{
+  "whatsapp": "201144586692",
+  "phone1": "01144586692",
+  "phone2": "01116697384",
+  "instagram": "https://www.instagram.com/gk_gallery1/",
+  "facebook": "",
+  "hero": "/images/hero.jpg",
+  "store": "/images/shop.jpg",
+  "rooms": [
+    {
+      "img": "/images/home-1.jpg",
+      "caption": "Living room"
+    },
+    {
+      "img": "/images/home-2.jpg",
+      "caption": "Reception corner"
+    },
+    {
+      "img": "/images/home-3.jpg",
+      "caption": "Reading nook"
+    },
+    {
+      "img": "/images/home-4.jpg",
+      "caption": "Majlis"
+    }
+  ]
+}
