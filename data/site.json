@@ -4,6 +4,12 @@
   "phone2": "",
   "instagram": "https://www.instagram.com/gk_gallery1/",
   "facebook": "https://www.facebook.com/share/1A2S2hgxEo/?mibextid=wwXIfr",
+  "address": "10 Al-Tawfeeqeya Buildings, El-Maasrawy Station, end of Mostafa El-Nahas St, Nasr City, Cairo, Egypt",
+  "address_ar": "عمارات التوفيقية رقم 10، محطة المصراوي، آخر شارع مصطفى النحاس، مدينة نصر، القاهرة",
+  "map_link": "https://maps.app.goo.gl/3cAdp1x1hUqCCkWa8?g_st=iw",
+  "open_from": "15:00",
+  "open_to": "22:00",
+  "day_off": "Sunday",
   "hero": "/images/hero.jpg",
   "store": "/images/shop.jpg",
   "rooms": [
@@ -23,11 +29,5 @@
       "img": "/images/home-4.jpg",
       "caption": "Majlis"
     }
-  ],
-  "address": "10 Al-Tawfeeqeya Buildings, El-Maasrawy Station, end of Mostafa El-Nahas St, Nasr City, Cairo, Egypt",
-  "address_ar": "عمارات التوفيقية رقم 10، محطة المصراوي، آخر شارع مصطفى النحاس، مدينة نصر، القاهرة",
-  "map_link": "",
-  "open_from": "15:00",
-  "open_to": "22:00",
-  "day_off": "Sunday"
+  ]
 }
