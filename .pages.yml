@@ -26,13 +26,13 @@ content:
     - {name: desc, label: Description in English, type: text}
     - {name: desc_ar, label: Description in Arabic, type: text}
 - name: designs
-  label: Design galleries
+  label: Hand-painted & Arabic calligraphy
   type: file
   path: data/designs.json
   format: json
   fields:
   - name: paintings
-    label: Paintings (flowers, abstract, all drawings)
+    label: Hand-painted (flowers, abstract, all drawings)
     type: object
     list: true
     fields:
@@ -40,7 +40,7 @@ content:
     - {name: caption, label: Caption in English, type: string}
     - {name: caption_ar, label: Caption in Arabic, type: string}
   - name: calligraphy
-    label: Calligraphy & carpet (Quran, letters, writing)
+    label: Arabic calligraphy (letters and verses, not carpet)
     type: object
     list: true
     fields:

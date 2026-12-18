@@ -333,6 +333,29 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .dcard:hover img{transform:scale(1.04)}
 .dcard span{position:absolute;inset:auto 0 0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(20,19,17,.88));font-size:.82rem;text-align:start}
 .more-row{display:flex;justify-content:center;margin-top:24px}
+/* collections hub */
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.col-tile{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line-soft);color:var(--ivory);text-decoration:none;background:var(--ink)}
+.col-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s,opacity .3s;opacity:.85}
+.col-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.6) 55%,rgba(0,0,0,.93) 100%)}
+.col-txt{position:absolute;inset:auto 0 0 0;padding:18px;z-index:1;display:grid;gap:4px}
+.col-txt b{font-family:var(--f-display);font-weight:400;font-size:1.7rem;line-height:1.15;color:var(--ivory)}
+.col-txt>span{font-size:.82rem;color:#d9d1c2;line-height:1.5}
+.col-txt small{color:var(--gold-hi);text-shadow:0 1px 3px #000;font-size:.8rem;letter-spacing:.08em}
+.col-tile:hover img,.col-tile:focus-visible img{transform:scale(1.04);opacity:1}
+.col-tile:hover,.col-tile[aria-current=true]{border-color:var(--gold)}
+.col-tile[aria-current=true] b{color:var(--gold-hi)}
+[dir=rtl] .col-txt b{font-weight:700}
+.own{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;padding:22px 26px;border:1px solid var(--gold);background:rgba(201,165,92,.07);color:var(--ivory);text-decoration:none}
+.own b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.6rem;color:var(--gold-hi)}
+.own>span>span{color:var(--muted);font-size:.9rem}
+.own:hover{background:rgba(201,165,92,.13)}
+.back-cols{display:inline-flex;gap:6px;align-items:center;margin-bottom:18px;color:var(--gold);font-size:.88rem;text-decoration:none}
+.back-cols:hover{color:var(--gold-hi)}
+[dir=rtl] .back-cols .arr{transform:scaleX(-1);display:inline-block}
+.panel,.shop{scroll-margin-top:var(--hdr)}
+@media (max-width:860px){.cols{grid-template-columns:1fr 1fr;gap:10px}.col-txt{padding:12px}.col-txt b{font-size:1.3rem}.col-txt>span{font-size:.74rem}}
+@media (max-width:380px){.col-txt>span{display:none}}
 .designs .ig-band{margin-top:32px}
 .nav-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;background:rgba(34,33,31,.8);border:1px solid var(--line);color:var(--gold-hi);font-size:1.9rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
 .nav-arrow.prev{left:12px}.nav-arrow.next{right:12px}
@@ -394,9 +417,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <div><b>GK GALLERY</b><small data-i18n="brand.sub">Handmade paintings</small></div>
     </a>
     <nav class="links" aria-label="Main">
-      <a href="#gallery" data-i18n="nav.ready">Ready pieces</a>
-      <a href="#carpets" data-i18n="nav.carpets">Carpets</a>
-      <a href="#designs" data-i18n="nav.designs">Designs</a>
+      <a href="#ready" data-i18n="nav.ready">Ready to ship</a>
+      <a href="#shop" data-i18n="nav.cols">Collections</a>
       <a href="#custom" data-i18n="nav.custom">Custom order</a>
       <a href="#visit" data-i18n="nav.contact">Contact</a>
     </nav>
@@ -416,8 +438,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <h1 data-i18n="hero.h1">Art made by <em>hand</em>, for the walls you live with.</h1>
         <p class="lede" data-i18n="hero.lede">Hand-painted canvases, sculpted relief and calligraphy on Turkish carpet. Pick a piece that's ready to hang today, or design your own size, colours and text.</p>
         <div class="ctas">
-          <a class="btn solid" href="#gallery" data-i18n="hero.shop">Shop ready pieces</a>
-          <a class="btn" href="#designs" data-i18n="hero.designs">Browse designs</a>
+          <a class="btn solid" href="#ready" data-i18n="hero.shop">Ready to ship</a>
+          <a class="btn" href="#shop" data-i18n="hero.designs">Browse collections</a>
         </div>
         <div class="facts">
           <div><b class="num" id="factCount">18</b><span data-i18n="fact.ready">pieces ready now</span></div>
@@ -434,8 +456,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 
   <div class="wrap"><div class="orn"><svg><use href="#i-star"/></svg></div></div>
 
-  <section class="sec" id="gallery">
+  <section class="sec shop" id="shop">
     <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-i18n="shop.eyebrow">Our collections</p>
+          <h2 data-i18n="shop.h2">What would you like to see?</h2>
+        </div>
+        <p data-i18n="shop.p">Choose a collection to see everything in it. Or design your own piece in any size, colour and text.</p>
+      </div>
+      <div class="cols" id="cols">
+        <a class="col-tile" href="#ready" data-col="ready"><img alt="" data-cover="ready"><span class="col-txt"><small class="num" data-count="ready"></small><b data-i18n="col.ready">Ready to ship</b><span data-i18n="col.ready.sub">Finished pieces with code, size and price</span></span></a>
+        <a class="col-tile" href="#carpet" data-col="carpet"><img alt="" data-cover="carpet"><span class="col-txt"><small class="num" data-count="carpet"></small><b data-i18n="col.carpet">Carpet</b><span data-i18n="col.carpet.sub">Calligraphy on Turkish carpet, all sizes &amp; prices</span></span></a>
+        <a class="col-tile" href="#painted" data-col="painted"><img alt="" data-cover="painted"><span class="col-txt"><small class="num" data-count="painted"></small><b data-i18n="col.painted">Hand-painted</b><span data-i18n="col.painted.sub">Flowers, abstract and every kind of painting</span></span></a>
+        <a class="col-tile" href="#calligraphy" data-col="calligraphy"><img alt="" data-cover="calligraphy"><span class="col-txt"><small class="num" data-count="calligraphy"></small><b data-i18n="col.callig">Arabic calligraphy</b><span data-i18n="col.callig.sub">Arabic letters and verses on painted and relief art</span></span></a>
+      </div>
+      <a class="own" href="#custom">
+        <span><b data-i18n="own.b">Design your own piece</b><span data-i18n="own.p">Choose the size, frame, colours and words, and see it live before you order.</span></span>
+        <span class="btn solid" data-i18n="own.cta">Start designing</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec panel" id="gallery" hidden>
+    <div class="wrap">
+      <a class="back-cols" href="#shop"><span aria-hidden="true" class="arr">←</span> <span data-i18n="back.cols">All collections</span></a>
       <div class="sec-head">
         <div>
           <p class="eyebrow" data-i18n="gal.eyebrow">In the gallery now</p>
@@ -458,8 +503,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     </div>
   </section>
 
-  <section class="sec carpets" id="carpets">
+  <section class="sec carpets panel" id="carpets" hidden>
     <div class="wrap">
+      <a class="back-cols" href="#shop"><span aria-hidden="true" class="arr">←</span> <span data-i18n="back.cols">All collections</span></a>
       <div class="sec-head">
         <div>
           <p class="eyebrow" data-i18n="car.eyebrow">Carpet catalogue</p>
@@ -473,16 +519,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     </div>
   </section>
 
-  <section class="sec designs" id="designs">
+  <section class="sec designs panel" id="designs" hidden>
     <div class="wrap">
+      <a class="back-cols" href="#shop"><span aria-hidden="true" class="arr">←</span> <span data-i18n="back.cols">All collections</span></a>
       <div class="sec-head">
         <div>
-          <p class="eyebrow" data-i18n="des.eyebrow">Design gallery</p>
-          <h2 data-i18n="des.h2">Pick a design, make it yours</h2>
+          <p class="eyebrow" data-i18n="des.eyebrow">Made to order</p>
+          <h2 id="desH2">Hand-painted</h2>
         </div>
         <p data-i18n="des.p">More of our work, made to order. Choose any design and we'll make it in your size and colours. Tap a photo to order one like it.</p>
       </div>
-      <div class="tabs" id="desTabs" role="tablist">
+      <div class="tabs" id="desTabs" role="tablist" hidden>
         <button class="tab" type="button" role="tab" id="tab-paintings" data-cat="paintings" aria-selected="true">
           <b data-i18n="des.paintings">Paintings</b><small data-i18n="des.paintings.sub">Flowers, abstract and every kind of painting</small><span class="cnt num" data-cnt="paintings"></span>
         </button>
@@ -802,19 +849,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 /* ===== Words in Arabic. English is the text written in the page itself. ===== */
 const AR = {
   "brand.sub":"لوحات يدوية الصنع",
-  "nav.ready":"لوحات جاهزة","nav.carpets":"السجاد","nav.designs":"التصميمات","nav.custom":"اطلب تصميمك","nav.contact":"تواصل معنا",
+  "nav.ready":"جاهز فوري","nav.cols":"الأقسام","nav.carpets":"السجاد","nav.designs":"التصميمات","nav.custom":"اطلب تصميمك","nav.contact":"تواصل معنا",
   "bag.open":"افتح طلبك",
   "hero.eyebrow":"لوحات يدوية · مصر",
   "hero.h1":"فنٌّ مصنوع <em>باليد</em> لجدران بيتك",
   "hero.lede":"لوحات مرسومة يدويًا، ولوحات بارزة، وخط عربي على سجاد تركي. اختر لوحة جاهزة تُعلَّق اليوم، أو صمّم لوحتك بالمقاس والألوان والكلمات التي تحبها.",
-  "hero.shop":"تسوّق اللوحات الجاهزة","hero.designs":"تصفّح التصميمات",
+  "hero.shop":"جاهز فوري","hero.designs":"تصفّح الأقسام",
   "fact.ready":"لوحة جاهزة الآن","fact.designs":"تصميم تختار منه","fact.any":"أي","fact.size":"مقاس ونص ولون",
   "hero.alt":"خط عربي ذهبي بارز على خلفية زرقاء مع لافتة GK Gallery","hero.tag":"GK Gallery",
   "gal.eyebrow":"موجودة في الجاليري الآن","gal.h2":"جاهزة للشراء الفوري",
   "gal.p":"لوحات جاهزة في الجاليري بسعرها ومقاسها، ولكل لوحة كود خاص بها. اضغط على أي لوحة لترى التفاصيل، ثم اطلبها عبر واتساب.",
   "gal.filter":"تصفية حسب النوع",
   "sort.label":"ترتيب","sort.featured":"المميزة","sort.low":"السعر: من الأقل للأعلى","sort.high":"السعر: من الأعلى للأقل","sort.size":"المقاس: من الأصغر للأكبر",
-  "des.eyebrow":"معرض التصميمات","des.h2":"اختر تصميمًا واجعله لك",
+  "des.eyebrow":"حسب الطلب",
+  "shop.eyebrow":"أقسامنا","shop.h2":"حابب تتفرج على إيه؟","shop.p":"اختار قسم وشوف كل اللي فيه. أو صمّم لوحتك بالمقاس واللون والكلام اللي تحبه.",
+  "col.ready":"جاهز فوري","col.ready.sub":"لوحات جاهزة بالكود والمقاس والسعر",
+  "col.carpet":"سجاد","col.carpet.sub":"خط عربي على سجاد تركي بكل المقاسات والأسعار",
+  "col.painted":"رسم يدوي","col.painted.sub":"ورد وتجريدي وكل أنواع الرسم",
+  "col.callig":"حروف عربية","col.callig.sub":"حروف وآيات على لوحات مرسومة وبارزة",
+  "own.b":"صمّم لوحتك","own.p":"اختار المقاس والبرواز والألوان والكلام، وشوف اللوحة قدامك قبل ما تطلب.","own.cta":"ابدأ التصميم",
+  "back.cols":"كل الأقسام",
   "des.p":"من أعمالنا التي نصنعها حسب الطلب. اختر أي تصميم وسنصنعه لك بالمقاس والألوان التي تناسبك. اضغط على الصورة لتطلب مثلها.",
   "des.paintings":"لوحات مرسومة","des.paintings.sub":"ورد وتجريدي وكل أنواع الرسم",
   "des.callig":"سجاد وحروف","des.callig.sub":"سجاد وآيات قرآنية وخط عربي",
@@ -895,7 +949,7 @@ const W = {
     hoursLine:(a,b,off)=>`${a} – ${b}, ` + (off ? `every day except ${off}` : "every day"),
     igCopied:"Your message is copied. Paste it in the Instagram chat and send.", noCode:(c)=>`No piece with code ${c}`,
     from:"From ", sizesN:(n)=>`${n} sizes`, address:"Visit us", carpetsEmpty:"Carpet photos coming soon.",
-    cat:{paintings:"Paintings", calligraphy:"Calligraphy & carpet"}, design:"Design", of:" of ", noDesigns:"Photos coming soon.",
+    cat:{paintings:"Hand-painted", calligraphy:"Arabic calligraphy"}, catH:{paintings:"Hand-painted art", calligraphy:"Arabic calligraphy paintings"}, pieces:(n)=>`${n} pieces`, design:"Design", of:" of ", noDesigns:"Photos coming soon.",
     refAdded:"Design added to your custom order", defaultDesc:(p)=>"",
     styles:{}, colours:{}, rooms:{},
     wa:{
@@ -932,7 +986,7 @@ const W = {
     hoursLine:(a,b,off)=>`من ${a} إلى ${b}، ` + (off ? `كل يوم ما عدا ${off}` : "كل يوم"),
     igCopied:"تم نسخ رسالتك. الصقها في محادثة إنستجرام واضغط إرسال.", noCode:(c)=>`لا توجد لوحة بالكود ${c}`,
     from:"يبدأ من ", sizesN:(n)=> n === 2 ? "مقاسان" : `${n} مقاسات`, address:"العنوان", carpetsEmpty:"صور السجاد قريبًا.",
-    cat:{paintings:"لوحات مرسومة", calligraphy:"سجاد وحروف"}, design:"تصميم", of:" من ", noDesigns:"الصور قريبًا.",
+    cat:{paintings:"رسم يدوي", calligraphy:"حروف عربية"}, catH:{paintings:"لوحات مرسومة يدويًا", calligraphy:"لوحات بالحروف العربية"}, pieces:(n)=>`${n} لوحة`, design:"تصميم", of:" من ", noDesigns:"الصور قريبًا.",
     refAdded:"أُضيف التصميم إلى طلبك الخاص",
     defaultDesc:(p)=>`${p.styleT} بإطار ${p.frameT}، مقاس ${p.w} × ${p.h} سم.`,
     styles:{"Hand-painted":"مرسومة يدويًا","Relief":"بارزة","Carpet":"سجاد","Half & Half":"نص ونص"},
@@ -1109,14 +1163,15 @@ function renderDesigns(){
     b.querySelector("[data-cnt]").textContent = DESIGNS[b.dataset.cat].length;
   });
   const list = DESIGNS[dcat];
-  $("#dgrid").setAttribute("aria-labelledby", "tab-" + dcat);
+  $("#desH2").textContent = L().catH[dcat];
+  $("#dgrid").setAttribute("aria-labelledby", "desH2");
   $("#dgrid").innerHTML = list.length ? list.slice(0, dshown).map((d, i) => `
     <button class="dcard" type="button" data-i="${i}" aria-label="${esc(d.cap || (L().design + " " + (i+1)))}">
       <img src="${safeImg(d.img)}" alt="" loading="lazy">
       ${d.cap ? `<span>${esc(d.cap)}</span>` : ""}
     </button>`).join("") : `<p class="empty">${L().noDesigns}</p>`;
   $("#desMore").hidden = list.length <= dshown;
-  $("#factDesigns").textContent = DESIGNS.paintings.length + DESIGNS.calligraphy.length;
+  $("#factDesigns").textContent = DESIGNS.paintings.length + DESIGNS.calligraphy.length + (typeof CITEMS !== "undefined" ? CITEMS.length : 0);
 }
 $("#desTabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; dcat = b.dataset.cat; dshown = 12; renderDesigns(); });
 $("#desTabs").addEventListener("keydown", e => {
@@ -1147,7 +1202,7 @@ document.addEventListener("keydown", e => {
 $("#dvCustom").addEventListener("click", () => {
   const d = DESIGNS[dcat][dindex]; if (!d) return;
   $("#cRef").value = absUrl(d.img);
-  cfg.style = dcat === "paintings" ? "Hand-painted" : "Carpet";
+  cfg.style = dcat === "paintings" ? "Hand-painted" : "Relief";
   closeAll(); renderCfg(); toast(L().refAdded);
   $("#custom").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
 });
@@ -1161,7 +1216,7 @@ const cSizes = it => (it.w && it.h && it.price) ? [{w: it.w, h: it.h, price: it.
 const cNote = it => LANG === "ar" ? (it.note_ar || "") : (it.note || it.note_ar || "");
 const cList = () => cfilter < 0 ? CITEMS : CITEMS.filter(x => x.ci === cfilter);
 function renderCarpets(){
-  $("#carpets").hidden = !CITEMS.length;
+  $("#carpets").hidden = !CITEMS.length || openColName !== "carpet";
   $("#cchips").innerHTML = [[-1, L().all, CITEMS.length], ...CARPETS.map((c, i) => [i, colName(c), c.items.length]).filter(x => x[2])]
     .map(([i, name, n]) => `<button class="chip" type="button" aria-pressed="${i === cfilter}" data-ci="${i}">${esc(name)} <span class="num">(${n})</span></button>`).join("");
   const list = cList();
@@ -1450,12 +1505,12 @@ function renderContacts(){
   if (!NO_WA) rows.push(`<a class="crow" href="${waLink(L().wa.hello)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><div><small>WhatsApp${LANG === "ar" ? " · واتساب" : ""}</small><span class="num ltr">${esc(CONFIG.whatsapp.replace(/^20(?=1)/, "0"))}</span></div></a>`);
   CONFIG.phones.filter(Boolean).forEach(ph => rows.push(`<div class="crow"><svg><use href="#i-phone"/></svg><div><small>${L().call}</small><span class="num ltr" style="user-select:all">${esc(ph)}</span></div><button class="copy" type="button" data-copy="${esc(ph)}">${L().copy}</button></div>`));
   if (/^https:\/\//.test(CONFIG.instagram || "")) rows.push(`<a class="crow" href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><div><small>Instagram${LANG === "ar" ? " · إنستجرام" : ""}</small><span class="ltr">${esc(CONFIG.instagram.replace(/^https?:\/\/(www\.)?/,""))}</span></div></a>`);
+  if (/^https:\/\//.test(CONFIG.facebook || "")) rows.push(`<a class="crow" href="${esc(CONFIG.facebook)}" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg><div><small>Facebook${LANG === "ar" ? " · فيسبوك" : ""}</small><span class="ltr">${esc(CONFIG.facebook.replace(/^https?:\/\/(www\.)?/,""))}</span></div></a>`);
   const addr = LANG === "ar" ? (CONFIG.address_ar || CONFIG.address) : (CONFIG.address || CONFIG.address_ar);
   const mapUrl = /^https:\/\//.test(CONFIG.map_link || "") ? CONFIG.map_link : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.address || addr);
   if (addr) rows.push(`<a class="crow" href="${esc(mapUrl)}" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><div><small>${L().address}</small><span>${esc(addr)}</span></div></a>`);
   const hrs = hoursInfo();
   if (hrs) rows.push(`<div class="crow"><svg><use href="#i-clock"/></svg><div><small>${L().hours}</small><span>${esc(hrs.line)}</span></div>${hrs.badge}</div>`);
-  if (/^https:\/\//.test(CONFIG.facebook || "")) rows.push(`<a class="crow" href="${esc(CONFIG.facebook)}" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg><div><small>Facebook${LANG === "ar" ? " · فيسبوك" : ""}</small><span class="ltr">${esc(CONFIG.facebook.replace(/^https?:\/\/(www\.)?/,""))}</span></div></a>`);
   $("#contacts").innerHTML = rows.join("");
 }
 $("#contacts").addEventListener("click", e => {
@@ -1490,9 +1545,44 @@ document.getElementById("langBtn").addEventListener("click", () => {
   LANG = LANG === "ar" ? "en" : "ar";
   try { localStorage.setItem("gk-lang", LANG); } catch(e){}
   if (/[?&]lang=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
-  applyStatic(); renderAll();
+  applyStatic(); renderAll(); renderCols();
 });
 renderAll();
+
+/* ===== collections: one open at a time ===== */
+const COLS = {ready: "gallery", carpet: "carpets", painted: "designs", calligraphy: "designs"};
+const OLD_HASH = {gallery: "ready", carpets: "carpet", designs: "painted"};
+var openColName = "";
+const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+function renderCols(){
+  const cover = {ready: PIECES.find(p => !p.sold) || PIECES[0], carpet: CITEMS[0], painted: DESIGNS.paintings[0], calligraphy: DESIGNS.calligraphy[0]};
+  const count = {ready: PIECES.filter(p => !p.sold).length, carpet: CITEMS.length, painted: DESIGNS.paintings.length, calligraphy: DESIGNS.calligraphy.length};
+  document.querySelectorAll("[data-cover]").forEach(img => { const c = cover[img.dataset.cover]; if (c && c.img) img.src = safeImg(c.img); });
+  document.querySelectorAll("[data-count]").forEach(el => el.textContent = L().pieces(count[el.dataset.count]));
+  document.querySelectorAll(".col-tile").forEach(t => t.setAttribute("aria-current", t.dataset.col === openColName));
+}
+function openCol(name, scroll){
+  if (!COLS[name]) return;
+  openColName = name;
+  Object.values(COLS).forEach(id => $("#" + id).hidden = id !== COLS[name]);
+  if (name === "painted" || name === "calligraphy"){ dcat = name === "painted" ? "paintings" : "calligraphy"; dshown = 12; renderDesigns(); }
+  renderCols();
+  if (scroll !== false) $("#" + COLS[name]).scrollIntoView({behavior: smooth()});
+}
+function routeHash(){
+  let h = location.hash.slice(1); h = OLD_HASH[h] || h;
+  if (COLS[h]) openCol(h);
+}
+window.addEventListener("hashchange", routeHash);
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  let h = a.getAttribute("href").slice(1); h = OLD_HASH[h] || h;
+  if (!COLS[h]) return;
+  e.preventDefault();
+  if (location.hash === "#" + h) openCol(h); else location.hash = h;
+});
+renderCols();
+if (!new URLSearchParams(location.search).get("code")) routeHash();
 
 /* open a piece or carpet straight from its code */
 function findCode(raw){
@@ -1500,9 +1590,9 @@ function findCode(raw){
   if (!c) return false;
   const norm = x => String(x).toUpperCase().replace(/\s+/g, "");
   const p = PIECES.find(x => norm(x.code) === c);
-  if (p){ $("#gallery").scrollIntoView(); openPiece(p.code); return true; }
+  if (p){ openCol("ready"); openPiece(p.code); return true; }
   const k = CITEMS.findIndex(x => norm(x.code) === c);
-  if (k >= 0){ cfilter = -1; cshown = Math.max(cshown, k + 1); renderCarpets(); $("#carpets").scrollIntoView(); openCarpet(k); return true; }
+  if (k >= 0){ openCol("carpet"); cfilter = -1; cshown = Math.max(cshown, k + 1); renderCarpets(); openCarpet(k); return true; }
   toast(L().noCode(raw)); return false;
 }
 $("#findCode").addEventListener("submit", e => { e.preventDefault(); if (findCode($("#findIn").value)) $("#findIn").value = ""; });
