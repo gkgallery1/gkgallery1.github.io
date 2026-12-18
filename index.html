@@ -1156,7 +1156,7 @@ $("#sortSel").addEventListener("change", e => { sort = e.target.value; renderGri
 $("#grid").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openPiece(c.dataset.code); });
 
 /* ===== design galleries (not for direct sale: order one like it) ===== */
-let dcat = DESIGNS.paintings.length ? "paintings" : "calligraphy", dshown = 12, dindex = 0;
+let dcat = DESIGNS.paintings.length ? "paintings" : "calligraphy", dshown = 24, dindex = 0;
 function renderDesigns(){
   document.querySelectorAll("#desTabs .tab").forEach(b => {
     b.setAttribute("aria-selected", b.dataset.cat === dcat);
@@ -1173,12 +1173,12 @@ function renderDesigns(){
   $("#desMore").hidden = list.length <= dshown;
   $("#factDesigns").textContent = DESIGNS.paintings.length + DESIGNS.calligraphy.length + (typeof CITEMS !== "undefined" ? CITEMS.length : 0);
 }
-$("#desTabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; dcat = b.dataset.cat; dshown = 12; renderDesigns(); });
+$("#desTabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; dcat = b.dataset.cat; dshown = 24; renderDesigns(); });
 $("#desTabs").addEventListener("keydown", e => {
   if (!["ArrowLeft","ArrowRight"].includes(e.key)) return;
-  dcat = dcat === "paintings" ? "calligraphy" : "paintings"; dshown = 12; renderDesigns(); $("#tab-" + dcat).focus();
+  dcat = dcat === "paintings" ? "calligraphy" : "paintings"; dshown = 24; renderDesigns(); $("#tab-" + dcat).focus();
 });
-$("#desMore").addEventListener("click", () => { dshown += 12; renderDesigns(); });
+$("#desMore").addEventListener("click", () => { dshown += 24; renderDesigns(); });
 $("#dgrid").addEventListener("click", e => { const c = e.target.closest(".dcard"); if (c) openDesign(+c.dataset.i); });
 function fillDesign(){
   const list = DESIGNS[dcat], d = list[dindex]; if (!d) return;
@@ -1565,7 +1565,7 @@ function openCol(name, scroll){
   if (!COLS[name]) return;
   openColName = name;
   Object.values(COLS).forEach(id => $("#" + id).hidden = id !== COLS[name]);
-  if (name === "painted" || name === "calligraphy"){ dcat = name === "painted" ? "paintings" : "calligraphy"; dshown = 12; renderDesigns(); }
+  if (name === "painted" || name === "calligraphy"){ dcat = name === "painted" ? "paintings" : "calligraphy"; dshown = 24; renderDesigns(); }
   renderCols();
   if (scroll !== false) $("#" + COLS[name]).scrollIntoView({behavior: smooth()});
 }
