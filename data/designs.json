@@ -1,0 +1,306 @@
+{
+  "paintings": [
+    {
+      "img": "/images/designs/paint-01.jpg",
+      "caption": "Gold on black abstract",
+      "caption_ar": "تجريدي ذهبي على أسود"
+    },
+    {
+      "img": "/images/designs/paint-02.jpg",
+      "caption": "White flowers",
+      "caption_ar": "ورد أبيض"
+    }
+  ],
+  "calligraphy": [
+    {
+      "img": "/images/designs/callig-01.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-02.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-03.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-04.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-05.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-06.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-07.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-08.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-09.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-10.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-11.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-12.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-13.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-14.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-15.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-16.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-17.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-18.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-19.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-20.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-21.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-22.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-23.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-24.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-25.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-26.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-27.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-28.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-29.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-30.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-31.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-32.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-33.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-34.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-35.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-36.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-37.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-38.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-39.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-40.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-41.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-42.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-43.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-44.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-45.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-46.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-47.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-48.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-49.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-50.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-51.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-52.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-53.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-54.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-55.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-56.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-57.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "img": "/images/designs/callig-58.jpg",
+      "caption": "",
+      "caption_ar": ""
+    }
+  ]
+}

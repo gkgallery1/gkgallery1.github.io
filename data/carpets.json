@@ -1,0 +1,813 @@
+{
+  "collections": [
+    {
+      "name": "Half & Half",
+      "name_ar": "نص ونص",
+      "sizes": [
+        {
+          "w": 80,
+          "h": 80,
+          "price": 2500
+        },
+        {
+          "w": 100,
+          "h": 70,
+          "price": 3000
+        },
+        {
+          "w": 100,
+          "h": 100,
+          "price": 3500
+        },
+        {
+          "w": 80,
+          "h": 120,
+          "price": 3500
+        },
+        {
+          "w": 90,
+          "h": 150,
+          "price": 4500
+        }
+      ],
+      "items": [
+        {
+          "code": "C-01",
+          "img": "/images/carpets/c-01.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-02",
+          "img": "/images/carpets/c-02.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-03",
+          "img": "/images/carpets/c-03.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-04",
+          "img": "/images/carpets/c-04.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-05",
+          "img": "/images/carpets/c-05.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-06",
+          "img": "/images/carpets/c-06.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-07",
+          "img": "/images/carpets/c-07.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-08",
+          "img": "/images/carpets/c-08.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-09",
+          "img": "/images/carpets/c-09.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-10",
+          "img": "/images/carpets/c-10.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        }
+      ]
+    },
+    {
+      "name": "Half & Half · black script",
+      "name_ar": "نص ونص · خلفية حروف سوداء",
+      "sizes": [
+        {
+          "w": 100,
+          "h": 70,
+          "price": 3500
+        },
+        {
+          "w": 100,
+          "h": 80,
+          "price": 3600
+        },
+        {
+          "w": 90,
+          "h": 150,
+          "price": 4100
+        }
+      ],
+      "items": [
+        {
+          "code": "C-11",
+          "img": "/images/carpets/c-11.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-12",
+          "img": "/images/carpets/c-12.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-13",
+          "img": "/images/carpets/c-13.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        }
+      ]
+    },
+    {
+      "name": "Carpet & script background",
+      "name_ar": "سجاد مع خلفية حروف",
+      "sizes": [],
+      "items": [
+        {
+          "code": "C-14",
+          "img": "/images/carpets/c-14.jpg",
+          "w": 90,
+          "h": 120,
+          "price": 3600,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-15",
+          "img": "/images/carpets/c-15.jpg",
+          "w": 100,
+          "h": 150,
+          "price": 4850,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-16",
+          "img": "/images/carpets/c-16.jpg",
+          "w": 70,
+          "h": 90,
+          "price": 2950,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-17",
+          "img": "/images/carpets/c-17.jpg",
+          "w": 140,
+          "h": 70,
+          "price": 3950,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-18",
+          "img": "/images/carpets/c-18.jpg",
+          "w": 80,
+          "h": 120,
+          "price": 3950,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-19",
+          "img": "/images/carpets/c-19.jpg",
+          "w": 100,
+          "h": 180,
+          "price": 5350,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-20",
+          "img": "/images/carpets/c-20.jpg",
+          "w": 200,
+          "h": 140,
+          "price": 5950,
+          "note": "",
+          "note_ar": ""
+        }
+      ]
+    },
+    {
+      "name": "Grey carpet",
+      "name_ar": "سجاد رمادي",
+      "sizes": [
+        {
+          "w": 100,
+          "h": 50,
+          "price": 2250
+        },
+        {
+          "w": 100,
+          "h": 80,
+          "price": 2600
+        },
+        {
+          "w": 100,
+          "h": 100,
+          "price": 3100
+        },
+        {
+          "w": 90,
+          "h": 150,
+          "price": 3950
+        }
+      ],
+      "items": [
+        {
+          "code": "C-21",
+          "img": "/images/carpets/c-21.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-22",
+          "img": "/images/carpets/c-22.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-23",
+          "img": "/images/carpets/c-23.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-24",
+          "img": "/images/carpets/c-24.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-25",
+          "img": "/images/carpets/c-25.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-26",
+          "img": "/images/carpets/c-26.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-27",
+          "img": "/images/carpets/c-27.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-28",
+          "img": "/images/carpets/c-28.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        }
+      ]
+    },
+    {
+      "name": "Classic carpet",
+      "name_ar": "سجاد كلاسيك",
+      "sizes": [],
+      "items": [
+        {
+          "code": "C-29",
+          "img": "/images/carpets/c-29.jpg",
+          "w": 50,
+          "h": 70,
+          "price": 1450,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-30",
+          "img": "/images/carpets/c-30.jpg",
+          "w": 100,
+          "h": 80,
+          "price": 2600,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-31",
+          "img": "/images/carpets/c-31.jpg",
+          "w": 80,
+          "h": 120,
+          "price": 3300,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-32",
+          "img": "/images/carpets/c-32.jpg",
+          "w": 80,
+          "h": 120,
+          "price": 3300,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-33",
+          "img": "/images/carpets/c-33.jpg",
+          "w": 60,
+          "h": 80,
+          "price": 2000,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-34",
+          "img": "/images/carpets/c-34.jpg",
+          "w": 100,
+          "h": 70,
+          "price": 2500,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-35",
+          "img": "/images/carpets/c-35.jpg",
+          "w": 100,
+          "h": 80,
+          "price": 2600,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-36",
+          "img": "/images/carpets/c-36.jpg",
+          "w": 70,
+          "h": 140,
+          "price": 3650,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-37",
+          "img": "/images/carpets/c-37.jpg",
+          "w": 100,
+          "h": 120,
+          "price": 3350,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-38",
+          "img": "/images/carpets/c-38.jpg",
+          "w": 100,
+          "h": 70,
+          "price": 2500,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-39",
+          "img": "/images/carpets/c-39.jpg",
+          "w": 100,
+          "h": 80,
+          "price": 2600,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-40",
+          "img": "/images/carpets/c-40.jpg",
+          "w": 80,
+          "h": 120,
+          "price": 3350,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-41",
+          "img": "/images/carpets/c-41.jpg",
+          "w": 50,
+          "h": 70,
+          "price": 1450,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-42",
+          "img": "/images/carpets/c-42.jpg",
+          "w": 100,
+          "h": 70,
+          "price": 2500,
+          "note": "",
+          "note_ar": ""
+        }
+      ]
+    },
+    {
+      "name": "Blue & navy carpet",
+      "name_ar": "سجاد أزرق وكحلي",
+      "sizes": [],
+      "items": [
+        {
+          "code": "C-43",
+          "img": "/images/carpets/c-43.jpg",
+          "w": 80,
+          "h": 120,
+          "price": 3300,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-44",
+          "img": "/images/carpets/c-44.jpg",
+          "w": 100,
+          "h": 80,
+          "price": 2600,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-45",
+          "img": "/images/carpets/c-45.jpg",
+          "w": 100,
+          "h": 80,
+          "price": 2600,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-46",
+          "img": "/images/carpets/c-46.jpg",
+          "w": 60,
+          "h": 120,
+          "price": 2800,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-47",
+          "img": "/images/carpets/c-47.jpg",
+          "w": 100,
+          "h": 200,
+          "price": 5200,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-48",
+          "img": "/images/carpets/c-48.jpg",
+          "w": 80,
+          "h": 120,
+          "price": 3300,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-49",
+          "img": "/images/carpets/c-49.jpg",
+          "w": 100,
+          "h": 80,
+          "price": 2600,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-50",
+          "img": "/images/carpets/c-50.jpg",
+          "w": 100,
+          "h": 80,
+          "price": 2600,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-51",
+          "img": "/images/carpets/c-51.jpg",
+          "w": 50,
+          "h": 70,
+          "price": 1450,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-52",
+          "img": "/images/carpets/c-52.jpg",
+          "w": 80,
+          "h": 120,
+          "price": 3300,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-53",
+          "img": "/images/carpets/c-53.jpg",
+          "w": 100,
+          "h": 80,
+          "price": 2600,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-54",
+          "img": "/images/carpets/c-54.jpg",
+          "w": 100,
+          "h": 160,
+          "price": 4150,
+          "note": "",
+          "note_ar": ""
+        }
+      ]
+    },
+    {
+      "name": "Gold lettering",
+      "name_ar": "حروف ذهبية",
+      "sizes": [],
+      "items": [
+        {
+          "code": "C-55",
+          "img": "/images/carpets/c-55.jpg",
+          "w": 100,
+          "h": 80,
+          "price": 2600,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-56",
+          "img": "/images/carpets/c-56.jpg",
+          "w": 100,
+          "h": 80,
+          "price": 2600,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-57",
+          "img": "/images/carpets/c-57.jpg",
+          "w": 100,
+          "h": 80,
+          "price": 2600,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-58",
+          "img": "/images/carpets/c-58.jpg",
+          "w": 100,
+          "h": 140,
+          "price": 3750,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-59",
+          "img": "/images/carpets/c-59.jpg",
+          "w": 70,
+          "h": 140,
+          "price": 3600,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-60",
+          "img": "/images/carpets/c-60.jpg",
+          "w": 70,
+          "h": 80,
+          "price": 2300,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-61",
+          "img": "/images/carpets/c-61.jpg",
+          "w": 90,
+          "h": 90,
+          "price": 2900,
+          "note": "",
+          "note_ar": ""
+        }
+      ]
+    },
+    {
+      "name": "Sets",
+      "name_ar": "أطقم",
+      "sizes": [],
+      "items": [
+        {
+          "code": "C-62",
+          "img": "/images/carpets/c-62.jpg",
+          "w": 100,
+          "h": 50,
+          "price": 2100,
+          "note": "Set of 2 · price per piece",
+          "note_ar": "طقم قطعتين · السعر للقطعة"
+        },
+        {
+          "code": "C-63",
+          "img": "/images/carpets/c-63.jpg",
+          "w": 50,
+          "h": 70,
+          "price": 1450,
+          "note": "Set of 3 · price per piece",
+          "note_ar": "طقم ٣ قطع · السعر للقطعة"
+        },
+        {
+          "code": "C-64",
+          "img": "/images/carpets/c-64.jpg",
+          "w": 70,
+          "h": 150,
+          "price": 3550,
+          "note": "Set of 3 · price per piece",
+          "note_ar": "طقم ٣ قطع · السعر للقطعة"
+        }
+      ]
+    },
+    {
+      "name": "Quran verses in gold",
+      "name_ar": "آيات قرآنية بالذهبي",
+      "sizes": [
+        {
+          "w": 100,
+          "h": 70,
+          "price": 2900
+        },
+        {
+          "w": 100,
+          "h": 80,
+          "price": 3000
+        },
+        {
+          "w": 100,
+          "h": 120,
+          "price": 3650
+        },
+        {
+          "w": 90,
+          "h": 150,
+          "price": 4400
+        },
+        {
+          "w": 100,
+          "h": 200,
+          "price": 5900
+        }
+      ],
+      "items": [
+        {
+          "code": "C-65",
+          "img": "/images/carpets/c-65.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-66",
+          "img": "/images/carpets/c-66.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-67",
+          "img": "/images/carpets/c-67.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-68",
+          "img": "/images/carpets/c-68.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-69",
+          "img": "/images/carpets/c-69.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        }
+      ]
+    },
+    {
+      "name": "The Beautiful Names of Allah",
+      "name_ar": "أسماء الله الحسنى",
+      "sizes": [
+        {
+          "w": 90,
+          "h": 150,
+          "price": 5100
+        },
+        {
+          "w": 150,
+          "h": 120,
+          "price": 5950
+        }
+      ],
+      "items": [
+        {
+          "code": "C-70",
+          "img": "/images/carpets/c-70.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        },
+        {
+          "code": "C-71",
+          "img": "/images/carpets/c-71.jpg",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": ""
+        }
+      ]
+    }
+  ]
+}

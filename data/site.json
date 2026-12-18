@@ -1,7 +1,7 @@
 {
-  "whatsapp": "201144586692",
-  "phone1": "01144586692",
-  "phone2": "01116697384",
+  "whatsapp": "",
+  "phone1": "",
+  "phone2": "",
   "instagram": "https://www.instagram.com/gk_gallery1/",
   "facebook": "",
   "hero": "/images/hero.jpg",
@@ -23,5 +23,11 @@
       "img": "/images/home-4.jpg",
       "caption": "Majlis"
     }
-  ]
+  ],
+  "address": "10 Al-Tawfeeqeya Buildings, El-Maasrawy Station, end of Mostafa El-Nahas St, Nasr City, Cairo, Egypt",
+  "address_ar": "عمارات التوفيقية رقم 10، محطة المصراوي، آخر شارع مصطفى النحاس، مدينة نصر، القاهرة",
+  "map_link": "",
+  "open_from": "15:00",
+  "open_to": "22:00",
+  "day_off": "Sunday"
 }
