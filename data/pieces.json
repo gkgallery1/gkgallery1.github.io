@@ -140,6 +140,20 @@
       "status": "available",
       "desc": "Ayat Al-Kursi, the greatest verse in the Holy Quran, crafted in raised gold 3D relief lettering over a cream background filled with engraved Arabic calligraphy and delicate patterns. The gold letters catch the light and cast soft shadows, giving the piece depth and elegance. It fills your home with peace, tranquility, and blessing, like a constant remembrance and protection. Its wide format makes it a centerpiece for your living room, above the sofa, or at the entrance.",
       "desc_ar": "آيه الكرسي، أعظم آية في كتاب الله، مكتوبة بحروف ذهبي بارزة بستايل 3D relief، فوق خلفية كريمي مليانة حروف عربية محفورة وزخارف ناعمة. الحروف الذهبي بتلمع مع النور وبتعمل ظلال بتدّي اللوحة عمق وفخامة. لوحة بتملا البيت سكينة وطمأنينة وبركة، وكأنها حماية وذكر دايم في المكان. مقاسها العريض بيخلّيها قطعة أساسية في الصالة أو فوق الكنبة أو في المدخل."
+    },
+    {
+      "img": "/images/IMG_0750.jpeg",
+      "code": "11",
+      "title": "Golden Ayat Al-Kursi",
+      "title_ar": "آيه الكرسي الذهبيه ",
+      "style": "Relief",
+      "w": 150,
+      "h": 150,
+      "price": 7250,
+      "frame": "Black",
+      "status": "available",
+      "desc": "The complete Ayat Al-Kursi is sculpted in layers of raised calligraphy, with \"His Kursi extends over the heavens and the earth\" and \"He is the Most High, the Most Great\" highlighted in gold. The warm beige background is engraved with Islamic ornaments and decorative medallions. The multiple layers make the piece look truly sculpted, revealing new details the closer you look. It combines the majesty of the verse with the luxury of gold, bringing dignity and tranquility to your home, ideal for elegant living rooms, majlis spaces, and offices.",
+      "desc_ar": "آية الكرسي كاملة متشكّلة في طبقات من الحروف البارزة، وكلمات \"وسع كرسيه السماوات والأرض\" و\"وهو العلي العظيم\" طالعة بالدهبي فوق الكل. الخلفية بلون بيج دافي، ومحفور فيها زخارف إسلامية ودواير منقوشة. تعدد الطبقات بيخلّي اللوحة تبان وكأنها منحوتة، وكل ما تقرّبي منها تكتشفي تفاصيل جديدة. لوحة بتجمع بين جلال الآية وفخامة الدهب، وبتدّي البيت هيبة وطمأنينة، وتليق بالصالات والمجالس والمكاتب الراقية."
     }
   ]
 }
