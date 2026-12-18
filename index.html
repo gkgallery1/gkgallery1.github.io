@@ -184,7 +184,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   background:radial-gradient(120% 80% at 50% 0%,#4a4640 0%,#34312d 55%,#2a2825 100%)}
 .pv-stage::after{content:"";position:absolute;inset:auto 0 0 0;height:16%;background:linear-gradient(#26241f,#1f1d1a);border-top:1px solid rgba(255,255,255,.05)}
 .pv-art{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:1;box-shadow:0 14px 28px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.4)}
-.pv-canvas{position:absolute;overflow:hidden;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 0 0 18px rgba(0,0,0,.25)}
+.pv-canvas{position:absolute;overflow:hidden;background-size:100% 100%;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 0 0 18px rgba(0,0,0,.25)}
 .pv-plain{position:absolute;inset:0;width:100%;height:100%;display:none}
 .pv-text{position:absolute;inset:12%;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
 .pv-text span{white-space:pre-line;line-height:1.45;direction:rtl;unicode-bidi:plaintext;max-width:100%;overflow-wrap:break-word}
@@ -206,6 +206,8 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .find input{width:9.5em;background:var(--ink);border:1px solid var(--line-soft);padding:.5em .7em;border-radius:0;color:var(--ivory)}
 .find input:focus{border-color:var(--gold);outline:none}
 .find .btn{padding:.5em 1em}
+.any-size{color:var(--gold-hi);font-size:.92rem;margin:6px 0 2px}
+.any-pill{display:inline-block;margin-top:12px;padding:5px 14px;border:1px solid var(--gold);color:var(--gold-hi);font-size:.8rem;letter-spacing:.06em}
 .alt-ig{justify-self:center;text-align:center;font-size:.85rem}
 /* opening hours */
 .open-badge{flex:none;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.3em .6em;border:1px solid currentColor}
@@ -485,6 +487,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <div>
           <p class="eyebrow" data-i18n="gal.eyebrow">In the gallery now</p>
           <h2 data-i18n="gal.h2">Ready to take home</h2>
+          <p class="any-pill" data-i18n="any.pill">Any size available</p>
         </div>
         <p data-i18n="gal.p">Finished pieces in the gallery, each with its own code, priced and ready to ship. Tap any piece for details, then order it on WhatsApp.</p>
       </div>
@@ -510,6 +513,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <div>
           <p class="eyebrow" data-i18n="car.eyebrow">Carpet catalogue</p>
           <h2 data-i18n="car.h2">Carpet pieces, sizes &amp; prices</h2>
+          <p class="any-pill" data-i18n="any.pill">Any size available</p>
         </div>
         <p data-i18n="car.p">Our carpet designs with their sizes and prices. Every piece has a code: tap it to order on WhatsApp. Any design can also be made in another size, colour or text.</p>
       </div>
@@ -526,6 +530,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <div>
           <p class="eyebrow" data-i18n="des.eyebrow">Made to order</p>
           <h2 id="desH2">Hand-painted</h2>
+          <p class="any-pill" data-i18n="any.pill">Any size available</p>
         </div>
         <p data-i18n="des.p">More of our work, made to order. Choose any design and we'll make it in your size and colours. Tap a photo to order one like it.</p>
       </div>
@@ -627,7 +632,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
             <div class="pv-stage" id="pvStage" aria-hidden="true">
               <div class="pv-art" id="pvArt">
                 <div class="pv-canvas" id="pvCanvas">
-                  <svg class="pv-plain" id="pvPlain" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M74 0C70 7 79 11 73 18S61 24 63 32 52 40 50 47 39 53 40 61 29 67 28 75 17 80 16 88 6 92 0 100H100V0Z"/></svg>
+                  <svg class="pv-plain" id="pvPlain" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M86 0C82.1 7 90.9 11 85 18S73.4 24 75.3 32 64.6 40 62.6 47 51.9 53 52.9 61 42.2 67 41.2 75 30.5 80 29.6 88 19.8 92 14 100H100V0Z"/></svg>
                   <div class="pv-text" id="pvText"><span id="pvWords"></span></div>
                 </div>
                 <span class="pv-dim pv-dw" id="pvDw"></span><span class="pv-dim pv-dh" id="pvDh"></span>
@@ -732,6 +737,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <dt data-i18n="m.frame">Frame</dt><dd id="mFrame"></dd>
         <dt data-i18n="m.status">Status</dt><dd id="mStatus"></dd>
       </dl>
+      <p class="any-size" data-i18n="any.size">✦ Available in any size you want</p>
       <p class="big-price num" id="mPrice"></p>
       <div class="actions">
         <button class="btn solid" type="button" id="mBuy" data-i18n="m.buy">Buy now</button>
@@ -757,6 +763,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <h3 id="cvTitle"></h3>
       <p class="note" id="cvNote"></p>
       <fieldset class="field"><legend data-i18n="car.size">Size &amp; price</legend><div class="sizes" id="cvSizes"></div></fieldset>
+      <p class="any-size" data-i18n="any.size2">✦ Any other size can be made too</p>
       <p class="big-price num" id="cvPrice"></p>
       <div class="actions">
         <a class="btn solid" id="cvWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="car.order">Order on WhatsApp</span></a>
@@ -781,6 +788,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <p class="eyebrow" id="dvCat"></p>
       <h3 id="dvTitle"></h3>
       <p class="note num" id="dvCount"></p>
+      <p class="any-size" data-i18n="any.size">✦ Available in any size you want</p>
       <p style="color:var(--muted)" data-i18n="dv.p">Like this design? We'll make one for you in your size and colours. Tell us what to keep and what to change.</p>
       <div class="actions">
         <a class="btn solid" id="dvWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="dv.order">Order one like this</span></a>
@@ -873,7 +881,7 @@ const AR = {
   "des.paintings":"لوحات مرسومة","des.paintings.sub":"ورد وتجريدي وكل أنواع الرسم",
   "des.callig":"سجاد وحروف","des.callig.sub":"سجاد وآيات قرآنية وخط عربي",
   "des.more":"عرض المزيد",
-  "alt.ig":"أو أرسله على إنستجرام","find.l":"معاك كود؟","find.b":"اعرض",
+  "alt.ig":"أو أرسله على إنستجرام","any.size":"✦ متاح تنفيذ أي مقاس تختاره","any.size2":"✦ ومتاح كمان تنفيذ أي مقاس تاني","any.pill":"متاح تنفيذ أي مقاس","find.l":"معاك كود؟","find.b":"اعرض",
   "cus.carpet":"شكل السجادة","cus.w":"العرض (سم)","cus.h":"الارتفاع (سم)","cus.font":"نوع الخط",
   "pv.title":"معاينة مباشرة","pv.cap":"معاينة مبدئية فقط. نرسم التصميم النهائي يدويًا ونرسله لك قبل أن نبدأ.",
   "car.eyebrow":"كتالوج السجاد","car.h2":"لوحات السجاد بالمقاسات والأسعار",
@@ -1373,6 +1381,65 @@ $("#bagBtn").addEventListener("click", () => openBag(1));
 /* ===== custom builder ===== */
 const cfg = { style:"Carpet", size:"100×100", frame:"Gold", carpet:"red", plain:"Ivory", letters:"Gold", font:"ruqaa" };
 const TEX = ["red","burgundy","navy","blue","silver","olive","charcoal"];
+/* a whole carpet (borders, field, corners and centre medallion), drawn to any size so the preview shows the full rug */
+const RUGS = {
+  red:      {f:"#8b2124", fm:"#a63c35", b:"#1e2545", bm:"#c9a66b", g:"#dcc79f", m:"#1e2a4b", mi:"#dcc79f", c:"#8b2124", fade:"#f1e4cc"},
+  burgundy: {f:"#561a2a", fm:"#73303f", b:"#2a1520", bm:"#c39d6e", g:"#cfb58c", m:"#d5bf9c", mi:"#561a2a", c:"#b0805a", fade:"#e8d6c4"},
+  navy:     {f:"#1c2a4e", fm:"#2e4371", b:"#e2d9c4", bm:"#1c2a4e", g:"#b8423a", m:"#b8423a", mi:"#e2d9c4", c:"#1c2a4e", fade:"#c9d2e2"},
+  blue:     {f:"#4d6d9c", fm:"#6f8fbd", b:"#22345c", bm:"#dfe6ef", g:"#c3d0e2", m:"#22345c", mi:"#dfe6ef", c:"#4d6d9c", fade:"#eef2f7"},
+  silver:   {f:"#b7b4ac", fm:"#cfccc5", b:"#7b7872", bm:"#eceae5", g:"#9a968f", m:"#87837c", mi:"#e2e0da", c:"#b7b4ac", fade:"#f4f3f0"},
+  olive:    {f:"#5e693d", fm:"#7a8752", b:"#2f3520", bm:"#d5c899", g:"#a49a62", m:"#d5c899", mi:"#5e693d", c:"#2f3520", fade:"#e9e4cc"},
+  charcoal: {f:"#38383a", fm:"#505054", b:"#1e1e20", bm:"#b4b0a6", g:"#6c6a66", m:"#8a857c", mi:"#38383a", c:"#b4b0a6", fade:"#9a9893"}
+};
+const RUG_CACHE = new Map();
+function rugURL(key, W, H){
+  W = Math.max(24, Math.round(W)); H = Math.max(24, Math.round(H));
+  const id = key + W + "x" + H;
+  if (RUG_CACHE.has(id)) return RUG_CACHE.get(id);
+  const p = RUGS[key] || RUGS.red, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d"), m = Math.min(W, H);
+  let seed = 9; const R = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const star = (cx, cy, rx, ry, n, inner, fill, rot) => { x.beginPath(); for (let i = 0; i < n * 2; i++){ const a = (i / (n * 2)) * Math.PI * 2 + (rot || 0), k = i % 2 ? inner : 1; x.lineTo(cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k); } x.closePath(); x.fillStyle = fill; x.fill(); };
+  const rosette = (cx, cy, r, fill, hole) => { star(cx, cy, r, r, 8, .55, fill, Math.PI / 8); x.beginPath(); x.arc(cx, cy, r * .28, 0, 7); x.fillStyle = hole; x.fill(); };
+  const g = m * .022, bw = m * .12, fi = g * 2 + bw, f2 = fi + g * .8;
+  /* outer guard + main border */
+  x.fillStyle = p.g; x.fillRect(0, 0, W, H);
+  x.fillStyle = p.b; x.fillRect(g, g, W - 2 * g, H - 2 * g);
+  const mid = g + bw / 2 + g / 2, step = bw * 1.05;
+  x.strokeStyle = p.bm; x.lineWidth = Math.max(1, bw * .06);
+  const along = (len, fn) => { const n = Math.max(2, Math.round(len / step)); for (let i = 0; i <= n; i++) fn(i / n); };
+  [[mid, mid, W - mid, mid], [W - mid, mid, W - mid, H - mid], [W - mid, H - mid, mid, H - mid], [mid, H - mid, mid, mid]].forEach(([x1, y1, x2, y2]) => {
+    const len = Math.hypot(x2 - x1, y2 - y1), nx = (y2 - y1) / len, ny = -(x2 - x1) / len;
+    const n = Math.max(2, Math.round(len / step));
+    for (let i = 0; i < n; i++){ const t = (i + .5) / n; star(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, bw * .2, bw * .2, 4, .35, p.g, Math.PI / 4); }
+    along(len, t => rosette(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, bw * .3, p.bm, p.b));
+  });
+  /* inner guard + field */
+  x.fillStyle = p.g; x.fillRect(fi, fi, W - 2 * fi, H - 2 * fi);
+  x.fillStyle = p.f; x.fillRect(f2, f2, W - 2 * f2, H - 2 * f2);
+  x.save(); x.beginPath(); x.rect(f2, f2, W - 2 * f2, H - 2 * f2); x.clip();
+  const cs = m * .085; let row = 0;
+  for (let yy = f2 + cs / 2; yy < H; yy += cs * .8, row++) for (let xx = f2 + (row % 2 ? cs / 2 : 0); xx < W; xx += cs){
+    star(xx, yy, cs * .32, cs * .32, 4, .42, p.fm, Math.PI / 4); x.beginPath(); x.arc(xx, yy, cs * .06, 0, 7); x.fillStyle = p.g; x.fill();
+  }
+  const fw = W - 2 * f2, fh = H - 2 * f2, cx = W / 2, cy = H / 2;
+  /* corner pieces */
+  [[f2, f2], [W - f2, f2], [f2, H - f2], [W - f2, H - f2]].forEach(([qx, qy]) => { star(qx, qy, fw * .26, fh * .22, 12, .78, p.m); star(qx, qy, fw * .17, fh * .14, 12, .75, p.mi); star(qx, qy, fw * .08, fh * .07, 8, .6, p.c); });
+  /* centre medallion with pendants */
+  const rx = fw * .3, ry = fh * .26;
+  star(cx, cy - ry * 1.18, rx * .16, ry * .2, 6, .55, p.m); star(cx, cy + ry * 1.18, rx * .16, ry * .2, 6, .55, p.m);
+  star(cx, cy, rx * 1.06, ry * 1.06, 16, .8, p.g); star(cx, cy, rx, ry, 16, .8, p.m); star(cx, cy, rx * .74, ry * .74, 16, .82, p.mi); star(cx, cy, rx * .5, ry * .5, 12, .78, p.c);
+  star(cx, cy, rx * .3, ry * .3, 8, .6, p.mi); rosette(cx, cy, Math.min(rx, ry) * .14, p.m, p.g);
+  x.restore();
+  /* worn, vintage look */
+  for (let i = 0; i < 7; i++){ const gx = R() * W, gy = R() * H, gr = m * (.15 + R() * .35), gr2 = x.createRadialGradient(gx, gy, 0, gx, gy, gr); gr2.addColorStop(0, p.fade + "55"); gr2.addColorStop(1, p.fade + "00"); x.fillStyle = gr2; x.fillRect(0, 0, W, H); }
+  const img = x.getImageData(0, 0, W, H), d = img.data;
+  for (let i = 0; i < d.length; i += 4){ const y = (i / 4 / W) | 0, n = (R() - .5) * 16 - (y % 3 === 0 ? 7 : 0); d[i] += n; d[i+1] += n; d[i+2] += n; }
+  x.putImageData(img, 0, 0);
+  const url = c.toDataURL("image/jpeg", .86);
+  if (RUG_CACHE.size > 40) RUG_CACHE.clear();
+  RUG_CACHE.set(id, url); return url;
+}
 const PLAINS = [["Ivory","#ece4d4"],["Beige","#d6c3a1"],["White","#f7f6f2"],["Black","#1c1b19"]];
 const LETTERS = [["Gold","#c9a55c"],["Black","#151515"],["White","#fbfaf6"],["Silver","#b9bcc0"]];
 const FONTS = {ruqaa:'"Aref Ruqaa", "Amiri", serif', naskh:'"Amiri", serif', kufi:'"Reem Kufi", "Tajawal", sans-serif'};
@@ -1399,7 +1466,7 @@ function renderCfg(){
   if (cfg.size !== "Other" && !sizes.some(([w,h]) => `${w}×${h}` === cfg.size)) cfg.size = `${sizes[0][0]}×${sizes[0][1]}`;
   $("#sizeOpts").innerHTML = sizes.map(([w,h]) => radio("size", `${w}×${h}`, `${dims(w, h)} ${L().cm}`, `${w}×${h}` === cfg.size, "", true)).join("") + radio("size", "Other", L().otherSize, cfg.size === "Other");
   $("#frameOpts").innerHTML = FRAMES.map(([f,c]) => radio("frame", f, tColour(f), f === cfg.frame, `<i class="sw" style="background:${c}"></i>`)).join("");
-  $("#carpetOpts").innerHTML = TEX.map(t => radio("carpet", t, L().tex[t], t === cfg.carpet, `<i style="background-image:url(/images/builder/${t}.jpg)"></i>`)).join("");
+  $("#carpetOpts").innerHTML = TEX.map(t => radio("carpet", t, L().tex[t], t === cfg.carpet, `<i style="background-image:url(${rugURL(t, 48, 64)})"></i>`)).join("");
   $("#plainOpts").innerHTML = PLAINS.map(([c,v]) => radio("plain", c, L().plains[c], c === cfg.plain, `<i class="sw" style="background:${v}"></i>`)).join("");
   $("#letterOpts").innerHTML = LETTERS.map(([c,v]) => radio("letters", c, tColour(c), c === cfg.letters, `<i class="sw" style="background:${v}"></i>`)).join("");
   $("#fontOpts").innerHTML = Object.keys(FONTS).map(f => radio("font", f, `<span class="font-s" style="font-family:${esc(FONTS[f])}">بسم الله</span> ${esc(L().fonts[f])}`, f === cfg.font, "", true)).join("");
@@ -1454,14 +1521,15 @@ function renderPreview(){
   const art = $("#pvArt"), cv = $("#pvCanvas");
   Object.assign(art.style, {width: W + "px", height: H + "px", top: (SH / st.clientHeight * 50 + 3) + "%", background: FRAME_BG[cfg.frame]});
   Object.assign(cv.style, {inset: ft + "px"});
+  const dpr = Math.min(2, window.devicePixelRatio || 1), cw = Math.max(24, W - 2 * ft), ch = Math.max(24, H - 2 * ft);
   const plain = (PLAINS.find(p => p[0] === cfg.plain) || PLAINS[0])[1];
   cv.style.backgroundColor = plain;
-  cv.style.backgroundImage = hasCarpet() ? `url(/images/builder/${cfg.carpet}.jpg)` : "radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.08),rgba(0,0,0,.12))";
+  cv.style.backgroundImage = hasCarpet() ? `url(${rugURL(cfg.carpet, Math.min(900, cw * dpr), Math.min(900, ch * dpr))})` : "radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.08),rgba(0,0,0,.12))";
   const half = cfg.style === "Half & Half";
   $("#pvPlain").style.display = half ? "block" : "none";
   $("#pvPlain").querySelector("path").setAttribute("fill", plain);
   const box = $("#pvText");
-  Object.assign(box.style, half ? {top: "24%", bottom: "7%", left: "45%", right: "6%"} : {top: "12%", bottom: "12%", left: "11%", right: "11%"});
+  Object.assign(box.style, half ? {top: "30%", bottom: "7%", left: "52%", right: "5%"} : {top: "12%", bottom: "12%", left: "11%", right: "11%"});
   const words = $("#pvWords"), typed = $("#cText").value.trim();
   words.textContent = typed || "اللهم بارك أهل هذا البيت ومن زاره";
   words.classList.toggle("sample", !typed);
