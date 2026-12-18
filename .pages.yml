@@ -1,0 +1,110 @@
+media: {input: images, output: /images}
+settings: {content: {merge: true}}
+content:
+- name: pieces
+  label: Ready pieces
+  type: file
+  path: data/pieces.json
+  format: json
+  fields:
+  - name: pieces
+    label: Ready pieces (top shows first)
+    type: object
+    list: true
+    fields:
+    - {name: img, label: Photo, type: image}
+    - {name: code, label: Code (e.g. GK-21), type: string}
+    - {name: title, label: Name in English, type: string}
+    - {name: title_ar, label: Name in Arabic, type: string}
+    - {name: ar, label: Arabic text on the painting, type: string}
+    - {name: style, label: Type, type: select, options: {values: [Hand-painted, Relief, Carpet]}}
+    - {name: w, label: Width (cm), type: number}
+    - {name: h, label: Height (cm), type: number}
+    - {name: price, label: Price (EGP), type: number}
+    - {name: frame, label: Frame colour, type: select, options: {values: [Gold, Black, White, Silver, Champagne]}}
+    - {name: status, label: Status, type: select, options: {values: [available, sold, hidden]}}
+    - {name: desc, label: Description in English, type: text}
+    - {name: desc_ar, label: Description in Arabic, type: text}
+- name: designs
+  label: Design galleries
+  type: file
+  path: data/designs.json
+  format: json
+  fields:
+  - name: paintings
+    label: Paintings (flowers, abstract, all drawings)
+    type: object
+    list: true
+    fields:
+    - {name: img, label: Photo, type: image}
+    - {name: caption, label: Caption in English, type: string}
+    - {name: caption_ar, label: Caption in Arabic, type: string}
+  - name: calligraphy
+    label: Calligraphy & carpet (Quran, letters, writing)
+    type: object
+    list: true
+    fields:
+    - {name: img, label: Photo, type: image}
+    - {name: caption, label: Caption in English, type: string}
+    - {name: caption_ar, label: Caption in Arabic, type: string}
+- name: carpets
+  label: Carpet catalogue
+  type: file
+  path: data/carpets.json
+  format: json
+  fields:
+  - name: collections
+    label: Carpet groups (top shows first)
+    type: object
+    list: true
+    fields:
+    - {name: name, label: Group name in English, type: string}
+    - {name: name_ar, label: Group name in Arabic, type: string}
+    - name: sizes
+      label: Group price list (fill only if all its photos share the same sizes)
+      type: object
+      list: true
+      fields:
+      - {name: w, label: Width (cm), type: number}
+      - {name: h, label: Height (cm), type: number}
+      - {name: price, label: Price (EGP), type: number}
+    - name: items
+      label: Carpets in this group
+      type: object
+      list: true
+      fields:
+      - {name: img, label: Photo, type: image}
+      - {name: code, label: Code (e.g. C-72), type: string}
+      - {name: w, label: Width (cm) - leave empty to use the group price list, type: number}
+      - {name: h, label: Height (cm), type: number}
+      - {name: price, label: Price (EGP), type: number}
+      - {name: note, label: Note in English (e.g. Set of 3 - price per piece), type: string}
+      - {name: note_ar, label: Note in Arabic, type: string}
+      - {name: hidden, label: Hide from the site, type: boolean}
+- name: site
+  label: Site photos & contact
+  type: file
+  path: data/site.json
+  format: json
+  fields:
+  - {name: whatsapp, label: "WhatsApp number, starting with 20 (e.g. 201012345678). Leave empty and orders go to Instagram", type: string}
+  - {name: phone1, label: Phone 1, type: string}
+  - {name: phone2, label: Phone 2, type: string}
+  - {name: instagram, label: Instagram link, type: string}
+  - {name: facebook, label: Facebook link, type: string}
+  - {name: address, label: Shop address in English, type: string}
+  - {name: address_ar, label: Shop address in Arabic, type: string}
+  - {name: map_link, label: Google Maps link of the shop (optional), type: string}
+  - {name: open_from, label: "Opens at, 24-hour clock (e.g. 15:00)", type: string}
+  - {name: open_to, label: "Closes at, 24-hour clock (e.g. 22:00)", type: string}
+  - {name: day_off, label: Day off, type: select, options: {values: [None, Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday]}}
+  - {name: hero, label: Big photo at the top, type: image}
+  - {name: store, label: Shop photo, type: image}
+  - name: rooms
+    label: At home photos
+    type: object
+    list: true
+    fields:
+    - {name: img, label: Photo, type: image}
+    - {name: caption, label: Caption in English, type: string}
+    - {name: caption_ar, label: Caption in Arabic, type: string}

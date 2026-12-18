@@ -14,7 +14,7 @@
 <meta name="description" content="Handmade Islamic calligraphy on Turkish carpet. Ready-to-ship pieces and custom orders from GK Gallery.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Italiana&family=Jost:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Reem+Kufi:wght@600&family=Italiana&family=Jost:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap">
 <style>
 /* Layout: a dark gallery wall. Pieces hang in an even grid inside thin gold frame lines; one gold accent, everything else quiet. */
 :root{
@@ -31,6 +31,7 @@
   --f-display:"Italiana","Didot","Bodoni 72",Georgia,serif;
   --f-body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
   --f-ar:"Amiri","Geeza Pro","Traditional Arabic",serif;
+  --f-arb:"Tajawal","Geeza Pro","Segoe UI",system-ui,sans-serif;
   --gutter-l:max(16px, env(safe-area-inset-left, 0px));
   --gutter-r:max(16px, env(safe-area-inset-right, 0px));
   color-scheme:dark;
@@ -69,13 +70,13 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backgroun
 .mono span{transform:rotate(-45deg)}
 .mark b{font-family:var(--f-display);font-weight:400;font-size:1.35rem;letter-spacing:.2em;color:var(--gold-hi)}
 .mark small{display:block;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:-2px}
-nav.links{display:flex;gap:26px;margin-left:auto}
+nav.links{display:flex;gap:26px;margin-inline-start:auto}
 nav.links a{text-decoration:none;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);transition:color .2s}
 nav.links a:hover{color:var(--gold-hi)}
 .bag-btn{position:relative;background:none;border:1px solid var(--line);width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:var(--gold-hi);flex:none}
 .bag-btn svg{width:20px;height:20px}
 .bag-count{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--gold);color:#16120a;font-size:.7rem;font-weight:600;display:grid;place-items:center}
-@media (max-width:860px){nav.links{display:none}.bag-btn{margin-left:auto}}
+@media (max-width:860px){nav.links{display:none}.lang-btn{margin-inline-start:auto}}
 
 /* hero */
 .hero{padding-block:clamp(40px,7vw,96px) clamp(48px,7vw,88px)}
@@ -114,13 +115,13 @@ section{scroll-margin-top:84px}
 select{background:var(--wall);border:1px solid var(--line-soft);padding:.5em 2em .5em .8em;border-radius:0;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px;background-repeat:no-repeat}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(14px,2.2vw,28px)}
 @media (max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.card{background:none;border:0;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;min-width:0}
+.card{background:none;border:0;padding:0;text-align:start;cursor:pointer;display:flex;flex-direction:column;min-width:0}
 .frame{position:relative;padding:10px;border:1px solid var(--line-soft);transition:border-color .3s;background:var(--wall)}
 .card:hover .frame{border-color:var(--gold)}
 .frame img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s ease}
 .frame .clip{overflow:hidden}
 .card:hover .frame img{transform:scale(1.035)}
-.badge{position:absolute;top:18px;left:18px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;padding:.4em .7em;background:rgba(34,33,31,.82);color:var(--gold-hi);border:1px solid var(--line)}
+.badge{position:absolute;top:18px;inset-inline-start:18px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;padding:.4em .7em;background:rgba(34,33,31,.82);color:var(--gold-hi);border:1px solid var(--line)}
 .badge.sold{color:#e6b9a8;border-color:rgba(230,185,168,.35)}
 .card .info{padding:14px 2px 0;display:grid;gap:3px}
 .card .ar{font-size:1.06rem;color:var(--gold-hi);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -169,10 +170,42 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .ig-band{margin-top:40px;padding:28px;border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
 .ig-band p{color:var(--muted);max-width:40em}
 .ig-band b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.6rem;color:var(--ivory)}
-.summary{position:sticky;top:96px;border:1px solid var(--line);padding:28px;display:grid;gap:18px;background:var(--ink)}
+.summary{position:sticky;top:calc(var(--hdr,72px) + 16px);display:grid;gap:16px}
+.sum-box{border:1px solid var(--line);padding:28px;display:grid;gap:18px;background:var(--ink)}
+.field input[type=number]{width:100%;background:var(--ink);border:1px solid var(--line-soft);padding:.8em .9em;border-radius:0}
+.tex .opt span{padding:4px 10px 4px 4px}
+[dir=rtl] .tex .opt span{padding:4px 4px 4px 10px}
+.tex i{width:34px;height:34px;background-size:cover;background-position:center;flex:none}
+.opt span.font-s{display:inline;border:0;padding:0;background:none;font-size:1.15rem;line-height:1;color:var(--ivory)}
+/* live preview */
+.pv{display:grid;gap:8px}
+.pv-t{margin:0}
+.pv-stage{position:relative;height:340px;border:1px solid var(--line-soft);overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 0%,#4a4640 0%,#34312d 55%,#2a2825 100%)}
+.pv-stage::after{content:"";position:absolute;inset:auto 0 0 0;height:16%;background:linear-gradient(#26241f,#1f1d1a);border-top:1px solid rgba(255,255,255,.05)}
+.pv-art{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:1;box-shadow:0 14px 28px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.4)}
+.pv-canvas{position:absolute;overflow:hidden;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 0 0 18px rgba(0,0,0,.25)}
+.pv-plain{position:absolute;inset:0;width:100%;height:100%;display:none}
+.pv-text{position:absolute;inset:12%;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.pv-text span{white-space:pre-line;line-height:1.45;direction:rtl;unicode-bidi:plaintext;max-width:100%;overflow-wrap:break-word}
+.pv-text span.sample{opacity:.5}
+.pv-dim{position:absolute;font-size:.68rem;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.pv-dw{left:0;right:0;bottom:calc(100% + 6px);text-align:center}
+.pv-dh{top:50%;right:calc(100% + 8px);transform:translateY(-50%)}
+.pv-cap{font-size:.74rem;color:var(--muted);margin:0}
+@media (max-width:860px){
+  .builder{display:flex;flex-direction:column}
+  .summary{display:contents}
+  .pv{order:-1;position:sticky;top:var(--hdr,64px);z-index:5;background:var(--wall);padding:8px 0 10px;margin-inline:-4px;box-shadow:0 10px 14px -10px rgba(0,0,0,.6)}
+  .pv-stage{height:min(32vh,250px)}
+  .pv-cap{font-size:.68rem}
+}
+/* opening hours */
+.open-badge{flex:none;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.3em .6em;border:1px solid currentColor}
+.open-badge.on{color:#8fc79a}.open-badge.off{color:#d08b7a}
 .summary dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0;font-size:.92rem}
 .summary dt{color:var(--muted)}
-.summary dd{margin:0;text-align:right;min-width:0;overflow-wrap:anywhere}
+.summary dd{margin:0;text-align:end;min-width:0;overflow-wrap:anywhere}
 .est{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line-soft);padding-top:16px}
 .est b{font-family:var(--f-display);font-weight:400;font-size:2.2rem;color:var(--gold-hi)}
 .note{font-size:.8rem;color:var(--muted)}
@@ -221,7 +254,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .scrim{position:fixed;inset:0;z-index:70;background:rgba(5,4,3,.78);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .modal{position:fixed;z-index:80;inset:0;display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) var(--gutter-r) calc(16px + env(safe-area-inset-bottom,0px)) var(--gutter-l);pointer-events:none}
 .modal-box{pointer-events:auto;background:var(--wall);border:1px solid var(--line);width:min(1040px,100%);max-height:100%;overflow:auto;display:grid;grid-template-columns:1.1fr .9fr;position:relative}
-.modal-box .pic{background:#1a1917;display:grid;place-items:center;padding:16px;min-height:0}
+.modal-box .pic{position:relative;background:#1a1917;display:grid;place-items:center;padding:16px;min-height:0}
 .modal-box .pic img{max-height:78vh;width:auto;object-fit:contain}
 .modal-box .body{padding:clamp(24px,3.5vw,40px);display:grid;gap:18px;align-content:start;min-width:0}
 .modal-box .ar{font-size:1.7rem;color:var(--gold-hi);line-height:1.6}
@@ -262,11 +295,74 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .seal{width:72px;height:72px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold-hi);transform:rotate(45deg)}
 .seal svg{width:34px;height:34px;transform:rotate(-45deg)}
 .order-no{font-family:var(--f-display);font-size:2.4rem;color:var(--gold-hi);line-height:1;margin-top:-8px}
-.done .mini{width:100%;text-align:left}
+.done .mini{width:100%;text-align:start}
 .btn.big{padding:1.1em 1.5em;font-size:.9rem}
 .drawer .field input{width:100%;background:var(--ink);border:1px solid var(--line-soft);padding:.7em .8em}
 
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;background:var(--ivory);color:#16120a;padding:.7em 1.2em;font-size:.86rem;max-width:calc(100% - 32px)}
+/* language button */
+.lang-btn{background:none;border:1px solid var(--line);height:44px;min-width:44px;padding:0 14px;color:var(--gold-hi);cursor:pointer;font-family:var(--f-body);font-size:.82rem;letter-spacing:.08em;flex:none;transition:background .2s}
+.lang-btn[lang=ar]{font-family:var(--f-arb);font-size:1rem;letter-spacing:0}
+.lang-btn:hover{background:rgba(201,165,92,.1)}
+.top .wrap{gap:clamp(12px,2vw,24px)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+/* piece code on each ready piece */
+.code-tag{position:absolute;bottom:18px;inset-inline-end:18px;font-size:.68rem;letter-spacing:.12em;padding:.35em .6em;background:rgba(34,33,31,.85);color:var(--ivory);border:1px solid var(--line-soft);font-variant-numeric:tabular-nums}
+/* design galleries */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.tab{background:none;border:1px solid var(--line-soft);padding:18px 20px;text-align:start;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 14px;color:var(--muted);transition:all .2s}
+.tab:hover{border-color:var(--line)}
+.tab b{font-family:var(--f-display);font-weight:400;font-size:1.55rem;line-height:1.2;color:var(--ivory)}
+.tab small{font-size:.84rem;grid-column:1}
+.tab .cnt{grid-column:2;grid-row:1/3;align-self:center;font-family:var(--f-display);font-size:1.7rem;color:var(--gold)}
+.tab[aria-selected=true]{border-color:var(--gold);background:rgba(201,165,92,.08)}
+.tab[aria-selected=true] b{color:var(--gold-hi)}
+@media (max-width:560px){.tabs{grid-template-columns:1fr}.tab{padding:14px 16px}}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+@media (max-width:560px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.dcard{position:relative;padding:0;border:1px solid var(--line-soft);background:var(--wall);cursor:pointer;overflow:hidden;display:block;color:var(--ivory)}
+.dcard img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s ease}
+.dcard:hover{border-color:var(--gold)}
+.dcard:hover img{transform:scale(1.04)}
+.dcard span{position:absolute;inset:auto 0 0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(20,19,17,.88));font-size:.82rem;text-align:start}
+.more-row{display:flex;justify-content:center;margin-top:24px}
+.designs .ig-band{margin-top:32px}
+.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;background:rgba(34,33,31,.8);border:1px solid var(--line);color:var(--gold-hi);font-size:1.9rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
+.nav-arrow.prev{left:12px}.nav-arrow.next{right:12px}
+.dv-box .pic img{max-height:78vh}
+.ref-thumb{width:112px;aspect-ratio:1;object-fit:cover;border:1px solid var(--line)}
+/* carpet catalogue */
+.ccard .frame img{object-fit:contain;background:#1d1c1a}
+.ccard .col{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ccard .cnote{font-size:.8rem;color:var(--muted)}
+.sizes{display:grid;gap:8px}
+.sizes .opt{display:block}
+.sizes .opt>span{display:flex;justify-content:space-between;gap:12px;width:100%}
+.sizes .opt b{font-weight:500;color:var(--ivory)}
+.sizes .opt>span>span{border:0;padding:0;font-size:inherit;color:inherit;background:none}
+#cvTitle{font-size:1.9rem}
+/* Arabic: right-to-left, Arabic fonts, no letter spacing (it breaks joined letters) */
+[dir=rtl]{--f-display:"Amiri","Geeza Pro",serif;--f-body:var(--f-arb)}
+[dir=rtl] *{letter-spacing:0!important}
+[dir=rtl] .mark b{font-family:"Italiana",Georgia,serif;letter-spacing:.2em!important}
+[dir=rtl] body{font-weight:400;line-height:1.75}
+[dir=rtl] .hero h1{font-size:clamp(2.5rem,5.8vw,4.5rem);line-height:1.3;font-weight:700}
+[dir=rtl] h2{line-height:1.35;font-weight:700}
+[dir=rtl] .eyebrow{font-size:.9rem}
+[dir=rtl] .btn{font-size:.98rem;padding:.75em 1.4em}
+[dir=rtl] nav.links a{font-size:.98rem}
+[dir=rtl] .field label,[dir=rtl] .field legend,[dir=rtl] .crow small,[dir=rtl] .rm,[dir=rtl] .link-btn,[dir=rtl] .copy,[dir=rtl] .badge{font-size:.85rem}
+[dir=rtl] .card h3{font-size:1.05rem}
+[dir=rtl] .tab b{font-weight:700}
+[dir=rtl] .hero-art .tag{left:auto;right:-1px;border-left:1px solid var(--line);border-right:0;padding:10px 18px 10px 16px}
+[dir=rtl] .x{right:auto;left:10px}
+[dir=rtl] .drawer{right:auto;left:0;border-left:0;border-right:1px solid var(--line)}
+[dir=rtl] .big-price small{margin-left:0;margin-right:6px}
+[dir=rtl] select{padding:.5em .8em .5em 2em;background-position:10px 55%,15px 55%}
+[dir=rtl] .bag-count{right:auto;left:-7px}
+[dir=rtl] .fab{right:auto;left:calc(18px + env(safe-area-inset-left,0px))}
+[dir=rtl] #mCode{text-align:right}
+[dir=rtl] .code-tag,[dir=rtl] .ltr{font-family:"Jost",system-ui,sans-serif}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 </head>
@@ -277,6 +373,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></g></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.4 21v-7.6h2.6l.4-3h-3V8.5c0-.87.25-1.46 1.5-1.46h1.6V4.36A21 21 0 0 0 14.2 4.2c-2.3 0-3.86 1.4-3.86 3.97v2.23H7.74v3h2.6V21h3.06Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M6.6 3.5h2.6l1.5 4-1.9 1.3a11 11 0 0 0 6.4 6.4l1.3-1.9 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M5 8h14l-1 13H6L5 8Zm3.5 0V6.5a3.5 3.5 0 0 1 7 0V8"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="5.5" y="5.5" width="13" height="13"/><rect x="5.5" y="5.5" width="13" height="13" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2.2"/></g></symbol>
@@ -284,17 +382,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="GK Gallery home">
+    <a class="mark" href="#top" aria-label="GK Gallery">
       <div class="mono"><span>GK</span></div>
-      <div><b>GK GALLERY</b><small>Handmade paintings</small></div>
+      <div><b>GK GALLERY</b><small data-i18n="brand.sub">Handmade paintings</small></div>
     </a>
     <nav class="links" aria-label="Main">
-      <a href="#gallery">Gallery</a>
-      <a href="#custom">Custom order</a>
-      <a href="#materials">Materials</a>
-      <a href="#visit">Contact</a>
+      <a href="#gallery" data-i18n="nav.ready">Ready pieces</a>
+      <a href="#carpets" data-i18n="nav.carpets">Carpets</a>
+      <a href="#designs" data-i18n="nav.designs">Designs</a>
+      <a href="#custom" data-i18n="nav.custom">Custom order</a>
+      <a href="#visit" data-i18n="nav.contact">Contact</a>
     </nav>
-    <button class="bag-btn" id="bagBtn" type="button" aria-label="Open your selection">
+    <button class="lang-btn" id="langBtn" type="button" lang="ar">عربي</button>
+    <button class="bag-btn" id="bagBtn" type="button" aria-label="Open your selection" data-i18n-aria="bag.open">
       <svg><use href="#i-bag"/></svg>
       <span class="bag-count num" id="bagCount" hidden>0</span>
     </button>
@@ -305,22 +405,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   <section class="hero">
     <div class="wrap">
       <div>
-        <p class="eyebrow">Handmade paintings · Egypt</p>
-        <h1>Art made by <em>hand</em>, for the walls you live with.</h1>
-        <p class="lede">Hand-painted canvases, sculpted relief and calligraphy on Turkish carpet. Pick a piece that's ready to hang today, or design your own size, colours and text.</p>
+        <p class="eyebrow" data-i18n="hero.eyebrow">Handmade paintings · Egypt</p>
+        <h1 data-i18n="hero.h1">Art made by <em>hand</em>, for the walls you live with.</h1>
+        <p class="lede" data-i18n="hero.lede">Hand-painted canvases, sculpted relief and calligraphy on Turkish carpet. Pick a piece that's ready to hang today, or design your own size, colours and text.</p>
         <div class="ctas">
-          <a class="btn solid" href="#gallery">Shop ready pieces</a>
-          <a class="btn" href="#custom">Design your own</a>
+          <a class="btn solid" href="#gallery" data-i18n="hero.shop">Shop ready pieces</a>
+          <a class="btn" href="#designs" data-i18n="hero.designs">Browse designs</a>
         </div>
         <div class="facts">
-          <div><b class="num" id="factCount">18</b>pieces ready now</div>
-          <div><b>3</b>ways we make</div>
-          <div><b>Any</b>size, text &amp; colour</div>
+          <div><b class="num" id="factCount">18</b><span data-i18n="fact.ready">pieces ready now</span></div>
+          <div><b class="num" id="factDesigns">60</b><span data-i18n="fact.designs">designs to choose from</span></div>
+          <div><b data-i18n="fact.any">Any</b><span data-i18n="fact.size">size, text &amp; colour</span></div>
         </div>
       </div>
       <figure class="hero-art" style="margin:0">
-        <img id="heroImg" alt="Close-up of raised gold calligraphy on a textured blue background with the GK Gallery plaque">
-        <figcaption class="tag"><span class="ar">صُنع باليد</span>Made by hand</figcaption>
+        <img id="heroImg" alt="Close-up of raised gold calligraphy on a textured blue background with the GK Gallery plaque" data-i18n-alt="hero.alt">
+        <figcaption class="tag"><span class="ar">صُنع باليد</span><span data-i18n="hero.tag">Made by hand</span></figcaption>
       </figure>
     </div>
   </section>
@@ -331,28 +431,65 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow">In the gallery now</p>
-          <h2>Ready to take home</h2>
+          <p class="eyebrow" data-i18n="gal.eyebrow">In the gallery now</p>
+          <h2 data-i18n="gal.h2">Ready to take home</h2>
         </div>
-        <p>These are finished pieces in the gallery, priced and ready to ship. Tap any piece for details, then order it on WhatsApp.</p>
+        <p data-i18n="gal.p">Finished pieces in the gallery, each with its own code, priced and ready to ship. Tap any piece for details, then order it on WhatsApp.</p>
       </div>
       <div class="toolbar">
-        <div class="chips" id="chips" role="group" aria-label="Filter by style"></div>
-        <label class="sort" for="sortSel">Sort
+        <div class="chips" id="chips" role="group" aria-label="Filter by style" data-i18n-aria="gal.filter"></div>
+        <label class="sort" for="sortSel"><span data-i18n="sort.label">Sort</span>
           <select id="sortSel">
-            <option value="featured">Featured</option>
-            <option value="low">Price: low to high</option>
-            <option value="high">Price: high to low</option>
-            <option value="size">Size: small to large</option>
+            <option value="featured" data-i18n="sort.featured">Featured</option>
+            <option value="low" data-i18n="sort.low">Price: low to high</option>
+            <option value="high" data-i18n="sort.high">Price: high to low</option>
+            <option value="size" data-i18n="sort.size">Size: small to large</option>
           </select>
         </label>
       </div>
       <div class="grid" id="grid"><p class="empty">Loading the gallery…</p></div>
+    </div>
+  </section>
+
+  <section class="sec carpets" id="carpets">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-i18n="car.eyebrow">Carpet catalogue</p>
+          <h2 data-i18n="car.h2">Carpet pieces, sizes &amp; prices</h2>
+        </div>
+        <p data-i18n="car.p">Our carpet designs with their sizes and prices. Every piece has a code: tap it to order on WhatsApp. Any design can also be made in another size, colour or text.</p>
+      </div>
+      <div class="toolbar"><div class="chips" id="cchips" role="group" aria-label="Filter by collection" data-i18n-aria="car.filter"></div></div>
+      <div class="grid cgrid" id="cgrid"></div>
+      <div class="more-row"><button class="btn" type="button" id="carMore" hidden data-i18n="des.more">Show more</button></div>
+    </div>
+  </section>
+
+  <section class="sec designs" id="designs">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-i18n="des.eyebrow">Design gallery</p>
+          <h2 data-i18n="des.h2">Pick a design, make it yours</h2>
+        </div>
+        <p data-i18n="des.p">More of our work, made to order. Choose any design and we'll make it in your size and colours. Tap a photo to order one like it.</p>
+      </div>
+      <div class="tabs" id="desTabs" role="tablist">
+        <button class="tab" type="button" role="tab" id="tab-paintings" data-cat="paintings" aria-selected="true">
+          <b data-i18n="des.paintings">Paintings</b><small data-i18n="des.paintings.sub">Flowers, abstract and every kind of painting</small><span class="cnt num" data-cnt="paintings"></span>
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-calligraphy" data-cat="calligraphy" aria-selected="false">
+          <b data-i18n="des.callig">Calligraphy &amp; carpet</b><small data-i18n="des.callig.sub">Carpet, Quranic verses and Arabic lettering</small><span class="cnt num" data-cnt="calligraphy"></span>
+        </button>
+      </div>
+      <div class="dgrid" id="dgrid" role="tabpanel"></div>
+      <div class="more-row"><button class="btn" type="button" id="desMore" hidden data-i18n="des.more">Show more</button></div>
       <div class="ig-band" id="igBand">
-        <p><b>Want something you don't see here?</b>Browse our full work on Instagram. Send us any piece you like and tell us the size and colours you want.</p>
+        <p><b data-i18n="ig.b">Want something you don't see here?</b><span data-i18n="ig.p">Browse our full work on Instagram. Send us any piece you like and tell us the size and colours you want.</span></p>
         <div class="ctas" style="display:flex;flex-wrap:wrap;gap:10px">
-          <a class="btn" id="igBand-link" href="#" target="_blank" rel="noopener" hidden><svg><use href="#i-ig"/></svg>Our Instagram</a>
-          <a class="btn solid" href="#custom">Order a custom piece</a>
+          <a class="btn" id="igBand-link" href="#" target="_blank" rel="noopener" hidden><svg><use href="#i-ig"/></svg><span data-i18n="ig.link">Our Instagram</span></a>
+          <a class="btn solid" href="#custom" data-i18n="ig.custom">Order a custom piece</a>
         </div>
       </div>
     </div>
@@ -362,13 +499,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow">On real walls</p>
-          <h2>How they live at home</h2>
+          <p class="eyebrow" data-i18n="rooms.eyebrow">On real walls</p>
+          <h2 data-i18n="rooms.h2">How they live at home</h2>
         </div>
       </div>
-      <div class="rooms" id="rooms">
-
-      </div>
+      <div class="rooms" id="rooms"></div>
     </div>
   </section>
 
@@ -376,55 +511,83 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow">Made to order</p>
-          <h2>Design your own piece</h2>
+          <p class="eyebrow" data-i18n="cus.eyebrow">Made to order</p>
+          <h2 data-i18n="cus.h2">Design your own piece</h2>
         </div>
-        <p>Start from scratch, or from any piece you saw on our Instagram. Tell us the size, colours and words you want, and we'll send you a design preview on WhatsApp before we start.</p>
+        <p data-i18n="cus.p">Start from scratch, or from any design you saw here or on our Instagram. Tell us the size, colours and words you want, and we'll send you a design preview on WhatsApp before we start.</p>
       </div>
       <div class="builder">
         <form class="cfg" id="cfg" novalidate>
           <fieldset class="field">
-            <legend>Style</legend>
+            <legend data-i18n="cus.style">Style</legend>
             <div class="opts" id="styleOpts"></div>
           </fieldset>
           <fieldset class="field">
-            <legend>Size</legend>
+            <legend data-i18n="cus.size">Size</legend>
             <div class="opts" id="sizeOpts"></div>
+            <div class="two" id="otherSize" hidden>
+              <div class="field"><label for="cW" data-i18n="cus.w">Width (cm)</label><input type="number" id="cW" inputmode="numeric" min="20" max="400" placeholder="100"></div>
+              <div class="field"><label for="cH" data-i18n="cus.h">Height (cm)</label><input type="number" id="cH" inputmode="numeric" min="20" max="400" placeholder="100"></div>
+            </div>
           </fieldset>
           <fieldset class="field">
-            <legend>Frame colour</legend>
+            <legend data-i18n="cus.frame">Frame colour</legend>
             <div class="opts" id="frameOpts"></div>
           </fieldset>
-          <div class="field">
-            <label for="cText">Text or verse</label>
-            <textarea id="cText" dir="auto" placeholder="e.g. اللهم بارك أهل هذا البيت ومن زاره"></textarea>
-          </div>
-          <fieldset class="field ref">
-            <legend>Saw a design you like?</legend>
-            <p class="note">Copy the post link from our Instagram, or a screenshot works too: attach it in the WhatsApp chat after you tap Send.</p>
-            <input type="text" id="cRef" inputmode="url" placeholder="Paste the Instagram post link (optional)">
-            <textarea id="cChanges" dir="auto" placeholder="What should we change? e.g. same design in navy, 100 × 150 cm, different text"></textarea>
-            <a class="btn ig-link" id="igBrowse" href="#" target="_blank" rel="noopener" hidden><svg><use href="#i-ig"/></svg>Browse designs on Instagram</a>
+          <fieldset class="field" id="carpetField">
+            <legend data-i18n="cus.carpet">Carpet design</legend>
+            <div class="opts tex" id="carpetOpts"></div>
           </fieldset>
-          <div class="two">
-            <div class="field">
-              <label for="cColour">Colours</label>
-              <input type="text" id="cColour" placeholder="e.g. burgundy, navy, beige">
-            </div>
-            <div class="field">
-              <label for="cLetters">Letter colour</label>
-              <select id="cLetters">
-                <option>Gold</option><option>Black</option><option>White</option><option>Silver</option>
-              </select>
-            </div>
+          <fieldset class="field" id="plainField">
+            <legend id="plainLegend">Background colour</legend>
+            <div class="opts" id="plainOpts"></div>
+          </fieldset>
+          <div class="field">
+            <label for="cText" data-i18n="cus.text">Text or verse</label>
+            <textarea id="cText" dir="auto" placeholder="e.g. اللهم بارك أهل هذا البيت ومن زاره" data-i18n-ph="cus.text.ph"></textarea>
+          </div>
+          <fieldset class="field">
+            <legend data-i18n="cus.letters">Letter colour</legend>
+            <div class="opts" id="letterOpts"></div>
+          </fieldset>
+          <fieldset class="field">
+            <legend data-i18n="cus.font">Script style</legend>
+            <div class="opts" id="fontOpts"></div>
+          </fieldset>
+          <fieldset class="field ref">
+            <legend data-i18n="cus.ref">Saw a design you like?</legend>
+            <p class="note" data-i18n="cus.ref.note">Pick one from the design gallery above, or copy the post link from our Instagram. A screenshot works too: attach it in the WhatsApp chat after you tap Send.</p>
+            <input type="text" id="cRef" inputmode="url" dir="auto" placeholder="Paste the design or Instagram link (optional)" data-i18n-ph="cus.ref.ph">
+            <img class="ref-thumb" id="cRefImg" alt="" hidden>
+            <textarea id="cChanges" dir="auto" placeholder="What should we change? e.g. same design in navy, 100 × 150 cm, different text" data-i18n-ph="cus.changes.ph"></textarea>
+            <a class="btn ig-link" id="igBrowse" href="#" target="_blank" rel="noopener" hidden><svg><use href="#i-ig"/></svg><span data-i18n="cus.igbrowse">Browse designs on Instagram</span></a>
+          </fieldset>
+          <div class="field">
+            <label for="cColour" data-i18n="cus.colours">Colours</label>
+            <input type="text" id="cColour" dir="auto" placeholder="e.g. burgundy, navy, beige" data-i18n-ph="cus.colours.ph">
           </div>
         </form>
-        <aside class="summary" aria-live="polite">
-          <p class="eyebrow">Your piece</p>
+        <aside class="summary">
+          <div class="pv" id="pv">
+            <p class="eyebrow pv-t" data-i18n="pv.title">Live preview</p>
+            <div class="pv-stage" id="pvStage" aria-hidden="true">
+              <div class="pv-art" id="pvArt">
+                <div class="pv-canvas" id="pvCanvas">
+                  <svg class="pv-plain" id="pvPlain" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M74 0C70 7 79 11 73 18S61 24 63 32 52 40 50 47 39 53 40 61 29 67 28 75 17 80 16 88 6 92 0 100H100V0Z"/></svg>
+                  <div class="pv-text" id="pvText"><span id="pvWords"></span></div>
+                </div>
+                <span class="pv-dim pv-dw" id="pvDw"></span><span class="pv-dim pv-dh" id="pvDh"></span>
+              </div>
+            </div>
+            <p class="pv-cap" data-i18n="pv.cap">Rough preview. We draw the final design by hand and send it to you before we start.</p>
+          </div>
+          <div class="sum-box" aria-live="polite">
+          <p class="eyebrow" data-i18n="sum.title">Your piece</p>
           <dl id="sumList"></dl>
-          <div class="est"><span class="note">Starting price</span><b class="num" id="sumPrice">—</b></div>
-          <a class="btn solid" id="sendCustom" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Send design on WhatsApp</a>
-          <p class="note">Final price is confirmed with you before work starts. Have a screenshot? Attach it in the WhatsApp chat once it opens.</p>
+          <div class="est"><span class="note" data-i18n="sum.price">Starting price</span><b class="num" id="sumPrice">—</b></div>
+          <a class="btn solid" id="sendCustom" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="sum.send">Send design on WhatsApp</span></a>
+          <p class="note" data-i18n="sum.note">Final price is confirmed with you before work starts. Have a screenshot? Attach it in the WhatsApp chat once it opens.</p>
+          </div>
         </aside>
       </div>
     </div>
@@ -434,48 +597,48 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow">Our work</p>
-          <h2>Three ways we make</h2>
+          <p class="eyebrow" data-i18n="mat.eyebrow">Our work</p>
+          <h2 data-i18n="mat.h2">Three ways we make</h2>
         </div>
       </div>
       <div class="mat">
-        <div><h3>Hand-painted</h3><p>Original paintings on canvas: florals, abstracts and calligraphy, finished with gold leaf and texture.</p></div>
-        <div><h3>Relief</h3><p>Sculpted, raised surfaces you can feel, with letters and patterns that catch the light.</p></div>
-        <div><h3>Carpet</h3><p>A soft Turkish carpet background, a durable wooden frame in five colours, and calligraphy cut from wood. Easy to clean.</p></div>
+        <div><h3 data-i18n="s.Hand-painted">Hand-painted</h3><p data-i18n="mat.hp">Original paintings on canvas: florals, abstracts and calligraphy, finished with gold leaf and texture.</p></div>
+        <div><h3 data-i18n="s.Relief">Relief</h3><p data-i18n="mat.relief">Sculpted, raised surfaces you can feel, with letters and patterns that catch the light.</p></div>
+        <div><h3 data-i18n="s.Carpet">Carpet</h3><p data-i18n="mat.carpet">A soft Turkish carpet background, a durable wooden frame in five colours, and calligraphy cut from wood. Easy to clean.</p></div>
       </div>
     </div>
   </section>
 
   <section class="sec" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head"><div><p class="eyebrow">Ordering</p><h2>How it works</h2></div></div>
+      <div class="sec-head"><div><p class="eyebrow" data-i18n="how.eyebrow">Ordering</p><h2 data-i18n="how.h2">How it works</h2></div></div>
       <ol class="steps">
-        <li><h3>Choose</h3><p>Pick a ready piece from the gallery, or set up a custom design above.</p></li>
-        <li><h3>Confirm</h3><p>Check out, add your details and confirm. Your order opens in WhatsApp, written out and ready to send.</p></li>
-        <li><h3>Confirm &amp; receive</h3><p>We confirm availability, price and delivery to your area, then your piece is on its way.</p></li>
+        <li><h3 data-i18n="how.1t">Choose</h3><p data-i18n="how.1">Pick a ready piece by its code, choose a design from the gallery, or set up your own above.</p></li>
+        <li><h3 data-i18n="how.2t">Confirm</h3><p data-i18n="how.2">Check out, add your details and confirm. Your order opens in WhatsApp, written out and ready to send.</p></li>
+        <li><h3 data-i18n="how.3t">Receive</h3><p data-i18n="how.3">We confirm availability, price and delivery to your area, then your piece is on its way.</p></li>
       </ol>
     </div>
   </section>
 
   <section class="sec" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head"><div><p class="eyebrow">Questions</p><h2>Good to know</h2></div></div>
+      <div class="sec-head"><div><p class="eyebrow" data-i18n="faq.eyebrow">Questions</p><h2 data-i18n="faq.h2">Good to know</h2></div></div>
       <div class="faq">
-        <details><summary>Can I change the text on a piece I like?</summary><p>Yes. Any piece can be remade with your own verse, name or phrase. Send us the piece code and the text you want.</p></details>
-        <details><summary>Can I order a size that isn't listed?</summary><p>Yes. Sizes, colours and designs are all customisable. Send us your wall measurements and we'll suggest the right size and price.</p></details>
-        <details><summary>How do I clean it?</summary><p>The carpet background is easy to clean. A soft brush or a light vacuum keeps it fresh. Avoid soaking it with water.</p></details>
-        <details><summary>Do you deliver?</summary><p>Message us on WhatsApp with your area and we'll confirm the delivery time and cost before you pay.</p></details>
+        <details><summary data-i18n="faq.1q">Can I change the text on a piece I like?</summary><p data-i18n="faq.1a">Yes. Any piece can be remade with your own verse, name or phrase. Send us the piece code and the text you want.</p></details>
+        <details><summary data-i18n="faq.2q">Can I order a size that isn't listed?</summary><p data-i18n="faq.2a">Yes. Sizes, colours and designs are all customisable. Send us your wall measurements and we'll suggest the right size and price.</p></details>
+        <details><summary data-i18n="faq.3q">How do I clean it?</summary><p data-i18n="faq.3a">The carpet background is easy to clean. A soft brush or a light vacuum keeps it fresh. Avoid soaking it with water.</p></details>
+        <details><summary data-i18n="faq.4q">Do you deliver?</summary><p data-i18n="faq.4a">Message us on WhatsApp with your area and we'll confirm the delivery time and cost before you pay.</p></details>
       </div>
     </div>
   </section>
 
   <section class="sec custom" id="visit">
     <div class="wrap visit">
-      <img id="storeImg" alt="The GK Gallery storefront with calligraphy pieces displayed on the steps" loading="lazy">
+      <img id="storeImg" alt="The GK Gallery storefront with calligraphy pieces displayed on the steps" data-i18n-alt="visit.alt" loading="lazy">
       <div>
-        <p class="eyebrow">Visit or message us</p>
-        <h2>See them in person</h2>
-        <p style="color:var(--muted);margin-top:14px;max-width:32em">Every piece looks better in real light. Visit the gallery, or reach us on any of these and we'll reply with photos and videos.</p>
+        <p class="eyebrow" data-i18n="visit.eyebrow">Visit or message us</p>
+        <h2 data-i18n="visit.h2">See them in person</h2>
+        <p style="color:var(--muted);margin-top:14px;max-width:32em" data-i18n="visit.p">Every piece looks better in real light. Visit the gallery, or reach us on any of these and we'll reply with photos and videos.</p>
         <div class="contacts" id="contacts"></div>
       </div>
     </div>
@@ -484,54 +647,102 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 
 <footer>
   <div class="wrap">
-    <span>© <span class="num" id="yr">2026</span> GK Gallery · Handmade paintings</span>
+    <span>© <span class="num" id="yr">2026</span> GK Gallery · <span data-i18n="brand.sub">Handmade paintings</span></span>
     <span class="ar" style="color:var(--gold)">فن إسلامي مصنوع باليد</span>
   </div>
 </footer>
 
-<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" data-i18n-aria="fab"><svg><use href="#i-wa"/></svg></a>
 
 <!-- piece detail -->
 <div class="scrim" id="scrim" hidden></div>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="modal-box">
-    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <button class="x" type="button" data-close aria-label="Close" data-i18n-aria="close">×</button>
     <div class="pic"><img id="mImg" alt=""></div>
     <div class="body">
-      <p class="eyebrow" id="mCode"></p>
+      <p class="eyebrow ltr" id="mCode"></p>
       <p class="ar" id="mAr"></p>
       <h3 id="mTitle"></h3>
       <p id="mDesc" style="color:var(--muted)"></p>
       <dl class="specs">
-        <dt>Style</dt><dd id="mStyle"></dd>
-        <dt>Size</dt><dd class="num" id="mSize"></dd>
-        <dt>Frame</dt><dd id="mFrame"></dd>
-        <dt>Status</dt><dd id="mStatus"></dd>
+        <dt data-i18n="m.code">Code</dt><dd class="num ltr" id="mCode2"></dd>
+        <dt data-i18n="cus.style">Style</dt><dd id="mStyle"></dd>
+        <dt data-i18n="cus.size">Size</dt><dd class="num" id="mSize"></dd>
+        <dt data-i18n="m.frame">Frame</dt><dd id="mFrame"></dd>
+        <dt data-i18n="m.status">Status</dt><dd id="mStatus"></dd>
       </dl>
       <p class="big-price num" id="mPrice"></p>
       <div class="actions">
-        <button class="btn solid" type="button" id="mBuy">Buy now</button>
+        <button class="btn solid" type="button" id="mBuy" data-i18n="m.buy">Buy now</button>
         <button class="btn" type="button" id="mAdd">Add to selection</button>
-        <a class="btn" id="mWa" href="#" target="_blank" rel="noopener" hidden><svg><use href="#i-wa"/></svg>Ask for one like it</a>
+        <a class="btn" id="mWa" href="#" target="_blank" rel="noopener" hidden><svg><use href="#i-wa"/></svg><span data-i18n="m.like">Ask for one like it</span></a>
       </div>
-      <p class="note">Want it in another size or with different text? Mention it in your message.</p>
+      <p class="note" data-i18n="m.note">Want it in another size or with different text? Mention it in your message.</p>
+    </div>
+  </div>
+</div>
+
+<!-- carpet viewer -->
+<div class="modal" id="cview" hidden role="dialog" aria-modal="true" aria-labelledby="cvTitle">
+  <div class="modal-box dv-box">
+    <button class="x" type="button" data-close aria-label="Close" data-i18n-aria="close">×</button>
+    <div class="pic">
+      <img id="cvImg" alt="">
+      <button class="nav-arrow prev" type="button" id="cvPrev">‹</button>
+      <button class="nav-arrow next" type="button" id="cvNext">›</button>
+    </div>
+    <div class="body">
+      <p class="eyebrow"><span class="ltr" id="cvCode"></span></p>
+      <h3 id="cvTitle"></h3>
+      <p class="note" id="cvNote"></p>
+      <fieldset class="field"><legend data-i18n="car.size">Size &amp; price</legend><div class="sizes" id="cvSizes"></div></fieldset>
+      <p class="big-price num" id="cvPrice"></p>
+      <div class="actions">
+        <a class="btn solid" id="cvWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="car.order">Order on WhatsApp</span></a>
+        <button class="btn" type="button" id="cvCustom" data-i18n="dv.custom">Customise it</button>
+      </div>
+      <p class="note" data-i18n="car.note">Frames come in five colours: gold, black, white, silver and champagne. Write the colour you want in your message.</p>
+    </div>
+  </div>
+</div>
+
+<!-- design viewer -->
+<div class="modal" id="dview" hidden role="dialog" aria-modal="true" aria-labelledby="dvTitle">
+  <div class="modal-box dv-box">
+    <button class="x" type="button" data-close aria-label="Close" data-i18n-aria="close">×</button>
+    <div class="pic">
+      <img id="dvImg" alt="">
+      <button class="nav-arrow prev" type="button" id="dvPrev" aria-label="Previous design" data-i18n-aria="dv.prev">‹</button>
+      <button class="nav-arrow next" type="button" id="dvNext" aria-label="Next design" data-i18n-aria="dv.next">›</button>
+    </div>
+    <div class="body">
+      <p class="eyebrow" id="dvCat"></p>
+      <h3 id="dvTitle"></h3>
+      <p class="note num" id="dvCount"></p>
+      <p style="color:var(--muted)" data-i18n="dv.p">Like this design? We'll make one for you in your size and colours. Tell us what to keep and what to change.</p>
+      <div class="actions">
+        <a class="btn solid" id="dvWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="dv.order">Order one like this</span></a>
+        <button class="btn" type="button" id="dvCustom" data-i18n="dv.custom">Customise it</button>
+      </div>
+      <p class="note" data-i18n="dv.note">We confirm the size, colours and price with you on WhatsApp before we start.</p>
     </div>
   </div>
 </div>
 
 <!-- selection drawer -->
-<aside class="drawer" id="drawer" hidden aria-label="Your order">
+<aside class="drawer" id="drawer" hidden aria-label="Your order" data-i18n-aria="drawer">
   <header>
     <div><p class="eyebrow" id="stepLbl">Step 1 of 3</p><h3 id="stepTitle">Your selection</h3></div>
-    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <button class="x" type="button" data-close aria-label="Close" data-i18n-aria="close">×</button>
   </header>
 
   <!-- step 1: selection -->
   <div class="step" id="step1">
     <div class="items" id="items"></div>
     <footer>
-      <div class="total"><span class="note">Total</span><b class="num" id="bagTotal">0 EGP</b></div>
-      <button class="btn solid" type="button" id="toDetails">Checkout</button>
+      <div class="total"><span class="note" data-i18n="total">Total</span><b class="num" id="bagTotal">0 EGP</b></div>
+      <button class="btn solid" type="button" id="toDetails" data-i18n="checkout">Checkout</button>
     </footer>
   </div>
 
@@ -539,17 +750,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   <form class="step" id="step2" hidden novalidate>
     <div class="items">
       <div class="mini" id="mini"></div>
-      <div class="field"><label for="bName">Full name *</label><input type="text" id="bName" autocomplete="name" required></div>
-      <div class="field"><label for="bPhone">Phone number *</label><input type="text" id="bPhone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></div>
-      <div class="field"><label for="bArea">City / area *</label><input type="text" id="bArea" placeholder="e.g. Nasr City, Cairo" required></div>
-      <div class="field"><label for="bAddr">Address</label><input type="text" id="bAddr" autocomplete="street-address" placeholder="Street, building, floor"></div>
-      <div class="field"><label for="bNotes">Notes</label><input type="text" id="bNotes" placeholder="Best time to call, gift wrapping…"></div>
+      <div class="field"><label for="bName" data-i18n="f.name">Full name *</label><input type="text" id="bName" dir="auto" autocomplete="name" required></div>
+      <div class="field"><label for="bPhone" data-i18n="f.phone">Phone number *</label><input type="text" id="bPhone" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></div>
+      <div class="field"><label for="bArea" data-i18n="f.area">City / area *</label><input type="text" id="bArea" dir="auto" placeholder="e.g. Nasr City, Cairo" data-i18n-ph="f.area.ph" required></div>
+      <div class="field"><label for="bAddr" data-i18n="f.addr">Address</label><input type="text" id="bAddr" dir="auto" autocomplete="street-address" placeholder="Street, building, floor" data-i18n-ph="f.addr.ph"></div>
+      <div class="field"><label for="bNotes" data-i18n="f.notes">Notes</label><input type="text" id="bNotes" dir="auto" placeholder="Best time to call, gift wrapping…" data-i18n-ph="f.notes.ph"></div>
       <p class="err" id="formErr" hidden></p>
     </div>
     <footer>
-      <div class="total"><span class="note">Total</span><b class="num" id="bagTotal2">0 EGP</b></div>
-      <button class="btn solid" type="submit">Confirm order</button>
-      <button class="link-btn" type="button" id="backSel">Back to selection</button>
+      <div class="total"><span class="note" data-i18n="total">Total</span><b class="num" id="bagTotal2">0 EGP</b></div>
+      <button class="btn solid" type="submit" data-i18n="confirm">Confirm order</button>
+      <button class="link-btn" type="button" id="backSel" data-i18n="back">Back to selection</button>
     </footer>
   </form>
 
@@ -557,15 +768,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   <div class="step" id="step3" hidden>
     <div class="items done">
       <div class="seal"><svg><use href="#i-star"/></svg></div>
-      <p class="eyebrow">Order number</p>
-      <p class="order-no num" id="orderNo"></p>
-      <p>Your order is ready. Tap the button below to send it to us on WhatsApp, and we'll reply to arrange payment and delivery.</p>
+      <p class="eyebrow" data-i18n="orderno">Order number</p>
+      <p class="order-no num ltr" id="orderNo"></p>
+      <p data-i18n="done.p">Your order is ready. Tap the button below to send it to us on WhatsApp, and we'll reply to arrange payment and delivery.</p>
       <div class="mini" id="mini3"></div>
     </div>
     <footer>
-      <a class="btn solid big" id="bagSend" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Send order on WhatsApp</a>
-      <p class="note">WhatsApp didn't open? Message us on <span id="fallbackNums"></span> with your order number.</p>
-      <button class="link-btn" type="button" id="newOrder">Start a new order</button>
+      <a class="btn solid big" id="bagSend" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="send">Send order on WhatsApp</span></a>
+      <p class="note"><span data-i18n="fallback">WhatsApp didn't open? Message us with your order number on</span> <span id="fallbackNums"></span></p>
+      <button class="link-btn" type="button" id="newOrder" data-i18n="neworder">Start a new order</button>
     </footer>
   </div>
 </aside>
@@ -573,16 +784,235 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
-/* ===== Gallery data lives in data/pieces.json and data/site.json (edited with Pages CMS) ===== */
+/* ===== Words in Arabic. English is the text written in the page itself. ===== */
+const AR = {
+  "brand.sub":"لوحات يدوية الصنع",
+  "nav.ready":"لوحات جاهزة","nav.carpets":"السجاد","nav.designs":"التصميمات","nav.custom":"اطلب تصميمك","nav.contact":"تواصل معنا",
+  "bag.open":"افتح طلبك",
+  "hero.eyebrow":"لوحات يدوية · مصر",
+  "hero.h1":"فنٌّ مصنوع <em>باليد</em> لجدران بيتك",
+  "hero.lede":"لوحات مرسومة يدويًا، ولوحات بارزة، وخط عربي على سجاد تركي. اختر لوحة جاهزة تُعلَّق اليوم، أو صمّم لوحتك بالمقاس والألوان والكلمات التي تحبها.",
+  "hero.shop":"تسوّق اللوحات الجاهزة","hero.designs":"تصفّح التصميمات",
+  "fact.ready":"لوحة جاهزة الآن","fact.designs":"تصميم تختار منه","fact.any":"أي","fact.size":"مقاس ونص ولون",
+  "hero.alt":"خط عربي ذهبي بارز على خلفية زرقاء مع لافتة GK Gallery","hero.tag":"GK Gallery",
+  "gal.eyebrow":"موجودة في الجاليري الآن","gal.h2":"جاهزة للشراء الفوري",
+  "gal.p":"لوحات جاهزة في الجاليري بسعرها ومقاسها، ولكل لوحة كود خاص بها. اضغط على أي لوحة لترى التفاصيل، ثم اطلبها عبر واتساب.",
+  "gal.filter":"تصفية حسب النوع",
+  "sort.label":"ترتيب","sort.featured":"المميزة","sort.low":"السعر: من الأقل للأعلى","sort.high":"السعر: من الأعلى للأقل","sort.size":"المقاس: من الأصغر للأكبر",
+  "des.eyebrow":"معرض التصميمات","des.h2":"اختر تصميمًا واجعله لك",
+  "des.p":"من أعمالنا التي نصنعها حسب الطلب. اختر أي تصميم وسنصنعه لك بالمقاس والألوان التي تناسبك. اضغط على الصورة لتطلب مثلها.",
+  "des.paintings":"لوحات مرسومة","des.paintings.sub":"ورد وتجريدي وكل أنواع الرسم",
+  "des.callig":"سجاد وحروف","des.callig.sub":"سجاد وآيات قرآنية وخط عربي",
+  "des.more":"عرض المزيد",
+  "cus.carpet":"شكل السجادة","cus.w":"العرض (سم)","cus.h":"الارتفاع (سم)","cus.font":"نوع الخط",
+  "pv.title":"معاينة مباشرة","pv.cap":"معاينة مبدئية فقط. نرسم التصميم النهائي يدويًا ونرسله لك قبل أن نبدأ.",
+  "car.eyebrow":"كتالوج السجاد","car.h2":"لوحات السجاد بالمقاسات والأسعار",
+  "car.p":"تصميمات السجاد بمقاساتها وأسعارها، ولكل لوحة كود خاص بها. اضغط على أي لوحة لتطلبها عبر واتساب. ويمكن عمل أي تصميم بمقاس أو لون أو نص مختلف.",
+  "car.filter":"تصفية حسب المجموعة","car.size":"المقاس والسعر","car.order":"اطلب عبر واتساب",
+  "car.note":"الإطار متاح بخمسة ألوان: ذهبي وأسود وأبيض وفضي وشامبين. اكتب اللون الذي تريده في رسالتك.",
+  "ig.b":"تبحث عن شيء غير موجود هنا؟","ig.p":"تصفّح كل أعمالنا على إنستجرام، وأرسل لنا أي لوحة تعجبك مع المقاس والألوان التي تريدها.",
+  "ig.link":"حسابنا على إنستجرام","ig.custom":"اطلب لوحة خاصة",
+  "rooms.eyebrow":"على جدران حقيقية","rooms.h2":"كيف تبدو في البيوت",
+  "cus.eyebrow":"حسب الطلب","cus.h2":"صمّم لوحتك",
+  "cus.p":"ابدأ من الصفر، أو من أي تصميم رأيته هنا أو على إنستجرام. قل لنا المقاس والألوان والكلمات التي تريدها، وسنرسل لك شكل التصميم على واتساب قبل أن نبدأ.",
+  "cus.style":"النوع","cus.size":"المقاس","cus.frame":"لون الإطار",
+  "cus.text":"النص أو الآية","cus.text.ph":"مثال: اللهم بارك أهل هذا البيت ومن زاره",
+  "cus.ref":"أعجبك تصميم معيّن؟",
+  "cus.ref.note":"اختره من معرض التصميمات بالأعلى، أو انسخ رابط المنشور من إنستجرام. ويمكنك أيضًا إرسال صورة شاشة في محادثة واتساب بعد الضغط على إرسال.",
+  "cus.ref.ph":"الصق رابط التصميم أو منشور إنستجرام (اختياري)",
+  "cus.changes.ph":"ما الذي تريد تغييره؟ مثال: نفس التصميم باللون الكحلي، مقاس 100 × 150 سم، نص مختلف",
+  "cus.igbrowse":"تصفّح التصميمات على إنستجرام",
+  "cus.colours":"الألوان","cus.colours.ph":"مثال: نبيتي، كحلي، بيج","cus.letters":"لون الحروف",
+  "sum.title":"لوحتك","sum.price":"السعر يبدأ من","sum.send":"أرسل التصميم على واتساب",
+  "sum.note":"نؤكد معك السعر النهائي قبل أن نبدأ العمل. لديك صورة شاشة؟ أرسلها في محادثة واتساب بعد فتحها.",
+  "mat.eyebrow":"أعمالنا","mat.h2":"ثلاثة أنواع نصنعها",
+  "mat.hp":"لوحات أصلية على كانفس: ورد وتجريدي وخط عربي، بلمسات من ورق الذهب والملمس البارز.",
+  "mat.relief":"أسطح منحوتة بارزة تشعر بها بيدك، بحروف ونقوش تلمع مع الضوء.",
+  "mat.carpet":"خلفية من السجاد التركي الناعم، وإطار خشبي متين بخمسة ألوان، وحروف مقصوصة من الخشب. سهلة التنظيف.",
+  "how.eyebrow":"طريقة الطلب","how.h2":"كيف تطلب",
+  "how.1t":"اختر","how.1":"اختر لوحة جاهزة بالكود الخاص بها، أو تصميمًا من المعرض، أو صمّم لوحتك بنفسك.",
+  "how.2t":"أكّد","how.2":"أكمل الطلب وأضف بياناتك. يفتح طلبك في واتساب مكتوبًا وجاهزًا للإرسال.",
+  "how.3t":"استلم","how.3":"نؤكد معك التوفر والسعر والتوصيل لمنطقتك، ثم تصلك لوحتك.",
+  "faq.eyebrow":"أسئلة","faq.h2":"معلومات تهمك",
+  "faq.1q":"هل يمكنني تغيير النص في لوحة أعجبتني؟","faq.1a":"نعم. يمكن إعادة صنع أي لوحة بالآية أو الاسم أو العبارة التي تريدها. أرسل لنا كود اللوحة والنص المطلوب.",
+  "faq.2q":"هل يمكنني طلب مقاس غير موجود؟","faq.2a":"نعم. المقاسات والألوان والتصميمات كلها قابلة للتعديل. أرسل لنا مقاس الحائط وسنقترح عليك المقاس والسعر المناسبين.",
+  "faq.3q":"كيف أنظّفها؟","faq.3a":"خلفية السجاد سهلة التنظيف بفرشاة ناعمة أو مكنسة خفيفة. تجنّب غسلها بالماء.",
+  "faq.4q":"هل يوجد توصيل؟","faq.4a":"راسلنا على واتساب بمنطقتك وسنؤكد لك موعد التوصيل وتكلفته قبل الدفع.",
+  "visit.alt":"واجهة GK Gallery مع لوحات الخط العربي","visit.eyebrow":"زرنا أو راسلنا","visit.h2":"شاهدها على الطبيعة",
+  "visit.p":"كل لوحة تبدو أجمل في الضوء الطبيعي. زر الجاليري، أو تواصل معنا بأي طريقة وسنرد عليك بالصور والفيديوهات.",
+  "fab":"راسلنا على واتساب","close":"إغلاق",
+  "m.code":"الكود","m.frame":"الإطار","m.status":"الحالة","m.buy":"اشترِ الآن","m.like":"اطلب واحدة مثلها",
+  "m.note":"تريدها بمقاس آخر أو بنص مختلف؟ اذكر ذلك في رسالتك.",
+  "dv.prev":"التصميم السابق","dv.next":"التصميم التالي",
+  "dv.p":"أعجبك هذا التصميم؟ سنصنع لك واحدة مثله بالمقاس والألوان التي تريدها. قل لنا ما الذي نبقيه وما الذي نغيّره.",
+  "dv.order":"اطلب واحدة مثلها","dv.custom":"عدّل عليها","dv.note":"نتفق معك على المقاس والألوان والسعر عبر واتساب قبل أن نبدأ.",
+  "drawer":"طلبك","total":"الإجمالي","checkout":"إتمام الطلب",
+  "f.name":"الاسم بالكامل *","f.phone":"رقم الموبايل *","f.area":"المدينة / المنطقة *","f.area.ph":"مثال: مدينة نصر، القاهرة",
+  "f.addr":"العنوان","f.addr.ph":"الشارع، العمارة، الدور","f.notes":"ملاحظات","f.notes.ph":"أنسب وقت للاتصال، تغليف هدية…",
+  "confirm":"تأكيد الطلب","back":"الرجوع لطلبك","orderno":"رقم الطلب",
+  "done.p":"طلبك جاهز. اضغط على الزر بالأسفل لإرساله لنا على واتساب، وسنرد عليك لترتيب الدفع والتوصيل.",
+  "send":"أرسل الطلب على واتساب","fallback":"لم يفتح واتساب؟ راسلنا برقم طلبك على","neworder":"ابدأ طلبًا جديدًا",
+  "c.Gold":"ذهبي","c.Black":"أسود","c.White":"أبيض","c.Silver":"فضي","c.Champagne":"شامبين",
+  "s.Hand-painted":"مرسومة يدويًا","s.Relief":"بارزة","s.Carpet":"سجاد"
+};
+/* words used inside the page's scripts */
+const W = {
+  en:{
+    langBtn:"عربي", langAria:"اقرأ الموقع بالعربي", cur:"EGP", cm:"cm", onRequest:"On request", all:"All",
+    loading:"Loading the gallery…", loadFail:"The gallery couldn't load. Check your connection and refresh the page.",
+    ready:"Ready to ship", sold:"Sold", noStyle:"No pieces in this style right now. Ask us for a custom one.",
+    statusSold:"Sold. We can make one like it.", statusOk:"In the gallery, ready to ship",
+    inBag:"In your selection ✓", addBag:"Add to selection", added:"Added to your selection", remove:"Remove",
+    bagEmpty:"Nothing here yet. Add pieces from the gallery and order them together.",
+    step:(n)=>`Step ${n} of 3`, steps:{1:"Your selection",2:"Your details",3:"Send your order"},
+    need:{name:"your name",phone:"a phone number",area:"your city or area"}, pleaseAdd:"Please add ", and:", ",
+    badPhone:"Please check the phone number. Use digits only, e.g. 01012345678.", frameWord:"frame",
+    piece:(p)=>`${p} piece`, or:" or ",
+    sumRows:{style:"Style",size:"Size",frame:"Frame",carpet:"Carpet",bg:"Background",font:"Script",letters:"Letters",colours:"Colours",text:"Text",ref:"Reference",changes:"Changes"},
+    yourSize:"Tell us your size", otherSize:"Other size", yourChoice:"Your choice", notYet:"Not written yet",
+    call:"Call", copy:"Copy", copied:"Number copied", selected:"Number selected. Copy it from here.",
+    tex:{red:"Red",burgundy:"Burgundy",silver:"Silver grey",olive:"Olive green",blue:"Blue",navy:"Navy",charcoal:"Charcoal"},
+    plains:{Ivory:"Ivory",Beige:"Beige",White:"White",Black:"Black"}, fonts:{ruqaa:"Ruqaa",naskh:"Naskh",kufi:"Kufi"},
+    plainHalf:"Plain side colour", plainBg:"Background colour",
+    hours:"Opening hours", openNow:"Open now", closedNow:"Closed now", am:"AM", pm:"PM",
+    days:{Sunday:"Sunday",Monday:"Monday",Tuesday:"Tuesday",Wednesday:"Wednesday",Thursday:"Thursday",Friday:"Friday",Saturday:"Saturday"},
+    hoursLine:(a,b,off)=>`${a} – ${b}, ` + (off ? `every day except ${off}` : "every day"),
+    igCopied:"Your message is copied. Paste it in the Instagram chat and send.",
+    from:"From ", sizesN:(n)=>`${n} sizes`, address:"Visit us", carpetsEmpty:"Carpet photos coming soon.",
+    cat:{paintings:"Paintings", calligraphy:"Calligraphy & carpet"}, design:"Design", of:" of ", noDesigns:"Photos coming soon.",
+    refAdded:"Design added to your custom order", defaultDesc:(p)=>"",
+    styles:{}, colours:{}, rooms:{},
+    wa:{
+      hello:"Hello GK Gallery",
+      fab:"Hello GK Gallery, I have a question about your paintings.",
+      soldLike:(p)=>`Hello GK Gallery, ${p.code} (${p.t}) is sold. Can you make one like it?`,
+      order:(o)=>`Hello GK Gallery, I'd like to confirm my order.\nOrder no: ${o.no}\n\n${o.lines}\nTotal: ${o.total}\n\nName: ${o.name}\nPhone: ${o.phone}\nArea: ${o.area}` + (o.addr ? `\nAddress: ${o.addr}` : "") + (o.notes ? `\nNotes: ${o.notes}` : ""),
+      line:(p)=>`• ${p.code} · ${p.t} · ${p.dims} cm · ${p.frame} frame · ${p.price}`,
+      custom:(c)=>`Hello GK Gallery, I'd like a custom piece:\nStyle: ${c.style}\nSize: ${c.size}\nFrame: ${c.frame}` + (c.carpet ? `\nCarpet: ${c.carpet}` : "") + (c.bg ? `\nBackground: ${c.bg}` : "") + `\nScript: ${c.font}\nLetters: ${c.letters}\nColours: ${c.colours || "open to suggestions"}\nText: ${c.text || "to discuss"}` + (c.ref ? `\nReference design: ${c.ref}` : "") + (c.changes ? `\nChanges I want: ${c.changes}` : "") + (c.price ? `\nListed price: ${c.price}` : ""),
+      customSize:"custom (I'll send measurements)",
+      carpet:(c)=>`Hello GK Gallery, I'd like to order from the carpet catalogue:\nCode: ${c.code} (${c.col})\nSize: ${c.size} cm\nPrice: ${c.price}` + (c.note ? `\n${c.note}` : "") + `\n${c.url}\n\nFrame colour: \nChanges (if any): `,
+      design:(d)=>`Hello GK Gallery, I'd like a piece like this design (${d.cat}${d.caption ? ": " + d.caption : ""}):\n${d.url}\n\nSize I want: \nColours I want: \nText (if any): `
+    }
+  },
+  ar:{
+    langBtn:"English", langAria:"View the site in English", cur:"ج.م", cm:"سم", onRequest:"حسب الطلب", all:"الكل",
+    loading:"جارٍ تحميل المعرض…", loadFail:"تعذّر تحميل المعرض. تأكد من الاتصال وأعد تحميل الصفحة.",
+    ready:"جاهزة للشحن", sold:"مُباعة", noStyle:"لا توجد لوحات من هذا النوع حاليًا. اطلب لوحة خاصة.",
+    statusSold:"مُباعة، ويمكننا صنع واحدة مثلها.", statusOk:"موجودة في الجاليري وجاهزة للشحن",
+    inBag:"في طلبك ✓", addBag:"أضف إلى طلبك", added:"أُضيفت إلى طلبك", remove:"حذف",
+    bagEmpty:"لا يوجد شيء بعد. أضف لوحات من المعرض واطلبها معًا.",
+    step:(n)=>`الخطوة ${n} من 3`, steps:{1:"طلبك",2:"بياناتك",3:"أرسل طلبك"},
+    need:{name:"اسمك",phone:"رقم الموبايل",area:"المدينة أو المنطقة"}, pleaseAdd:"من فضلك أضف ", and:"، ",
+    badPhone:"تأكد من رقم الموبايل. اكتب أرقامًا فقط، مثل 01012345678.", frameWord:"إطار",
+    piece:(p)=>`لوحة ${p}`, or:" أو ",
+    sumRows:{style:"النوع",size:"المقاس",frame:"الإطار",carpet:"شكل السجادة",bg:"الخلفية",font:"الخط",letters:"الحروف",colours:"الألوان",text:"النص",ref:"التصميم المرجعي",changes:"التعديلات"},
+    yourSize:"أرسل لنا المقاس", otherSize:"مقاس آخر", yourChoice:"حسب اختيارك", notYet:"لم يُكتب بعد",
+    call:"اتصال", copy:"نسخ", copied:"تم نسخ الرقم", selected:"تم تحديد الرقم، انسخه من هنا.",
+    tex:{red:"أحمر",burgundy:"نبيتي",silver:"رمادي فاتح",olive:"زيتي",blue:"أزرق",navy:"كحلي",charcoal:"رمادي غامق"},
+    plains:{Ivory:"أوف وايت",Beige:"بيج",White:"أبيض",Black:"أسود"}, fonts:{ruqaa:"رقعة",naskh:"نسخ",kufi:"كوفي"},
+    plainHalf:"لون الجزء السادة", plainBg:"لون الخلفية",
+    hours:"مواعيد العمل", openNow:"مفتوح الآن", closedNow:"مغلق الآن", am:"ص", pm:"م",
+    days:{Sunday:"الأحد",Monday:"الاثنين",Tuesday:"الثلاثاء",Wednesday:"الأربعاء",Thursday:"الخميس",Friday:"الجمعة",Saturday:"السبت"},
+    hoursLine:(a,b,off)=>`من ${a} إلى ${b}، ` + (off ? `كل يوم ما عدا ${off}` : "كل يوم"),
+    igCopied:"تم نسخ رسالتك. الصقها في محادثة إنستجرام واضغط إرسال.",
+    from:"يبدأ من ", sizesN:(n)=> n === 2 ? "مقاسان" : `${n} مقاسات`, address:"العنوان", carpetsEmpty:"صور السجاد قريبًا.",
+    cat:{paintings:"لوحات مرسومة", calligraphy:"سجاد وحروف"}, design:"تصميم", of:" من ", noDesigns:"الصور قريبًا.",
+    refAdded:"أُضيف التصميم إلى طلبك الخاص",
+    defaultDesc:(p)=>`${p.styleT} بإطار ${p.frameT}، مقاس ${p.w} × ${p.h} سم.`,
+    styles:{"Hand-painted":"مرسومة يدويًا","Relief":"بارزة","Carpet":"سجاد","Half & Half":"نص ونص"},
+    styleLong:{"Hand-painted":"لوحة مرسومة يدويًا","Relief":"لوحة بارزة","Carpet":"لوحة سجاد"},
+    colours:{"Gold":"ذهبي","Black":"أسود","White":"أبيض","Silver":"فضي","Champagne":"شامبين"},
+    rooms:{"Living room":"غرفة المعيشة","Reception corner":"ركن الاستقبال","Reading nook":"ركن القراءة","Majlis":"المجلس","Entrance":"المدخل","Dining room":"غرفة السفرة","Bedroom":"غرفة النوم"},
+    wa:{
+      hello:"مرحبًا GK Gallery",
+      fab:"مرحبًا GK Gallery، عندي سؤال عن اللوحات.",
+      soldLike:(p)=>`مرحبًا GK Gallery، اللوحة ${p.code} (${p.t}) مُباعة. هل يمكن عمل واحدة مثلها؟`,
+      order:(o)=>`مرحبًا GK Gallery، أريد تأكيد طلبي.\nرقم الطلب: ${o.no}\n\n${o.lines}\nالإجمالي: ${o.total}\n\nالاسم: ${o.name}\nالموبايل: ${o.phone}\nالمنطقة: ${o.area}` + (o.addr ? `\nالعنوان: ${o.addr}` : "") + (o.notes ? `\nملاحظات: ${o.notes}` : ""),
+      line:(p)=>`• ${p.code} · ${p.t} · ${p.dims} سم · إطار ${p.frame} · ${p.price}`,
+      custom:(c)=>`مرحبًا GK Gallery، أريد لوحة خاصة:\nالنوع: ${c.style}\nالمقاس: ${c.size}\nالإطار: ${c.frame}` + (c.carpet ? `\nشكل السجادة: ${c.carpet}` : "") + (c.bg ? `\nالخلفية: ${c.bg}` : "") + `\nالخط: ${c.font}\nلون الحروف: ${c.letters}\nالألوان: ${c.colours || "أنتظر اقتراحاتكم"}\nالنص: ${c.text || "نتفق عليه"}` + (c.ref ? `\nالتصميم المرجعي: ${c.ref}` : "") + (c.changes ? `\nالتعديلات المطلوبة: ${c.changes}` : "") + (c.price ? `\nالسعر المعروض: ${c.price}` : ""),
+      customSize:"مقاس خاص (سأرسل المقاسات)",
+      carpet:(c)=>`مرحبًا GK Gallery، أريد الطلب من كتالوج السجاد:\nالكود: ${c.code} (${c.col})\nالمقاس: ${c.size} سم\nالسعر: ${c.price}` + (c.note ? `\n${c.note}` : "") + `\n${c.url}\n\nلون الإطار: \nالتعديلات (إن وُجدت): `,
+      design:(d)=>`مرحبًا GK Gallery، أريد لوحة مثل هذا التصميم (${d.cat}${d.caption ? ": " + d.caption : ""}):\n${d.url}\n\nالمقاس المطلوب: \nالألوان المطلوبة: \nالنص (إن وُجد): `
+    }
+  }
+};
+
+/* ===== language: English by default, Arabic on request (remembered on this device) ===== */
+const EN_TEXT = {};
+document.querySelectorAll("[data-i18n]").forEach(el => { if (!(el.dataset.i18n in EN_TEXT)) EN_TEXT[el.dataset.i18n] = el.innerHTML; });
+document.querySelectorAll("[data-i18n-ph]").forEach(el => EN_TEXT[el.dataset.i18nPh] = el.getAttribute("placeholder"));
+document.querySelectorAll("[data-i18n-aria]").forEach(el => EN_TEXT[el.dataset.i18nAria] = el.getAttribute("aria-label"));
+document.querySelectorAll("[data-i18n-alt]").forEach(el => EN_TEXT[el.dataset.i18nAlt] = el.getAttribute("alt"));
+let LANG = (() => {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q === "ar" || q === "en") return q;
+  try { return localStorage.getItem("gk-lang") === "ar" ? "ar" : "en"; } catch(e){ return "en"; }
+})();
+const L = () => W[LANG];
+/* while no WhatsApp number is set, orders go to Instagram: the message is copied and the Instagram chat opens */
+let NO_WA = false;
+const IG_TXT = {
+  en:{
+    "gal.p":"Finished pieces in the gallery, each with its own code, priced and ready to ship. Tap any piece for details, then send us your order on Instagram.",
+    "car.p":"Our carpet designs with their sizes and prices. Every piece has a code: tap it to order on Instagram. Any design can also be made in another size, colour or text.",
+    "cus.p":"Start from scratch, or from any design you saw here or on our Instagram. Tell us the size, colours and words you want, and we'll send you a design preview before we start.",
+    "cus.ref.note":"Pick one from the design gallery above, or copy the post link from our Instagram. A screenshot works too: send it in the Instagram chat after you tap Send.",
+    "sum.send":"Send design on Instagram",
+    "sum.note":"Final price is confirmed with you before work starts. Tapping Send copies your design details: paste them in the Instagram chat that opens.",
+    "how.2":"Check out, add your details and confirm. Your order is written out and copied for you: paste it in our Instagram chat and send.",
+    "faq.4a":"Message us with your area and we'll confirm the delivery time and cost before you pay.",
+    "fab":"Message us on Instagram", "car.order":"Order on Instagram",
+    "dv.note":"We confirm the size, colours and price with you before we start.",
+    "done.p":"Your order is ready. Tap the button below: your order is copied and our Instagram chat opens. Paste it there and send, and we'll reply to arrange payment and delivery.",
+    "send":"Send order on Instagram", "fallback":"Instagram didn't open? Call us with your order number on"
+  },
+  ar:{
+    "gal.p":"لوحات جاهزة في الجاليري بسعرها ومقاسها، ولكل لوحة كود خاص بها. اضغط على أي لوحة لترى التفاصيل، ثم أرسل لنا طلبك على إنستجرام.",
+    "car.p":"تصميمات السجاد بمقاساتها وأسعارها، ولكل لوحة كود خاص بها. اضغط على أي لوحة لتطلبها عبر إنستجرام. ويمكن عمل أي تصميم بمقاس أو لون أو نص مختلف.",
+    "cus.p":"ابدأ من الصفر، أو من أي تصميم رأيته هنا أو على إنستجرام. قل لنا المقاس والألوان والكلمات التي تريدها، وسنرسل لك شكل التصميم قبل أن نبدأ.",
+    "cus.ref.note":"اختره من معرض التصميمات بالأعلى، أو انسخ رابط المنشور من إنستجرام. ويمكنك أيضًا إرسال صورة شاشة في محادثة إنستجرام بعد الضغط على إرسال.",
+    "sum.send":"أرسل التصميم على إنستجرام",
+    "sum.note":"نؤكد معك السعر النهائي قبل أن نبدأ العمل. عند الضغط على إرسال تُنسخ تفاصيل تصميمك، فالصقها في محادثة إنستجرام التي ستفتح.",
+    "how.2":"أكمل الطلب وأضف بياناتك. يُكتب طلبك ويُنسخ تلقائيًا، فالصقه في محادثتنا على إنستجرام وأرسله.",
+    "faq.4a":"راسلنا بمنطقتك وسنؤكد لك موعد التوصيل وتكلفته قبل الدفع.",
+    "fab":"راسلنا على إنستجرام", "car.order":"اطلب عبر إنستجرام",
+    "dv.note":"نتفق معك على المقاس والألوان والسعر قبل أن نبدأ.",
+    "done.p":"طلبك جاهز. اضغط على الزر بالأسفل: سيُنسخ طلبك وتفتح محادثتنا على إنستجرام. الصقه هناك وأرسله، وسنرد عليك لترتيب الدفع والتوصيل.",
+    "send":"أرسل الطلب على إنستجرام", "fallback":"لم يفتح إنستجرام؟ اتصل بنا برقم طلبك على"
+  }
+};
+const tx = k => (NO_WA && IG_TXT[LANG][k] != null) ? IG_TXT[LANG][k] : (LANG === "ar" && AR[k] != null) ? AR[k] : (EN_TEXT[k] != null ? EN_TEXT[k] : k);
+const tStyle = s => L().styles[s] || s;
+const tColour = c => L().colours[c] || c;
+function applyStatic(){
+  const html = document.documentElement;
+  html.lang = LANG; html.dir = LANG === "ar" ? "rtl" : "ltr";
+  document.title = LANG === "ar" ? "GK Gallery · لوحات يدوية" : "GK Gallery";
+  document.querySelectorAll("[data-i18n]").forEach(el => el.innerHTML = tx(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => el.setAttribute("placeholder", tx(el.dataset.i18nPh)));
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", tx(el.dataset.i18nAria)));
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => el.setAttribute("alt", tx(el.dataset.i18nAlt)));
+  document.querySelectorAll('use[href="#i-wa"],use[href="#i-ig"]').forEach(u => { if (!u.closest(".crow")) u.setAttribute("href", NO_WA ? "#i-ig" : "#i-wa"); });
+  const b = document.getElementById("langBtn");
+  b.textContent = L().langBtn; b.lang = LANG === "ar" ? "en" : "ar"; b.setAttribute("aria-label", L().langAria);
+}
+applyStatic();
+document.getElementById("grid").innerHTML = `<p class="empty">${L().loading}</p>`;
+
+/* ===== Gallery data lives in data/pieces.json, data/designs.json and data/site.json (edited with Pages CMS) ===== */
 function boot(STATE){
 const CONFIG = STATE.config;
+NO_WA = !CONFIG.whatsapp; applyStatic();
+const IG_USER = ((CONFIG.instagram || "").match(/instagram\.com\/([A-Za-z0-9._]+)/) || [])[1] || "";
 const PIECES = STATE.pieces.filter(p => p.status !== "hidden").map(p => ({...p, sold: p.status === "sold"}));
+const DESIGNS = STATE.designs;
 const safeImg = src => (typeof src === "string" && (/^data:image\/(jpeg|png|webp|gif);base64,/.test(src) || /^\/?images\//.test(src) || /^https:\/\//.test(src))) ? src : "";
+const absUrl = src => /^https:\/\//.test(src) ? src : location.origin + "/" + String(src).replace(/^\//, "");
 
 /* ===== Custom order price list (carpet prices from the catalogue; null = price on request) ===== */
 const CUSTOM = {
-  "Carpet":       [[50,70,1150],[100,70,2250],[100,80,2350],[100,100,2700],[80,120,2700],[70,140,3100],[100,150,3450]],
-  "Half & Half":  [[100,70,2450],[100,100,2900],[80,120,2900]],
+  "Carpet":       [[50,70,1450],[60,80,2000],[100,70,2500],[100,80,2600],[80,120,3300],[70,140,3650],[100,160,4150],[100,200,5200]],
+  "Half & Half":  [[80,80,2500],[100,70,3000],[100,100,3500],[80,120,3500],[90,150,4500]],
   "Relief":       [[100,70,null],[100,100,null],[80,120,null],[100,150,null]],
   "Hand-painted": [[100,70,null],[100,100,null],[80,120,null],[100,150,null]]
 };
@@ -590,13 +1020,31 @@ const FRAMES = [["Gold","#c9a55c"],["Black","#111"],["White","#f3f0ea"],["Silver
 
 /* ===== helpers ===== */
 const $ = s => document.querySelector(s);
-const fmt = n => n == null ? "On request" : n.toLocaleString("en-US") + " " + CONFIG.currency;
-const waLink = text => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => n == null ? L().onRequest : n.toLocaleString("en-US") + " " + L().cur;
+const waLink = text => !NO_WA ? "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text)
+  : IG_USER ? "https://ig.me/m/" + IG_USER + "#gk=" + encodeURIComponent(text) : "#visit";
+/* Instagram can't take a ready-made message, so copy it as the chat opens */
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href*="ig.me/m/"]'); if (!a) return;
+  const m = a.href.split("#gk=")[1]; if (!m) return;
+  try { navigator.clipboard.writeText(decodeURIComponent(m)).then(() => toast(L().igCopied), () => {}); } catch(err){}
+});
+const hdr = document.querySelector("header.top");
+const setHdr = () => document.documentElement.style.setProperty("--hdr", hdr.offsetHeight + "px");
+setHdr(); addEventListener("resize", setHdr);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
+/* a piece's name and description in the current language */
+const pTitle = p => LANG === "ar" ? (p.title_ar || p.ar || p.title) : (p.title || p.title_ar || p.ar);
+const pLine = p => (LANG === "ar" && !p.title_ar) ? "" : (p.ar || "");      /* the gold Arabic line above the name */
+const pDesc = p => LANG === "ar" ? (p.desc_ar || W.ar.defaultDesc({...p, styleT: W.ar.styleLong[p.style] || ("لوحة " + tStyle(p.style)), frameT: tColour(p.frame)})) : (p.desc || "");
+const sizeTxt = p => `${p.w} × ${p.h} ${L().cm}`;
+const dims = (w, h) => `<bdi dir="ltr">${w} × ${h}</bdi>`;
+const sizeHtml = p => `${dims(p.w, p.h)} ${L().cm}`;
+const LRI = s => LANG === "ar" ? "\u2066" + s + "\u2069" : s;
 let toastT;
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2200); }
 
@@ -606,7 +1054,7 @@ let filter = "All", sort = "featured";
 function renderChips(){
   $("#chips").innerHTML = STYLES.map(s => {
     const n = s === "All" ? PIECES.length : PIECES.filter(p => p.style === s).length;
-    return `<button class="chip" type="button" aria-pressed="${s === filter}" data-s="${esc(s)}">${esc(s)} <span class="num">(${n})</span></button>`;
+    return `<button class="chip" type="button" aria-pressed="${s === filter}" data-s="${esc(s)}">${esc(s === "All" ? L().all : tStyle(s))} <span class="num">(${n})</span></button>`;
   }).join("");
 }
 function renderGrid(){
@@ -615,54 +1063,177 @@ function renderGrid(){
   if (sort === "high") list = [...list].sort((a,b) => b.price - a.price);
   if (sort === "size") list = [...list].sort((a,b) => a.w*a.h - b.w*b.h);
   $("#grid").innerHTML = list.length ? list.map(p => `
-    <button class="card${p.sold ? " is-sold" : ""}" type="button" data-code="${p.code}" aria-label="${esc(p.title)}, ${p.w} by ${p.h} cm, ${p.sold ? "sold" : fmt(p.price)}">
+    <button class="card${p.sold ? " is-sold" : ""}" type="button" data-code="${esc(p.code)}" aria-label="${esc(p.code)}, ${esc(pTitle(p))}, ${sizeTxt(p)}, ${p.sold ? L().sold : fmt(p.price)}">
       <div class="frame">
         <div class="clip"><img src="${safeImg(p.img)}" alt="" loading="lazy"></div>
-        <span class="badge${p.sold ? " sold" : ""}">${p.sold ? "Sold" : "Ready to ship"}</span>
+        <span class="badge${p.sold ? " sold" : ""}">${p.sold ? L().sold : L().ready}</span>
+        <span class="code-tag ltr">${esc(p.code)}</span>
       </div>
       <div class="info">
-        <span class="ar">${esc(p.ar)}</span>
-        <h3>${esc(p.title)}</h3>
-        <div class="meta"><span class="num">${p.w} × ${p.h} cm</span><span class="price num">${p.sold ? "Sold" : fmt(p.price)}</span></div>
+        ${pLine(p) ? `<span class="ar">${esc(pLine(p))}</span>` : ""}
+        <h3>${esc(pTitle(p))}</h3>
+        <div class="meta"><span class="num">${sizeHtml(p)}</span><span class="price num">${p.sold ? L().sold : fmt(p.price)}</span></div>
       </div>
-    </button>`).join("") : `<p class="empty">No pieces in this style right now. Ask us for a custom one.</p>`;
+    </button>`).join("") : `<p class="empty">${L().noStyle}</p>`;
   $("#factCount").textContent = PIECES.filter(p => !p.sold).length;
 }
 $("#chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; filter = b.dataset.s; renderChips(); renderGrid(); });
 $("#sortSel").addEventListener("change", e => { sort = e.target.value; renderGrid(); });
 $("#grid").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openPiece(c.dataset.code); });
 
+/* ===== design galleries (not for direct sale: order one like it) ===== */
+let dcat = DESIGNS.paintings.length ? "paintings" : "calligraphy", dshown = 12, dindex = 0;
+function renderDesigns(){
+  document.querySelectorAll("#desTabs .tab").forEach(b => {
+    b.setAttribute("aria-selected", b.dataset.cat === dcat);
+    b.querySelector("[data-cnt]").textContent = DESIGNS[b.dataset.cat].length;
+  });
+  const list = DESIGNS[dcat];
+  $("#dgrid").setAttribute("aria-labelledby", "tab-" + dcat);
+  $("#dgrid").innerHTML = list.length ? list.slice(0, dshown).map((d, i) => `
+    <button class="dcard" type="button" data-i="${i}" aria-label="${esc(d.cap || (L().design + " " + (i+1)))}">
+      <img src="${safeImg(d.img)}" alt="" loading="lazy">
+      ${d.cap ? `<span>${esc(d.cap)}</span>` : ""}
+    </button>`).join("") : `<p class="empty">${L().noDesigns}</p>`;
+  $("#desMore").hidden = list.length <= dshown;
+  $("#factDesigns").textContent = DESIGNS.paintings.length + DESIGNS.calligraphy.length;
+}
+$("#desTabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; dcat = b.dataset.cat; dshown = 12; renderDesigns(); });
+$("#desTabs").addEventListener("keydown", e => {
+  if (!["ArrowLeft","ArrowRight"].includes(e.key)) return;
+  dcat = dcat === "paintings" ? "calligraphy" : "paintings"; dshown = 12; renderDesigns(); $("#tab-" + dcat).focus();
+});
+$("#desMore").addEventListener("click", () => { dshown += 12; renderDesigns(); });
+$("#dgrid").addEventListener("click", e => { const c = e.target.closest(".dcard"); if (c) openDesign(+c.dataset.i); });
+function fillDesign(){
+  const list = DESIGNS[dcat], d = list[dindex]; if (!d) return;
+  $("#dvImg").src = safeImg(d.img); $("#dvImg").alt = d.cap || L().cat[dcat];
+  $("#dvCat").textContent = L().cat[dcat];
+  $("#dvTitle").textContent = d.cap || `${L().design} ${dindex + 1}`;
+  $("#dvCount").textContent = `${dindex + 1}${L().of}${list.length}`;
+  $("#dvWa").href = waLink(L().wa.design({cat: L().cat[dcat], caption: d.cap, url: absUrl(d.img)}));
+  $("#dvPrev").hidden = $("#dvNext").hidden = list.length < 2;
+  $("#dvPrev").setAttribute("aria-label", tx(LANG === "ar" ? "dv.next" : "dv.prev"));
+  $("#dvNext").setAttribute("aria-label", tx(LANG === "ar" ? "dv.prev" : "dv.next"));
+}
+function openDesign(i){ dindex = i; fillDesign(); showOverlay($("#dview")); }
+function stepDesign(k){ const n = DESIGNS[dcat].length; dindex = (dindex + k + n) % n; fillDesign(); }
+$("#dvPrev").addEventListener("click", () => stepDesign(LANG === "ar" ? 1 : -1));
+$("#dvNext").addEventListener("click", () => stepDesign(LANG === "ar" ? -1 : 1));
+document.addEventListener("keydown", e => {
+  if ($("#dview").hidden || !["ArrowLeft","ArrowRight"].includes(e.key)) return;
+  stepDesign((e.key === "ArrowRight") === (LANG !== "ar") ? 1 : -1);
+});
+$("#dvCustom").addEventListener("click", () => {
+  const d = DESIGNS[dcat][dindex]; if (!d) return;
+  $("#cRef").value = absUrl(d.img);
+  cfg.style = dcat === "paintings" ? "Hand-painted" : "Carpet";
+  closeAll(); renderCfg(); toast(L().refAdded);
+  $("#custom").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+});
+
+/* ===== carpet catalogue (data/carpets.json): collections, each with photos; sizes either per photo or for the whole collection ===== */
+const CARPETS = STATE.carpets;
+const CITEMS = CARPETS.flatMap((c, ci) => c.items.map(it => ({...it, ci})));
+let cfilter = -1, cshown = 12, cidx = 0, csel = 0;
+const colName = c => LANG === "ar" ? (c.name_ar || c.name) : (c.name || c.name_ar);
+const cSizes = it => (it.w && it.h && it.price) ? [{w: it.w, h: it.h, price: it.price}] : CARPETS[it.ci].sizes;
+const cNote = it => LANG === "ar" ? (it.note_ar || "") : (it.note || it.note_ar || "");
+const cList = () => cfilter < 0 ? CITEMS : CITEMS.filter(x => x.ci === cfilter);
+function renderCarpets(){
+  $("#carpets").hidden = !CITEMS.length;
+  $("#cchips").innerHTML = [[-1, L().all, CITEMS.length], ...CARPETS.map((c, i) => [i, colName(c), c.items.length]).filter(x => x[2])]
+    .map(([i, name, n]) => `<button class="chip" type="button" aria-pressed="${i === cfilter}" data-ci="${i}">${esc(name)} <span class="num">(${n})</span></button>`).join("");
+  const list = cList();
+  $("#cgrid").innerHTML = list.length ? list.slice(0, cshown).map((it, i) => {
+    const sz = cSizes(it), many = sz.length > 1, min = sz.length ? Math.min(...sz.map(x => x.price)) : null;
+    const left = !sz.length ? "" : many ? L().sizesN(sz.length) : `${dims(sz[0].w, sz[0].h)} ${L().cm}`;
+    const right = !sz.length ? L().onRequest : many ? L().from + fmt(min) : fmt(sz[0].price);
+    return `<button class="card ccard" type="button" data-i="${i}" aria-label="${esc(it.code)}, ${esc(colName(CARPETS[it.ci]))}, ${esc(right)}">
+      <div class="frame"><div class="clip"><img src="${safeImg(it.img)}" alt="" loading="lazy"></div><span class="code-tag ltr">${esc(it.code)}</span></div>
+      <div class="info"><span class="col">${esc(colName(CARPETS[it.ci]))}</span>${cNote(it) ? `<span class="cnote">${esc(cNote(it))}</span>` : ""}
+        <div class="meta"><span class="num">${left}</span><span class="price num">${right}</span></div></div>
+    </button>`; }).join("") : `<p class="empty">${L().carpetsEmpty}</p>`;
+  $("#carMore").hidden = list.length <= cshown;
+}
+$("#cchips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; cfilter = +b.dataset.ci; cshown = 12; renderCarpets(); });
+$("#carMore").addEventListener("click", () => { cshown += 12; renderCarpets(); });
+$("#cgrid").addEventListener("click", e => { const c = e.target.closest(".ccard"); if (c) openCarpet(+c.dataset.i); });
+function carpetWa(){
+  const it = cList()[cidx]; if (!it) return;
+  const sz = cSizes(it)[csel];
+  $("#cvPrice").innerHTML = sz ? `${sz.price.toLocaleString("en-US")}<small>${L().cur}</small>` : esc(L().onRequest);
+  $("#cvWa").href = waLink(L().wa.carpet({code: it.code, col: colName(CARPETS[it.ci]), size: sz ? LRI(sz.w + "×" + sz.h) : L().onRequest, price: sz ? fmt(sz.price) : L().onRequest, note: cNote(it), url: absUrl(it.img)}));
+}
+function fillCarpet(){
+  const list = cList(), it = list[cidx]; if (!it) return;
+  const sz = cSizes(it); if (csel >= sz.length) csel = 0;
+  $("#cvImg").src = safeImg(it.img); $("#cvImg").alt = colName(CARPETS[it.ci]) + " " + it.code;
+  $("#cvCode").textContent = it.code;
+  $("#cvTitle").textContent = colName(CARPETS[it.ci]);
+  $("#cvNote").textContent = cNote(it); $("#cvNote").hidden = !cNote(it);
+  $("#cvSizes").innerHTML = sz.map((x, i) => `<label class="opt"><input type="radio" name="csize" value="${i}"${i === csel ? " checked" : ""}><span><span class="num">${dims(x.w, x.h)} ${L().cm}</span><b class="num">${fmt(x.price)}</b></span></label>`).join("");
+  $("#cvSizes").closest("fieldset").hidden = !sz.length;
+  $("#cvPrev").hidden = $("#cvNext").hidden = list.length < 2;
+  $("#cvPrev").setAttribute("aria-label", tx(LANG === "ar" ? "dv.next" : "dv.prev"));
+  $("#cvNext").setAttribute("aria-label", tx(LANG === "ar" ? "dv.prev" : "dv.next"));
+  carpetWa();
+}
+function openCarpet(i){ cidx = i; csel = 0; fillCarpet(); showOverlay($("#cview")); }
+function stepCarpet(k){ const n = cList().length; cidx = (cidx + k + n) % n; csel = 0; fillCarpet(); }
+$("#cvSizes").addEventListener("change", e => { csel = +e.target.value; carpetWa(); });
+$("#cvPrev").addEventListener("click", () => stepCarpet(LANG === "ar" ? 1 : -1));
+$("#cvNext").addEventListener("click", () => stepCarpet(LANG === "ar" ? -1 : 1));
+document.addEventListener("keydown", e => {
+  if ($("#cview").hidden || !["ArrowLeft","ArrowRight"].includes(e.key)) return;
+  stepCarpet((e.key === "ArrowRight") === (LANG !== "ar") ? 1 : -1);
+});
+$("#cvCustom").addEventListener("click", () => {
+  const it = cList()[cidx]; if (!it) return;
+  const sz = cSizes(it)[csel];
+  cfg.style = /half/i.test(CARPETS[it.ci].name) ? "Half & Half" : "Carpet";
+  if (sz && CUSTOM[cfg.style].some(([w,h]) => w === sz.w && h === sz.h)) cfg.size = `${sz.w}×${sz.h}`;
+  $("#cRef").value = it.code + " · " + absUrl(it.img);
+  closeAll(); renderCfg(); toast(L().refAdded);
+  $("#custom").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+});
+
 /* ===== overlays ===== */
 let lastFocus = null, current = null;
-function showOverlay(el){ lastFocus = document.activeElement; $("#scrim").hidden = false; el.hidden = false; document.body.style.overflow = "hidden"; const f = el.querySelector("[data-close]"); f && f.focus(); }
-function closeAll(){ ["#modal","#drawer","#scrim"].forEach(s => $(s).hidden = true); document.body.style.overflow = ""; lastFocus && lastFocus.focus && lastFocus.focus(); }
-document.addEventListener("click", e => { if (e.target.closest("[data-close]") || e.target === $("#scrim") || e.target === $("#modal")) closeAll(); });
+function showOverlay(el){ if ($("#scrim").hidden) lastFocus = document.activeElement; $("#scrim").hidden = false; el.hidden = false; document.body.style.overflow = "hidden"; const f = el.querySelector("[data-close]"); f && f.focus(); }
+function closeAll(){ ["#modal","#dview","#cview","#drawer","#scrim"].forEach(s => $(s).hidden = true); document.body.style.overflow = ""; lastFocus && lastFocus.focus && lastFocus.focus(); }
+document.addEventListener("click", e => { if (e.target.closest("[data-close]") || e.target === $("#scrim") || e.target === $("#modal") || e.target === $("#dview") || e.target === $("#cview")) closeAll(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
 
+function fillPiece(){
+  const p = current; if (!p) return;
+  $("#mImg").src = safeImg(p.img); $("#mImg").alt = L().piece(tStyle(p.style)) + ", " + pTitle(p);
+  $("#mCode").textContent = p.code; $("#mCode2").textContent = p.code;
+  $("#mAr").textContent = pLine(p); $("#mAr").hidden = !pLine(p);
+  $("#mTitle").textContent = pTitle(p); $("#mDesc").textContent = pDesc(p);
+  $("#mStyle").textContent = tStyle(p.style); $("#mSize").innerHTML = sizeHtml(p); $("#mFrame").textContent = tColour(p.frame);
+  $("#mStatus").textContent = p.sold ? L().statusSold : L().statusOk;
+  $("#mPrice").innerHTML = p.sold ? esc(L().sold) : `${p.price.toLocaleString("en-US")}<small>${L().cur}</small>`;
+  $("#mWa").href = waLink(L().wa.soldLike({code: p.code, t: pTitle(p)}));
+  $("#mWa").hidden = !p.sold;
+  $("#mAdd").hidden = !!p.sold; $("#mBuy").hidden = !!p.sold;
+  $("#mAdd").textContent = bag.includes(p.code) ? L().inBag : L().addBag;
+}
 function openPiece(code){
   const p = PIECES.find(x => x.code === code); if (!p) return; current = p;
-  $("#mImg").src = safeImg(p.img); $("#mImg").alt = `${p.title}, ${p.style.toLowerCase()} piece`;
-  $("#mCode").textContent = p.code; $("#mAr").textContent = p.ar; $("#mTitle").textContent = p.title; $("#mDesc").textContent = p.desc;
-  $("#mStyle").textContent = p.style; $("#mSize").textContent = `${p.w} × ${p.h} cm`; $("#mFrame").textContent = p.frame;
-  $("#mStatus").textContent = p.sold ? "Sold. We can make one like it." : "In the gallery, ready to ship";
-  $("#mPrice").innerHTML = p.sold ? "Sold" : `${p.price.toLocaleString("en-US")}<small>${CONFIG.currency}</small>`;
-  $("#mWa").href = waLink(`Hello GK Gallery, ${p.code} (${p.title}) is sold. Can you make one like it?`);
-  $("#mWa").hidden = !p.sold;
-  const inBag = bag.includes(p.code);
-  $("#mAdd").hidden = !!p.sold; $("#mBuy").hidden = !!p.sold;
-  $("#mAdd").textContent = inBag ? "In your selection ✓" : "Add to selection";
-  showOverlay($("#modal"));
+  fillPiece(); showOverlay($("#modal"));
 }
 
 /* ===== selection (bag) + checkout ===== */
 let bag = store.get("gk-bag", []).filter(c => PIECES.some(p => p.code === c && !p.sold));
+let step = 1, lastOrder = null;
 const bagItems = () => bag.map(c => PIECES.find(p => p.code === c));
 const bagTotal = () => bagItems().reduce((s,p) => s + p.price, 0);
-const miniHtml = () => bagItems().map(p => `<div><span>${p.code} · ${esc(p.title)} <span class="num">(${p.w}×${p.h})</span></span><span class="num">${fmt(p.price)}</span></div>`).join("") + `<div><b>Total</b><b class="num">${fmt(bagTotal())}</b></div>`;
-const STEP_T = {1:"Your selection", 2:"Your details", 3:"Send your order"};
+const miniHtml = () => bagItems().map(p => `<div><span><span class="ltr">${esc(p.code)}</span> · ${esc(pTitle(p))} <span class="num">(${dims(p.w, p.h)})</span></span><span class="num">${fmt(p.price)}</span></div>`).join("") + `<div><b>${esc(tx("total"))}</b><b class="num">${fmt(bagTotal())}</b></div>`;
 function goStep(n){
+  step = n;
   [1,2,3].forEach(i => $("#step"+i).hidden = i !== n);
-  $("#stepLbl").textContent = `Step ${n} of 3`; $("#stepTitle").textContent = STEP_T[n];
+  $("#stepLbl").textContent = L().step(n); $("#stepTitle").textContent = L().steps[n];
   if (n === 2){ $("#mini").innerHTML = miniHtml(); setTimeout(() => $("#bName").focus(), 30); }
 }
 function renderBag(){
@@ -670,47 +1241,50 @@ function renderBag(){
   $("#bagCount").hidden = !n; $("#bagCount").textContent = n;
   $("#items").innerHTML = n ? items.map(p => `
     <div class="item"><img src="${safeImg(p.img)}" alt="">
-      <div><b>${esc(p.title)}</b><small class="num">${p.code} · ${p.w}×${p.h} cm · ${fmt(p.price)}</small></div>
-      <button class="rm" type="button" data-rm="${p.code}">Remove</button></div>`).join("")
-    : `<p class="note" style="padding:24px 0">Nothing here yet. Add pieces from the gallery and order them together.</p>`;
+      <div><b>${esc(pTitle(p))}</b><small class="num"><span class="ltr">${esc(p.code)}</span> · ${dims(p.w, p.h)} ${L().cm} · ${fmt(p.price)}</small></div>
+      <button class="rm" type="button" data-rm="${esc(p.code)}">${L().remove}</button></div>`).join("")
+    : `<p class="note" style="padding:24px 0">${L().bagEmpty}</p>`;
   $("#bagTotal").textContent = $("#bagTotal2").textContent = fmt(bagTotal());
   $("#toDetails").disabled = !n;
   store.set("gk-bag", bag);
 }
-function openBag(step){ if (!bag.length) step = 1; goStep(step || 1); showOverlay($("#drawer")); }
+function openBag(s){ if (!bag.length) s = 1; goStep(s || 1); showOverlay($("#drawer")); }
 $("#items").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (!b) return; bag = bag.filter(c => c !== b.dataset.rm); renderBag(); });
 $("#toDetails").addEventListener("click", () => bag.length && goStep(2));
 $("#backSel").addEventListener("click", () => goStep(1));
+function buildOrder(){
+  if (!lastOrder) return;
+  const o = lastOrder;
+  const lines = bagItems().map(p => L().wa.line({code: p.code, t: pTitle(p), dims: LRI(p.w + "×" + p.h), frame: tColour(p.frame), price: fmt(p.price)})).join("\n");
+  $("#orderNo").textContent = o.no;
+  $("#mini3").innerHTML = miniHtml();
+  $("#bagSend").href = waLink(L().wa.order({...o, lines, total: fmt(bagTotal())}));
+}
 $("#step2").addEventListener("submit", e => {
   e.preventDefault();
-  const req = [["#bName","your name"],["#bPhone","a phone number"],["#bArea","your city or area"]];
+  const req = [["#bName","name"],["#bPhone","phone"],["#bArea","area"]];
   const missing = req.filter(([id]) => !$(id).value.trim());
   req.forEach(([id]) => $(id).setAttribute("aria-invalid", !$(id).value.trim()));
-  const phone = $("#bPhone").value.replace(/[\s-]/g,"");
+  const phone = $("#bPhone").value.replace(/[\s-]/g,"").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
   const badPhone = phone && !/^\+?\d{8,15}$/.test(phone);
   if (badPhone) $("#bPhone").setAttribute("aria-invalid","true");
   if (missing.length || badPhone){
-    $("#formErr").textContent = missing.length ? "Please add " + missing.map(m => m[1]).join(", ") + "." : "Please check the phone number. Use digits only, e.g. 01012345678.";
+    $("#formErr").textContent = missing.length ? L().pleaseAdd + missing.map(m => L().need[m[1]]).join(L().and) + (LANG === "ar" ? "." : ".") : L().badPhone;
     $("#formErr").hidden = false; return;
   }
   $("#formErr").hidden = true;
   const d = new Date(), no = `GK-${String(d.getFullYear()).slice(2)}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}-${String(Math.floor(Math.random()*9000)+1000)}`;
-  const lines = bagItems().map(p => `• ${p.code} · ${p.title} · ${p.w}×${p.h} cm · ${p.frame} frame · ${fmt(p.price)}`);
-  let msg = `Hello GK Gallery, I'd like to confirm my order.\nOrder no: ${no}\n\n${lines.join("\n")}\nTotal: ${fmt(bagTotal())}\n\nName: ${$("#bName").value.trim()}\nPhone: ${phone}\nArea: ${$("#bArea").value.trim()}`;
-  if ($("#bAddr").value.trim()) msg += `\nAddress: ${$("#bAddr").value.trim()}`;
-  if ($("#bNotes").value.trim()) msg += `\nNotes: ${$("#bNotes").value.trim()}`;
-  $("#orderNo").textContent = no;
-  $("#mini3").innerHTML = miniHtml();
-  $("#bagSend").href = waLink(msg);
+  lastOrder = {no, name: $("#bName").value.trim(), phone, area: $("#bArea").value.trim(), addr: $("#bAddr").value.trim(), notes: $("#bNotes").value.trim()};
+  buildOrder();
   goStep(3);
   setTimeout(() => $("#bagSend").focus(), 30);
 });
-$("#newOrder").addEventListener("click", () => { bag = []; renderBag(); ["#bAddr","#bNotes"].forEach(i => $(i).value = ""); goStep(1); closeAll(); });
+$("#newOrder").addEventListener("click", () => { bag = []; lastOrder = null; renderBag(); ["#bAddr","#bNotes"].forEach(i => $(i).value = ""); goStep(1); closeAll(); });
 ["#bName","#bPhone","#bArea"].forEach(id => $(id).addEventListener("input", () => $(id).removeAttribute("aria-invalid")));
 $("#mAdd").addEventListener("click", () => {
   if (!current) return;
-  if (!bag.includes(current.code)) { bag.push(current.code); renderBag(); toast("Added to your selection"); }
-  $("#mAdd").textContent = "In your selection ✓";
+  if (!bag.includes(current.code)) { bag.push(current.code); renderBag(); toast(L().added); }
+  $("#mAdd").textContent = L().inBag;
 });
 $("#mBuy").addEventListener("click", () => {
   if (!current) return;
@@ -720,89 +1294,209 @@ $("#mBuy").addEventListener("click", () => {
 $("#bagBtn").addEventListener("click", () => openBag(1));
 
 /* ===== custom builder ===== */
-const cfg = { style:"Carpet", size:"100×100", frame:"Gold" };
-function radio(name, value, label, checked, extra=""){
+const cfg = { style:"Carpet", size:"100×100", frame:"Gold", carpet:"red", plain:"Ivory", letters:"Gold", font:"ruqaa" };
+const TEX = ["red","burgundy","navy","blue","silver","olive","charcoal"];
+const PLAINS = [["Ivory","#ece4d4"],["Beige","#d6c3a1"],["White","#f7f6f2"],["Black","#1c1b19"]];
+const LETTERS = [["Gold","#c9a55c"],["Black","#151515"],["White","#fbfaf6"],["Silver","#b9bcc0"]];
+const FONTS = {ruqaa:'"Aref Ruqaa", "Amiri", serif', naskh:'"Amiri", serif', kufi:'"Reem Kufi", "Tajawal", sans-serif'};
+const FRAME_BG = {Gold:"linear-gradient(135deg,#8c6a2c,#e9cf8c 28%,#b48c46 52%,#f1dc9e 74%,#9a7633)",
+  Black:"linear-gradient(135deg,#050505,#2b2b2b 45%,#0b0b0b)", White:"linear-gradient(135deg,#dcd8d0,#fbfaf7 45%,#e6e2da)",
+  Silver:"linear-gradient(135deg,#7d8186,#eef0f2 30%,#9da1a6 55%,#f4f5f6 78%,#868a8f)", Champagne:"linear-gradient(135deg,#b59e74,#f0e2c2 35%,#c9b183 60%,#efe0bf)"};
+const INK = {Gold:{bg:"linear-gradient(180deg,#f7e4a8,#d4ad5e 50%,#94702f)", sh:"drop-shadow(0 1px 1px rgba(0,0,0,.6))"},
+  Silver:{bg:"linear-gradient(180deg,#ffffff,#c3c6ca 50%,#7c8085)", sh:"drop-shadow(0 1px 1px rgba(0,0,0,.6))"},
+  Black:{c:"#141414", sh:"drop-shadow(0 1px 0 rgba(255,255,255,.28))"}, White:{c:"#fbfaf6", sh:"drop-shadow(0 1px 1px rgba(0,0,0,.65))"}};
+const hasCarpet = () => cfg.style === "Carpet" || cfg.style === "Half & Half";
+const hasPlain = () => cfg.style !== "Carpet";
+function curDims(){
+  if (cfg.size !== "Other") return cfg.size.split("×").map(Number);
+  const w = Math.min(400, Math.max(20, +$("#cW").value || 100)), h = Math.min(400, Math.max(20, +$("#cH").value || 100));
+  return [w, h];
+}
+function radio(name, value, label, checked, extra="", raw=false){
   const id = `${name}-${value}`.replace(/[^a-z0-9-]/gi,"");
-  return `<label class="opt" for="${id}"><input type="radio" id="${id}" name="${name}" value="${esc(value)}"${checked ? " checked" : ""}><span>${extra}${esc(label)}</span></label>`;
+  return `<label class="opt" for="${id}"><input type="radio" id="${id}" name="${name}" value="${esc(value)}"${checked ? " checked" : ""}><span>${extra}${raw ? label : esc(label)}</span></label>`;
 }
 function renderCfg(){
-  $("#styleOpts").innerHTML = Object.keys(CUSTOM).map(s => radio("style", s, s, s === cfg.style)).join("");
+  $("#styleOpts").innerHTML = Object.keys(CUSTOM).map(s => radio("style", s, tStyle(s), s === cfg.style)).join("");
   const sizes = CUSTOM[cfg.style];
-  if (!sizes.some(([w,h]) => `${w}×${h}` === cfg.size)) cfg.size = `${sizes[0][0]}×${sizes[0][1]}`;
-  $("#sizeOpts").innerHTML = sizes.map(([w,h]) => radio("size", `${w}×${h}`, `${w} × ${h} cm`, `${w}×${h}` === cfg.size)).join("") + radio("size", "Other", "Other size", cfg.size === "Other");
-  $("#frameOpts").innerHTML = FRAMES.map(([f,c]) => radio("frame", f, f, f === cfg.frame, `<i class="sw" style="background:${c}"></i>`)).join("");
+  if (cfg.size !== "Other" && !sizes.some(([w,h]) => `${w}×${h}` === cfg.size)) cfg.size = `${sizes[0][0]}×${sizes[0][1]}`;
+  $("#sizeOpts").innerHTML = sizes.map(([w,h]) => radio("size", `${w}×${h}`, `${dims(w, h)} ${L().cm}`, `${w}×${h}` === cfg.size, "", true)).join("") + radio("size", "Other", L().otherSize, cfg.size === "Other");
+  $("#frameOpts").innerHTML = FRAMES.map(([f,c]) => radio("frame", f, tColour(f), f === cfg.frame, `<i class="sw" style="background:${c}"></i>`)).join("");
+  $("#carpetOpts").innerHTML = TEX.map(t => radio("carpet", t, L().tex[t], t === cfg.carpet, `<i style="background-image:url(/images/builder/${t}.jpg)"></i>`)).join("");
+  $("#plainOpts").innerHTML = PLAINS.map(([c,v]) => radio("plain", c, L().plains[c], c === cfg.plain, `<i class="sw" style="background:${v}"></i>`)).join("");
+  $("#letterOpts").innerHTML = LETTERS.map(([c,v]) => radio("letters", c, tColour(c), c === cfg.letters, `<i class="sw" style="background:${v}"></i>`)).join("");
+  $("#fontOpts").innerHTML = Object.keys(FONTS).map(f => radio("font", f, `<span class="font-s" style="font-family:${esc(FONTS[f])}">بسم الله</span> ${esc(L().fonts[f])}`, f === cfg.font, "", true)).join("");
+  $("#carpetField").hidden = !hasCarpet(); $("#plainField").hidden = !hasPlain();
+  $("#plainLegend").textContent = cfg.style === "Half & Half" ? L().plainHalf : L().plainBg;
+  $("#otherSize").hidden = cfg.size !== "Other";
   renderSummary();
 }
 function customPrice(){
+  if (cfg.size === "Other") return null;
   const row = CUSTOM[cfg.style].find(([w,h]) => `${w}×${h}` === cfg.size);
   return row ? row[2] : null;
 }
 function renderSummary(){
-  const text = $("#cText").value.trim(), colour = $("#cColour").value.trim(), letters = $("#cLetters").value;
+  const text = $("#cText").value.trim(), colour = $("#cColour").value.trim(), letters = tColour(cfg.letters);
+  const carpetT = hasCarpet() ? L().tex[cfg.carpet] : "", bgT = hasPlain() ? L().plains[cfg.plain] : "", fontT = L().fonts[cfg.font];
+  const [ow, oh] = curDims(), otherTyped = cfg.size === "Other" && $("#cW").value && $("#cH").value;
   const ref = $("#cRef").value.trim(), changes = $("#cChanges").value.trim();
-  const rows = [["Style", cfg.style],["Size", cfg.size === "Other" ? "Tell us your size" : cfg.size + " cm"],["Frame", cfg.frame],["Letters", letters],["Colours", colour || "Your choice"],["Text", text || "Not written yet"]];
-  if (ref) rows.push(["Reference", ref]);
-  if (changes) rows.push(["Changes", changes]);
-  $("#sumList").innerHTML = rows.map(([k,v]) => `<dt>${k}</dt><dd${k === "Text" ? ' class="ar" style="direction:auto;font-size:1.1rem"' : ""}>${esc(v)}</dd>`).join("");
+  const R = L().sumRows;
+  const sizeShownHtml = cfg.size === "Other" ? (otherTyped ? dims(ow, oh) + " " + L().cm : esc(L().yourSize)) : dims(...cfg.size.split("×")) + " " + L().cm;
+  const rows = [[R.style, tStyle(cfg.style)],[R.size, sizeShownHtml, "html"],[R.frame, tColour(cfg.frame)]];
+  if (carpetT) rows.push([R.carpet, carpetT]);
+  if (bgT) rows.push([R.bg, bgT]);
+  rows.push([R.font, fontT],[R.letters, letters],[R.colours, colour || L().yourChoice],[R.text, text || L().notYet, "text"]);
+  if (ref) rows.push([R.ref, ref, "ref"]);
+  if (changes) rows.push([R.changes, changes]);
+  $("#sumList").innerHTML = rows.map(([k,v,kind]) => `<dt>${esc(k)}</dt><dd${kind === "text" ? ' class="ar" dir="auto" style="font-size:1.1rem"' : kind === "ref" ? ' dir="ltr"' : ""}>${kind === "html" ? v : esc(v)}</dd>`).join("");
+  const refUrl = (ref.match(/https?:\/\/\S+\/images\/(designs|carpets)\/\S+\.jpe?g/) || [])[0];
+  const showRef = refUrl && safeImg(refUrl.replace(location.origin, ""));
+  $("#cRefImg").hidden = !showRef; if (showRef) $("#cRefImg").src = refUrl;
   const price = customPrice();
   $("#sumPrice").textContent = fmt(price);
-  const msg = `Hello GK Gallery, I'd like a custom piece:\nStyle: ${cfg.style}\nSize: ${cfg.size === "Other" ? "custom (I'll send measurements)" : cfg.size + " cm"}\nFrame: ${cfg.frame}\nLetters: ${letters}\nColours: ${colour || "open to suggestions"}\nText: ${text || "to discuss"}` + (ref ? `\nReference design: ${ref}` : "") + (changes ? `\nChanges I want: ${changes}` : "") + (price ? `\nListed price: ${fmt(price)}` : "");
-  $("#sendCustom").href = waLink(msg);
+  renderPreview();
+  $("#sendCustom").href = waLink(L().wa.custom({style: tStyle(cfg.style), size: cfg.size === "Other" ? (otherTyped ? LRI(ow + "×" + oh) + " " + L().cm : L().wa.customSize) : LRI(cfg.size) + " " + L().cm, frame: tColour(cfg.frame), carpet: carpetT, bg: bgT, font: fontT, letters, colours: colour, text, ref, changes, price: price ? fmt(price) : ""}));
 }
 $("#cfg").addEventListener("change", e => {
-  if (e.target.name === "style"){ cfg.style = e.target.value; renderCfg(); return; }
-  if (e.target.name === "size") cfg.size = e.target.value;
-  if (e.target.name === "frame") cfg.frame = e.target.value;
+  const n = e.target.name;
+  if (n === "style"){ cfg.style = e.target.value; renderCfg(); return; }
+  if (n === "size"){ cfg.size = e.target.value; $("#otherSize").hidden = cfg.size !== "Other"; }
+  if (["frame","carpet","plain","letters","font"].includes(n)) cfg[n] = e.target.value;
   renderSummary();
 });
+/* the live preview: a frame drawn to the chosen size, with the carpet, colours and words */
+function renderPreview(){
+  const st = $("#pvStage"), SW = st.clientWidth, SH = st.clientHeight * .84;
+  if (!SW) return;
+  const [w, h] = curDims();
+  const fit = Math.min((SW - 70) / w, (SH - 44) / h);
+  const grow = .62 + .38 * Math.min(1, Math.max(w, h) / 200);   /* bigger sizes look bigger on the wall */
+  const W = Math.round(w * fit * grow), H = Math.round(h * fit * grow), ft = Math.max(5, Math.round(Math.min(W, H) * .05));
+  const art = $("#pvArt"), cv = $("#pvCanvas");
+  Object.assign(art.style, {width: W + "px", height: H + "px", top: (SH / st.clientHeight * 50 + 3) + "%", background: FRAME_BG[cfg.frame]});
+  Object.assign(cv.style, {inset: ft + "px"});
+  const plain = (PLAINS.find(p => p[0] === cfg.plain) || PLAINS[0])[1];
+  cv.style.backgroundColor = plain;
+  cv.style.backgroundImage = hasCarpet() ? `url(/images/builder/${cfg.carpet}.jpg)` : "radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.08),rgba(0,0,0,.12))";
+  const half = cfg.style === "Half & Half";
+  $("#pvPlain").style.display = half ? "block" : "none";
+  $("#pvPlain").querySelector("path").setAttribute("fill", plain);
+  const box = $("#pvText");
+  Object.assign(box.style, half ? {top: "24%", bottom: "7%", left: "45%", right: "6%"} : {top: "12%", bottom: "12%", left: "11%", right: "11%"});
+  const words = $("#pvWords"), typed = $("#cText").value.trim();
+  words.textContent = typed || "اللهم بارك أهل هذا البيت ومن زاره";
+  words.classList.toggle("sample", !typed);
+  const ink = INK[cfg.letters] || INK.Gold;
+  Object.assign(words.style, {fontFamily: FONTS[cfg.font], fontWeight: cfg.font === "naskh" ? "700" : "", filter: hasCarpet() && cfg.style === "Carpet" && (cfg.letters === "Gold" || cfg.letters === "Silver" || cfg.letters === "White") ? "drop-shadow(0 0 1.5px rgba(0,0,0,.9)) drop-shadow(0 1px 2px rgba(0,0,0,.6))" : ink.sh,
+    color: ink.c || "transparent", backgroundImage: ink.bg || "none", webkitBackgroundClip: ink.bg ? "text" : "border-box", backgroundClip: ink.bg ? "text" : "border-box"});
+  let fs = Math.max(8, Math.min(box.clientHeight * .34, box.clientWidth * .3));
+  words.style.fontSize = fs + "px";
+  for (let i = 0; i < 40 && fs > 6 && (words.scrollHeight > box.clientHeight || words.scrollWidth > box.clientWidth); i++){ fs *= .92; words.style.fontSize = fs + "px"; }
+  $("#pvDw").textContent = w + " cm"; $("#pvDh").textContent = h + " cm";
+  if (LANG === "ar"){ $("#pvDw").textContent = w + " سم"; $("#pvDh").textContent = h + " سم"; }
+}
+if (window.ResizeObserver) new ResizeObserver(() => renderPreview()).observe($("#pvStage"));
+document.fonts && document.fonts.ready.then(renderPreview);
+document.fonts && document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", renderPreview);
 $("#cfg").addEventListener("input", renderSummary);
 $("#cfg").addEventListener("submit", e => e.preventDefault());
+
+/* ===== opening hours (data/site.json: open_from, open_to, day_off), checked against Cairo time ===== */
+function hoursInfo(){
+  const toMin = t => { const m = String(t || "").match(/^\s*(\d{1,2})[:.](\d{2})\s*$/); return m && +m[1] < 25 && +m[2] < 60 ? +m[1] * 60 + +m[2] : null; };
+  const a = toMin(CONFIG.open_from), b = toMin(CONFIG.open_to);
+  if (a == null || b == null) return null;
+  const clock = m => { m %= 1440; const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, "0"); return `${h % 12 || 12}:${mm} ${h < 12 ? L().am : L().pm}`; };
+  const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const off = DAYS.includes(CONFIG.day_off) ? CONFIG.day_off : "";
+  const line = L().hoursLine(clock(a), clock(b), off ? L().days[off] : "");
+  let badge = "";
+  try {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {timeZone: "Africa/Cairo", weekday: "long", hour: "numeric", minute: "numeric", hourCycle: "h23"}).formatToParts(new Date()).map(x => [x.type, x.value]));
+    const now = +parts.hour * 60 + +parts.minute, today = parts.weekday, yday = DAYS[(DAYS.indexOf(today) + 6) % 7];
+    const open = b > a ? (now >= a && now < b && today !== off) : ((now >= a && today !== off) || (now < b && yday !== off));
+    badge = `<span class="open-badge ${open ? "on" : "off"}">${open ? L().openNow : L().closedNow}</span>`;
+  } catch(err){}
+  return {line, badge};
+}
 
 /* ===== contacts ===== */
 function renderContacts(){
   const rows = [];
-  rows.push(`<a class="crow" href="${waLink("Hello GK Gallery")}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><div><small>WhatsApp</small><span class="num">${esc(CONFIG.phones[0] || CONFIG.whatsapp)}</span></div></a>`);
-  CONFIG.phones.filter(Boolean).forEach(ph => rows.push(`<div class="crow"><svg><use href="#i-phone"/></svg><div><small>Call</small><span class="num" style="user-select:all">${esc(ph)}</span></div><button class="copy" type="button" data-copy="${esc(ph)}">Copy</button></div>`));
-  if (/^https:\/\//.test(CONFIG.instagram || "")) rows.push(`<a class="crow" href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><div><small>Instagram</small><span>${esc(CONFIG.instagram.replace(/^https?:\/\/(www\.)?/,""))}</span></div></a>`);
-  if (/^https:\/\//.test(CONFIG.facebook || "")) rows.push(`<a class="crow" href="${esc(CONFIG.facebook)}" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg><div><small>Facebook</small><span>${esc(CONFIG.facebook.replace(/^https?:\/\/(www\.)?/,""))}</span></div></a>`);
+  if (!NO_WA) rows.push(`<a class="crow" href="${waLink(L().wa.hello)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><div><small>WhatsApp${LANG === "ar" ? " · واتساب" : ""}</small><span class="num ltr">${esc(CONFIG.whatsapp.replace(/^20(?=1)/, "0"))}</span></div></a>`);
+  CONFIG.phones.filter(Boolean).forEach(ph => rows.push(`<div class="crow"><svg><use href="#i-phone"/></svg><div><small>${L().call}</small><span class="num ltr" style="user-select:all">${esc(ph)}</span></div><button class="copy" type="button" data-copy="${esc(ph)}">${L().copy}</button></div>`));
+  if (/^https:\/\//.test(CONFIG.instagram || "")) rows.push(`<a class="crow" href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><div><small>Instagram${LANG === "ar" ? " · إنستجرام" : ""}</small><span class="ltr">${esc(CONFIG.instagram.replace(/^https?:\/\/(www\.)?/,""))}</span></div></a>`);
+  const addr = LANG === "ar" ? (CONFIG.address_ar || CONFIG.address) : (CONFIG.address || CONFIG.address_ar);
+  const mapUrl = /^https:\/\//.test(CONFIG.map_link || "") ? CONFIG.map_link : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.address || addr);
+  if (addr) rows.push(`<a class="crow" href="${esc(mapUrl)}" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><div><small>${L().address}</small><span>${esc(addr)}</span></div></a>`);
+  const hrs = hoursInfo();
+  if (hrs) rows.push(`<div class="crow"><svg><use href="#i-clock"/></svg><div><small>${L().hours}</small><span>${esc(hrs.line)}</span></div>${hrs.badge}</div>`);
+  if (/^https:\/\//.test(CONFIG.facebook || "")) rows.push(`<a class="crow" href="${esc(CONFIG.facebook)}" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg><div><small>Facebook${LANG === "ar" ? " · فيسبوك" : ""}</small><span class="ltr">${esc(CONFIG.facebook.replace(/^https?:\/\/(www\.)?/,""))}</span></div></a>`);
   $("#contacts").innerHTML = rows.join("");
 }
 $("#contacts").addEventListener("click", e => {
   const b = e.target.closest("[data-copy]"); if (!b) return;
   const v = b.dataset.copy;
-  const fallback = () => { const s = b.previousElementSibling.querySelector("span"); const r = document.createRange(); r.selectNodeContents(s); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); toast("Number selected. Copy it from here."); };
-  try { navigator.clipboard.writeText(v).then(() => toast("Number copied"), fallback); } catch(err){ fallback(); }
+  const fallback = () => { const s = b.previousElementSibling.querySelector("span"); const r = document.createRange(); r.selectNodeContents(s); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); toast(L().selected); };
+  try { navigator.clipboard.writeText(v).then(() => toast(L().copied), fallback); } catch(err){ fallback(); }
 });
 
 if (/^https:\/\//.test(CONFIG.instagram || "")) ["#igBrowse","#igBand-link"].forEach(s => { $(s).href = CONFIG.instagram; $(s).hidden = false; });
-$("#fab").href = waLink("Hello GK Gallery, I have a question about your paintings.");
 $("#yr").textContent = new Date().getFullYear();
 function renderSite(){
   const site = STATE.site || {};
   $("#heroImg").src = safeImg(site.hero);
   $("#storeImg").src = safeImg(site.store);
   const rooms = (site.rooms || []).filter(r => safeImg(r.img));
-  $("#rooms").innerHTML = rooms.map(r => `<figure><img src="${safeImg(r.img)}" alt="${esc(r.caption || "A GK Gallery piece at home")}" loading="lazy"><figcaption>${esc(r.caption || "")}</figcaption></figure>`).join("");
+  const cap = r => LANG === "ar" ? (r.caption_ar || L().rooms[r.caption] || "") : (r.caption || "");
+  $("#rooms").innerHTML = rooms.map(r => `<figure><img src="${safeImg(r.img)}" alt="${esc(cap(r) || "GK Gallery")}" loading="lazy"><figcaption>${esc(cap(r))}</figcaption></figure>`).join("");
   $("#rooms").closest("section").hidden = !rooms.length;
-  $("#fallbackNums").innerHTML = CONFIG.phones.filter(Boolean).map(p => `<span class="num" style="user-select:all">${esc(p)}</span>`).join(" or ");
+  $("#fallbackNums").parentElement.hidden = !CONFIG.phones.filter(Boolean).length;
+  $("#fallbackNums").innerHTML = CONFIG.phones.filter(Boolean).map(p => `<span class="num ltr" style="user-select:all">${esc(p)}</span>`).join(L().or);
+  $("#fab").href = waLink(L().wa.fab);
 }
-renderSite(); renderChips(); renderGrid(); renderBag(); renderCfg(); renderContacts();
+function renderAll(){
+  renderSite(); renderChips(); renderGrid(); renderBag(); renderCfg(); renderContacts(); renderDesigns(); renderCarpets();
+  goStep(step); buildOrder();
+  if (!$("#modal").hidden) fillPiece();
+  if (!$("#dview").hidden) fillDesign();
+  if (!$("#cview").hidden) fillCarpet();
+}
+document.getElementById("langBtn").addEventListener("click", () => {
+  LANG = LANG === "ar" ? "en" : "ar";
+  try { localStorage.setItem("gk-lang", LANG); } catch(e){}
+  if (/[?&]lang=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
+  applyStatic(); renderAll();
+});
+renderAll();
 }
 /* load data, then start */
 (function(){
   const v = "?v=" + Date.now();
   const get = u => fetch(u + v, {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
-  Promise.all([get("data/pieces.json"), get("data/site.json")]).then(([pd, s]) => {
-    const pieces = (pd.pieces || []).filter(p => p && p.code && p.img).map(p => ({...p, w: +p.w || 0, h: +p.h || 0, price: +p.price || 0, status: p.status || "available", style: p.style || "Carpet", frame: p.frame || "Gold"}));
+  const opt = u => get(u).catch(() => ({}));
+  Promise.all([get("data/pieces.json"), get("data/site.json"), opt("data/designs.json"), opt("data/carpets.json")]).then(([pd, s, dd, cd]) => {
+    const pieces = (pd.pieces || []).filter(p => p && p.code && p.img).map(p => ({...p, code: String(p.code).trim(), w: +p.w || 0, h: +p.h || 0, price: +p.price || 0, status: p.status || "available", style: p.style || "Carpet", frame: p.frame || "Gold"}));
+    const dl = a => (Array.isArray(a) ? a : []).filter(d => d && d.img).map(d => ({img: d.img, caption: d.caption || "", caption_ar: d.caption_ar || "", get cap(){ return LANG === "ar" ? (this.caption_ar || this.caption) : (this.caption || this.caption_ar); }}));
+    const num = x => +String(x == null ? "" : x).replace(/[^\d.]/g, "") || 0;
+    const carpets = (Array.isArray(cd.collections) ? cd.collections : []).filter(c => c && (c.name || c.name_ar)).map(c => ({
+      name: c.name || "", name_ar: c.name_ar || "",
+      sizes: (Array.isArray(c.sizes) ? c.sizes : []).map(z => ({w: num(z.w), h: num(z.h), price: num(z.price)})).filter(z => z.w && z.h && z.price).sort((a, b) => a.price - b.price),
+      items: (Array.isArray(c.items) ? c.items : []).filter(i => i && i.img && i.hidden !== true).map(i => ({code: String(i.code || "").trim(), img: i.img, w: num(i.w), h: num(i.h), price: num(i.price), note: i.note || "", note_ar: i.note_ar || ""}))
+    }));
     const wa = String(s.whatsapp || "").replace(/\D/g, "");
     boot({
-      config: {whatsapp: wa, phones: [s.phone1, s.phone2].map(x => String(x || "").trim()).filter(Boolean), instagram: s.instagram || "", facebook: s.facebook || "", currency: "EGP"},
+      config: {whatsapp: wa, phones: [s.phone1, s.phone2].map(x => String(x || "").trim()).filter(Boolean), instagram: s.instagram || "", facebook: s.facebook || "", address: s.address || "", address_ar: s.address_ar || "", map_link: s.map_link || "", open_from: s.open_from || "", open_to: s.open_to || "", day_off: s.day_off || ""},
       pieces,
+      designs: {paintings: dl(dd.paintings), calligraphy: dl(dd.calligraphy)},
+      carpets,
       site: {hero: s.hero, store: s.store, rooms: s.rooms || []}
     });
     document.documentElement.classList.remove("loading");
-  }).catch(() => {
-    document.getElementById("grid").innerHTML = '<p class="empty">The gallery couldn\'t load. Check your connection and refresh the page.</p>';
+  }).catch(err => {
+    console.error(err);
+    document.getElementById("grid").innerHTML = `<p class="empty">${L().loadFail}</p>`;
   });
 })();
 </script>
