@@ -11,7 +11,7 @@
   "open_to": "22:00",
   "day_off": "Sunday",
   "hero": "/images/hero.jpg",
-  "store": "/images/shop.jpg",
+  "store": "/images/IMG_0471.jpeg",
   "rooms": [
     {
       "img": "/images/home-1.jpg",
@@ -34,6 +34,57 @@
     },
     {
       "img": "/images/IMG_0731.JPG"
+    },
+    {
+      "img": "/images/IMG_0756.jpeg"
+    },
+    {
+      "img": "/images/IMG_0766.jpeg"
+    },
+    {
+      "img": "/images/IMG_7720.jpeg"
+    },
+    {
+      "img": "/images/IMG_0740.jpeg"
+    },
+    {
+      "img": "/images/IMG_0720.jpeg"
+    },
+    {
+      "img": "/images/IMG_0770.jpeg"
+    },
+    {
+      "img": "/images/IMG_0775.jpeg"
+    },
+    {
+      "img": "/images/IMG_9244.jpeg"
+    },
+    {
+      "img": "/images/IMG_7703.jpeg"
+    },
+    {
+      "img": "/images/IMG_0724.jpeg"
+    },
+    {
+      "img": "/images/IMG_2016.jpeg"
+    },
+    {
+      "img": "/images/IMG_0742.jpeg"
+    },
+    {
+      "img": "/images/IMG_0706.jpeg"
+    },
+    {
+      "img": "/images/IMG_2045.jpeg"
+    },
+    {
+      "img": "/images/7ACD360F-80B2-4DE6-A835-513BA3AA9F53.png"
+    },
+    {
+      "img": "/images/5afef536-a0bd-4a61-9fd2-ce1eb96af2a0.jpeg"
+    },
+    {
+      "img": "/images/IMG_7708.jpeg"
     }
   ]
 }
