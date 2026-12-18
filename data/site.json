@@ -18,7 +18,7 @@
       "caption": "Living room"
     },
     {
-      "img": "/images/home-2.jpg",
+      "img": "/images/IMG_0691.JPG",
       "caption": "Reception corner"
     },
     {
@@ -28,6 +28,12 @@
     {
       "img": "/images/home-4.jpg",
       "caption": "Majlis"
+    },
+    {
+      "img": "/images/IMG_0697.JPG"
+    },
+    {
+      "img": "/images/IMG_0731.JPG"
     }
   ]
 }
