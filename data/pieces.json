@@ -83,6 +83,20 @@
       "status": "available",
       "desc": "Majestic mountains in soft peach, white, and light blue rise above a clear lake that mirrors gold-leaf trees. At the center, a small boat carries two people, with birds soaring freely above them. The painting tells a story of freedom, adventure, and a beautiful journey shared with someone you love, filling your space with joy and a sense of new horizons. It makes a perfect gift for newlyweds and a standout piece for any living room.",
       "desc_ar": "جبال شامخة بألوان الخوخي والأبيض والأزرق الفاتح، وتحتها بحيرة صافية بتعكس أشجار متلمّعة بورق الدهب. في النص قارب صغير شايل اتنين، والطيور طايرة فوقهم في السما. اللوحة بتحكي عن الحرية والمغامرة والرحلة الحلوة مع الشخص اللي بتحبيه، وبتملا المكان بإحساس الانطلاق والسعادة. هدية مثالية للمتجوزين الجداد، وقطعة مميزة للصالة."
+    },
+    {
+      "img": "/images/IMG_1472.png",
+      "code": "7",
+      "title": "Arches",
+      "title_ar": "الأقواس",
+      "style": "Hand-painted",
+      "w": 80,
+      "h": 120,
+      "price": 3300,
+      "frame": "Silver",
+      "status": "available",
+      "desc": "Soft arches and geometric shapes in black, white, beige, and grey come together in a composition that's bold yet easy on the eye. Raised textures and visible brushstrokes give the piece depth and a true handmade feel you can almost touch. It expresses confidence, elegance, and contemporary taste, making it ideal for modern and minimalist homes and offices.",
+      "desc_ar": "أقواس وأشكال هندسية ناعمة بالأسود والأبيض والبيج والرمادي، متداخلة مع بعض في تكوين جريء ومريح للعين في نفس الوقت. التكستشر البارز وضربات الفرشاة الظاهرة بيدّوا اللوحة عمق وإحساس فني حقيقي تقدري تلمسيه. لوحة بتعبّر عن الثقة والأناقة والذوق العصري، ومناسبة جدًا للبيوت والمكاتب اللي بتحب ستايل المودرن والمينيمال."
     }
   ]
 }
