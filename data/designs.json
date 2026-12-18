@@ -1,19 +1,9 @@
 {
   "paintings": [
     {
-      "img": "/images/designs/paint-01.jpg",
-      "caption": "Gold on black abstract",
-      "caption_ar": "تجريدي ذهبي على أسود"
-    },
-    {
       "img": "/images/designs/paint-02.jpg",
       "caption": "White flowers",
       "caption_ar": "ورد أبيض"
-    },
-    {
-      "img": "/images/designs/callig-06.jpg",
-      "caption": "",
-      "caption_ar": ""
     },
     {
       "img": "/images/designs/callig-21.jpg",
@@ -37,11 +27,6 @@
     },
     {
       "img": "/images/designs/ig-p-004.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-005.jpg",
       "caption": "",
       "caption_ar": ""
     },
@@ -416,16 +401,6 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-080.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-081.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-082.jpg",
       "caption": "",
       "caption_ar": ""
@@ -646,11 +621,6 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-126.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-127.jpg",
       "caption": "",
       "caption_ar": ""
@@ -686,17 +656,7 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-134.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-135.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-136.jpg",
       "caption": "",
       "caption_ar": ""
     },
@@ -707,16 +667,6 @@
     },
     {
       "img": "/images/designs/ig-p-138.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-139.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-140.jpg",
       "caption": "",
       "caption_ar": ""
     },
@@ -741,11 +691,6 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-145.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-146.jpg",
       "caption": "",
       "caption_ar": ""
@@ -762,11 +707,6 @@
     },
     {
       "img": "/images/designs/ig-p-149.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-150.jpg",
       "caption": "",
       "caption_ar": ""
     },
@@ -856,11 +796,6 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-168.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-169.jpg",
       "caption": "",
       "caption_ar": ""
@@ -886,17 +821,7 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-174.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-175.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-176.jpg",
       "caption": "",
       "caption_ar": ""
     },
@@ -971,11 +896,6 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-191.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-192.jpg",
       "caption": "",
       "caption_ar": ""
@@ -1011,11 +931,6 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-199.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-200.jpg",
       "caption": "",
       "caption_ar": ""
@@ -1042,21 +957,6 @@
     },
     {
       "img": "/images/designs/ig-p-205.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-206.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-207.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-208.jpg",
       "caption": "",
       "caption_ar": ""
     },
@@ -1156,16 +1056,6 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-228.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-229.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-230.jpg",
       "caption": "",
       "caption_ar": ""
@@ -1202,16 +1092,6 @@
     },
     {
       "img": "/images/designs/ig-p-237.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-238.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-239.jpg",
       "caption": "",
       "caption_ar": ""
     },
@@ -1301,11 +1181,6 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-257.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-258.jpg",
       "caption": "",
       "caption_ar": ""
@@ -1321,16 +1196,6 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-261.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-262.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-263.jpg",
       "caption": "",
       "caption_ar": ""
@@ -1342,11 +1207,6 @@
     },
     {
       "img": "/images/designs/ig-p-265.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-266.jpg",
       "caption": "",
       "caption_ar": ""
     },
@@ -1376,17 +1236,7 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-272.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-273.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-274.jpg",
       "caption": "",
       "caption_ar": ""
     },
@@ -1576,11 +1426,6 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-312.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-313.jpg",
       "caption": "",
       "caption_ar": ""
@@ -1592,11 +1437,6 @@
     },
     {
       "img": "/images/designs/ig-p-315.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-316.jpg",
       "caption": "",
       "caption_ar": ""
     },
@@ -1641,11 +1481,6 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-325.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-326.jpg",
       "caption": "",
       "caption_ar": ""
@@ -1672,11 +1507,6 @@
     },
     {
       "img": "/images/designs/ig-p-331.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-332.jpg",
       "caption": "",
       "caption_ar": ""
     },
@@ -1726,11 +1556,6 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-342.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-343.jpg",
       "caption": "",
       "caption_ar": ""
@@ -1742,11 +1567,6 @@
     },
     {
       "img": "/images/designs/ig-p-345.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-346.jpg",
       "caption": "",
       "caption_ar": ""
     },
@@ -1781,11 +1601,6 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-353.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-354.jpg",
       "caption": "",
       "caption_ar": ""
@@ -1802,11 +1617,6 @@
     },
     {
       "img": "/images/designs/ig-p-357.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-358.jpg",
       "caption": "",
       "caption_ar": ""
     },
@@ -1851,16 +1661,6 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-367.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-368.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-369.jpg",
       "caption": "",
       "caption_ar": ""
@@ -1896,27 +1696,12 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-376.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-377.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-378.jpg",
       "caption": "",
       "caption_ar": ""
     },
     {
       "img": "/images/designs/ig-p-379.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-380.jpg",
       "caption": "",
       "caption_ar": ""
     },
@@ -1936,27 +1721,12 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-384.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-385.jpg",
       "caption": "",
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-386.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-387.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-388.jpg",
       "caption": "",
       "caption_ar": ""
     },
@@ -1981,27 +1751,12 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-393.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-394.jpg",
       "caption": "",
       "caption_ar": ""
     },
     {
       "img": "/images/designs/ig-p-395.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-396.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-397.jpg",
       "caption": "",
       "caption_ar": ""
     },
@@ -2081,16 +1836,6 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-413.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-414.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-415.jpg",
       "caption": "",
       "caption_ar": ""
@@ -2121,22 +1866,12 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-p-421.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-p-422.jpg",
       "caption": "",
       "caption_ar": ""
     },
     {
       "img": "/images/designs/ig-p-423.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-p-424.jpg",
       "caption": "",
       "caption_ar": ""
     },
@@ -2243,42 +1978,7 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-v-007.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-v-008.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-v-009.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-v-010.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-v-011.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-v-012.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-v-013.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-v-014.jpg",
       "caption": "",
       "caption_ar": ""
     },
@@ -2513,11 +2213,6 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-v-061.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-v-062.jpg",
       "caption": "",
       "caption_ar": ""
@@ -2538,11 +2233,6 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-v-066.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-v-067.jpg",
       "caption": "",
       "caption_ar": ""
@@ -2554,11 +2244,6 @@
     },
     {
       "img": "/images/designs/ig-v-069.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-v-070.jpg",
       "caption": "",
       "caption_ar": ""
     },
@@ -2578,11 +2263,6 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-v-074.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-v-075.jpg",
       "caption": "",
       "caption_ar": ""
@@ -2593,42 +2273,12 @@
       "caption_ar": ""
     },
     {
-      "img": "/images/designs/ig-v-077.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-v-078.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-v-079.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
       "img": "/images/designs/ig-v-080.jpg",
       "caption": "",
       "caption_ar": ""
     },
     {
       "img": "/images/designs/ig-v-081.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-v-082.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-v-083.jpg",
-      "caption": "",
-      "caption_ar": ""
-    },
-    {
-      "img": "/images/designs/ig-v-084.jpg",
       "caption": "",
       "caption_ar": ""
     },
