@@ -97,6 +97,20 @@
       "status": "available",
       "desc": "Soft arches and geometric shapes in black, white, beige, and grey come together in a composition that's bold yet easy on the eye. Raised textures and visible brushstrokes give the piece depth and a true handmade feel you can almost touch. It expresses confidence, elegance, and contemporary taste, making it ideal for modern and minimalist homes and offices.",
       "desc_ar": "أقواس وأشكال هندسية ناعمة بالأسود والأبيض والبيج والرمادي، متداخلة مع بعض في تكوين جريء ومريح للعين في نفس الوقت. التكستشر البارز وضربات الفرشاة الظاهرة بيدّوا اللوحة عمق وإحساس فني حقيقي تقدري تلمسيه. لوحة بتعبّر عن الثقة والأناقة والذوق العصري، ومناسبة جدًا للبيوت والمكاتب اللي بتحب ستايل المودرن والمينيمال."
+    },
+    {
+      "img": "/images/IMG_2015.jpeg",
+      "code": "8",
+      "title": "Golden wave",
+      "title_ar": "الموجه الذهبيه",
+      "style": "Hand-painted",
+      "w": 150,
+      "h": 90,
+      "price": 4350,
+      "frame": "Gold",
+      "status": "available",
+      "desc": "A bold wave of gold, brown, and white sweeps across the canvas, built from raised palette-knife layers full of movement and energy. The piece embodies abundance, success, and moving forward, as if gold were flowing through your space. Its wide format and warm tones make it a luxurious statement for any living room, office, or reception, adding a sense of elegance the moment you walk in.",
+      "desc_ar": "موجة جريئة من الدهبي والبني والأبيض ماشية بعرض اللوحة، وفيها طبقات بارزة معمولة بالسكينة بتدّيها حركة وطاقة. اللوحة بتجسّد الوفرة والنجاح والانطلاق للأمام، وكأن الدهب بيجري في المكان. مقاسها العريض وألوانها الدافية بيخلّوها قطعة فاخرة تنوّر الصالة أو المكتب أو الريسبشن، وتدّي إحساس بالرقي من أول ما تدخلي."
     }
   ]
 }
