@@ -12,17 +12,17 @@ content:
     type: object
     list: true
     fields:
-    - {name: img, label: Photo, type: image}
-    - {name: code, label: Code (e.g. GK-21), type: string}
+    - {name: img, label: Photo, type: image, required: true}
+    - {name: code, label: Code (e.g. GK-21), type: string, required: true, description: "Same code as in your order system. Shown on the site and in every order message."}
     - {name: title, label: Name in English, type: string}
     - {name: title_ar, label: Name in Arabic, type: string}
     - {name: ar, label: Arabic text on the painting, type: string}
     - {name: style, label: Type, type: select, options: {values: [Hand-painted, Relief, Carpet]}}
     - {name: w, label: Width (cm), type: number}
     - {name: h, label: Height (cm), type: number}
-    - {name: price, label: Price (EGP), type: number}
+    - {name: price, label: Price (EGP), type: number, required: true}
     - {name: frame, label: Frame colour, type: select, options: {values: [Gold, Black, White, Silver, Champagne]}}
-    - {name: status, label: Status, type: select, options: {values: [available, sold, hidden]}}
+    - {name: status, label: Status, type: select, default: available, description: "available = shown for sale, sold = shown as sold, hidden = not shown", options: {values: [available, sold, hidden]}}
     - {name: desc, label: Description in English, type: text}
     - {name: desc_ar, label: Description in Arabic, type: text}
 - name: designs
