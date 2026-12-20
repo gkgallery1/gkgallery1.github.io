@@ -8,7 +8,8 @@
 <meta property="og:image" content="https://gkgallery1.github.io/images/hero.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#22211f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2322211f'/%3E%3Crect x='14' y='14' width='36' height='36' fill='none' stroke='%23c9a55c' stroke-width='2.5' transform='rotate(45 32 32)'/%3E%3Ctext x='32' y='39' font-family='Georgia,serif' font-size='18' fill='%23e7cb8d' text-anchor='middle'%3EGK%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="/images/logo-mark.png">
+<link rel="apple-touch-icon" href="/images/logo-mark.png">
 <title>GK Gallery</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Handmade Islamic calligraphy on Turkish carpet. Ready-to-ship pieces and custom orders from GK Gallery.">
@@ -66,8 +67,9 @@ p{margin:0}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(34,33,31,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
 .top .wrap{display:flex;align-items:center;gap:24px;height:72px}
 .mark{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
-.mono{width:42px;height:42px;border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--f-display);color:var(--gold-hi);font-size:1.25rem;letter-spacing:-.04em;transform:rotate(45deg)}
-.mono span{transform:rotate(-45deg)}
+.mono{height:54px;width:auto;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.mark .word{height:24px;width:auto;display:block;margin-bottom:3px}
+@media (max-width:520px){.mono{height:44px}.mark .word{height:19px}.mark{gap:8px}}
 .mark b{font-family:var(--f-display);font-weight:400;font-size:1.35rem;letter-spacing:.2em;color:var(--gold-hi)}
 .mark small{display:block;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:-2px}
 nav.links{display:flex;gap:26px;margin-inline-start:auto}
@@ -415,8 +417,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <header class="top">
   <div class="wrap">
     <a class="mark" href="#top" aria-label="GK Gallery">
-      <div class="mono"><span>GK</span></div>
-      <div><b>GK GALLERY</b><small data-i18n="brand.sub">Handmade paintings</small></div>
+      <img class="mono" src="/images/logo-mark.png" alt="" width="183" height="152">
+      <div><img class="word" src="/images/logo-word.png" alt="GK Gallery" width="295" height="45"><small data-i18n="brand.sub">Handmade paintings</small></div>
     </a>
     <nav class="links" aria-label="Main">
       <a href="#ready" data-i18n="nav.ready">Ready to ship</a>
@@ -1077,6 +1079,40 @@ function applyStatic(){
 applyStatic();
 document.getElementById("grid").innerHTML = `<p class="empty">${L().loading}</p>`;
 
+/* ===== visitor stats: GoatCounter (no cookies). Only the owner sees them, at https://gkgallery.goatcounter.com
+   Open https://gkgallery1.github.io/#toggle-goatcounter once on your own phone/laptop so your own visits are not counted. ===== */
+const STATS_CODE = "gkgallery";
+function track(name){
+  try {
+    if (!STATS_CODE || /^(localhost|127\.)/.test(location.hostname)) return;
+    const go = () => window.goatcounter && window.goatcounter.count && window.goatcounter.count({path: name.slice(0, 120), title: name.slice(0, 120), event: true});
+    if (window.goatcounter && window.goatcounter.count) go(); else (window.__gcq = window.__gcq || []).push(go);
+  } catch(err){}
+}
+if (STATS_CODE && !/^(localhost|127\.)/.test(location.hostname)){
+  const gs = document.createElement("script");
+  gs.async = true; gs.src = "https://gc.zgo.at/count.js";
+  gs.dataset.goatcounter = "https://" + STATS_CODE + ".goatcounter.com/count";
+  gs.onload = () => { (window.__gcq || []).forEach(f => f()); window.__gcq = []; };
+  document.head.appendChild(gs);
+}
+/* what people click: orders, add to selection, Instagram / Facebook / WhatsApp / map */
+document.addEventListener("click", e => {
+  const el = e.target.closest("a,button"); if (!el) return;
+  const id = el.id, href = el.getAttribute("href") || "";
+  const via = /wa\.me|whatsapp/.test(href) ? "واتساب" : /instagram\.com|ig\.me/.test(href) ? "إنستجرام" : "";
+  const ORDERS = {bagSend:"طلب: لوحات جاهزة", bagSendIg:"طلب: لوحات جاهزة", sendCustom:"طلب: صمّم لوحتك", sendCustomIg:"طلب: صمّم لوحتك",
+    cvWa:"طلب: سجادة", cvIg:"طلب: سجادة", dvWa:"طلب: زي التصميم ده", mWa:"سؤال عن لوحة جاهزة"};
+  if (ORDERS[id]) return track(ORDERS[id] + (via ? " (" + via + ")" : ""));
+  if (id === "mAdd") return track("إضافة لوحة للطلب");
+  if (id === "mBuy") return track("ضغط اشتري الآن");
+  if (/instagram\.com|ig\.me/.test(href)) return track("ضغط على إنستجرام");
+  if (/facebook\.com|fb\.com/.test(href)) return track("ضغط على فيسبوك");
+  if (/wa\.me|whatsapp/.test(href)) return track("ضغط على واتساب");
+  if (/google\.[a-z.]+\/maps|maps\.app|goo\.gl\/maps/.test(href)) return track("فتح الخريطة");
+  if (/^tel:/.test(href)) return track("اتصال تليفون");
+}, true);
+
 /* ===== Gallery data lives in data/pieces.json, data/designs.json and data/site.json (edited with Pages CMS) ===== */
 function boot(STATE){
 const CONFIG = STATE.config;
@@ -1199,7 +1235,7 @@ function fillDesign(){
   $("#dvPrev").setAttribute("aria-label", tx(LANG === "ar" ? "dv.next" : "dv.prev"));
   $("#dvNext").setAttribute("aria-label", tx(LANG === "ar" ? "dv.prev" : "dv.next"));
 }
-function openDesign(i){ dindex = i; fillDesign(); showOverlay($("#dview")); }
+function openDesign(i){ dindex = i; fillDesign(); showOverlay($("#dview")); track("فتح تصميم: " + (dcat === "calligraphy" ? "حروف عربية" : "رسم يدوي")); }
 function stepDesign(k){ const n = DESIGNS[dcat].length; dindex = (dindex + k + n) % n; fillDesign(); }
 $("#dvPrev").addEventListener("click", () => stepDesign(LANG === "ar" ? 1 : -1));
 $("#dvNext").addEventListener("click", () => stepDesign(LANG === "ar" ? -1 : 1));
@@ -1263,7 +1299,7 @@ function fillCarpet(){
   $("#cvNext").setAttribute("aria-label", tx(LANG === "ar" ? "dv.prev" : "dv.next"));
   carpetWa();
 }
-function openCarpet(i){ cidx = i; csel = 0; fillCarpet(); showOverlay($("#cview")); }
+function openCarpet(i){ cidx = i; csel = 0; fillCarpet(); showOverlay($("#cview")); track("فتح سجادة: " + ((CITEMS[i] || {}).code || i)); }
 function stepCarpet(k){ const n = cList().length; cidx = (cidx + k + n) % n; csel = 0; fillCarpet(); }
 $("#cvSizes").addEventListener("change", e => { csel = +e.target.value; carpetWa(); });
 $("#cvPrev").addEventListener("click", () => stepCarpet(LANG === "ar" ? 1 : -1));
@@ -1305,6 +1341,7 @@ function fillPiece(){
 }
 function openPiece(code){
   const p = PIECES.find(x => x.code === code); if (!p) return; current = p;
+  track("فتح لوحة جاهزة: " + p.code);
   fillPiece(); showOverlay($("#modal"));
 }
 
@@ -1631,6 +1668,7 @@ function renderCols(){
 }
 function openCol(name, scroll){
   if (!COLS[name]) return;
+  if (openColName !== name) track("فتح قسم: " + ({ready:"جاهز فوري", carpet:"سجاد", painted:"رسم يدوي", calligraphy:"حروف عربية"})[name]);
   openColName = name;
   Object.values(COLS).forEach(id => $("#" + id).hidden = id !== COLS[name]);
   if (name === "painted" || name === "calligraphy"){ dcat = name === "painted" ? "paintings" : "calligraphy"; dshown = 24; renderDesigns(); }
@@ -1656,6 +1694,7 @@ if (!new URLSearchParams(location.search).get("code")) routeHash();
 function findCode(raw){
   const c = String(raw || "").trim().toUpperCase().replace(/\s+/g, "");
   if (!c) return false;
+  track("بحث بالكود: " + c);
   const norm = x => String(x).toUpperCase().replace(/\s+/g, "");
   const p = PIECES.find(x => norm(x.code) === c);
   if (p){ openCol("ready"); openPiece(p.code); return true; }
