@@ -335,6 +335,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .dcard img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s ease}
 .dcard:hover{border-color:var(--gold)}
 .dcard:hover img{transform:scale(1.04)}
+.dcard .code-tag{bottom:8px;inset-inline-end:8px;font-style:normal;z-index:1}
 .dcard span{position:absolute;inset:auto 0 0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(20,19,17,.88));font-size:.82rem;text-align:start}
 .more-row{display:flex;justify-content:center;margin-top:24px}
 /* collections hub */
@@ -971,7 +972,7 @@ const W = {
       custom:(c)=>`Hello GK Gallery, I'd like a custom piece:\nStyle: ${c.style}\nSize: ${c.size}\nFrame: ${c.frame}` + (c.carpet ? `\nCarpet: ${c.carpet}` : "") + (c.bg ? `\nBackground: ${c.bg}` : "") + `\nScript: ${c.font}\nLetters: ${c.letters}\nColours: ${c.colours || "open to suggestions"}\nText: ${c.text || "to discuss"}` + (c.ref ? `\nReference design: ${c.ref}` : "") + (c.changes ? `\nChanges I want: ${c.changes}` : "") + (c.price ? `\nListed price: ${c.price}` : ""),
       customSize:"custom (I'll send measurements)",
       carpet:(c)=>`Hello GK Gallery, I'd like to order from the carpet catalogue:\nCode: ${c.code} (${c.col})\nSize: ${c.size} cm\nPrice: ${c.price}` + (c.note ? `\n${c.note}` : "") + `\n${c.url}\n\nFrame colour: \nChanges (if any): `,
-      design:(d)=>`Hello GK Gallery, I'd like a piece like this design (${d.cat}${d.caption ? ": " + d.caption : ""}):\n${d.url}\n\nSize I want: \nColours I want: \nText (if any): `
+      design:(d)=>`Hello GK Gallery, I'd like a piece like this design:\nCode: ${d.code} (${d.cat}${d.caption ? ": " + d.caption : ""})\n${d.url}\n\nSize I want: \nColours I want: \nText (if any): `
     }
   },
   ar:{
@@ -1012,7 +1013,7 @@ const W = {
       custom:(c)=>`مرحبًا GK Gallery، أريد لوحة خاصة:\nالنوع: ${c.style}\nالمقاس: ${c.size}\nالإطار: ${c.frame}` + (c.carpet ? `\nشكل السجادة: ${c.carpet}` : "") + (c.bg ? `\nالخلفية: ${c.bg}` : "") + `\nالخط: ${c.font}\nلون الحروف: ${c.letters}\nالألوان: ${c.colours || "أنتظر اقتراحاتكم"}\nالنص: ${c.text || "نتفق عليه"}` + (c.ref ? `\nالتصميم المرجعي: ${c.ref}` : "") + (c.changes ? `\nالتعديلات المطلوبة: ${c.changes}` : "") + (c.price ? `\nالسعر المعروض: ${c.price}` : ""),
       customSize:"مقاس خاص (سأرسل المقاسات)",
       carpet:(c)=>`مرحبًا GK Gallery، أريد الطلب من كتالوج السجاد:\nالكود: ${c.code} (${c.col})\nالمقاس: ${c.size} سم\nالسعر: ${c.price}` + (c.note ? `\n${c.note}` : "") + `\n${c.url}\n\nلون الإطار: \nالتعديلات (إن وُجدت): `,
-      design:(d)=>`مرحبًا GK Gallery، أريد لوحة مثل هذا التصميم (${d.cat}${d.caption ? ": " + d.caption : ""}):\n${d.url}\n\nالمقاس المطلوب: \nالألوان المطلوبة: \nالنص (إن وُجد): `
+      design:(d)=>`مرحبًا GK Gallery، أريد لوحة مثل هذا التصميم:\nالكود: ${d.code} (${d.cat}${d.caption ? ": " + d.caption : ""})\n${d.url}\n\nالمقاس المطلوب: \nالألوان المطلوبة: \nالنص (إن وُجد): `
     }
   }
 };
@@ -1210,8 +1211,9 @@ function renderDesigns(){
   $("#desH2").textContent = L().catH[dcat];
   $("#dgrid").setAttribute("aria-labelledby", "desH2");
   $("#dgrid").innerHTML = list.length ? list.slice(0, dshown).map((d, i) => `
-    <button class="dcard" type="button" data-i="${i}" aria-label="${esc(d.cap || (L().design + " " + (i+1)))}">
+    <button class="dcard" type="button" data-i="${i}" aria-label="${esc(d.code + " · " + (d.cap || L().design))}">
       <img src="${safeImg(d.img)}" alt="" loading="lazy">
+      <em class="code-tag ltr">${esc(d.code)}</em>
       ${d.cap ? `<span>${esc(d.cap)}</span>` : ""}
     </button>`).join("") : `<p class="empty">${L().noDesigns}</p>`;
   $("#desMore").hidden = list.length <= dshown;
@@ -1227,15 +1229,15 @@ $("#dgrid").addEventListener("click", e => { const c = e.target.closest(".dcard"
 function fillDesign(){
   const list = DESIGNS[dcat], d = list[dindex]; if (!d) return;
   $("#dvImg").src = safeImg(d.img); $("#dvImg").alt = d.cap || L().cat[dcat];
-  $("#dvCat").textContent = L().cat[dcat];
-  $("#dvTitle").textContent = d.cap || `${L().design} ${dindex + 1}`;
+  $("#dvCat").innerHTML = `${esc(L().cat[dcat])} · <span class="ltr">${esc(d.code)}</span>`;
+  $("#dvTitle").textContent = d.cap || `${L().design} ${d.code}`;
   $("#dvCount").textContent = `${dindex + 1}${L().of}${list.length}`;
-  $("#dvWa").href = waLink(L().wa.design({cat: L().cat[dcat], caption: d.cap, url: absUrl(d.img)}));
+  $("#dvWa").href = waLink(L().wa.design({cat: L().cat[dcat], caption: d.cap, code: d.code, url: codeUrl(d.code)}));
   $("#dvPrev").hidden = $("#dvNext").hidden = list.length < 2;
   $("#dvPrev").setAttribute("aria-label", tx(LANG === "ar" ? "dv.next" : "dv.prev"));
   $("#dvNext").setAttribute("aria-label", tx(LANG === "ar" ? "dv.prev" : "dv.next"));
 }
-function openDesign(i){ dindex = i; fillDesign(); showOverlay($("#dview")); track("فتح تصميم: " + (dcat === "calligraphy" ? "حروف عربية" : "رسم يدوي")); }
+function openDesign(i){ dindex = i; fillDesign(); showOverlay($("#dview")); track("فتح تصميم: " + ((DESIGNS[dcat][i] || {}).code || "")); }
 function stepDesign(k){ const n = DESIGNS[dcat].length; dindex = (dindex + k + n) % n; fillDesign(); }
 $("#dvPrev").addEventListener("click", () => stepDesign(LANG === "ar" ? 1 : -1));
 $("#dvNext").addEventListener("click", () => stepDesign(LANG === "ar" ? -1 : 1));
@@ -1245,7 +1247,7 @@ document.addEventListener("keydown", e => {
 });
 $("#dvCustom").addEventListener("click", () => {
   const d = DESIGNS[dcat][dindex]; if (!d) return;
-  $("#cRef").value = absUrl(d.img);
+  $("#cRef").value = d.code + " · " + absUrl(d.img);
   cfg.style = dcat === "paintings" ? "Hand-painted" : "Relief";
   closeAll(); renderCfg(); toast(L().refAdded);
   $("#custom").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
@@ -1700,6 +1702,10 @@ function findCode(raw){
   if (p){ openCol("ready"); openPiece(p.code); return true; }
   const k = CITEMS.findIndex(x => norm(x.code) === c);
   if (k >= 0){ openCol("carpet"); cfilter = -1; cshown = Math.max(cshown, k + 1); renderCarpets(); openCarpet(k); return true; }
+  for (const cat of ["paintings", "calligraphy"]){
+    const j = DESIGNS[cat].findIndex(x => norm(x.code) === c);
+    if (j >= 0){ openCol(cat === "paintings" ? "painted" : "calligraphy"); dshown = Math.max(dshown, Math.ceil((j + 1) / 24) * 24); renderDesigns(); openDesign(j); return true; }
+  }
   toast(L().noCode(raw)); return false;
 }
 $("#findCode").addEventListener("submit", e => { e.preventDefault(); if (findCode($("#findIn").value)) $("#findIn").value = ""; });
@@ -1712,19 +1718,28 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
   const get = u => fetch(u + v, {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
   const opt = u => get(u).catch(() => ({}));
   Promise.all([get("data/pieces.json"), get("data/site.json"), opt("data/designs.json"), opt("data/carpets.json")]).then(([pd, s, dd, cd]) => {
-    const pieces = (pd.pieces || []).filter(p => p && p.code && p.img).map(p => ({...p, code: String(p.code).trim(), w: +p.w || 0, h: +p.h || 0, price: +p.price || 0, status: p.status || "available", style: p.style || "Carpet", frame: p.frame || "Gold"}));
-    const dl = a => (Array.isArray(a) ? a : []).filter(d => d && d.img).map(d => ({img: d.img, caption: d.caption || "", caption_ar: d.caption_ar || "", get cap(){ return LANG === "ar" ? (this.caption_ar || this.caption) : (this.caption || this.caption_ar); }}));
+    const pieces = autoCode((pd.pieces || []).filter(p => p && p.img), "", 1).map(p => ({...p, code: String(p.code).trim(), w: +p.w || 0, h: +p.h || 0, price: +p.price || 0, status: p.status || "available", style: p.style || "Carpet", frame: p.frame || "Gold"}));
+    function autoCode(list, prefix, width){
+      let best = null;
+      list.forEach(it => { const m = String(it.code || "").trim().match(/^(.*?)(\d+)$/); if (m && (!best || +m[2] >= best[1])) best = [m[1], +m[2], m[2].length]; });
+      let [pre, n, w] = best || [prefix, 0, width];
+      const used = new Set(list.map(it => String(it.code || "").trim().toUpperCase()));
+      list.forEach(it => { if (String(it.code || "").trim()) return; let c; do { n++; c = pre + String(n).padStart(w, "0"); } while (used.has(c.toUpperCase())); it.code = c; used.add(c.toUpperCase()); });
+      return list;
+    }
+    const dl = (a, prefix) => autoCode((Array.isArray(a) ? a : []).filter(d => d && d.img).map(d => ({code: String(d.code || "").trim(), img: d.img, caption: d.caption || "", caption_ar: d.caption_ar || "", get cap(){ return LANG === "ar" ? (this.caption_ar || this.caption) : (this.caption || this.caption_ar); }})), prefix, 3);
     const num = x => +String(x == null ? "" : x).replace(/[^\d.]/g, "") || 0;
     const carpets = (Array.isArray(cd.collections) ? cd.collections : []).filter(c => c && (c.name || c.name_ar)).map(c => ({
       name: c.name || "", name_ar: c.name_ar || "",
       sizes: (Array.isArray(c.sizes) ? c.sizes : []).map(z => ({w: num(z.w), h: num(z.h), price: num(z.price)})).filter(z => z.w && z.h && z.price).sort((a, b) => a.price - b.price),
       items: (Array.isArray(c.items) ? c.items : []).filter(i => i && i.img && i.hidden !== true).map(i => ({code: String(i.code || "").trim(), img: i.img, w: num(i.w), h: num(i.h), price: num(i.price), note: i.note || "", note_ar: i.note_ar || ""}))
     }));
+    autoCode(carpets.flatMap(c => c.items), "C-", 2);
     const wa = String(s.whatsapp || "").replace(/\D/g, "");
     boot({
       config: {whatsapp: wa, phones: [s.phone1, s.phone2].map(x => String(x || "").trim()).filter(Boolean), instagram: s.instagram || "", facebook: s.facebook || "", address: s.address || "", address_ar: s.address_ar || "", map_link: s.map_link || "", open_from: s.open_from || "", open_to: s.open_to || "", day_off: s.day_off || ""},
       pieces,
-      designs: {paintings: dl(dd.paintings), calligraphy: dl(dd.calligraphy)},
+      designs: {paintings: dl(dd.paintings, "P-"), calligraphy: dl(dd.calligraphy, "A-")},
       carpets,
       site: {hero: s.hero, store: s.store, rooms: s.rooms || []}
     });

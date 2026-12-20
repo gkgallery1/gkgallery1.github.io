@@ -13,7 +13,7 @@ content:
     list: true
     fields:
     - {name: img, label: Photo, type: image, required: true}
-    - {name: code, label: Code (e.g. GK-21), type: string, required: true, description: "Same code as in your order system. Shown on the site and in every order message."}
+    - {name: code, label: Code, type: string, description: "Leave empty and the site gives it the next number by itself, or type your own code from your order system. Shown on the site and in every order message."}
     - {name: title, label: Name in English, type: string}
     - {name: title_ar, label: Name in Arabic, type: string}
     - {name: ar, label: Arabic text on the painting, type: string}
@@ -37,6 +37,7 @@ content:
     list: true
     fields:
     - {name: img, label: Photo, type: image}
+    - {name: code, label: Code, type: string, description: "Filled in by itself a minute after you save (P-001... hand-painted, A-001... calligraphy). Leave it empty for new photos; don't change old codes."}
     - {name: caption, label: Caption in English, type: string}
     - {name: caption_ar, label: Caption in Arabic, type: string}
   - name: calligraphy
@@ -45,6 +46,7 @@ content:
     list: true
     fields:
     - {name: img, label: Photo, type: image}
+    - {name: code, label: Code, type: string, description: "Filled in by itself a minute after you save (P-001... hand-painted, A-001... calligraphy). Leave it empty for new photos; don't change old codes."}
     - {name: caption, label: Caption in English, type: string}
     - {name: caption_ar, label: Caption in Arabic, type: string}
 - name: carpets
@@ -74,7 +76,7 @@ content:
       list: true
       fields:
       - {name: img, label: Photo, type: image}
-      - {name: code, label: Code (e.g. C-72), type: string}
+      - {name: code, label: Code, type: string, description: "Leave empty for a new carpet: it gets the next C- number by itself."}
       - {name: w, label: Width (cm) - leave empty to use the group price list, type: number}
       - {name: h, label: Height (cm), type: number}
       - {name: price, label: Price (EGP), type: number}
