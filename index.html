@@ -208,6 +208,11 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .find input{width:9.5em;background:var(--ink);border:1px solid var(--line-soft);padding:.5em .7em;border-radius:0;color:var(--ivory)}
 .find input:focus{border-color:var(--gold);outline:none}
 .find .btn{padding:.5em 1em}
+/* switch only the description between English and Arabic */
+.desc-wrap{display:grid;gap:8px;justify-items:start}
+.desc-wrap p{margin:0}
+.desc-lang{background:none;border:1px solid var(--line);color:var(--gold);font:inherit;font-size:.8rem;padding:.3em .9em;cursor:pointer;border-radius:0}
+.desc-lang:hover,.desc-lang:focus-visible{border-color:var(--gold);outline:none}
 /* track your order */
 .track-open{padding:.5em 1em}
 .tv-box{grid-template-columns:1fr;width:min(520px,100%)}
@@ -751,7 +756,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <p class="eyebrow ltr" id="mCode"></p>
       <p class="ar" id="mAr"></p>
       <h3 id="mTitle"></h3>
-      <p id="mDesc" style="color:var(--muted)"></p>
+      <div class="desc-wrap"><p id="mDesc" style="color:var(--muted)"></p><button class="desc-lang" type="button" id="mDescLang" hidden></button></div>
       <dl class="specs">
         <dt data-i18n="m.code">Code</dt><dd class="num ltr" id="mCode2"></dd>
         <dt data-i18n="cus.style">Style</dt><dd id="mStyle"></dd>
@@ -783,7 +788,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <div class="body">
       <p class="eyebrow"><span class="ltr" id="cvCode"></span></p>
       <h3 id="cvTitle"></h3>
-      <p class="note" id="cvNote"></p>
+      <div class="desc-wrap"><p class="note" id="cvNote"></p><button class="desc-lang" type="button" id="cvNoteLang" hidden></button></div>
       <fieldset class="field"><legend data-i18n="car.size">Size &amp; price</legend><div class="sizes" id="cvSizes"></div></fieldset>
       <p class="any-size" data-i18n="any.size2">✦ Any other size can be made too</p>
       <p class="big-price num" id="cvPrice"></p>
@@ -1231,6 +1236,19 @@ const store = {
 /* a piece's name and description in the current language */
 const pTitle = p => LANG === "ar" ? (p.title_ar || p.ar || p.title) : (p.title || p.title_ar || p.ar);
 const pLine = p => (LANG === "ar" && !p.title_ar) ? "" : (p.ar || "");      /* the gold Arabic line above the name */
+let DESC_LANG = null;   /* null = same as the site; "ar"/"en" after the visitor taps the button */
+const descLang = () => DESC_LANG || LANG;
+function setDescText(textEl, btnEl, get){
+  const now = descLang(), other = now === "ar" ? "en" : "ar";
+  const txt = get(now), alt = get(other);
+  textEl.textContent = txt; textEl.hidden = !txt;
+  textEl.lang = now; textEl.dir = now === "ar" ? "rtl" : "ltr";
+  btnEl.hidden = !alt || alt === txt;
+  btnEl.textContent = other === "ar" ? "اقرأ بالعربي" : "Read in English";
+  btnEl.lang = other; btnEl.dataset.to = other;
+}
+const pDescIn = (p, lg) => lg === "ar" ? (p.desc_ar || W.ar.defaultDesc({...p, styleT: W.ar.styleLong[p.style] || ("لوحة " + tStyle(p.style)), frameT: W.ar.colours[p.frame] || p.frame})) : (p.desc || "");
+const cNoteIn = (it, lg) => lg === "ar" ? (it.note_ar || "") : (it.note || "");
 const pDesc = p => LANG === "ar" ? (p.desc_ar || W.ar.defaultDesc({...p, styleT: W.ar.styleLong[p.style] || ("لوحة " + tStyle(p.style)), frameT: tColour(p.frame)})) : (p.desc || "");
 const sizeTxt = p => `${p.w} × ${p.h} ${L().cm}`;
 const dims = (w, h) => `<bdi dir="ltr">${w} × ${h}</bdi>`;
@@ -1365,7 +1383,7 @@ function fillCarpet(){
   $("#cvImg").src = safeImg(it.img); $("#cvImg").alt = colName(CARPETS[it.ci]) + " " + it.code;
   $("#cvCode").textContent = it.code;
   $("#cvTitle").textContent = colName(CARPETS[it.ci]);
-  $("#cvNote").textContent = cNote(it); $("#cvNote").hidden = !cNote(it);
+  setDescText($("#cvNote"), $("#cvNoteLang"), lg => cNoteIn(it, lg) || (lg === LANG ? cNote(it) : ""));
   $("#cvSizes").innerHTML = sz.map((x, i) => `<label class="opt"><input type="radio" name="csize" value="${i}"${i === csel ? " checked" : ""}><span><span class="num">${dims(x.w, x.h)} ${L().cm}</span><b class="num">${fmt(x.price)}</b></span></label>`).join("");
   $("#cvSizes").closest("fieldset").hidden = !sz.length;
   $("#cvPrev").hidden = $("#cvNext").hidden = list.length < 2;
@@ -1404,7 +1422,7 @@ function fillPiece(){
   $("#mImg").src = safeImg(p.img); $("#mImg").alt = L().piece(tStyle(p.style)) + ", " + pTitle(p);
   $("#mCode").textContent = p.code; $("#mCode2").textContent = p.code;
   $("#mAr").textContent = pLine(p); $("#mAr").hidden = !pLine(p);
-  $("#mTitle").textContent = pTitle(p); $("#mDesc").textContent = pDesc(p);
+  $("#mTitle").textContent = pTitle(p); setDescText($("#mDesc"), $("#mDescLang"), lg => pDescIn(p, lg));
   $("#mStyle").textContent = tStyle(p.style); $("#mSize").innerHTML = sizeHtml(p); $("#mFrame").textContent = tColour(p.frame);
   $("#mStatus").textContent = p.sold ? L().statusSold : L().statusOk;
   $("#mPrice").innerHTML = p.sold ? esc(L().sold) : `${p.price.toLocaleString("en-US")}<small>${L().cur}</small>`;
@@ -1724,7 +1742,7 @@ function renderAll(){
   if (!$("#cview").hidden) fillCarpet();
 }
 document.getElementById("langBtn").addEventListener("click", () => {
-  LANG = LANG === "ar" ? "en" : "ar";
+  LANG = LANG === "ar" ? "en" : "ar"; DESC_LANG = null;
   try { localStorage.setItem("gk-lang", LANG); } catch(e){}
   if (/[?&]lang=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
   applyStatic(); renderAll(); renderCols();
@@ -1879,6 +1897,12 @@ $("#tvForm").addEventListener("submit", async e => {
   $("#tvOut").innerHTML = trackHtml(r);
   track("تابع طلبك: " + (r.ok ? r.stage : r.err));
 });
+
+["#mDescLang", "#cvNoteLang"].forEach(id => $(id).addEventListener("click", e => {
+  DESC_LANG = e.currentTarget.dataset.to;
+  if (id === "#mDescLang") fillPiece(); else fillCarpet();
+  track("ترجمة الشرح: " + DESC_LANG);
+}));
 
 const startCode = new URLSearchParams(location.search).get("code");
 const startTrack = new URLSearchParams(location.search).get("track");
