@@ -208,6 +208,22 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .find input{width:9.5em;background:var(--ink);border:1px solid var(--line-soft);padding:.5em .7em;border-radius:0;color:var(--ivory)}
 .find input:focus{border-color:var(--gold);outline:none}
 .find .btn{padding:.5em 1em}
+/* track your order */
+.track-open{padding:.5em 1em}
+.tv-box{grid-template-columns:1fr;width:min(520px,100%)}
+.tv-box .body{gap:16px}
+.tv-form{display:grid;gap:12px}
+.tv-form input{width:100%;background:var(--ink);border:1px solid var(--line-soft);padding:.7em .8em;color:var(--ivory);border-radius:0}
+.tv-form input:focus{border-color:var(--gold);outline:none}
+.tv-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tv-steps li{display:flex;align-items:center;gap:12px;color:var(--muted)}
+.tv-steps li::before{content:"";width:14px;height:14px;border:1px solid var(--line);border-radius:50%;flex:none}
+.tv-steps li.done{color:var(--ivory)}
+.tv-steps li.done::before{background:var(--gold);border-color:var(--gold)}
+.tv-steps li.now{color:var(--gold);font-weight:600}
+.tv-steps li.now::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,165,90,.25)}
+.tv-msg{color:var(--muted)}
+.tv-err{color:#e8a39a}
 .any-size{color:var(--gold-hi);font-size:.92rem;margin:6px 0 2px}
 .any-pill{display:inline-block;margin-top:12px;padding:5px 14px;border:1px solid var(--gold);color:var(--gold-hi);font-size:.8rem;letter-spacing:.06em}
 .alt-ig{justify-self:center;text-align:center;font-size:.85rem}
@@ -718,6 +734,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <input id="findIn" dir="ltr" autocomplete="off" spellcheck="false" placeholder="GK-01 / C-12">
       <button class="btn" type="submit" data-i18n="find.b">Show</button>
     </form>
+    <button class="btn track-open" type="button" id="trackOpen" hidden data-i18n="trk.open">Track your order</button>
     <span class="ar" style="color:var(--gold)">فن إسلامي مصنوع باليد</span>
   </div>
 </footer>
@@ -776,6 +793,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <button class="btn" type="button" id="cvCustom" data-i18n="dv.custom">Customise it</button>
       </div>
       <p class="note" data-i18n="car.note">Frames come in five colours: gold, black, white, silver and champagne. Write the colour you want in your message.</p>
+    </div>
+  </div>
+</div>
+
+<!-- track your order -->
+<div class="modal" id="tview" hidden role="dialog" aria-modal="true" aria-labelledby="tvTitle">
+  <div class="modal-box tv-box">
+    <button class="x" type="button" data-close aria-label="Close" data-i18n-aria="close">×</button>
+    <div class="body">
+      <p class="eyebrow" data-i18n="trk.eyebrow">GK Gallery</p>
+      <h2 id="tvTitle" data-i18n="trk.h">Track your order</h2>
+      <form class="tv-form" id="tvForm" novalidate>
+        <label><span data-i18n="trk.no">Order number</span>
+          <input id="tvNo" dir="ltr" autocomplete="off" spellcheck="false" placeholder="GK-261220-1234"></label>
+        <label><span data-i18n="trk.ph">Last 4 digits of your phone</span>
+          <input id="tvPh" dir="ltr" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="5678"></label>
+        <button class="btn solid" type="submit" id="tvGo" data-i18n="trk.go">Check</button>
+      </form>
+      <div id="tvOut" aria-live="polite"></div>
     </div>
   </div>
 </div>
@@ -851,6 +887,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <a class="btn solid big" id="bagSend" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="send">Send order on WhatsApp</span></a>
       <a class="link-btn alt-ig" id="bagSendIg" href="#" target="_blank" rel="noopener" hidden data-i18n="alt.ig">Or send it on Instagram</a>
       <p class="note"><span data-i18n="fallback">WhatsApp didn't open? Message us with your order number on</span> <span id="fallbackNums"></span></p>
+      <button class="link-btn" type="button" id="trackThis" hidden data-i18n="trk.this">Track this order later</button>
       <button class="link-btn" type="button" id="newOrder" data-i18n="neworder">Start a new order</button>
     </footer>
   </div>
@@ -886,7 +923,7 @@ const AR = {
   "des.paintings":"لوحات مرسومة","des.paintings.sub":"ورد وتجريدي وكل أنواع الرسم",
   "des.callig":"سجاد وحروف","des.callig.sub":"سجاد وآيات قرآنية وخط عربي",
   "des.more":"عرض المزيد",
-  "alt.ig":"أو أرسله على إنستجرام","any.size":"✦ متاح تنفيذ أي مقاس تختاره","any.size2":"✦ ومتاح كمان تنفيذ أي مقاس تاني","any.pill":"متاح تنفيذ أي مقاس","find.l":"معاك كود؟","find.b":"اعرض",
+  "alt.ig":"أو أرسله على إنستجرام","any.size":"✦ متاح تنفيذ أي مقاس تختاره","any.size2":"✦ ومتاح كمان تنفيذ أي مقاس تاني","any.pill":"متاح تنفيذ أي مقاس","find.l":"معاك كود؟","trk.open":"تابع طلبك","trk.this":"تابع الطلب ده بعدين","trk.eyebrow":"GK Gallery","trk.h":"تابع طلبك","trk.no":"رقم الطلب","trk.ph":"آخر 4 أرقام من موبايلك","trk.go":"اعرض","find.b":"اعرض",
   "cus.carpet":"شكل السجادة","cus.w":"العرض (سم)","cus.h":"الارتفاع (سم)","cus.font":"نوع الخط",
   "pv.title":"معاينة مباشرة","pv.cap":"معاينة مبدئية فقط. نرسم التصميم النهائي يدويًا ونرسله لك قبل أن نبدأ.",
   "car.eyebrow":"كتالوج السجاد","car.h2":"لوحات السجاد بالمقاسات والأسعار",
@@ -1131,6 +1168,24 @@ document.addEventListener("click", e => {
   if (/^tel:/.test(href)) return track("اتصال تليفون");
 }, true);
 
+/* ===== orders go to the GK order system too (Google Apps Script, "طلبات الموقع" screen) =====
+   ORDERS_HOOK = the web-app link of the order system's "Website orders" deployment (Who has access: Anyone). Empty = off. */
+const ORDERS_HOOK = "https://script.google.com/macros/s/AKfycbwmFN32ZM9y10G9b2dO-X4gIpO6bmwgU4PuEQP-IoCVx95_ug2SWbYSJie0E_iUReyM/exec";
+function newWebId(prefix){
+  const d = new Date(), p = n => String(n).padStart(2, "0");
+  return (prefix || "W") + "-" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + (Math.floor(Math.random() * 9000) + 1000);
+}
+const WEBID = {custom: newWebId(), carpet: newWebId(), design: newWebId()};
+const webRef = k => "\n\n" + (LANG === "ar" ? "رقم الطلب: " : "Order no: ") + WEBID[k];
+function sendOrder(payload){
+  if (!ORDERS_HOOK || !/^https:\/\/script\.google\.com\//.test(ORDERS_HOOK)) return;
+  try {
+    const body = JSON.stringify(Object.assign({lang: LANG}, payload));
+    if (navigator.sendBeacon && navigator.sendBeacon(ORDERS_HOOK, new Blob([body], {type: "text/plain;charset=utf-8"}))) return;
+    fetch(ORDERS_HOOK, {method: "POST", mode: "no-cors", keepalive: true, headers: {"Content-Type": "text/plain;charset=utf-8"}, body}).catch(() => {});
+  } catch(err){}
+}
+
 /* ===== Gallery data lives in data/pieces.json, data/designs.json and data/site.json (edited with Pages CMS) ===== */
 function boot(STATE){
 const CONFIG = STATE.config;
@@ -1249,7 +1304,7 @@ function fillDesign(){
   $("#dvCat").innerHTML = `${esc(L().cat[dcat])} · <span class="ltr">${esc(d.code)}</span>`;
   $("#dvTitle").textContent = d.cap || `${L().design} ${d.code}`;
   $("#dvCount").textContent = `${dindex + 1}${L().of}${list.length}`;
-  $("#dvWa").href = waLink(L().wa.design({cat: L().cat[dcat], caption: d.cap, code: d.code, url: codeUrl(d.code)}));
+  $("#dvWa").href = waLink(L().wa.design({cat: L().cat[dcat], caption: d.cap, code: d.code, url: codeUrl(d.code)}) + webRef("design"));
   $("#dvPrev").hidden = $("#dvNext").hidden = list.length < 2;
   $("#dvPrev").setAttribute("aria-label", tx(LANG === "ar" ? "dv.next" : "dv.prev"));
   $("#dvNext").setAttribute("aria-label", tx(LANG === "ar" ? "dv.prev" : "dv.next"));
@@ -1302,7 +1357,7 @@ function carpetWa(){
   const sz = cSizes(it)[csel];
   $("#cvPrice").innerHTML = sz ? `${sz.price.toLocaleString("en-US")}<small>${L().cur}</small>` : esc(L().onRequest);
   const carpetText = L().wa.carpet({code: it.code, col: colName(CARPETS[it.ci]), size: sz ? LRI(sz.w + "×" + sz.h) : L().onRequest, price: sz ? fmt(sz.price) : L().onRequest, note: cNote(it), url: codeUrl(it.code)});
-  $("#cvWa").href = waLink(carpetText); altIg("#cvIg", carpetText);
+  $("#cvWa").href = waLink(carpetText + webRef("carpet")); altIg("#cvIg", carpetText + webRef("carpet"));
 }
 function fillCarpet(){
   const list = cList(), it = list[cidx]; if (!it) return;
@@ -1340,8 +1395,8 @@ $("#cvCustom").addEventListener("click", () => {
 /* ===== overlays ===== */
 let lastFocus = null, current = null;
 function showOverlay(el){ if ($("#scrim").hidden) lastFocus = document.activeElement; $("#scrim").hidden = false; el.hidden = false; document.body.style.overflow = "hidden"; const f = el.querySelector("[data-close]"); f && f.focus(); }
-function closeAll(){ ["#modal","#dview","#cview","#drawer","#scrim"].forEach(s => $(s).hidden = true); document.body.style.overflow = ""; lastFocus && lastFocus.focus && lastFocus.focus(); }
-document.addEventListener("click", e => { if (e.target.closest("[data-close]") || e.target === $("#scrim") || e.target === $("#modal") || e.target === $("#dview") || e.target === $("#cview")) closeAll(); });
+function closeAll(){ ["#modal","#dview","#cview","#tview","#drawer","#scrim"].forEach(s => $(s).hidden = true); document.body.style.overflow = ""; lastFocus && lastFocus.focus && lastFocus.focus(); }
+document.addEventListener("click", e => { if (e.target.closest("[data-close]") || e.target === $("#scrim") || e.target === $("#modal") || e.target === $("#dview") || e.target === $("#cview") || e.target === $("#tview")) closeAll(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
 
 function fillPiece(){
@@ -1417,6 +1472,9 @@ $("#step2").addEventListener("submit", e => {
   const d = new Date(), no = `GK-${String(d.getFullYear()).slice(2)}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}-${String(Math.floor(Math.random()*9000)+1000)}`;
   lastOrder = {no, name: $("#bName").value.trim(), phone, area: $("#bArea").value.trim(), addr: $("#bAddr").value.trim(), notes: $("#bNotes").value.trim()};
   buildOrder();
+  $("#trackThis").hidden = !trackOn;
+  sendOrder({id: no, kind: "ready", customer: {name: lastOrder.name, phone, area: lastOrder.area, addr: lastOrder.addr, notes: lastOrder.notes},
+    items: bagItems().filter(Boolean).map(p => ({code: p.code, title: p.title_ar || p.title || p.ar || "", style: p.style, w: p.w, h: p.h, frame: p.frame, price: p.price, img: absUrl(p.img), url: codeUrl(p.code)}))});
   goStep(3);
   setTimeout(() => $("#bagSend").focus(), 30);
 });
@@ -1557,7 +1615,7 @@ function renderSummary(){
   $("#sumPrice").textContent = fmt(price);
   renderPreview();
   const customText = L().wa.custom({style: tStyle(cfg.style), size: cfg.size === "Other" ? (otherTyped ? LRI(ow + "×" + oh) + " " + L().cm : L().wa.customSize) : LRI(cfg.size) + " " + L().cm, frame: tColour(cfg.frame), carpet: carpetT, bg: bgT, font: fontT, letters, colours: colour, text, ref, changes, price: price ? fmt(price) : ""});
-  $("#sendCustom").href = waLink(customText); altIg("#sendCustomIg", customText);
+  $("#sendCustom").href = waLink(customText + webRef("custom")); altIg("#sendCustomIg", customText + webRef("custom"));
 }
 $("#cfg").addEventListener("change", e => {
   const n = e.target.name;
@@ -1726,7 +1784,105 @@ function findCode(raw){
   toast(L().noCode(raw)); return false;
 }
 $("#findCode").addEventListener("submit", e => { e.preventDefault(); if (findCode($("#findIn").value)) $("#findIn").value = ""; });
+/* custom, carpet and "like this design" orders: a copy goes to the order system when the send button is pressed */
+function customPayload(){
+  const A = W.ar, [w, h] = curDims(), otherTyped = cfg.size === "Other" && $("#cW").value && $("#cH").value;
+  const lines = [
+    ["النوع", A.styles[cfg.style] || cfg.style],
+    hasCarpet() ? ["السجادة", A.tex[cfg.carpet]] : null,
+    hasPlain() ? ["الخلفية", A.plains[cfg.plain]] : null,
+    ["الخط", A.fonts[cfg.font]], ["لون الحروف", A.colours[cfg.letters] || cfg.letters],
+    ["الألوان", $("#cColour").value.trim()], ["النص", $("#cText").value.trim()],
+    ["المرجع", $("#cRef").value.trim()], ["التعديلات", $("#cChanges").value.trim()],
+    cfg.size === "Other" && !otherTyped ? ["المقاس", "العميل هيقول المقاس"] : null
+  ].filter(x => x && x[1]).map(([k, v]) => k + ": " + v).join("\n");
+  return {id: WEBID.custom, kind: "custom", items: [{title: A.styles[cfg.style] || cfg.style, style: cfg.style, w: cfg.size === "Other" && !otherTyped ? 0 : w, h: cfg.size === "Other" && !otherTyped ? 0 : h,
+    frame: cfg.frame, letters: cfg.letters, details: lines, price: customPrice() || 0}]};
+}
+function carpetPayload(){
+  const it = cList()[cidx]; if (!it) return null;
+  const sz = cSizes(it)[csel], c = CARPETS[it.ci];
+  return {id: WEBID.carpet, kind: "carpet", items: [{code: it.code, title: c.name_ar || c.name, style: "Carpet", w: sz ? sz.w : 0, h: sz ? sz.h : 0,
+    price: sz ? sz.price : 0, img: absUrl(it.img), url: codeUrl(it.code), details: it.note_ar || it.note || ""}]};
+}
+function designPayload(){
+  const d = DESIGNS[dcat][dindex]; if (!d) return null;
+  return {id: WEBID.design, kind: "design", items: [{code: d.code, title: W.ar.cat[dcat], style: dcat === "calligraphy" ? "Relief" : "Hand-painted",
+    img: absUrl(d.img), url: codeUrl(d.code), details: d.caption_ar || d.caption || ""}]};
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest("#sendCustom,#sendCustomIg,#cvWa,#cvIg,#dvWa"); if (!el) return;
+  const k = /Custom/.test(el.id) ? "custom" : /^cv/.test(el.id) ? "carpet" : "design";
+  const pl = k === "custom" ? customPayload() : k === "carpet" ? carpetPayload() : designPayload();
+  if (pl) sendOrder(pl);
+  /* a new number for the next order, after this one has left */
+  setTimeout(() => { WEBID[k] = newWebId(); if (k === "custom") renderSummary(); else if (k === "carpet") carpetWa(); else fillDesign(); }, 1500);
+}, true);
+
+/* ===== track your order (asks the order system; needs ORDERS_HOOK) ===== */
+const TRK = {
+  en: {steps: ["We got your order", "Being painted", "Ready", "On its way", "Delivered"],
+       received: "We got your order and we'll confirm the details with you on Instagram or WhatsApp.",
+       cancelled: "This order was cancelled. Message us if you'd like to order again.",
+       returned: "Please message us about this order.",
+       due: d => "Expected date: " + d, prog: (a, b) => a + " of " + b + " pieces finished", rest: n => "Left to pay: " + fmt(n),
+       notfound: "We couldn't find this order. Check the number and the last 4 digits of your phone. If you just sent it, wait until we confirm it with you.",
+       busy: "Too many tries. Please try again in a while.", input: "Write the order number and the last 4 digits of your phone.",
+       fail: "Couldn't check right now. Please try again or message us.", wait: "Checking…"},
+  ar: {steps: ["استلمنا طلبك", "بيترسم", "جاهز", "اتشحن", "وصل"],
+       received: "استلمنا طلبك، وهنأكد معاك التفاصيل على إنستجرام أو واتساب.",
+       cancelled: "الطلب ده اتلغى. كلّمنا لو حابب تطلب تاني.",
+       returned: "من فضلك كلّمنا بخصوص الطلب ده.",
+       due: d => "الميعاد المتوقع: " + d, prog: (a, b) => "خلص " + a + " من " + b + " لوحة", rest: n => "الباقي: " + fmt(n),
+       notfound: "مش لاقيين الطلب ده. اتأكد من الرقم وآخر 4 أرقام من موبايلك. لو لسه باعته، استنى لما نأكده معاك.",
+       busy: "محاولات كتير. جرّب تاني بعد شوية.", input: "اكتب رقم الطلب وآخر 4 أرقام من موبايلك.",
+       fail: "مش قادرين نشوف دلوقتي. جرّب تاني أو كلّمنا.", wait: "بندوّر…"}
+};
+const tk = () => TRK[LANG] || TRK.en;
+const trackOn = /^https:\/\/script\.google\.com\//.test(ORDERS_HOOK);
+$("#trackOpen").hidden = !trackOn;
+function openTrack(no){
+  if (!trackOn) return;
+  closeAll();
+  if (no) $("#tvNo").value = no;
+  $("#tvOut").innerHTML = "";
+  showOverlay($("#tview"));
+  setTimeout(() => ($("#tvNo").value ? $("#tvPh") : $("#tvNo")).focus(), 30);
+  track("فتح تابع طلبك");
+}
+$("#trackOpen").addEventListener("click", () => openTrack());
+$("#trackThis").addEventListener("click", () => openTrack(lastOrder && lastOrder.no));
+function trackHtml(r){
+  const T = tk();
+  if (!r.ok) return `<p class="tv-err">${esc(T[r.err] || T.fail)}</p>`;
+  if (r.stage === "cancelled" || r.stage === "returned") return `<p class="tv-msg">${esc(T[r.stage])}</p>`;
+  const at = {received: 0, drawing: 1, ready: 2, shipped: 3, delivered: 4}[r.stage] ?? 0;
+  const lines = [];
+  if (r.stage === "received") lines.push(T.received);
+  if (r.stage === "drawing" && r.pieces > 1) lines.push(T.prog(r.done, r.pieces));
+  if (r.due && at < 3) lines.push(T.due(r.due));
+  if (r.rest > 0 && at >= 2) lines.push(T.rest(r.rest));
+  return `<ol class="tv-steps">${T.steps.map((s, i) => `<li class="${i < at ? "done" : i === at ? "now" : ""}">${esc(s)}</li>`).join("")}</ol>` +
+    lines.map(l => `<p class="tv-msg">${esc(l)}</p>`).join("");
+}
+$("#tvForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const no = $("#tvNo").value.trim(), ph = $("#tvPh").value.replace(/\D/g, "");
+  if (!no || ph.length !== 4) { $("#tvOut").innerHTML = trackHtml({ok: false, err: "input"}); return; }
+  $("#tvGo").disabled = true; $("#tvOut").innerHTML = `<p class="tv-msg">${esc(tk().wait)}</p>`;
+  let r;
+  try {
+    const res = await fetch(ORDERS_HOOK, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({action: "track", id: no, phone: ph})});
+    r = await res.json();
+  } catch(err){ r = {ok: false, err: "fail"}; }
+  $("#tvGo").disabled = false;
+  $("#tvOut").innerHTML = trackHtml(r);
+  track("تابع طلبك: " + (r.ok ? r.stage : r.err));
+});
+
 const startCode = new URLSearchParams(location.search).get("code");
+const startTrack = new URLSearchParams(location.search).get("track");
+if (startTrack) setTimeout(() => openTrack(startTrack.slice(0, 30)), 80);
 if (startCode) setTimeout(() => findCode(startCode), 60);
 }
 /* load data, then start */
