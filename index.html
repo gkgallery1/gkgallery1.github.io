@@ -1707,7 +1707,7 @@ function renderPreview(){
   const st = $("#pvStage"), SW = st.clientWidth, SH = st.clientHeight * .84;
   if (!SW) return;
   const [w, h] = curDims();
-  const fit = Math.min((SW - 70) / w, (SH - 44 - 44) / h);   /* room for the wall button */
+  const fit = Math.min((SW - 70) / w, (SH - 44 - 16) / h);   /* a little room for the wall button */
   const grow = .62 + .38 * Math.min(1, Math.max(w, h) / 200);   /* bigger sizes look bigger on the wall */
   const W = Math.round(w * fit * grow), H = Math.round(h * fit * grow), ft = Math.max(5, Math.round(Math.min(W, H) * .05));
   const art = $("#pvArt"), cv = $("#pvCanvas");
