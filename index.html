@@ -257,6 +257,8 @@ footer{border-top:1px solid var(--line-soft);padding-block:36px calc(36px + env(
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;color:var(--muted);font-size:.82rem}
 
 /* floating whatsapp */
+.owner-stats{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--hdr,72px) + 12px);z-index:41;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:#1b1a18;border:1px solid var(--gold);color:var(--gold-hi);text-decoration:none;font-size:.85rem;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.owner-stats svg{width:18px;height:18px}
 .fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;border-radius:50%;background:var(--gold);color:#16120a;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);text-decoration:none;transition:transform .2s}
 .fab:hover{transform:translateY(-2px)}
 .fab svg{width:28px;height:28px}
@@ -1083,14 +1085,29 @@ document.getElementById("grid").innerHTML = `<p class="empty">${L().loading}</p>
 /* ===== visitor stats: GoatCounter (no cookies). Only the owner sees them, at https://gkgallery.goatcounter.com
    Open https://gkgallery1.github.io/#toggle-goatcounter once on your own phone/laptop so your own visits are not counted. ===== */
 const STATS_CODE = "gkgallery";
+/* owner mode: open https://gkgallery1.github.io/#gk-owner once on your own phone/laptop.
+   It shows a "Stats" button that only that device sees, and stops counting your own visits. #gk-owner-off undoes it. */
+let IS_OWNER = false;
+try {
+  if (location.hash === "#gk-owner"){ localStorage.setItem("gk-owner", "1"); localStorage.setItem("skipgc", "t"); history.replaceState(null, "", location.pathname + location.search); }
+  if (location.hash === "#gk-owner-off"){ localStorage.removeItem("gk-owner"); localStorage.removeItem("skipgc"); history.replaceState(null, "", location.pathname + location.search); }
+  IS_OWNER = localStorage.getItem("gk-owner") === "1";
+} catch(err){}
+if (IS_OWNER){
+  const ob = document.createElement("a");
+  ob.className = "owner-stats"; ob.href = "https://" + STATS_CODE + ".goatcounter.com"; ob.target = "_blank"; ob.rel = "noopener";
+  ob.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>' + "الإحصائيات" + '</span>';
+  ob.title = "Visitors & orders (only you see this button)";
+  document.body.appendChild(ob);
+}
 function track(name){
   try {
-    if (!STATS_CODE || /^(localhost|127\.)/.test(location.hostname)) return;
+    if (!STATS_CODE || IS_OWNER || /^(localhost|127\.)/.test(location.hostname)) return;
     const go = () => window.goatcounter && window.goatcounter.count && window.goatcounter.count({path: name.slice(0, 120), title: name.slice(0, 120), event: true});
     if (window.goatcounter && window.goatcounter.count) go(); else (window.__gcq = window.__gcq || []).push(go);
   } catch(err){}
 }
-if (STATS_CODE && !/^(localhost|127\.)/.test(location.hostname)){
+if (STATS_CODE && !IS_OWNER && !/^(localhost|127\.)/.test(location.hostname)){
   const gs = document.createElement("script");
   gs.async = true; gs.src = "https://gc.zgo.at/count.js";
   gs.dataset.goatcounter = "https://" + STATS_CODE + ".goatcounter.com/count";
