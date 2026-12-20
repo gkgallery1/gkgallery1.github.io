@@ -195,6 +195,25 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .pv-dw{left:0;right:0;bottom:calc(100% + 6px);text-align:center}
 .pv-dh{top:50%;right:calc(100% + 8px);transform:translateY(-50%)}
 .pv-cap{font-size:.74rem;color:var(--muted);margin:0}
+/* portrait / landscape */
+.opts.orient .opt i{display:inline-block;border:1.5px solid currentColor;margin-inline-end:8px;vertical-align:-2px}
+.opts.orient .o-p{width:10px;height:15px}.opts.orient .o-l{width:15px;height:10px}
+/* see it on your wall */
+.wall-btn{position:absolute;bottom:8px;inset-inline-end:8px;z-index:3;background:rgba(20,19,17,.78);border:1px solid var(--gold);color:var(--gold);font:inherit;font-size:.78rem;padding:.4em .9em;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.wall-btn:hover,.wall-btn:focus-visible{background:var(--gold);color:var(--ink);outline:none}
+.wall-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wv-box{grid-template-columns:1fr;width:min(860px,100%)}
+.wv-box .body{gap:12px}
+.wv-box h3{margin:0;padding-inline-end:40px}
+.wv-stage{position:relative;justify-self:center;max-width:100%;line-height:0;user-select:none;-webkit-user-select:none;background:#111}
+.wv-stage img{display:block;max-width:100%;max-height:58vh;width:auto;height:auto;pointer-events:none}
+.wv-art{position:absolute;cursor:grab;touch-action:none}
+.wv-art:active{cursor:grabbing}
+.wv-art .pv-art{box-shadow:0 10px 22px rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.35)}
+.wv-size{display:flex;align-items:center;gap:12px;font-size:.85rem;color:var(--muted)}
+.wv-size input{flex:1;accent-color:var(--gold)}
+.wv-acts{display:flex;gap:10px;flex-wrap:wrap}
 @media (max-width:860px){
   .builder{display:flex;flex-direction:column}
   .summary{display:contents}
@@ -610,6 +629,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
           <fieldset class="field">
             <legend data-i18n="cus.size">Size</legend>
             <div class="opts" id="sizeOpts"></div>
+            <div class="opts orient" id="orientOpts" role="radiogroup" aria-label="Portrait or landscape" data-i18n-aria="cus.orient"></div>
             <div class="two" id="otherSize" hidden>
               <div class="field"><label for="cW" data-i18n="cus.w">Width (cm)</label><input type="number" id="cW" inputmode="numeric" min="20" max="400" placeholder="100"></div>
               <div class="field"><label for="cH" data-i18n="cus.h">Height (cm)</label><input type="number" id="cH" inputmode="numeric" min="20" max="400" placeholder="100"></div>
@@ -655,8 +675,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <aside class="summary">
           <div class="pv" id="pv">
             <p class="eyebrow pv-t" data-i18n="pv.title">Live preview</p>
-            <div class="pv-stage" id="pvStage" aria-hidden="true">
-              <div class="pv-art" id="pvArt">
+            <div class="pv-stage" id="pvStage">
+              <button class="wall-btn" type="button" id="wallBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-i18n="wall.btn">See it on your wall</span></button>
+              <input class="vh" type="file" id="wallFile" accept="image/*" tabindex="-1" aria-hidden="true">
+              <div class="pv-art" id="pvArt" aria-hidden="true">
                 <div class="pv-canvas" id="pvCanvas">
                   <svg class="pv-plain" id="pvPlain" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M86 0C82.1 7 90.9 11 85 18S73.4 24 75.3 32 64.6 40 62.6 47 51.9 53 52.9 61 42.2 67 41.2 75 30.5 80 29.6 88 19.8 92 14 100H100V0Z"/></svg>
                   <div class="pv-text" id="pvText"><span id="pvWords"></span></div>
@@ -802,6 +824,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   </div>
 </div>
 
+<!-- see it on your wall -->
+<div class="modal" id="wview" hidden role="dialog" aria-modal="true" aria-labelledby="wvTitle">
+  <div class="modal-box wv-box">
+    <button class="x" type="button" data-close aria-label="Close" data-i18n-aria="close">×</button>
+    <div class="body">
+      <h3 id="wvTitle" data-i18n="wall.h">Your piece on your wall</h3>
+      <p class="note" data-i18n="wall.tip">Drag the painting to where you'd hang it, then use the slider to make it bigger or smaller.</p>
+      <div class="wv-stage" id="wvStage"><img id="wvImg" alt=""><div class="wv-art" id="wvArt"></div></div>
+      <label class="wv-size"><span data-i18n="wall.size">Size</span><input type="range" id="wvSize" min="6" max="95" value="35"></label>
+      <div class="wv-acts">
+        <button class="btn" type="button" id="wvChange" data-i18n="wall.change">Use another photo</button>
+        <button class="btn solid" type="button" data-close data-i18n="wall.done">Done</button>
+      </div>
+      <p class="note" data-i18n="wall.note">Your photo stays on your phone. We don't upload or keep it. Like how it looks? Take a screenshot and send it with your order.</p>
+    </div>
+  </div>
+</div>
+
 <!-- track your order -->
 <div class="modal" id="tview" hidden role="dialog" aria-modal="true" aria-labelledby="tvTitle">
   <div class="modal-box tv-box">
@@ -928,7 +968,7 @@ const AR = {
   "des.paintings":"لوحات مرسومة","des.paintings.sub":"ورد وتجريدي وكل أنواع الرسم",
   "des.callig":"سجاد وحروف","des.callig.sub":"سجاد وآيات قرآنية وخط عربي",
   "des.more":"عرض المزيد",
-  "alt.ig":"أو أرسله على إنستجرام","any.size":"✦ متاح تنفيذ أي مقاس تختاره","any.size2":"✦ ومتاح كمان تنفيذ أي مقاس تاني","any.pill":"متاح تنفيذ أي مقاس","find.l":"معاك كود؟","trk.open":"تابع طلبك","trk.this":"تابع الطلب ده بعدين","trk.eyebrow":"GK Gallery","trk.h":"تابع طلبك","trk.no":"رقم الطلب","trk.ph":"آخر 4 أرقام من موبايلك","trk.go":"اعرض","find.b":"اعرض",
+  "alt.ig":"أو أرسله على إنستجرام","any.size":"✦ متاح تنفيذ أي مقاس تختاره","any.size2":"✦ ومتاح كمان تنفيذ أي مقاس تاني","any.pill":"متاح تنفيذ أي مقاس","find.l":"معاك كود؟","cus.orient":"بالطول أو بالعرض","wall.btn":"شوفها على حيطتك","wall.h":"لوحتك على حيطتك","wall.tip":"اسحب اللوحة للمكان اللي هتعلّقها فيه، وكبّرها أو صغّرها من الشريط.","wall.size":"الحجم","wall.change":"صورة تانية","wall.done":"تمام","wall.note":"صورتك بتفضل على موبايلك، إحنا مش بنرفعها ولا بنحتفظ بيها. عجبك شكلها؟ خد سكرين شوت وابعتهالنا مع طلبك.","trk.open":"تابع طلبك","trk.this":"تابع الطلب ده بعدين","trk.eyebrow":"GK Gallery","trk.h":"تابع طلبك","trk.no":"رقم الطلب","trk.ph":"آخر 4 أرقام من موبايلك","trk.go":"اعرض","find.b":"اعرض",
   "cus.carpet":"شكل السجادة","cus.w":"العرض (سم)","cus.h":"الارتفاع (سم)","cus.font":"نوع الخط",
   "pv.title":"معاينة مباشرة","pv.cap":"معاينة مبدئية فقط. نرسم التصميم النهائي يدويًا ونرسله لك قبل أن نبدأ.",
   "car.eyebrow":"كتالوج السجاد","car.h2":"لوحات السجاد بالمقاسات والأسعار",
@@ -994,6 +1034,7 @@ const W = {
     badPhone:"Please check the phone number. Use digits only, e.g. 01012345678.", frameWord:"frame",
     piece:(p)=>`${p} piece`, or:" or ",
     sumRows:{style:"Style",size:"Size",frame:"Frame",carpet:"Carpet",bg:"Background",font:"Script",letters:"Letters",colours:"Colours",text:"Text",ref:"Reference",changes:"Changes"},
+    orient:{portrait:"Portrait", landscape:"Landscape"}, orientMsg:{portrait:"portrait", landscape:"landscape"},
     yourSize:"Tell us your size", otherSize:"Other size", yourChoice:"Your choice", notYet:"Not written yet",
     call:"Call", copy:"Copy", copied:"Number copied", selected:"Number selected. Copy it from here.",
     tex:{red:"Red",burgundy:"Burgundy",silver:"Silver grey",olive:"Olive green",blue:"Blue",navy:"Navy",charcoal:"Charcoal"},
@@ -1031,6 +1072,7 @@ const W = {
     badPhone:"تأكد من رقم الموبايل. اكتب أرقامًا فقط، مثل 01012345678.", frameWord:"إطار",
     piece:(p)=>`لوحة ${p}`, or:" أو ",
     sumRows:{style:"النوع",size:"المقاس",frame:"الإطار",carpet:"شكل السجادة",bg:"الخلفية",font:"الخط",letters:"الحروف",colours:"الألوان",text:"النص",ref:"التصميم المرجعي",changes:"التعديلات"},
+    orient:{portrait:"بالطول", landscape:"بالعرض"}, orientMsg:{portrait:"بالطول", landscape:"بالعرض"},
     yourSize:"أرسل لنا المقاس", otherSize:"مقاس آخر", yourChoice:"حسب اختيارك", notYet:"لم يُكتب بعد",
     call:"اتصال", copy:"نسخ", copied:"تم نسخ الرقم", selected:"تم تحديد الرقم، انسخه من هنا.",
     tex:{red:"أحمر",burgundy:"نبيتي",silver:"رمادي فاتح",olive:"زيتي",blue:"أزرق",navy:"كحلي",charcoal:"رمادي غامق"},
@@ -1413,8 +1455,8 @@ $("#cvCustom").addEventListener("click", () => {
 /* ===== overlays ===== */
 let lastFocus = null, current = null;
 function showOverlay(el){ if ($("#scrim").hidden) lastFocus = document.activeElement; $("#scrim").hidden = false; el.hidden = false; document.body.style.overflow = "hidden"; const f = el.querySelector("[data-close]"); f && f.focus(); }
-function closeAll(){ ["#modal","#dview","#cview","#tview","#drawer","#scrim"].forEach(s => $(s).hidden = true); document.body.style.overflow = ""; lastFocus && lastFocus.focus && lastFocus.focus(); }
-document.addEventListener("click", e => { if (e.target.closest("[data-close]") || e.target === $("#scrim") || e.target === $("#modal") || e.target === $("#dview") || e.target === $("#cview") || e.target === $("#tview")) closeAll(); });
+function closeAll(){ ["#modal","#dview","#cview","#tview","#wview","#drawer","#scrim"].forEach(s => $(s).hidden = true); document.body.style.overflow = ""; lastFocus && lastFocus.focus && lastFocus.focus(); }
+document.addEventListener("click", e => { if (e.target.closest("[data-close]") || e.target === $("#scrim") || e.target === $("#modal") || e.target === $("#dview") || e.target === $("#cview") || e.target === $("#tview") || e.target === $("#wview")) closeAll(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
 
 function fillPiece(){
@@ -1511,7 +1553,7 @@ $("#mBuy").addEventListener("click", () => {
 $("#bagBtn").addEventListener("click", () => openBag(1));
 
 /* ===== custom builder ===== */
-const cfg = { style:"Carpet", size:"100×100", frame:"Gold", carpet:"red", plain:"Ivory", letters:"Gold", font:"ruqaa" };
+const cfg = { style:"Carpet", size:"100×100", orient:"", frame:"Gold", carpet:"red", plain:"Ivory", letters:"Gold", font:"ruqaa" };
 const TEX = ["red","burgundy","navy","blue","silver","olive","charcoal"];
 /* a whole carpet (borders, field, corners and centre medallion), drawn to any size so the preview shows the full rug */
 const RUGS = {
@@ -1583,8 +1625,24 @@ const INK = {Gold:{bg:"linear-gradient(180deg,#f7e4a8,#d4ad5e 50%,#94702f)", sh:
   Black:{c:"#141414", sh:"drop-shadow(0 1px 0 rgba(255,255,255,.28))"}, White:{c:"#fbfaf6", sh:"drop-shadow(0 1px 1px rgba(0,0,0,.65))"}};
 const hasCarpet = () => cfg.style === "Carpet" || cfg.style === "Half & Half";
 const hasPlain = () => cfg.style !== "Carpet";
+/* portrait / landscape: the size list keeps its price, only width and height swap */
+const orientOf = (w, h) => w === h ? "" : (h > w ? "portrait" : "landscape");
+function orientDims(w, h){
+  if (w === h || !cfg.orient) return [w, h];
+  const a = Math.min(w, h), b = Math.max(w, h);
+  return cfg.orient === "portrait" ? [a, b] : [b, a];
+}
+function renderOrient(){
+  const box = $("#orientOpts");
+  if (cfg.size === "Other"){ box.hidden = true; return; }
+  const [w, h] = curDims(), now = orientOf(w, h);
+  box.hidden = !now;
+  if (!now) return;
+  box.innerHTML = ["portrait", "landscape"].map(o => radio("orient", o, L().orient[o], o === now, `<i class="o-${o[0]}"></i>`)).join("");
+}
+const orientWord = (w, h, msg) => { const o = orientOf(w, h); return o ? ` (${(msg ? L().orientMsg : L().orient)[o]})` : ""; };
 function curDims(){
-  if (cfg.size !== "Other") return cfg.size.split("×").map(Number);
+  if (cfg.size !== "Other") return orientDims(...cfg.size.split("×").map(Number));
   const w = Math.min(400, Math.max(20, +$("#cW").value || 100)), h = Math.min(400, Math.max(20, +$("#cH").value || 100));
   return [w, h];
 }
@@ -1596,7 +1654,8 @@ function renderCfg(){
   $("#styleOpts").innerHTML = Object.keys(CUSTOM).map(s => radio("style", s, tStyle(s), s === cfg.style)).join("");
   const sizes = CUSTOM[cfg.style];
   if (cfg.size !== "Other" && !sizes.some(([w,h]) => `${w}×${h}` === cfg.size)) cfg.size = `${sizes[0][0]}×${sizes[0][1]}`;
-  $("#sizeOpts").innerHTML = sizes.map(([w,h]) => radio("size", `${w}×${h}`, `${dims(w, h)} ${L().cm}`, `${w}×${h}` === cfg.size, "", true)).join("") + radio("size", "Other", L().otherSize, cfg.size === "Other");
+  $("#sizeOpts").innerHTML = sizes.map(([w,h]) => radio("size", `${w}×${h}`, `${dims(...orientDims(w, h))} ${L().cm}`, `${w}×${h}` === cfg.size, "", true)).join("") + radio("size", "Other", L().otherSize, cfg.size === "Other");
+  renderOrient();
   $("#frameOpts").innerHTML = FRAMES.map(([f,c]) => radio("frame", f, tColour(f), f === cfg.frame, `<i class="sw" style="background:${c}"></i>`)).join("");
   $("#carpetOpts").innerHTML = TEX.map(t => radio("carpet", t, L().tex[t], t === cfg.carpet, `<i style="background-image:url(${rugURL(t, 48, 64)})"></i>`)).join("");
   $("#plainOpts").innerHTML = PLAINS.map(([c,v]) => radio("plain", c, L().plains[c], c === cfg.plain, `<i class="sw" style="background:${v}"></i>`)).join("");
@@ -1618,7 +1677,7 @@ function renderSummary(){
   const [ow, oh] = curDims(), otherTyped = cfg.size === "Other" && $("#cW").value && $("#cH").value;
   const ref = $("#cRef").value.trim(), changes = $("#cChanges").value.trim();
   const R = L().sumRows;
-  const sizeShownHtml = cfg.size === "Other" ? (otherTyped ? dims(ow, oh) + " " + L().cm : esc(L().yourSize)) : dims(...cfg.size.split("×")) + " " + L().cm;
+  const sizeShownHtml = cfg.size === "Other" ? (otherTyped ? dims(ow, oh) + " " + L().cm : esc(L().yourSize)) : dims(ow, oh) + " " + L().cm + esc(orientWord(ow, oh));
   const rows = [[R.style, tStyle(cfg.style)],[R.size, sizeShownHtml, "html"],[R.frame, tColour(cfg.frame)]];
   if (carpetT) rows.push([R.carpet, carpetT]);
   if (bgT) rows.push([R.bg, bgT]);
@@ -1632,13 +1691,14 @@ function renderSummary(){
   const price = customPrice();
   $("#sumPrice").textContent = fmt(price);
   renderPreview();
-  const customText = L().wa.custom({style: tStyle(cfg.style), size: cfg.size === "Other" ? (otherTyped ? LRI(ow + "×" + oh) + " " + L().cm : L().wa.customSize) : LRI(cfg.size) + " " + L().cm, frame: tColour(cfg.frame), carpet: carpetT, bg: bgT, font: fontT, letters, colours: colour, text, ref, changes, price: price ? fmt(price) : ""});
+  const customText = L().wa.custom({style: tStyle(cfg.style), size: cfg.size === "Other" ? (otherTyped ? LRI(ow + "×" + oh) + " " + L().cm : L().wa.customSize) : LRI(ow + "×" + oh) + " " + L().cm + orientWord(ow, oh, true), frame: tColour(cfg.frame), carpet: carpetT, bg: bgT, font: fontT, letters, colours: colour, text, ref, changes, price: price ? fmt(price) : ""});
   $("#sendCustom").href = waLink(customText + webRef("custom")); altIg("#sendCustomIg", customText + webRef("custom"));
 }
 $("#cfg").addEventListener("change", e => {
   const n = e.target.name;
   if (n === "style"){ cfg.style = e.target.value; renderCfg(); return; }
-  if (n === "size"){ cfg.size = e.target.value; $("#otherSize").hidden = cfg.size !== "Other"; }
+  if (n === "size"){ cfg.size = e.target.value; $("#otherSize").hidden = cfg.size !== "Other"; renderOrient(); }
+  if (n === "orient"){ cfg.orient = e.target.value; renderCfg(); return; }
   if (["frame","carpet","plain","letters","font"].includes(n)) cfg[n] = e.target.value;
   renderSummary();
 });
@@ -1647,7 +1707,7 @@ function renderPreview(){
   const st = $("#pvStage"), SW = st.clientWidth, SH = st.clientHeight * .84;
   if (!SW) return;
   const [w, h] = curDims();
-  const fit = Math.min((SW - 70) / w, (SH - 44) / h);
+  const fit = Math.min((SW - 70) / w, (SH - 44 - 44) / h);   /* room for the wall button */
   const grow = .62 + .38 * Math.min(1, Math.max(w, h) / 200);   /* bigger sizes look bigger on the wall */
   const W = Math.round(w * fit * grow), H = Math.round(h * fit * grow), ft = Math.max(5, Math.round(Math.min(W, H) * .05));
   const art = $("#pvArt"), cv = $("#pvCanvas");
@@ -1679,6 +1739,54 @@ document.fonts && document.fonts.ready.then(renderPreview);
 document.fonts && document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", renderPreview);
 $("#cfg").addEventListener("input", renderSummary);
 $("#cfg").addEventListener("submit", e => e.preventDefault());
+
+/* ===== see it on your wall: the visitor's own photo (stays on the device) with the live preview on top ===== */
+const WALL = {x: .5, y: .42, size: .35, url: ""};
+function wallBuild(){
+  const st = $("#wvStage"), img = $("#wvImg"), src = $("#pvArt"), box = $("#wvArt");
+  if (!img.naturalWidth || !src.offsetWidth || $("#wview").hidden) return;
+  const W0 = src.offsetWidth, H0 = src.offsetHeight, SW = st.clientWidth, SH = st.clientHeight;
+  const Wd = SW * WALL.size, s = Wd / W0, Hd = H0 * s;
+  const c = src.cloneNode(true);
+  c.removeAttribute("id"); c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); c.querySelectorAll(".pv-dim").forEach(e => e.remove());
+  Object.assign(c.style, {position: "absolute", left: "0", top: "0", transform: `scale(${s})`, transformOrigin: "0 0"});
+  box.replaceChildren(c);
+  Object.assign(box.style, {width: Wd + "px", height: Hd + "px"});
+  wallPlace();
+}
+function wallPlace(){
+  const st = $("#wvStage"), box = $("#wvArt"), SW = st.clientWidth, SH = st.clientHeight;
+  const bw = box.offsetWidth, bh = box.offsetHeight;
+  WALL.x = Math.min(1, Math.max(0, WALL.x)); WALL.y = Math.min(1, Math.max(0, WALL.y));
+  box.style.left = (WALL.x * SW - bw / 2) + "px"; box.style.top = (WALL.y * SH - bh / 2) + "px";
+}
+$("#wallBtn").addEventListener("click", () => $("#wallFile").click());
+$("#wvChange").addEventListener("click", () => $("#wallFile").click());
+$("#wallFile").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = "";
+  if (!f || !/^image\//.test(f.type || "image/")) return;
+  if (WALL.url) URL.revokeObjectURL(WALL.url);
+  WALL.url = URL.createObjectURL(f);
+  const [w, h] = curDims();
+  WALL.size = Math.min(.7, Math.max(.14, Math.max(w, h) / 320)); WALL.x = .5; WALL.y = .42;
+  $("#wvSize").value = Math.round(WALL.size * 100);
+  if ($("#wview").hidden){ closeAll(); showOverlay($("#wview")); }
+  $("#wvImg").onload = () => wallBuild();
+  $("#wvImg").src = WALL.url;
+  track("شوفها على حيطتك");
+});
+$("#wvSize").addEventListener("input", e => { WALL.size = +e.target.value / 100; wallBuild(); });
+(() => {
+  const box = $("#wvArt"); let drag = null;
+  box.addEventListener("pointerdown", e => { e.preventDefault(); box.setPointerCapture(e.pointerId); drag = {x: e.clientX, y: e.clientY, wx: WALL.x, wy: WALL.y}; });
+  box.addEventListener("pointermove", e => {
+    if (!drag) return; const st = $("#wvStage");
+    WALL.x = drag.wx + (e.clientX - drag.x) / st.clientWidth; WALL.y = drag.wy + (e.clientY - drag.y) / st.clientHeight; wallPlace();
+  });
+  const end = () => { drag = null; };
+  box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end);
+})();
+window.addEventListener("resize", () => wallBuild());
 
 /* ===== opening hours (data/site.json: open_from, open_to, day_off), checked against Cairo time ===== */
 function hoursInfo(){
