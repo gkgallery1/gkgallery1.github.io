@@ -235,7 +235,48 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .sh-body{display:grid;gap:8px;margin-top:10px;justify-items:start}
 .sh-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .sh-res{margin:0;color:var(--ivory);font-size:.9rem}
-.art-up{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+/* design studio: upload a design, try it on your wall, pick the size and frame */
+.studio{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.st-view{position:sticky;top:calc(var(--hdr,72px) + 16px);display:grid;gap:8px;--stH:520px}
+.st-stage{position:relative;margin-inline:auto;line-height:0;overflow:hidden;user-select:none;-webkit-user-select:none;width:100%;height:var(--stH);border:1px solid var(--line-soft);background:linear-gradient(#d9d1c4,#cbc1b1)}
+.st-stage.has-photo{width:auto;height:auto;max-width:100%;background:#111}
+.st-stage img{display:block;max-width:100%;max-height:var(--stH);width:auto;height:auto;pointer-events:none}
+.st-floor{position:absolute;inset:auto 0 0 0;height:9%;background:linear-gradient(#8f7a63,#6f5c48)}
+.st-furn{position:absolute;bottom:9%;transform:translateX(-50%);background:linear-gradient(#5a4a3d,#46392f);border-radius:14px 14px 4px 4px;box-shadow:0 6px 12px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+.st-furn span{color:#f1e7d6;font-size:.78rem;line-height:1.3;text-align:center;padding:0 6px;white-space:nowrap}
+.st-art{position:absolute;cursor:grab;touch-action:none;box-shadow:0 12px 24px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.35);z-index:2}
+.st-art:active{cursor:grabbing}
+.st-art.dim{opacity:.35}
+.st-pic{position:absolute;background:#efe8da center/cover no-repeat;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.st-pic span{color:#8a7a62;font-size:.8rem;line-height:1.3;text-align:center;padding:4px}
+.st-tag{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);background:rgba(20,19,17,.88);color:var(--gold);font-size:.74rem;padding:.25em .7em;white-space:nowrap;line-height:1.4;pointer-events:none}
+.st-hint{position:absolute;inset:8px 8px auto 8px;z-index:6;background:rgba(20,19,17,.88);color:var(--ivory);border:1px solid var(--gold);font-size:.82rem;line-height:1.45;padding:.5em .8em;text-align:center;pointer-events:none}
+.st-cap{margin:0;font-size:.76rem;color:var(--muted)}
+.st-steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.st{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--line-soft)}
+.st:first-child{border-top:0;padding-top:0}
+.st-n{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:var(--f-display);font-size:1.15rem;line-height:1}
+.st.done .st-n{background:var(--gold);color:var(--ink)}
+.st-b{display:grid;gap:10px;min-width:0;justify-items:start}
+.st-b h3{margin:0;font-family:var(--f-body);font-weight:500;font-size:1.02rem;color:var(--ivory)}
+.st-b .note{margin:0}
+.st-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.st-row input[type=number]{width:7em;background:var(--ink);border:1px solid var(--line-soft);color:var(--ivory);padding:.6em .7em;border-radius:0;font:inherit}
+.st-row input[type=number]:focus{border-color:var(--gold);outline:none}
+.st-thumb{width:46px;height:46px;object-fit:cover;border:1px solid var(--line)}
+.st-ok{color:var(--gold);font-size:.85rem}
+.st-sug{margin:0;padding:.7em .9em;border:1px dashed var(--line);color:var(--ivory);font-size:.9rem;display:grid;gap:8px;justify-items:start}
+.st-size{font-family:var(--f-display);font-size:1.9rem;color:var(--gold-hi);line-height:1.1}
+.st-w{display:flex;align-items:center;gap:10px;width:100%}
+.st-w input{flex:1;accent-color:var(--gold);min-width:0}
+.st-pm{width:40px;height:40px;flex:none;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:1.3rem;line-height:1;cursor:pointer;padding:0}
+.st-pm:hover,.st-pm:focus-visible{background:var(--gold);color:var(--ink);outline:none}
+.st-b .opts .opt span{padding:.5em .9em}
+@media (max-width:860px){
+  .studio{display:flex;flex-direction:column}
+  .st-view{top:var(--hdr,64px);z-index:5;background:var(--wall);padding:8px 0 10px;width:100%;box-shadow:0 10px 14px -10px rgba(0,0,0,.6);--stH:min(34vh,280px)}
+  .st-cap{font-size:.7rem}
+}
 @media (max-width:860px){
   .builder{display:flex;flex-direction:column}
   .summary{display:contents}
@@ -640,95 +681,56 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
           <p class="eyebrow" data-i18n="cus.eyebrow">Made to order</p>
           <h2 data-i18n="cus.h2">Design your own piece</h2>
         </div>
-        <p data-i18n="cus.p">Start from scratch, or from any design you saw here or on our Instagram. Tell us the size, colours and words you want, and we'll send you a design preview on WhatsApp before we start.</p>
+        <p data-i18n="cus.p">Upload the design you want, try it on a photo of your wall, pick the size and frame, and send it to us. We'll reply with the price.</p>
       </div>
-      <div class="builder">
-        <form class="cfg" id="cfg" novalidate>
-          <fieldset class="field">
-            <legend data-i18n="cus.style">Style</legend>
-            <div class="opts" id="styleOpts"></div>
-          </fieldset>
-          <fieldset class="field">
-            <legend data-i18n="cus.size">Size</legend>
-            <div class="opts" id="sizeOpts"></div>
-            <div class="opts orient" id="orientOpts" role="radiogroup" aria-label="Portrait or landscape" data-i18n-aria="cus.orient"></div>
-            <details class="size-help" id="sizeHelp">
-              <summary id="shSum">Not sure which size?</summary>
-              <div class="sh-body">
-                <p class="note" id="shTxt"></p>
-                <div class="sh-row"><select id="shKind" aria-label="What will it hang over"></select><input type="number" id="shCm" inputmode="numeric" min="30" max="2000" placeholder="220" aria-label="Width in cm"><span id="shCmU">cm</span></div>
-                <p class="sh-res" id="shRes"></p>
-                <button class="btn" type="button" id="shUse" hidden></button>
-              </div>
-            </details>
-            <div class="two" id="otherSize" hidden>
-              <div class="field"><label for="cW" data-i18n="cus.w">Width (cm)</label><input type="number" id="cW" inputmode="numeric" min="20" max="400" placeholder="100"></div>
-              <div class="field"><label for="cH" data-i18n="cus.h">Height (cm)</label><input type="number" id="cH" inputmode="numeric" min="20" max="400" placeholder="100"></div>
-            </div>
-          </fieldset>
-          <fieldset class="field">
-            <legend data-i18n="cus.frame">Frame colour</legend>
+      <div class="studio">
+        <div class="st-view">
+          <div class="st-stage" id="stStage">
+            <img id="stPhoto" alt="" hidden>
+            <div id="stRoom"><div class="st-floor"></div><div class="st-furn" id="stFurn"><span id="stFurnL"></span></div></div>
+            <div class="st-art" id="stArt"><div class="st-pic" id="stPic"><span id="stPicT"></span></div><span class="st-tag" id="stTag"></span></div>
+            <svg class="wv-ruler" id="stRuler" hidden><line id="stLine"/></svg>
+            <button class="wv-h" type="button" id="stH1" hidden aria-label="Ruler start"></button>
+            <button class="wv-h" type="button" id="stH2" hidden aria-label="Ruler end"></button>
+            <p class="st-hint" id="stHint" hidden></p>
+          </div>
+          <p class="st-cap" id="stCap"></p>
+        </div>
+        <ol class="st-steps">
+          <li class="st" id="st1"><span class="st-n">1</span><div class="st-b">
+            <h3 id="st1h"></h3><p class="note" id="st1p"></p>
+            <div class="st-row"><button class="btn solid" type="button" id="artBtn"></button><img class="st-thumb" id="artThumb" alt="" hidden><button class="link-btn" type="button" id="artClear" hidden></button></div>
+            <input class="vh" type="file" id="artFile" accept="image/*" tabindex="-1" aria-hidden="true">
+          </div></li>
+          <li class="st" id="st2"><span class="st-n">2</span><div class="st-b">
+            <h3 id="st2h"></h3><p class="note" id="st2p"></p>
+            <div class="st-row"><button class="btn solid" type="button" id="wallBtn"></button><button class="link-btn" type="button" id="wallClear" hidden></button></div>
+            <input class="vh" type="file" id="wallFile" accept="image/*" tabindex="-1" aria-hidden="true">
+          </div></li>
+          <li class="st" id="st3"><span class="st-n">3</span><div class="st-b">
+            <h3 id="st3h"></h3>
+            <div class="opts" id="stKinds"></div>
+            <div class="st-row"><label class="note" for="stCm" id="stCmL"></label><input type="number" id="stCm" inputmode="numeric" min="20" max="2000" placeholder="220"><span class="note" id="stCmU"></span></div>
+            <p class="note" id="st3p"></p>
+            <div class="st-row"><button class="btn solid" type="button" id="stMDone" hidden></button><button class="link-btn" type="button" id="stRe" hidden></button></div>
+            <div class="st-sug" id="stSug" hidden></div>
+          </div></li>
+          <li class="st" id="st4"><span class="st-n">4</span><div class="st-b">
+            <h3 id="st4h"></h3><p class="note" id="st4p"></p>
+            <div class="st-size" id="stSize"></div>
+            <div class="st-w"><button class="st-pm" type="button" id="stMinus" aria-label="Smaller">−</button><input type="range" id="stW" min="30" max="300" step="5" value="100" aria-label="Width"><button class="st-pm" type="button" id="stPlus" aria-label="Bigger">+</button></div>
+          </div></li>
+          <li class="st" id="st5"><span class="st-n">5</span><div class="st-b">
+            <h3 id="st5h"></h3>
             <div class="opts" id="frameOpts"></div>
-          </fieldset>
-          <fieldset class="field" id="carpetField">
-            <legend data-i18n="cus.carpet">Carpet design</legend>
-            <div class="opts tex" id="carpetOpts"></div>
-          </fieldset>
-          <fieldset class="field" id="plainField">
-            <legend id="plainLegend">Background colour</legend>
-            <div class="opts" id="plainOpts"></div>
-          </fieldset>
-          <div class="field">
-            <label for="cText" data-i18n="cus.text">Text or verse</label>
-            <textarea id="cText" dir="auto" placeholder="e.g. اللهم بارك أهل هذا البيت ومن زاره" data-i18n-ph="cus.text.ph"></textarea>
-          </div>
-          <fieldset class="field">
-            <legend data-i18n="cus.letters">Letter colour</legend>
-            <div class="opts" id="letterOpts"></div>
-          </fieldset>
-          <fieldset class="field">
-            <legend data-i18n="cus.font">Script style</legend>
-            <div class="opts" id="fontOpts"></div>
-          </fieldset>
-          <fieldset class="field ref">
-            <legend data-i18n="cus.ref">Saw a design you like?</legend>
-            <p class="note" data-i18n="cus.ref.note">Pick one from the design gallery above, or copy the post link from our Instagram. A screenshot works too: attach it in the WhatsApp chat after you tap Send.</p>
-            <input type="text" id="cRef" inputmode="url" dir="auto" placeholder="Paste the design or Instagram link (optional)" data-i18n-ph="cus.ref.ph">
-            <img class="ref-thumb" id="cRefImg" alt="" hidden>
-            <textarea id="cChanges" dir="auto" placeholder="What should we change? e.g. same design in navy, 100 × 150 cm, different text" data-i18n-ph="cus.changes.ph"></textarea>
-            <div class="art-up"><button class="btn" type="button" id="artBtn"></button><button class="link-btn" type="button" id="artClear" hidden></button><input class="vh" type="file" id="artFile" accept="image/*" tabindex="-1" aria-hidden="true"></div>
-            <a class="btn ig-link" id="igBrowse" href="#" target="_blank" rel="noopener" hidden><svg><use href="#i-ig"/></svg><span data-i18n="cus.igbrowse">Browse designs on Instagram</span></a>
-          </fieldset>
-          <div class="field">
-            <label for="cColour" data-i18n="cus.colours">Colours</label>
-            <input type="text" id="cColour" dir="auto" placeholder="e.g. burgundy, navy, beige" data-i18n-ph="cus.colours.ph">
-          </div>
-        </form>
-        <aside class="summary">
-          <div class="pv" id="pv">
-            <p class="eyebrow pv-t" data-i18n="pv.title">Live preview</p>
-            <div class="pv-stage" id="pvStage">
-              <button class="wall-btn" type="button" id="wallBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-i18n="wall.btn">See it on your wall</span></button>
-              <input class="vh" type="file" id="wallFile" accept="image/*" tabindex="-1" aria-hidden="true">
-              <div class="pv-art" id="pvArt" aria-hidden="true">
-                <div class="pv-canvas" id="pvCanvas">
-                  <svg class="pv-plain" id="pvPlain" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M86 0C82.1 7 90.9 11 85 18S73.4 24 75.3 32 64.6 40 62.6 47 51.9 53 52.9 61 42.2 67 41.2 75 30.5 80 29.6 88 19.8 92 14 100H100V0Z"/></svg>
-                  <div class="pv-text" id="pvText"><span id="pvWords"></span></div>
-                </div>
-                <span class="pv-dim pv-dw" id="pvDw"></span><span class="pv-dim pv-dh" id="pvDh"></span>
-              </div>
-            </div>
-            <p class="pv-cap" data-i18n="pv.cap">Rough preview. We draw the final design by hand and send it to you before we start.</p>
-          </div>
-          <div class="sum-box" aria-live="polite">
-          <p class="eyebrow" data-i18n="sum.title">Your piece</p>
-          <dl id="sumList"></dl>
-          <div class="est"><span class="note" data-i18n="sum.price">Starting price</span><b class="num" id="sumPrice">—</b></div>
-          <a class="btn solid" id="sendCustom" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="sum.send">Send design on WhatsApp</span></a>
-          <a class="link-btn alt-ig" id="sendCustomIg" href="#" target="_blank" rel="noopener" hidden data-i18n="alt.ig">Or send it on Instagram</a>
-          <p class="note" data-i18n="sum.note">Final price is confirmed with you before work starts. Have a screenshot? Attach it in the WhatsApp chat once it opens.</p>
-          </div>
-        </aside>
+          </div></li>
+          <li class="st" id="st6"><span class="st-n">6</span><div class="st-b">
+            <h3 id="st6h"></h3>
+            <a class="btn solid" id="sendCustom" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="sum.send">Send design on WhatsApp</span></a>
+            <a class="link-btn alt-ig" id="sendCustomIg" href="#" target="_blank" rel="noopener" hidden data-i18n="alt.ig">Or send it on Instagram</a>
+            <p class="note" id="st6p"></p>
+          </div></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -881,17 +883,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <div class="wv-ctl" id="wvCtl">
         <div class="wv-row"><button class="btn" type="button" id="wvMeasureBtn"></button><span class="wv-status" id="wvStatus"></span></div>
         <div class="opts" id="wvSizes"></div>
-        <div class="opts orient" id="wvOrient"></div>
         <label class="wv-size" id="wvZoomRow"><span id="wvZoomLbl"></span><input type="range" id="wvSize" min="6" max="95" value="35"></label>
         <p class="wv-info" id="wvInfo"></p>
         <div class="wv-sug" id="wvSug" hidden></div>
       </div>
       <div class="wv-acts">
         <button class="btn" type="button" id="wvChange"></button>
-        <button class="btn" type="button" id="wvArtBtn"></button>
         <button class="btn solid" type="button" data-close id="wvDone"></button>
       </div>
       <p class="note" id="wvNote"></p>
+      <input class="vh" type="file" id="wvFile" accept="image/*" tabindex="-1" aria-hidden="true">
     </div>
   </div>
 </div>
@@ -1033,7 +1034,7 @@ const AR = {
   "ig.link":"حسابنا على إنستجرام","ig.custom":"اطلب لوحة خاصة",
   "rooms.eyebrow":"على جدران حقيقية","rooms.h2":"كيف تبدو في البيوت",
   "cus.eyebrow":"حسب الطلب","cus.h2":"صمّم لوحتك",
-  "cus.p":"ابدأ من الصفر، أو من أي تصميم رأيته هنا أو على إنستجرام. قل لنا المقاس والألوان والكلمات التي تريدها، وسنرسل لك شكل التصميم على واتساب قبل أن نبدأ.",
+  "cus.p":"ارفع الرسمة اللي عايزها، جرّبها على صورة حيطتك، اختار المقاس والبرواز، وابعتهالنا. وإحنا هنرد عليك بالسعر.",
   "cus.style":"النوع","cus.size":"المقاس","cus.frame":"لون الإطار",
   "cus.text":"النص أو الآية","cus.text.ph":"مثال: اللهم بارك أهل هذا البيت ومن زاره",
   "cus.ref":"أعجبك تصميم معيّن؟",
@@ -1176,7 +1177,7 @@ const IG_TXT = {
   en:{
     "gal.p":"Finished pieces in the gallery, each with its own code, priced and ready to ship. Tap any piece for details, then send us your order on Instagram.",
     "car.p":"Our carpet designs with their sizes and prices. Every piece has a code: tap it to order on Instagram. Any design can also be made in another size, colour or text.",
-    "cus.p":"Start from scratch, or from any design you saw here or on our Instagram. Tell us the size, colours and words you want, and we'll send you a design preview before we start.",
+    "cus.p":"Upload the design you want, try it on a photo of your wall, pick the size and frame, and send it to us. We'll reply with the price.",
     "cus.ref.note":"Pick one from the design gallery above, or copy the post link from our Instagram. A screenshot works too: send it in the Instagram chat after you tap Send.",
     "sum.send":"Send design on Instagram",
     "sum.note":"Final price is confirmed with you before work starts. Tapping Send copies your design details: paste them in the Instagram chat that opens.",
@@ -1190,7 +1191,7 @@ const IG_TXT = {
   ar:{
     "gal.p":"لوحات جاهزة في الجاليري بسعرها ومقاسها، ولكل لوحة كود خاص بها. اضغط على أي لوحة لترى التفاصيل، ثم أرسل لنا طلبك على إنستجرام.",
     "car.p":"تصميمات السجاد بمقاساتها وأسعارها، ولكل لوحة كود خاص بها. اضغط على أي لوحة لتطلبها عبر إنستجرام. ويمكن عمل أي تصميم بمقاس أو لون أو نص مختلف.",
-    "cus.p":"ابدأ من الصفر، أو من أي تصميم رأيته هنا أو على إنستجرام. قل لنا المقاس والألوان والكلمات التي تريدها، وسنرسل لك شكل التصميم قبل أن نبدأ.",
+    "cus.p":"ارفع الرسمة اللي عايزها، جرّبها على صورة حيطتك، اختار المقاس والبرواز، وابعتهالنا. وإحنا هنرد عليك بالسعر.",
     "cus.ref.note":"اختره من معرض التصميمات بالأعلى، أو انسخ رابط المنشور من إنستجرام. ويمكنك أيضًا إرسال صورة شاشة في محادثة إنستجرام بعد الضغط على إرسال.",
     "sum.send":"أرسل التصميم على إنستجرام",
     "sum.note":"نؤكد معك السعر النهائي قبل أن نبدأ العمل. عند الضغط على إرسال تُنسخ تفاصيل تصميمك، فالصقها في محادثة إنستجرام التي ستفتح.",
@@ -1298,21 +1299,6 @@ const safeImg = src => (typeof src === "string" && (/^data:image\/(jpeg|png|webp
 const absUrl = src => /^https:\/\//.test(src) ? src : location.origin + "/" + String(src).replace(/^\//, "");
 
 /* ===== Custom order price list (carpet prices from the catalogue; null = price on request) ===== */
-const CUSTOM = {
-  "Carpet":       [[50,70,1450],[60,80,2000],[100,70,2500],[100,80,2600],[80,120,3300],[70,140,3650],[100,160,4150],[100,200,5200]],
-  "Half & Half":  [[80,80,2500],[100,70,3000],[100,100,3500],[80,120,3500],[90,150,4500]],
-  "Relief":       [[100,70,null],[100,100,null],[80,120,null],[100,150,null]],
-  "Hand-painted": [[100,70,null],[100,100,null],[80,120,null],[100,150,null]]
-};
-/* builder sizes and prices from data/builder.json (Pages CMS); the built-in list stays if it's missing */
-(b => {
-  if (!b) return;
-  const map = {carpet: "Carpet", half: "Half & Half", relief: "Relief", painted: "Hand-painted"};
-  Object.keys(map).forEach(k => {
-    const rows = (Array.isArray(b[k]) ? b[k] : []).map(z => [+z.w || 0, +z.h || 0, +z.price > 0 ? +z.price : null]).filter(z => z[0] >= 10 && z[1] >= 10);
-    if (rows.length) CUSTOM[map[k]] = rows;
-  });
-})(STATE.builder);
 const FRAMES = [["Gold","#c9a55c"],["Black","#111"],["White","#f3f0ea"],["Silver","#b9bcc0"],["Champagne","#d9c29a"]];
 
 /* ===== helpers ===== */
@@ -1442,10 +1428,7 @@ document.addEventListener("keydown", e => {
 });
 $("#dvCustom").addEventListener("click", () => {
   const d = DESIGNS[dcat][dindex]; if (!d) return;
-  $("#cRef").value = d.code + " · " + absUrl(d.img);
-  cfg.style = dcat === "paintings" ? "Hand-painted" : "Relief";
-  closeAll(); renderCfg(); toast(L().refAdded);
-  $("#custom").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  useDesign(safeImg(d.img), d.code + " · " + absUrl(d.img));
 });
 
 /* ===== carpet catalogue (data/carpets.json): collections, each with photos; sizes either per photo or for the whole collection ===== */
@@ -1509,11 +1492,7 @@ document.addEventListener("keydown", e => {
 $("#cvCustom").addEventListener("click", () => {
   const it = cList()[cidx]; if (!it) return;
   const sz = cSizes(it)[csel];
-  cfg.style = /half/i.test(CARPETS[it.ci].name) ? "Half & Half" : "Carpet";
-  if (sz && CUSTOM[cfg.style].some(([w,h]) => w === sz.w && h === sz.h)) cfg.size = `${sz.w}×${sz.h}`;
-  $("#cRef").value = it.code + " · " + absUrl(it.img);
-  closeAll(); renderCfg(); toast(L().refAdded);
-  $("#custom").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  useDesign(safeImg(it.img), it.code + " · " + absUrl(it.img), sz && sz.w, sz && sz.h);
 });
 
 /* ===== overlays ===== */
@@ -1621,7 +1600,7 @@ $("#mBuy").addEventListener("click", () => {
 });
 $("#bagBtn").addEventListener("click", () => openBag(1));
 
-/* ===== custom builder ===== */
+/* ===== design studio: the visitor uploads a design, tries it on a photo of their wall, picks the size and frame ===== */
 const WT = {
   en: {h: "Your piece on your wall", btn: "See it on your wall",
     tipFree: "Drag the painting to where you'd hang it. To see its real size, tap Measure and mark something you know the width of.",
@@ -1648,11 +1627,11 @@ const WT = {
     measure: "📏 قيس عشان الحجم الحقيقي", remeasure: "📏 قيس تاني",
     mtip: "حط النقطتين الدهبي على طرفين حاجة عارف عرضها وقريبة من الحيطة، زي الكنبة.",
     kindLbl: "قِست إيه؟", kinds: {sofa: "كنبة", bed: "سرير", console: "بوفيه / كونسول", wall: "الحيطة كلها", other: "حاجة تانية"},
-    kindsS: {sofa: "كنبة", bed: "سرير", console: "بوفيه", wall: "حيطة"},
+    kindsS: {sofa: "الكنبة", bed: "السرير", console: "البوفيه", wall: "الحيطة"},
     cmLbl: "عرضها الحقيقي (سم)", mdone: "تمام", mneed: "اكتب العرض الحقيقي الأول.",
     zoom: "الحجم", widthLbl: w => `العرض: ${w} سم`, other: "مقاس تاني",
     info: (d, price) => `المقاس: ${d} سم` + (price ? ` · ${price}` : ""),
-    sug: (kind, cm, t, best) => `لـ${kind} عرضها ${cm} سم، أنسب لوحة عرضها حوالي ${t} سم. أقرب مقاس عندنا: ${best} سم.`,
+    sug: (kind, cm, t, best) => `${kind} عرض${/سرير|بوفيه/.test(kind) ? "ه" : "ها"} ${cm} سم، فأنسب لوحة عرضها حوالي ${t} سم. أقرب مقاس عندنا: ${best} سم.`,
     use: "اختار المقاس ده", fitGood: "✓ المقاس ده مناسب للمكان.", fitSmall: "ممكن تبان صغيرة شوية على المكان ده.", fitBig: "ممكن تبان كبيرة شوية على المكان ده.",
     measured: (cm, kind) => `✓ ${kind}: ${cm} سم`,
     change: "صورة تانية", art: "🖼 جرّب رسمة من عندك", done: "تمام",
@@ -1663,250 +1642,202 @@ const WT = {
     artRow: "رسمتك", artVal: "صورة مرفوعة (ابعتها في الشات)", artMsg: "\nجرّبت صورة رسمة من عندي على الموقع، هبعتها في الشات."}
 };
 const wt = () => WT[LANG] || WT.en;
-const cfg = { style:"Carpet", size:"100×100", orient:"", userArt:"", frame:"Gold", carpet:"red", plain:"Ivory", letters:"Gold", font:"ruqaa" };
-const TEX = ["red","burgundy","navy","blue","silver","olive","charcoal"];
-/* a whole carpet (borders, field, corners and centre medallion), drawn to any size so the preview shows the full rug */
-const RUGS = {
-  red:      {f:"#8b2124", fm:"#a63c35", b:"#1e2545", bm:"#c9a66b", g:"#dcc79f", m:"#1e2a4b", mi:"#dcc79f", c:"#8b2124", fade:"#f1e4cc"},
-  burgundy: {f:"#561a2a", fm:"#73303f", b:"#2a1520", bm:"#c39d6e", g:"#cfb58c", m:"#d5bf9c", mi:"#561a2a", c:"#b0805a", fade:"#e8d6c4"},
-  navy:     {f:"#1c2a4e", fm:"#2e4371", b:"#e2d9c4", bm:"#1c2a4e", g:"#b8423a", m:"#b8423a", mi:"#e2d9c4", c:"#1c2a4e", fade:"#c9d2e2"},
-  blue:     {f:"#4d6d9c", fm:"#6f8fbd", b:"#22345c", bm:"#dfe6ef", g:"#c3d0e2", m:"#22345c", mi:"#dfe6ef", c:"#4d6d9c", fade:"#eef2f7"},
-  silver:   {f:"#b7b4ac", fm:"#cfccc5", b:"#7b7872", bm:"#eceae5", g:"#9a968f", m:"#87837c", mi:"#e2e0da", c:"#b7b4ac", fade:"#f4f3f0"},
-  olive:    {f:"#5e693d", fm:"#7a8752", b:"#2f3520", bm:"#d5c899", g:"#a49a62", m:"#d5c899", mi:"#5e693d", c:"#2f3520", fade:"#e9e4cc"},
-  charcoal: {f:"#38383a", fm:"#505054", b:"#1e1e20", bm:"#b4b0a6", g:"#6c6a66", m:"#8a857c", mi:"#38383a", c:"#b4b0a6", fade:"#9a9893"}
-};
-const RUG_CACHE = new Map();
-function rugURL(key, W, H){
-  W = Math.max(24, Math.round(W)); H = Math.max(24, Math.round(H));
-  const id = key + W + "x" + H;
-  if (RUG_CACHE.has(id)) return RUG_CACHE.get(id);
-  const p = RUGS[key] || RUGS.red, c = document.createElement("canvas"); c.width = W; c.height = H;
-  const x = c.getContext("2d"), m = Math.min(W, H);
-  let seed = 9; const R = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const star = (cx, cy, rx, ry, n, inner, fill, rot) => { x.beginPath(); for (let i = 0; i < n * 2; i++){ const a = (i / (n * 2)) * Math.PI * 2 + (rot || 0), k = i % 2 ? inner : 1; x.lineTo(cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k); } x.closePath(); x.fillStyle = fill; x.fill(); };
-  const rosette = (cx, cy, r, fill, hole) => { star(cx, cy, r, r, 8, .55, fill, Math.PI / 8); x.beginPath(); x.arc(cx, cy, r * .28, 0, 7); x.fillStyle = hole; x.fill(); };
-  const g = m * .022, bw = m * .12, fi = g * 2 + bw, f2 = fi + g * .8;
-  /* outer guard + main border */
-  x.fillStyle = p.g; x.fillRect(0, 0, W, H);
-  x.fillStyle = p.b; x.fillRect(g, g, W - 2 * g, H - 2 * g);
-  const mid = g + bw / 2 + g / 2, step = bw * 1.05;
-  x.strokeStyle = p.bm; x.lineWidth = Math.max(1, bw * .06);
-  const along = (len, fn) => { const n = Math.max(2, Math.round(len / step)); for (let i = 0; i <= n; i++) fn(i / n); };
-  [[mid, mid, W - mid, mid], [W - mid, mid, W - mid, H - mid], [W - mid, H - mid, mid, H - mid], [mid, H - mid, mid, mid]].forEach(([x1, y1, x2, y2]) => {
-    const len = Math.hypot(x2 - x1, y2 - y1), nx = (y2 - y1) / len, ny = -(x2 - x1) / len;
-    const n = Math.max(2, Math.round(len / step));
-    for (let i = 0; i < n; i++){ const t = (i + .5) / n; star(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, bw * .2, bw * .2, 4, .35, p.g, Math.PI / 4); }
-    along(len, t => rosette(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, bw * .3, p.bm, p.b));
-  });
-  /* inner guard + field */
-  x.fillStyle = p.g; x.fillRect(fi, fi, W - 2 * fi, H - 2 * fi);
-  x.fillStyle = p.f; x.fillRect(f2, f2, W - 2 * f2, H - 2 * f2);
-  x.save(); x.beginPath(); x.rect(f2, f2, W - 2 * f2, H - 2 * f2); x.clip();
-  const cs = m * .085; let row = 0;
-  for (let yy = f2 + cs / 2; yy < H; yy += cs * .8, row++) for (let xx = f2 + (row % 2 ? cs / 2 : 0); xx < W; xx += cs){
-    star(xx, yy, cs * .32, cs * .32, 4, .42, p.fm, Math.PI / 4); x.beginPath(); x.arc(xx, yy, cs * .06, 0, 7); x.fillStyle = p.g; x.fill();
-  }
-  const fw = W - 2 * f2, fh = H - 2 * f2, cx = W / 2, cy = H / 2;
-  /* corner pieces */
-  [[f2, f2], [W - f2, f2], [f2, H - f2], [W - f2, H - f2]].forEach(([qx, qy]) => { star(qx, qy, fw * .26, fh * .22, 12, .78, p.m); star(qx, qy, fw * .17, fh * .14, 12, .75, p.mi); star(qx, qy, fw * .08, fh * .07, 8, .6, p.c); });
-  /* centre medallion with pendants */
-  const rx = fw * .3, ry = fh * .26;
-  star(cx, cy - ry * 1.18, rx * .16, ry * .2, 6, .55, p.m); star(cx, cy + ry * 1.18, rx * .16, ry * .2, 6, .55, p.m);
-  star(cx, cy, rx * 1.06, ry * 1.06, 16, .8, p.g); star(cx, cy, rx, ry, 16, .8, p.m); star(cx, cy, rx * .74, ry * .74, 16, .82, p.mi); star(cx, cy, rx * .5, ry * .5, 12, .78, p.c);
-  star(cx, cy, rx * .3, ry * .3, 8, .6, p.mi); rosette(cx, cy, Math.min(rx, ry) * .14, p.m, p.g);
-  x.restore();
-  /* worn, vintage look */
-  for (let i = 0; i < 7; i++){ const gx = R() * W, gy = R() * H, gr = m * (.15 + R() * .35), gr2 = x.createRadialGradient(gx, gy, 0, gx, gy, gr); gr2.addColorStop(0, p.fade + "55"); gr2.addColorStop(1, p.fade + "00"); x.fillStyle = gr2; x.fillRect(0, 0, W, H); }
-  const img = x.getImageData(0, 0, W, H), d = img.data;
-  for (let i = 0; i < d.length; i += 4){ const y = (i / 4 / W) | 0, n = (R() - .5) * 16 - (y % 3 === 0 ? 7 : 0); d[i] += n; d[i+1] += n; d[i+2] += n; }
-  x.putImageData(img, 0, 0);
-  const url = c.toDataURL("image/jpeg", .86);
-  if (RUG_CACHE.size > 40) RUG_CACHE.clear();
-  RUG_CACHE.set(id, url); return url;
-}
-const PLAINS = [["Ivory","#ece4d4"],["Beige","#d6c3a1"],["White","#f7f6f2"],["Black","#1c1b19"]];
-const LETTERS = [["Gold","#c9a55c"],["Black","#151515"],["White","#fbfaf6"],["Silver","#b9bcc0"]];
-const FONTS = {ruqaa:'"Aref Ruqaa", "Amiri", serif', naskh:'"Amiri", serif', kufi:'"Reem Kufi", "Tajawal", sans-serif'};
 const FRAME_BG = {Gold:"linear-gradient(135deg,#8c6a2c,#e9cf8c 28%,#b48c46 52%,#f1dc9e 74%,#9a7633)",
   Black:"linear-gradient(135deg,#050505,#2b2b2b 45%,#0b0b0b)", White:"linear-gradient(135deg,#dcd8d0,#fbfaf7 45%,#e6e2da)",
   Silver:"linear-gradient(135deg,#7d8186,#eef0f2 30%,#9da1a6 55%,#f4f5f6 78%,#868a8f)", Champagne:"linear-gradient(135deg,#b59e74,#f0e2c2 35%,#c9b183 60%,#efe0bf)"};
-const INK = {Gold:{bg:"linear-gradient(180deg,#f7e4a8,#d4ad5e 50%,#94702f)", sh:"drop-shadow(0 1px 1px rgba(0,0,0,.6))"},
-  Silver:{bg:"linear-gradient(180deg,#ffffff,#c3c6ca 50%,#7c8085)", sh:"drop-shadow(0 1px 1px rgba(0,0,0,.6))"},
-  Black:{c:"#141414", sh:"drop-shadow(0 1px 0 rgba(255,255,255,.28))"}, White:{c:"#fbfaf6", sh:"drop-shadow(0 1px 1px rgba(0,0,0,.65))"}};
-const hasCarpet = () => cfg.style === "Carpet" || cfg.style === "Half & Half";
-const hasPlain = () => cfg.style !== "Carpet";
-/* portrait / landscape: the size list keeps its price, only width and height swap */
-const orientOf = (w, h) => w === h ? "" : (h > w ? "portrait" : "landscape");
-function orientDims(w, h){
-  if (w === h || !cfg.orient) return [w, h];
-  const a = Math.min(w, h), b = Math.max(w, h);
-  return cfg.orient === "portrait" ? [a, b] : [b, a];
-}
-function renderOrient(){
-  const box = $("#orientOpts");
-  if (cfg.size === "Other"){ box.hidden = true; return; }
-  const [w, h] = curDims(), now = orientOf(w, h);
-  box.hidden = !now;
-  if (!now) return;
-  box.innerHTML = ["portrait", "landscape"].map(o => radio("orient", o, L().orient[o], o === now, `<i class="o-${o[0]}"></i>`)).join("");
-}
-const orientWord = (w, h, msg) => { const o = orientOf(w, h); return o ? ` (${(msg ? L().orientMsg : L().orient)[o]})` : ""; };
-function curDims(){
-  if (cfg.size !== "Other") return orientDims(...cfg.size.split("×").map(Number));
-  const w = Math.min(400, Math.max(20, +$("#cW").value || 100)), h = Math.min(400, Math.max(20, +$("#cH").value || 100));
-  return [w, h];
-}
+const pr = k => /سرير|بوفيه/.test(k) ? "ه" : "ها";   /* Arabic: عرضه / عرضها */
+const ST = {
+  en: {cap: "Drag the painting to move it. Your photos stay on your phone; we don't upload or keep them.",
+    s1h: "Upload the design you want", s1p: "A photo, a screenshot from Instagram, any design you like.", art: "📷 Choose the design photo", artAgain: "Change the design", artClear: "Remove",
+    s2h: "Take a photo of your wall", s2p: "The wall you'll hang it on. No photo? Skip this step and we'll show it in a sample room.", wall: "📷 Photo of my wall", wallClear: "Remove the wall photo",
+    s3h: "What will it hang over, and how wide is it?", cmL: "Width", cm: "cm",
+    s3room: "Write the width and the room above shows it at the real scale.",
+    s3photo: kind => `In the photo, drag the two gold dots to both ends of the ${kind}, then write its real width.`,
+    hint: kind => `Put the two gold dots on both ends of the ${kind}`,
+    mdone: "Done", re: "Mark it again", measured: "✓ Measured, the painting now shows at its real size", mneed: "Write the real width first.",
+    sug: (kind, cm, t) => `💡 For a ${kind} ${cm} cm wide, a painting about ${t} cm wide looks best.`, use: t => `Make it ${t} cm`,
+    s4h: "Make it bigger or smaller", s4p: "Use + and − or the slider until the size looks right on your wall.",
+    s5h: "Pick the frame colour", s6h: "Send us your order", s6p: "When the chat opens, send us the design photo too (and a screenshot of it on your wall if you like). We'll reply with the price.",
+    kinds: {sofa: "Sofa", bed: "Bed", console: "Sideboard", wall: "The whole wall"}, kindsS: {sofa: "sofa", bed: "bed", console: "sideboard", wall: "wall"}, kindsN: {sofa: "sofa", bed: "bed", console: "sideboard", wall: "wall"},
+    sample: "Example", pic: "Your design", size: (w, h) => `${w} × ${h} cm`,
+    msg: o => (o.ref ? "Hello GK Gallery, I'd like this design made for me:" : "Hello GK Gallery, I'd like a painting made from my own design:") + `\nSize: ${o.size} cm\nFrame: ${o.frame}` + (o.over ? `\nIt will hang over: ${o.over}` : "") + (o.ref ? `\nDesign: ${o.ref}` : "\nI'll send the design photo in the chat."),
+    over: (kind, cm) => `${kind}, ${cm} cm wide`, added: "The design is in “Design your own piece”. Now try it on your wall."},
+  ar: {cap: "اسحب اللوحة بصباعك عشان تحركها. صورك بتفضل على موبايلك، إحنا مش بنرفعها ولا بنحتفظ بيها.",
+    s1h: "ارفع صورة الرسمة اللي عايزها", s1p: "صورة، سكرين شوت من إنستجرام، أي رسمة عجباك.", art: "📷 اختار صورة الرسمة", artAgain: "غيّر الرسمة", artClear: "شيلها",
+    s2h: "صوّر الحيطة بتاعتك", s2p: "الحيطة اللي هتعلّق عليها اللوحة. مش معاك صورة؟ عدّي الخطوة دي وهنوريهالك في أوضة كمثال.", wall: "📷 صورة الحيطة", wallClear: "شيل صورة الحيطة",
+    s3h: "اللوحة هتتعلّق فوق إيه؟ وعرضه كام؟", cmL: "العرض", cm: "سم",
+    s3room: "اكتب العرض، والأوضة اللي فوق هتوريك اللوحة بالحجم الحقيقي.",
+    s3photo: kind => `في الصورة، حط النقطتين الدهبي على طرفين ${kind}، وبعدين اكتب العرض الحقيقي ودوس تمام.`,
+    hint: kind => `حط النقطتين الدهبي على طرفين ${kind}`,
+    mdone: "تمام", re: "علّم تاني", measured: "✓ تمام، اللوحة دلوقتي ظاهرة بحجمها الحقيقي", mneed: "اكتب العرض الحقيقي الأول.",
+    sug: (kind, cm, t) => `💡 ${kind} عرض${pr(kind)} ${cm} سم، فأنسب لوحة عرضها حوالي ${t} سم.`, use: t => `خليها ${t} سم`,
+    s4h: "كبّر وصغّر المقاس", s4p: "دوس + و − أو حرّك الشريط لحد ما المقاس يعجبك على الحيطة.",
+    s5h: "اختار لون البرواز", s6h: "ابعت طلبك", s6p: "لما الشات يفتح، ابعت لنا صورة الرسمة كمان (ولو تحب سكرين شوت من شكلها على حيطتك). وإحنا هنرد عليك بالسعر.",
+    kinds: {sofa: "كنبة", bed: "سرير", console: "بوفيه", wall: "الحيطة كلها"}, kindsS: {sofa: "الكنبة", bed: "السرير", console: "البوفيه", wall: "الحيطة"}, kindsN: {sofa: "كنبة", bed: "سرير", console: "بوفيه", wall: "حيطة"},
+    sample: "مثال", pic: "رسمتك هنا", size: (w, h) => `${w} × ${h} سم`,
+    msg: o => (o.ref ? "مرحبًا GK Gallery، عايز لوحة بالتصميم ده:" : "مرحبًا GK Gallery، عايز لوحة بتصميم من عندي:") + `\nالمقاس: ${o.size} سم\nالبرواز: ${o.frame}` + (o.over ? `\nهتتعلّق فوق: ${o.over}` : "") + (o.ref ? `\nالتصميم: ${o.ref}` : "\nهبعت صورة الرسمة في الشات."),
+    over: (kind, cm) => `${kind} عرض${pr(kind)} ${cm} سم`, added: "الرسمة اتحطت في «صمّم لوحتك». جرّبها على حيطتك."}
+};
+const sx = () => ST[LANG] || ST.en;
+const FIT = {sofa: 2/3, bed: 2/3, console: 2/3, wall: .55};
+const FURN_H = {sofa: 85, bed: 110, console: 80};
+const S = {art: "", artUrl: false, ref: "", ratio: .7, photo: "", kind: "sofa", cm: 0, w: 100, frame: "Gold", x: .5, y: null,
+  ppc: 0, measured: false, measuring: false, m: {x1: .3, y1: .75, x2: .7, y2: .75}, touched: false};
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const stH = () => Math.max(10, Math.round(S.w * S.ratio / 5) * 5);
 function radio(name, value, label, checked, extra="", raw=false){
   const id = `${name}-${value}`.replace(/[^a-z0-9-]/gi,"");
   return `<label class="opt" for="${id}"><input type="radio" id="${id}" name="${name}" value="${esc(value)}"${checked ? " checked" : ""}><span>${extra}${raw ? label : esc(label)}</span></label>`;
 }
-function renderCfg(){
-  $("#styleOpts").innerHTML = Object.keys(CUSTOM).map(s => radio("style", s, tStyle(s), s === cfg.style)).join("");
-  const sizes = CUSTOM[cfg.style];
-  if (cfg.size !== "Other" && !sizes.some(([w,h]) => `${w}×${h}` === cfg.size)) cfg.size = `${sizes[0][0]}×${sizes[0][1]}`;
-  $("#sizeOpts").innerHTML = sizes.map(([w,h]) => radio("size", `${w}×${h}`, `${dims(...orientDims(w, h))} ${L().cm}`, `${w}×${h}` === cfg.size, "", true)).join("") + radio("size", "Other", L().otherSize, cfg.size === "Other");
-  renderOrient();
-  $("#frameOpts").innerHTML = FRAMES.map(([f,c]) => radio("frame", f, tColour(f), f === cfg.frame, `<i class="sw" style="background:${c}"></i>`)).join("");
-  $("#carpetOpts").innerHTML = TEX.map(t => radio("carpet", t, L().tex[t], t === cfg.carpet, `<i style="background-image:url(${rugURL(t, 48, 64)})"></i>`)).join("");
-  $("#plainOpts").innerHTML = PLAINS.map(([c,v]) => radio("plain", c, L().plains[c], c === cfg.plain, `<i class="sw" style="background:${v}"></i>`)).join("");
-  $("#letterOpts").innerHTML = LETTERS.map(([c,v]) => radio("letters", c, tColour(c), c === cfg.letters, `<i class="sw" style="background:${v}"></i>`)).join("");
-  $("#fontOpts").innerHTML = Object.keys(FONTS).map(f => radio("font", f, `<span class="font-s" style="font-family:${esc(FONTS[f])}">بسم الله</span> ${esc(L().fonts[f])}`, f === cfg.font, "", true)).join("");
-  $("#carpetField").hidden = !hasCarpet(); $("#plainField").hidden = !hasPlain();
-  $("#plainLegend").textContent = cfg.style === "Half & Half" ? L().plainHalf : L().plainBg;
-  $("#otherSize").hidden = cfg.size !== "Other";
-  shTexts();
-  renderSummary();
+function stSuggest(){ const f = FIT[S.kind]; return f && S.cm ? clamp(Math.round(S.cm * f / 5) * 5, 30, 300) : 0; }
+/* texts and controls */
+function renderStudio(){
+  const T = sx();
+  $("#stCap").textContent = T.cap;
+  $("#st1h").textContent = T.s1h; $("#st1p").textContent = T.s1p;
+  $("#artBtn").textContent = S.art ? T.artAgain : T.art; $("#artClear").textContent = T.artClear; $("#artClear").hidden = !S.art;
+  $("#artThumb").hidden = !S.art; if (S.art) $("#artThumb").src = S.art;
+  $("#st2h").textContent = T.s2h; $("#st2p").textContent = T.s2p; $("#wallBtn").textContent = T.wall; $("#wallClear").textContent = T.wallClear; $("#wallClear").hidden = !S.photo;
+  $("#st3h").textContent = T.s3h; $("#stCmL").textContent = T.cmL; $("#stCmU").textContent = T.cm;
+  $("#stKinds").innerHTML = Object.keys(T.kinds).map(k => radio("stkind", k, T.kinds[k], k === S.kind)).join("");
+  $("#st3p").textContent = S.photo ? (S.measured && !S.measuring ? T.measured : T.s3photo(T.kindsS[S.kind])) : T.s3room;
+  $("#stMDone").textContent = T.mdone; $("#stMDone").hidden = !(S.photo && S.measuring);
+  $("#stRe").textContent = T.re; $("#stRe").hidden = !(S.photo && !S.measuring);
+  const t = stSuggest(), sug = $("#stSug");
+  sug.hidden = !t || (S.photo && !S.measured);
+  if (!sug.hidden) sug.innerHTML = `<span>${esc(T.sug(T.kindsS[S.kind], S.cm, t))}</span>` + (S.w === t ? "" : `<button class="btn" type="button" id="stUse">${esc(T.use(t))}</button>`);
+  $("#st4h").textContent = T.s4h; $("#st4p").textContent = T.s4p;
+  $("#stSize").innerHTML = `<bdi dir="ltr">${S.w} × ${stH()}</bdi> ${esc(T.cm)}`; $("#stW").value = S.w;
+  $("#st5h").textContent = T.s5h;
+  $("#frameOpts").innerHTML = FRAMES.map(([f,c]) => radio("frame", f, tColour(f), f === S.frame, `<i class="sw" style="background:${c}"></i>`)).join("");
+  $("#st6h").textContent = T.s6h; $("#st6p").textContent = T.s6p;
+  $("#st1").classList.toggle("done", !!S.art); $("#st2").classList.toggle("done", !!S.photo); $("#st3").classList.toggle("done", !!S.cm && (!S.photo || S.measured));
+  stSend(); stDraw();
 }
-function customPrice(){
-  if (cfg.size === "Other") return null;
-  const row = CUSTOM[cfg.style].find(([w,h]) => `${w}×${h}` === cfg.size);
-  return row ? row[2] : null;
+function stMsg(){
+  const T = sx(), over = S.cm ? T.over(T.kindsN[S.kind], S.cm) : "";
+  return T.msg({size: LRI(S.w + "×" + stH()), frame: tColour(S.frame), over, ref: S.ref});
 }
-function renderSummary(){
-  const text = $("#cText").value.trim(), colour = $("#cColour").value.trim(), letters = tColour(cfg.letters);
-  const carpetT = hasCarpet() ? L().tex[cfg.carpet] : "", bgT = hasPlain() ? L().plains[cfg.plain] : "", fontT = L().fonts[cfg.font];
-  const [ow, oh] = curDims(), otherTyped = cfg.size === "Other" && $("#cW").value && $("#cH").value;
-  const ref = $("#cRef").value.trim(), changes = $("#cChanges").value.trim();
-  const R = L().sumRows;
-  const sizeShownHtml = cfg.size === "Other" ? (otherTyped ? dims(ow, oh) + " " + L().cm : esc(L().yourSize)) : dims(ow, oh) + " " + L().cm + esc(orientWord(ow, oh));
-  const rows = [[R.style, tStyle(cfg.style)],[R.size, sizeShownHtml, "html"],[R.frame, tColour(cfg.frame)]];
-  if (carpetT) rows.push([R.carpet, carpetT]);
-  if (bgT) rows.push([R.bg, bgT]);
-  rows.push([R.font, fontT],[R.letters, letters],[R.colours, colour || L().yourChoice],[R.text, text || L().notYet, "text"]);
-  if (ref) rows.push([R.ref, ref, "ref"]);
-  if (changes) rows.push([R.changes, changes]);
-  if (cfg.userArt) rows.push([wt().artRow, wt().artVal]);
-  $("#artBtn").textContent = wt().artBtn; $("#artClear").textContent = wt().artClear; $("#artClear").hidden = !cfg.userArt;
-  $("#sumList").innerHTML = rows.map(([k,v,kind]) => `<dt>${esc(k)}</dt><dd${kind === "text" ? ' class="ar" dir="auto" style="font-size:1.1rem"' : kind === "ref" ? ' dir="ltr"' : ""}>${kind === "html" ? v : esc(v)}</dd>`).join("");
-  const refUrl = (ref.match(/https?:\/\/\S+\/images\/(designs|carpets)\/\S+\.jpe?g/) || [])[0];
-  const showRef = refUrl && safeImg(refUrl.replace(location.origin, ""));
-  $("#cRefImg").hidden = !showRef; if (showRef) $("#cRefImg").src = refUrl;
-  const price = customPrice();
-  $("#sumPrice").textContent = fmt(price);
-  renderPreview();
-  const customText = L().wa.custom({style: tStyle(cfg.style), size: cfg.size === "Other" ? (otherTyped ? LRI(ow + "×" + oh) + " " + L().cm : L().wa.customSize) : LRI(ow + "×" + oh) + " " + L().cm + orientWord(ow, oh, true), frame: tColour(cfg.frame), carpet: carpetT, bg: bgT, font: fontT, letters, colours: colour, text, ref, changes, price: price ? fmt(price) : ""}) + (cfg.userArt ? wt().artMsg : "");
-  $("#sendCustom").href = waLink(customText + webRef("custom")); altIg("#sendCustomIg", customText + webRef("custom"));
-}
-$("#cfg").addEventListener("change", e => {
-  const n = e.target.name;
-  if (n === "style"){ cfg.style = e.target.value; renderCfg(); return; }
-  if (n === "size"){ cfg.size = e.target.value; $("#otherSize").hidden = cfg.size !== "Other"; renderOrient(); }
-  if (n === "orient"){ cfg.orient = e.target.value; renderCfg(); return; }
-  if (["frame","carpet","plain","letters","font"].includes(n)) cfg[n] = e.target.value;
-  renderSummary();
-});
-/* the live preview: a frame drawn to the chosen size, with the carpet, colours and words */
-function renderPreview(){
-  const st = $("#pvStage"), SW = st.clientWidth, SH = st.clientHeight * .84;
-  if (!SW) return;
-  const [w, h] = curDims();
-  const fit = Math.min((SW - 70) / w, (SH - 44 - 16) / h);   /* a little room for the wall button */
-  const grow = .62 + .38 * Math.min(1, Math.max(w, h) / 200);   /* bigger sizes look bigger on the wall */
-  const W = Math.round(w * fit * grow), H = Math.round(h * fit * grow), ft = Math.max(5, Math.round(Math.min(W, H) * .05));
-  const art = $("#pvArt"), cv = $("#pvCanvas");
-  Object.assign(art.style, {width: W + "px", height: H + "px", top: (SH / st.clientHeight * 50 + 3) + "%", background: FRAME_BG[cfg.frame]});
-  Object.assign(cv.style, {inset: ft + "px"});
-  const dpr = Math.min(2, window.devicePixelRatio || 1), cw = Math.max(24, W - 2 * ft), ch = Math.max(24, H - 2 * ft);
-  const plain = (PLAINS.find(p => p[0] === cfg.plain) || PLAINS[0])[1];
-  cv.style.backgroundColor = plain;
-  cv.style.backgroundImage = hasCarpet() ? `url(${rugURL(cfg.carpet, Math.min(900, cw * dpr), Math.min(900, ch * dpr))})` : "radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.08),rgba(0,0,0,.12))";
-  const half = cfg.style === "Half & Half";
-  $("#pvPlain").style.display = half ? "block" : "none";
-  $("#pvPlain").querySelector("path").setAttribute("fill", plain);
-  const box = $("#pvText");
-  if (cfg.userArt){
-    cv.style.backgroundImage = `url("${cfg.userArt}")`; cv.style.backgroundSize = "cover";
-    $("#pvPlain").style.display = "none"; box.style.display = "none";
-    $("#pvDw").textContent = w + (LANG === "ar" ? " سم" : " cm"); $("#pvDh").textContent = h + (LANG === "ar" ? " سم" : " cm");
-    return;
+function stSend(){ const t = stMsg() + webRef("custom"); $("#sendCustom").href = waLink(t); altIg("#sendCustomIg", t); }
+/* the picture: the visitor's wall photo, or a sample room drawn to scale */
+function stDraw(){
+  const st = $("#stStage"), ph = $("#stPhoto"), photo = !!S.photo && ph.naturalWidth;
+  st.classList.toggle("has-photo", !!photo); ph.hidden = !photo; $("#stRoom").hidden = !!photo;
+  const SW = st.clientWidth, SH = st.clientHeight; if (!SW || !SH) return;
+  const T = sx(), w = S.w, h = stH();
+  let ppx, top0;
+  if (photo){
+    ppx = S.measured ? S.ppc * SW : SW / 300;
+  } else {
+    const cm = S.cm || 200, wall = S.kind === "wall";
+    ppx = SW * (wall ? .85 : .62) / cm;
+    const f = $("#stFurn"); f.hidden = wall;
+    if (!wall){
+      const fh = FURN_H[S.kind] * ppx;
+      Object.assign(f.style, {width: cm * ppx + "px", height: fh + "px", left: "50%"});
+      $("#stFurnL").textContent = (S.cm ? "" : T.sample + ": ") + T.kinds[S.kind] + " · " + cm + " " + T.cm;
+      top0 = SH * .91 - fh;
+    } else top0 = SH * .91;
   }
-  cv.style.backgroundSize = ""; box.style.display = "";
-  Object.assign(box.style, half ? {top: "30%", bottom: "7%", left: "52%", right: "5%"} : {top: "12%", bottom: "12%", left: "11%", right: "11%"});
-  const words = $("#pvWords"), typed = $("#cText").value.trim();
-  words.textContent = typed || "اللهم بارك أهل هذا البيت ومن زاره";
-  words.classList.toggle("sample", !typed);
-  const ink = INK[cfg.letters] || INK.Gold;
-  Object.assign(words.style, {fontFamily: FONTS[cfg.font], fontWeight: cfg.font === "naskh" ? "700" : "", filter: hasCarpet() && cfg.style === "Carpet" && (cfg.letters === "Gold" || cfg.letters === "Silver" || cfg.letters === "White") ? "drop-shadow(0 0 1.5px rgba(0,0,0,.9)) drop-shadow(0 1px 2px rgba(0,0,0,.6))" : ink.sh,
-    color: ink.c || "transparent", backgroundImage: ink.bg || "none", webkitBackgroundClip: ink.bg ? "text" : "border-box", backgroundClip: ink.bg ? "text" : "border-box"});
-  let fs = Math.max(8, Math.min(box.clientHeight * .34, box.clientWidth * .3));
-  words.style.fontSize = fs + "px";
-  for (let i = 0; i < 40 && fs > 6 && (words.scrollHeight > box.clientHeight || words.scrollWidth > box.clientWidth); i++){ fs *= .92; words.style.fontSize = fs + "px"; }
-  $("#pvDw").textContent = w + " cm"; $("#pvDh").textContent = h + " cm";
-  if (LANG === "ar"){ $("#pvDw").textContent = w + " سم"; $("#pvDh").textContent = h + " سم"; }
+  const Wd = w * ppx, Hd = h * ppx, ft = Math.max(2, 3.5 * ppx), a = $("#stArt"), pic = $("#stPic");
+  Object.assign(a.style, {width: Wd + "px", height: Hd + "px", background: FRAME_BG[S.frame]});
+  Object.assign(pic.style, {inset: ft + "px", backgroundImage: S.art ? `url("${S.art}")` : ""});
+  $("#stPicT").textContent = S.art ? "" : T.pic;
+  $("#stTag").textContent = T.size(w, h);
+  a.classList.toggle("dim", S.measuring);
+  let cx, cy;
+  if (S.y == null){ cx = SW / 2; cy = photo ? SH * .4 : Math.max(Hd / 2 + 6, top0 - 25 * ppx - Hd / 2); }
+  else { cx = S.x * SW; cy = S.y * SH; }
+  a.style.left = (cx - Wd / 2) + "px"; a.style.top = (cy - Hd / 2) + "px";
+  /* ruler */
+  const on = !!photo && S.measuring;
+  ["#stRuler", "#stH1", "#stH2", "#stHint"].forEach(id => $(id).hidden = !on);
+  if (on){
+    const m = S.m, L1 = $("#stLine");
+    $("#stHint").textContent = T.hint(T.kindsS[S.kind]);
+    $("#stRuler").setAttribute("viewBox", `0 0 ${SW} ${SH}`);
+    L1.setAttribute("x1", m.x1 * SW); L1.setAttribute("y1", m.y1 * SH); L1.setAttribute("x2", m.x2 * SW); L1.setAttribute("y2", m.y2 * SH);
+    Object.assign($("#stH1").style, {left: m.x1 * SW + "px", top: m.y1 * SH + "px"}); Object.assign($("#stH2").style, {left: m.x2 * SW + "px", top: m.y2 * SH + "px"});
+  }
 }
-if (window.ResizeObserver) new ResizeObserver(() => renderPreview()).observe($("#pvStage"));
-document.fonts && document.fonts.ready.then(renderPreview);
-document.fonts && document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", renderPreview);
-$("#cfg").addEventListener("input", renderSummary);
-$("#cfg").addEventListener("submit", e => e.preventDefault());
+if (window.ResizeObserver) new ResizeObserver(() => stDraw()).observe($("#stStage"));
+const pickImage = (input, done) => input.addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = "";
+  if (f && /^image\//.test(f.type || "image/")) done(f);
+});
+function setArt(url, ref, isBlob, ratio){
+  if (S.art && S.artUrl) URL.revokeObjectURL(S.art);
+  S.art = url; S.ref = ref || ""; S.artUrl = !!isBlob;
+  if (!url){ S.ratio = .7; renderStudio(); return; }
+  const im = new Image();
+  im.onload = () => { S.ratio = ratio || clamp(im.naturalHeight / im.naturalWidth, .2, 5); renderStudio(); };
+  im.src = url;
+}
+$("#artBtn").addEventListener("click", () => $("#artFile").click());
+pickImage($("#artFile"), f => { setArt(URL.createObjectURL(f), "", true); track("صمّم: رفع رسمة"); });
+$("#artClear").addEventListener("click", () => setArt(""));
+$("#wallBtn").addEventListener("click", () => $("#wallFile").click());
+pickImage($("#wallFile"), f => {
+  if (S.photo) URL.revokeObjectURL(S.photo);
+  S.photo = URL.createObjectURL(f); S.measured = false; S.measuring = true; S.y = null; S.m = {x1: .3, y1: .75, x2: .7, y2: .75};
+  $("#stPhoto").onload = () => { renderStudio(); $("#stStage").scrollIntoView({block: "nearest", behavior: "smooth"}); };
+  $("#stPhoto").src = S.photo;
+  track("صمّم: صورة حيطة");
+});
+$("#wallClear").addEventListener("click", () => { if (S.photo) URL.revokeObjectURL(S.photo); S.photo = ""; S.measured = S.measuring = false; S.y = null; $("#stPhoto").removeAttribute("src"); renderStudio(); });
+$("#stKinds").addEventListener("change", e => { if (e.target.name !== "stkind") return; S.kind = e.target.value; S.y = S.photo ? S.y : null; if (!S.touched && stSuggest()) S.w = stSuggest(); renderStudio(); });
+$("#stCm").addEventListener("input", e => {
+  const v = +e.target.value; S.cm = v >= 20 && v <= 2000 ? Math.round(v) : 0;
+  if (!S.photo){ if (!S.touched && stSuggest()) S.w = stSuggest(); S.y = null; }
+  renderStudio();
+});
+$("#stMDone").addEventListener("click", () => {
+  const st = $("#stStage"), SW = st.clientWidth, SH = st.clientHeight, m = S.m;
+  if (!S.cm){ toast(sx().mneed); $("#stCm").focus(); return; }
+  const d = Math.hypot((m.x2 - m.x1) * SW, (m.y2 - m.y1) * SH); if (d < 12) return;
+  S.ppc = d / SW / S.cm; S.measured = true; S.measuring = false;
+  if (!S.touched && stSuggest()) S.w = stSuggest();
+  renderStudio(); track("صمّم: قاس الحيطة");
+});
+$("#stRe").addEventListener("click", () => { S.measuring = true; renderStudio(); });
+$("#stSug").addEventListener("click", e => { if (e.target.closest("#stUse")){ S.w = stSuggest(); S.touched = true; renderStudio(); } });
+const setW = v => { S.w = clamp(Math.round(v / 5) * 5, 30, 300); S.touched = true; renderStudio(); };
+$("#stW").addEventListener("input", e => setW(+e.target.value));
+$("#stMinus").addEventListener("click", () => setW(S.w - 5));
+$("#stPlus").addEventListener("click", () => setW(S.w + 5));
+$("#frameOpts").addEventListener("change", e => { if (e.target.name === "frame"){ S.frame = e.target.value; renderStudio(); } });
+/* "Customise it" on a design or a carpet: use that picture as the design */
+function useDesign(url, ref, w, h){
+  closeAll(); setArt(url, ref, false, w && h ? h / w : 0); if (w) { S.w = clamp(Math.round(w / 5) * 5, 30, 300); S.touched = true; }
+  toast(sx().added);
+  $("#custom").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+}
 
-/* ===== see it on your wall: the visitor's own photo (stays on the device), real size after measuring ===== */
-const FIT = {sofa: 2/3, bed: 2/3, console: 2/3, wall: .55};
-const WALL = {url: "", ppc: 0, measured: false, kind: "sofa", cm: 0, x: .5, y: .42, src: {kind: "builder"}, m: {x1: .28, y1: .78, x2: .72, y2: .78}, measuring: false};
-const wallIsBuilder = () => WALL.src.kind === "builder";
+/* ===== see it on your wall (ready pieces and carpets): the visitor's own photo (stays on the device), real size after measuring ===== */
+const WALL = {url: "", ppc: 0, measured: false, kind: "sofa", cm: 0, x: .5, y: .42, src: null, back: null, m: {x1: .28, y1: .78, x2: .72, y2: .78}, measuring: false};
 function wallItem(){
-  const sc = WALL.src;
+  const sc = WALL.src || {};
   if (sc.kind === "carpet"){ const z = cSizes(sc.it)[csel] || {}; return {w: z.w, h: z.h, price: z.price, img: sc.it.wall_img}; }
   if (sc.kind === "piece") return {w: sc.p.w, h: sc.p.h, price: sc.p.price, img: sc.p.wall_img};
-  const [w, h] = curDims(); return {w, h, price: customPrice()};
+  return {};
 }
-/* sizes we make, both ways round, for the suggestion */
-function wallCands(){
-  if (WALL.src.kind === "carpet") return cSizes(WALL.src.it).map((z, i) => ({i, w: z.w, h: z.h, price: z.price}));
-  if (WALL.src.kind === "piece") return [];
-  return builderCands();
-}
-function builderCands(){
-  const out = [];
-  CUSTOM[cfg.style].forEach(([w, h, pr]) => {
-    const key = `${w}×${h}`, a = Math.min(w, h), b = Math.max(w, h);
-    if (w === h) out.push({key, w, h, orient: "", price: pr});
-    else { out.push({key, w: b, h: a, orient: "landscape", price: pr}); out.push({key, w: a, h: b, orient: "portrait", price: pr}); }
-  });
-  return out;
-}
+const wallCands = () => WALL.src && WALL.src.kind === "carpet" ? cSizes(WALL.src.it).map((z, i) => ({i, w: z.w, h: z.h, price: z.price})) : [];
 function bestFor(cands, kind, cm){
   const f = FIT[kind]; if (!f || !cm || !cands.length) return null;
   const t = Math.round(cm * f / 5) * 5;
   let best = null;
-  cands.forEach(c => { const d = Math.abs(c.w - t) + (c.w > cm ? 1000 : 0) + (kind !== "wall" && c.orient === "portrait" ? 4 : 0); if (!best || d < best.d) best = {...c, d}; });
+  cands.forEach(c => { const d = Math.abs(c.w - t) + (c.w > cm ? 1000 : 0); if (!best || d < best.d) best = {...c, d}; });
   return {t, best};
-}
-function applyCand(c){
-  if (!c) return;
-  if (WALL.src.kind === "carpet"){ csel = c.i; fillCarpet(); }
-  else { cfg.size = c.key; if (c.orient) cfg.orient = c.orient; renderCfg(); }
 }
 function wallTexts(){
   const T = wt();
-  $("#wvTitle").textContent = T.h; $("#wvChange").textContent = T.change; $("#wvArtBtn").textContent = T.art; $("#wvDone").textContent = T.done;
+  $("#wvTitle").textContent = T.h; $("#wvChange").textContent = T.change; $("#wvDone").textContent = T.done;
   $("#wvNote").textContent = T.note; $("#wvMTip").textContent = T.mtip; $("#wvKindLbl").textContent = T.kindLbl; $("#wvCmLbl").textContent = T.cmLbl; $("#wvMDone").textContent = T.mdone;
   $("#wvKinds").innerHTML = Object.keys(T.kinds).map(k => radio("wvkind", k, T.kinds[k], k === WALL.kind)).join("");
-  $("#wvArtBtn").hidden = !wallIsBuilder();
 }
 function wallStart(src){
   WALL.src = src; WALL.back = {piece: "#modal", carpet: "#cview"}[src.kind] || null;
-  if (WALL.url){ wallOpen(); wallBuild(); } else $("#wallFile").click();
+  if (WALL.url){ wallOpen(); wallBuild(); } else $("#wvFile").click();
 }
 function wallOpen(){
   if ($("#wview").hidden){ closeAll(); showOverlay($("#wview")); }
@@ -1918,16 +1849,8 @@ function wallBuild(){
   const it = wallItem(), SW = st.clientWidth;
   if (!it.w || !it.h || !SW){ box.replaceChildren(); wallControls(it); return; }
   if (!WALL.ppc) WALL.ppc = .35 / Math.max(it.w, 60);
-  const Wd = it.w * WALL.ppc * SW; let Hd = it.h * WALL.ppc * SW, el;
-  if (wallIsBuilder()){
-    const src = $("#pvArt"), W0 = src.offsetWidth, H0 = src.offsetHeight; if (!W0) return;
-    const sc = Wd / W0; Hd = H0 * sc;
-    el = src.cloneNode(true);
-    el.removeAttribute("id"); el.removeAttribute("aria-hidden"); el.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); el.querySelectorAll(".pv-dim").forEach(e => e.remove());
-    Object.assign(el.style, {position: "absolute", left: "0", top: "0", transform: `scale(${sc})`, transformOrigin: "0 0"});
-  } else {
-    el = document.createElement("div"); el.className = "wv-photo"; el.style.backgroundImage = `url("${safeImg(it.img)}")`;
-  }
+  const Wd = it.w * WALL.ppc * SW, Hd = it.h * WALL.ppc * SW;
+  const el = document.createElement("div"); el.className = "wv-photo"; el.style.backgroundImage = `url("${safeImg(it.img)}")`;
   const kids = [el];
   if (WALL.measured){ const tag = document.createElement("span"); tag.className = "wv-tag"; tag.innerHTML = `${dims(it.w, it.h)} ${esc(L().cm)}`; kids.push(tag); }
   box.replaceChildren(...kids);
@@ -1937,35 +1860,19 @@ function wallBuild(){
 }
 function wallPlace(){
   const st = $("#wvStage"), box = $("#wvArt"), SW = st.clientWidth, SH = st.clientHeight;
-  WALL.x = Math.min(1, Math.max(0, WALL.x)); WALL.y = Math.min(1, Math.max(0, WALL.y));
+  WALL.x = clamp(WALL.x, 0, 1); WALL.y = clamp(WALL.y, 0, 1);
   box.style.left = (WALL.x * SW - box.offsetWidth / 2) + "px"; box.style.top = (WALL.y * SH - box.offsetHeight / 2) + "px";
 }
 function wallControls(it){
-  const T = wt(), b = wallIsBuilder();
+  const T = wt();
   $("#wvTip").textContent = WALL.measured ? T.tipReal : T.tipFree;
   $("#wvMeasureBtn").textContent = WALL.measured ? T.remeasure : T.measure;
   $("#wvStatus").textContent = WALL.measured ? T.measured(WALL.cm, T.kinds[WALL.kind]) : "";
-  /* sizes */
-  let sizes = "";
-  if (b){
-    sizes = CUSTOM[cfg.style].map(([w, h]) => radio("wvsize", `${w}×${h}`, `${dims(...orientDims(w, h))} ${L().cm}`, `${w}×${h}` === cfg.size, "", true)).join("") + radio("wvsize", "Other", T.other, cfg.size === "Other");
-  } else if (WALL.src.kind === "carpet"){
-    sizes = cSizes(WALL.src.it).map((z, i) => radio("wvsize", String(i), `${dims(z.w, z.h)} ${L().cm}`, i === csel, "", true)).join("");
-  }
+  const sizes = WALL.src && WALL.src.kind === "carpet" ? cSizes(WALL.src.it).map((z, i) => radio("wvsize", String(i), `${dims(z.w, z.h)} ${L().cm}`, i === csel, "", true)).join("") : "";
   $("#wvSizes").innerHTML = sizes; $("#wvSizes").hidden = !sizes;
-  const [cw, ch] = b ? curDims() : [0, 0], o = b && cfg.size !== "Other" ? orientOf(cw, ch) : "";
-  $("#wvOrient").innerHTML = o ? ["portrait", "landscape"].map(x => radio("wvori", x, L().orient[x], x === o, `<i class="o-${x[0]}"></i>`)).join("") : "";
-  $("#wvOrient").hidden = !o;
-  /* zoom before measuring; after measuring the slider sets the width of an "other" size */
-  const freeW = WALL.measured && b && cfg.size === "Other";
-  $("#wvZoomRow").hidden = WALL.measured && !freeW;
-  const r = $("#wvSize");
-  if (freeW){ r.min = 30; r.max = 300; r.step = 5; r.value = it.w || 100; $("#wvZoomLbl").textContent = T.widthLbl(it.w); }
-  else { r.min = 6; r.max = 95; r.step = 1; r.value = Math.round((it.w || 100) * WALL.ppc * 100); $("#wvZoomLbl").textContent = T.zoom; }
-  /* size and price */
-  const price = it.price ? fmt(it.price) : (b && cfg.size === "Other" ? "" : (b ? L().onRequest : ""));
-  $("#wvInfo").innerHTML = it.w ? T.info(`${dims(it.w, it.h)}`, esc(price)) : "";
-  /* suggestion */
+  $("#wvZoomRow").hidden = WALL.measured;
+  const r = $("#wvSize"); r.value = Math.round((it.w || 100) * WALL.ppc * 100); $("#wvZoomLbl").textContent = T.zoom;
+  $("#wvInfo").innerHTML = it.w ? T.info(`${dims(it.w, it.h)}`, it.price ? esc(fmt(it.price)) : "") : "";
   const sug = $("#wvSug"); sug.hidden = true;
   if (WALL.measured && FIT[WALL.kind] && it.w){
     if (WALL.src.kind === "piece"){
@@ -1991,15 +1898,10 @@ function wallRuler(){
   L1.setAttribute("x1", m.x1 * SW); L1.setAttribute("y1", m.y1 * SH); L1.setAttribute("x2", m.x2 * SW); L1.setAttribute("y2", m.y2 * SH);
   Object.assign($("#wvH1").style, {left: m.x1 * SW + "px", top: m.y1 * SH + "px"}); Object.assign($("#wvH2").style, {left: m.x2 * SW + "px", top: m.y2 * SH + "px"});
 }
-/* buttons that open it */
-$("#wallBtn").addEventListener("click", () => wallStart({kind: "builder"}));
 $("#mWall").addEventListener("click", () => current && wallStart({kind: "piece", p: current}));
 $("#cvWall").addEventListener("click", () => { const it = cList()[cidx]; if (it) wallStart({kind: "carpet", it}); });
-$("#wvChange").addEventListener("click", () => $("#wallFile").click());
-$("#wvArtBtn").addEventListener("click", () => $("#artFile").click());
-$("#wallFile").addEventListener("change", e => {
-  const f = e.target.files && e.target.files[0]; e.target.value = "";
-  if (!f || !/^image\//.test(f.type || "image/")) return;
+$("#wvChange").addEventListener("click", () => $("#wvFile").click());
+pickImage($("#wvFile"), f => {
   if (WALL.url) URL.revokeObjectURL(WALL.url);
   WALL.url = URL.createObjectURL(f); WALL.ppc = 0; WALL.measured = false; WALL.measuring = false; WALL.x = .5; WALL.y = .42;
   wallOpen();
@@ -2007,27 +1909,9 @@ $("#wallFile").addEventListener("change", e => {
   $("#wvImg").src = WALL.url;
   track("شوفها على حيطتك");
 });
-$("#wvSize").addEventListener("input", e => {
-  const it = wallItem(), v = +e.target.value;
-  if (WALL.measured && wallIsBuilder() && cfg.size === "Other"){
-    const h = Math.max(20, Math.round(v * (it.h || 100) / (it.w || 100) / 5) * 5);
-    $("#cW").value = v; $("#cH").value = h; renderSummary();
-  } else WALL.ppc = v / 100 / Math.max(it.w || 100, 1);
-  wallBuild();
-});
-$("#wvCtl").addEventListener("change", e => {
-  const n = e.target.name, v = e.target.value;
-  if (n === "wvsize"){
-    if (WALL.src.kind === "carpet"){ csel = +v; fillCarpet(); }
-    else {
-      if (v === "Other" && cfg.size !== "Other"){ const [w, h] = curDims(); $("#cW").value = w; $("#cH").value = h; }
-      cfg.size = v; renderCfg();
-    }
-  }
-  if (n === "wvori"){ cfg.orient = v; renderCfg(); }
-  wallBuild();
-});
-$("#wvCtl").addEventListener("click", e => { if (e.target.closest("#wvUse")){ applyCand(WALL.best); wallBuild(); track("اختار المقاس المقترح"); } });
+$("#wvSize").addEventListener("input", e => { const it = wallItem(); WALL.ppc = +e.target.value / 100 / Math.max(it.w || 100, 1); wallBuild(); });
+$("#wvCtl").addEventListener("change", e => { if (e.target.name === "wvsize"){ csel = +e.target.value; fillCarpet(); wallBuild(); } });
+$("#wvCtl").addEventListener("click", e => { if (e.target.closest("#wvUse") && WALL.best){ csel = WALL.best.i; fillCarpet(); wallBuild(); track("اختار المقاس المقترح"); } });
 $("#wvMeasureBtn").addEventListener("click", () => { WALL.measuring = true; $("#wvCm").value = WALL.cm || ""; wallTexts(); wallBuild(); });
 $("#wvKinds").addEventListener("change", e => { if (e.target.name === "wvkind") WALL.kind = e.target.value; });
 $("#wvMDone").addEventListener("click", () => {
@@ -2038,50 +1922,28 @@ $("#wvMDone").addEventListener("click", () => {
   WALL.ppc = d / SW / cm; WALL.cm = cm; WALL.measured = true; WALL.measuring = false;
   wallBuild(); track("قاس الحيطة");
 });
-/* dragging: the painting, and the two ruler dots */
+/* dragging: the paintings and the ruler dots */
 (() => {
-  const drag = (el, onMove) => {
+  const drag = (el, stage, onMove) => {
     let d = null;
     el.addEventListener("pointerdown", e => { e.preventDefault(); el.setPointerCapture(e.pointerId); d = {x: e.clientX, y: e.clientY}; });
-    el.addEventListener("pointermove", e => { if (!d) return; const st = $("#wvStage"); onMove((e.clientX - d.x) / st.clientWidth, (e.clientY - d.y) / st.clientHeight); d = {x: e.clientX, y: e.clientY}; });
+    el.addEventListener("pointermove", e => { if (!d) return; const st = $(stage); onMove((e.clientX - d.x) / st.clientWidth, (e.clientY - d.y) / st.clientHeight); d = {x: e.clientX, y: e.clientY}; });
     const end = () => { d = null; }; el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
   };
-  const cl = v => Math.min(1, Math.max(0, v));
-  drag($("#wvArt"), (dx, dy) => { if (WALL.measuring) return; WALL.x += dx; WALL.y += dy; wallPlace(); });
-  drag($("#wvH1"), (dx, dy) => { WALL.m.x1 = cl(WALL.m.x1 + dx); WALL.m.y1 = cl(WALL.m.y1 + dy); wallRuler(); });
-  drag($("#wvH2"), (dx, dy) => { WALL.m.x2 = cl(WALL.m.x2 + dx); WALL.m.y2 = cl(WALL.m.y2 + dy); wallRuler(); });
+  const cl = v => clamp(v, 0, 1);
+  drag($("#wvArt"), "#wvStage", (dx, dy) => { if (WALL.measuring) return; WALL.x += dx; WALL.y += dy; wallPlace(); });
+  drag($("#wvH1"), "#wvStage", (dx, dy) => { WALL.m.x1 = cl(WALL.m.x1 + dx); WALL.m.y1 = cl(WALL.m.y1 + dy); wallRuler(); });
+  drag($("#wvH2"), "#wvStage", (dx, dy) => { WALL.m.x2 = cl(WALL.m.x2 + dx); WALL.m.y2 = cl(WALL.m.y2 + dy); wallRuler(); });
+  drag($("#stArt"), "#stStage", (dx, dy) => {
+    if (S.measuring && S.photo) return;
+    const st = $("#stStage"), a = $("#stArt");
+    if (S.y == null){ S.x = (a.offsetLeft + a.offsetWidth / 2) / st.clientWidth; S.y = (a.offsetTop + a.offsetHeight / 2) / st.clientHeight; }
+    S.x = cl(S.x + dx); S.y = cl(S.y + dy); stDraw();
+  });
+  drag($("#stH1"), "#stStage", (dx, dy) => { S.m.x1 = cl(S.m.x1 + dx); S.m.y1 = cl(S.m.y1 + dy); stDraw(); });
+  drag($("#stH2"), "#stStage", (dx, dy) => { S.m.x2 = cl(S.m.x2 + dx); S.m.y2 = cl(S.m.y2 + dy); stDraw(); });
 })();
-window.addEventListener("resize", () => wallBuild());
-
-/* "Not sure which size?" without a photo */
-function shTexts(){
-  const T = wt();
-  $("#shSum").textContent = T.helpSum; $("#shTxt").textContent = T.helpTxt; $("#shCmU").textContent = L().cm; $("#shUse").textContent = T.helpBtn;
-  const k = $("#shKind").value || "sofa";
-  $("#shKind").innerHTML = ["sofa", "bed", "console", "wall"].map(x => `<option value="${x}"${x === k ? " selected" : ""}>${esc(T.kinds[x])}</option>`).join("");
-  shCalc();
-}
-function shCalc(){
-  const cm = +$("#shCm").value, res = cm >= 30 ? bestFor(builderCands(), $("#shKind").value || "sofa", cm) : null;
-  $("#shRes").innerHTML = res && res.best ? wt().helpRes(res.t, dims(res.best.w, res.best.h)) : "";
-  $("#shUse").hidden = !(res && res.best); $("#sizeHelp").best = res && res.best;
-}
-$("#shKind").addEventListener("change", shCalc);
-$("#shCm").addEventListener("input", shCalc);
-$("#shUse").addEventListener("click", () => { applyCand($("#sizeHelp").best); track("مساعد المقاس"); });
-
-/* try your own design: the visitor's image becomes the painting in the preview (stays on the device) */
-$("#artBtn").addEventListener("click", () => $("#artFile").click());
-$("#artFile").addEventListener("change", e => {
-  e.stopPropagation();
-  const f = e.target.files && e.target.files[0]; e.target.value = "";
-  if (!f || !/^image\//.test(f.type || "image/")) return;
-  if (cfg.userArt) URL.revokeObjectURL(cfg.userArt);
-  cfg.userArt = URL.createObjectURL(f);
-  const im = new Image(); im.onload = () => { renderSummary(); wallBuild(); }; im.src = cfg.userArt;
-  track("جرّب رسمته");
-});
-$("#artClear").addEventListener("click", () => { if (cfg.userArt) URL.revokeObjectURL(cfg.userArt); cfg.userArt = ""; renderSummary(); wallBuild(); });
+window.addEventListener("resize", () => { wallBuild(); stDraw(); });
 
 /* ===== opening hours (data/site.json: open_from, open_to, day_off), checked against Cairo time ===== */
 function hoursInfo(){
@@ -2123,7 +1985,7 @@ $("#contacts").addEventListener("click", e => {
   try { navigator.clipboard.writeText(v).then(() => toast(L().copied), fallback); } catch(err){ fallback(); }
 });
 
-if (/^https:\/\//.test(CONFIG.instagram || "")) ["#igBrowse","#igBand-link"].forEach(s => { $(s).href = CONFIG.instagram; $(s).hidden = false; });
+if (/^https:\/\//.test(CONFIG.instagram || "")) ["#igBrowse","#igBand-link"].forEach(s => { if (!$(s)) return; $(s).href = CONFIG.instagram; $(s).hidden = false; });
 $("#yr").textContent = new Date().getFullYear();
 function renderSite(){
   const site = STATE.site || {};
@@ -2138,7 +2000,7 @@ function renderSite(){
   $("#fab").href = waLink(L().wa.fab);
 }
 function renderAll(){
-  renderSite(); renderChips(); renderGrid(); renderBag(); renderCfg(); renderContacts(); renderDesigns(); renderCarpets();
+  renderSite(); renderChips(); renderGrid(); renderBag(); renderStudio(); renderContacts(); renderDesigns(); renderCarpets();
   goStep(step); buildOrder();
   if (!$("#modal").hidden) fillPiece();
   if (!$("#dview").hidden) fillDesign();
@@ -2207,19 +2069,13 @@ function findCode(raw){
 $("#findCode").addEventListener("submit", e => { e.preventDefault(); if (findCode($("#findIn").value)) $("#findIn").value = ""; });
 /* custom, carpet and "like this design" orders: a copy goes to the order system when the send button is pressed */
 function customPayload(){
-  const A = W.ar, [w, h] = curDims(), otherTyped = cfg.size === "Other" && $("#cW").value && $("#cH").value;
+  const A = ST.ar, h = stH();
   const lines = [
-    ["النوع", A.styles[cfg.style] || cfg.style],
-    hasCarpet() ? ["السجادة", A.tex[cfg.carpet]] : null,
-    hasPlain() ? ["الخلفية", A.plains[cfg.plain]] : null,
-    ["الخط", A.fonts[cfg.font]], ["لون الحروف", A.colours[cfg.letters] || cfg.letters],
-    ["الألوان", $("#cColour").value.trim()], ["النص", $("#cText").value.trim()],
-    ["المرجع", $("#cRef").value.trim()], ["التعديلات", $("#cChanges").value.trim()],
-    cfg.size === "Other" && !otherTyped ? ["المقاس", "العميل هيقول المقاس"] : null,
-    cfg.userArt ? ["التصميم", "العميل جرّب صورة رسمة من عنده، هيبعتها في الشات"] : null
+    ["التصميم", S.ref || (S.art ? "العميل رفع صورة رسمة، هيبعتها في الشات" : "العميل هيبعت صورة الرسمة في الشات")],
+    S.cm ? ["هتتعلّق فوق", A.over(A.kindsN[S.kind], S.cm)] : null,
+    S.photo && S.measured ? ["المقاس", "اتقاس على صورة حيطة العميل"] : null
   ].filter(x => x && x[1]).map(([k, v]) => k + ": " + v).join("\n");
-  return {id: WEBID.custom, kind: "custom", items: [{title: A.styles[cfg.style] || cfg.style, style: cfg.style, w: cfg.size === "Other" && !otherTyped ? 0 : w, h: cfg.size === "Other" && !otherTyped ? 0 : h,
-    frame: cfg.frame, letters: cfg.letters, details: lines, price: customPrice() || 0}]};
+  return {id: WEBID.custom, kind: "custom", items: [{title: "تصميم خاص من العميل", style: "Custom", w: S.w, h, frame: S.frame, details: lines, price: 0}]};
 }
 function carpetPayload(){
   const it = cList()[cidx]; if (!it) return null;
@@ -2238,7 +2094,7 @@ document.addEventListener("click", e => {
   const pl = k === "custom" ? customPayload() : k === "carpet" ? carpetPayload() : designPayload();
   if (pl) sendOrder(pl);
   /* a new number for the next order, after this one has left */
-  setTimeout(() => { WEBID[k] = newWebId(); if (k === "custom") renderSummary(); else if (k === "carpet") carpetWa(); else fillDesign(); }, 1500);
+  setTimeout(() => { WEBID[k] = newWebId(); if (k === "custom") stSend(); else if (k === "carpet") carpetWa(); else fillDesign(); }, 1500);
 }, true);
 
 /* ===== track your order (asks the order system; needs ORDERS_HOOK) ===== */
@@ -2318,7 +2174,7 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
   const v = "?v=" + Date.now();
   const get = u => fetch(u + v, {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
   const opt = u => get(u).catch(() => ({}));
-  Promise.all([get("data/pieces.json"), get("data/site.json"), opt("data/designs.json"), opt("data/carpets.json"), opt("data/builder.json")]).then(([pd, s, dd, cd, bd]) => {
+  Promise.all([get("data/pieces.json"), get("data/site.json"), opt("data/designs.json"), opt("data/carpets.json")]).then(([pd, s, dd, cd]) => {
     const pieces = autoCode((pd.pieces || []).filter(p => p && p.img), "", 1).map(p => ({...p, code: String(p.code).trim(), w: +p.w || 0, h: +p.h || 0, price: +p.price || 0, status: p.status || "available", style: p.style || "Carpet", frame: p.frame || "Gold"}));
     function autoCode(list, prefix, width){
       let best = null;
@@ -2342,7 +2198,6 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
       pieces,
       designs: {paintings: dl(dd.paintings, "P-"), calligraphy: dl(dd.calligraphy, "A-")},
       carpets,
-      builder: bd,
       site: {hero: s.hero, store: s.store, rooms: s.rooms || []}
     });
     document.documentElement.classList.remove("loading");
