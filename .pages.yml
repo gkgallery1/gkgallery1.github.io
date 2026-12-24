@@ -23,6 +23,7 @@ content:
     - {name: price, label: Price (EGP), type: number, required: true}
     - {name: frame, label: Frame colour, type: select, options: {values: [Gold, Black, White, Silver, Champagne]}}
     - {name: status, label: Status, type: select, default: available, description: "available = shown for sale, sold = shown as sold, hidden = not shown", options: {values: [available, sold, hidden]}}
+    - {name: best, label: "⭐ Best seller (الأكثر مبيعًا)", type: boolean, description: "Tick it and the painting shows in the Best sellers row at the top of the site. Untick to remove it."}
     - {name: desc, label: Description in English, type: text}
     - {name: desc_ar, label: Description in Arabic, type: text}
     - {name: wall_img, label: "Photo for 'See it on your wall' (optional)", type: image, description: "The painting alone, cropped straight to the edges of its frame, with no wall or floor around it. When you add one, customers get a button to try this piece on a photo of their own wall at its real size."}
@@ -39,6 +40,7 @@ content:
     fields:
     - {name: img, label: Photo, type: image}
     - {name: code, label: Code, type: string, description: "Filled in by itself a minute after you save (P-001... hand-painted, A-001... calligraphy). Leave it empty for new photos; don't change old codes."}
+    - {name: best, label: "⭐ Best seller (الأكثر مبيعًا)", type: boolean, description: "Tick it and the painting shows in the Best sellers row at the top of the site. Untick to remove it."}
     - {name: caption, label: Caption in English, type: string}
     - {name: caption_ar, label: Caption in Arabic, type: string}
   - name: calligraphy
@@ -48,6 +50,7 @@ content:
     fields:
     - {name: img, label: Photo, type: image}
     - {name: code, label: Code, type: string, description: "Filled in by itself a minute after you save (P-001... hand-painted, A-001... calligraphy). Leave it empty for new photos; don't change old codes."}
+    - {name: best, label: "⭐ Best seller (الأكثر مبيعًا)", type: boolean, description: "Tick it and the painting shows in the Best sellers row at the top of the site. Untick to remove it."}
     - {name: caption, label: Caption in English, type: string}
     - {name: caption_ar, label: Caption in Arabic, type: string}
 - name: carpets
@@ -84,6 +87,7 @@ content:
       - {name: note, label: Note in English (e.g. Set of 3 - price per piece), type: string}
       - {name: note_ar, label: Note in Arabic, type: string}
       - {name: wall_img, label: "Photo for 'See it on your wall' (optional)", type: image, description: "The carpet alone, cropped straight to the edges of its frame. Adds a button to try it on the customer's wall."}
+      - {name: best, label: "⭐ Best seller (الأكثر مبيعًا)", type: boolean, description: "Tick it and the painting shows in the Best sellers row at the top of the site. Untick to remove it."}
       - {name: hidden, label: Hide from the site, type: boolean}
 - name: site
   label: Site photos & contact
