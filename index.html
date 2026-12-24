@@ -134,11 +134,15 @@ select{background:var(--wall);border:1px solid var(--line-soft);padding:.5em 2em
 .empty{grid-column:1/-1;padding:48px 0;text-align:center;color:var(--muted)}
 
 /* rooms strip */
-.rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rooms{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .rooms img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.rooms figure{margin:0}
+.rooms figure{margin:0;flex:0 0 200px;scroll-snap-align:start}
+.rooms-nav{display:flex;gap:8px}
+.rooms-nav button{width:44px;height:44px;border:1px solid var(--gold);background:none;color:var(--gold-hi);font-size:1.2rem;line-height:1;cursor:pointer}
+.rooms-nav button:hover{background:rgba(201,165,92,.1)}
+[dir=rtl] .rooms-nav button{transform:scaleX(-1)}
 .rooms figcaption{font-size:.74rem;color:var(--muted);letter-spacing:.08em;margin-top:8px}
-@media (max-width:760px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.rooms figure{flex-basis:38vw}.rooms-nav{display:none}}
 
 /* materials */
 .mat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
@@ -482,6 +486,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .own b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.6rem;color:var(--gold-hi)}
 .own>span>span{color:var(--muted);font-size:.9rem}
 .own:hover{background:rgba(201,165,92,.13)}
+/* design studio folds away until it's wanted */
+#custom{padding-block:clamp(28px,4vw,48px)}
+#custom .cus-hd{margin:0;font:inherit;letter-spacing:normal}
+.cus-bar{width:100%;margin:0;font:inherit;text-align:start;cursor:pointer}
+.cus-bar>span:first-child{flex:1 1 280px}
+.cus-bar b{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.25;margin-bottom:6px}
+.cus-bar[aria-expanded=true] .cus-o,.cus-bar[aria-expanded=false] .cus-c{display:none}
+#cusBody{padding-top:32px}
+.cus-end{display:flex;margin:32px auto 0}
 .back-cols{display:inline-flex;gap:6px;align-items:center;margin-bottom:18px;color:var(--gold);font-size:.88rem;text-decoration:none}
 .back-cols:hover{color:var(--gold-hi)}
 [dir=rtl] .back-cols .arr{transform:scaleX(-1);display:inline-block}
@@ -604,7 +617,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <a class="col-tile" href="#calligraphy" data-col="calligraphy"><img alt="" data-cover="calligraphy"><span class="col-txt"><small class="num" data-count="calligraphy"></small><b data-i18n="col.callig">Arabic calligraphy</b><span data-i18n="col.callig.sub">Arabic letters and verses on painted and relief art</span></span></a>
       </div>
       <a class="own" href="#custom">
-        <span><b data-i18n="own.b">Design your own piece</b><span data-i18n="own.p">Choose the size, frame, colours and words, and see it live before you order.</span></span>
+        <span><b data-i18n="own.b">Design your own piece</b><span data-i18n="own.p">Upload your design, choose the size and frame, and see it on your wall before you order.</span></span>
         <span class="btn solid" data-i18n="own.cta">Start designing</span>
       </a>
     </div>
@@ -691,6 +704,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
           <p class="eyebrow" data-i18n="rooms.eyebrow">On real walls</p>
           <h2 data-i18n="rooms.h2">How they live at home</h2>
         </div>
+        <div class="rooms-nav"><button type="button" id="roomsPrev" aria-label="Previous photos" data-i18n-aria="rooms.prev">←</button><button type="button" id="roomsNext" aria-label="More photos" data-i18n-aria="rooms.next">→</button></div>
       </div>
       <div class="rooms" id="rooms"></div>
     </div>
@@ -698,13 +712,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 
   <section class="sec custom" id="custom">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow" data-i18n="cus.eyebrow">Made to order</p>
-          <h2 data-i18n="cus.h2">Design your own piece</h2>
-        </div>
-        <p data-i18n="cus.p">Upload the design you want, try it on a photo of your wall, pick the size and frame, and send it to us. We'll reply with the price.</p>
-      </div>
+      <h2 class="cus-hd"><button type="button" class="own cus-bar" id="cusBar" aria-expanded="false" aria-controls="cusBody">
+        <span><b data-i18n="cus.h2">Design your own piece</b><span data-i18n="cus.p">Upload the design you want, try it on a photo of your wall, pick the size and frame, and send it to us. We'll reply with the price.</span></span>
+        <span class="btn solid cus-o" data-i18n="cus.open">Start designing</span><span class="btn cus-c" data-i18n="cus.close">Close</span>
+      </button></h2>
+      <div id="cusBody" hidden>
       <div class="studio">
         <div class="st-view">
           <div class="st-stage" id="stStage">
@@ -763,6 +775,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
             <p class="note" id="st6p"></p>
           </div></li>
         </ol>
+      </div>
+      <button class="btn cus-end" type="button" id="cusEnd" data-i18n="cus.close">Close</button>
       </div>
     </div>
   </section>
@@ -1023,7 +1037,7 @@ const AR = {
   "col.carpet":"سجاد","col.carpet.sub":"خط عربي على سجاد تركي بكل المقاسات والأسعار",
   "col.painted":"رسم يدوي","col.painted.sub":"ورد وتجريدي وكل أنواع الرسم",
   "col.callig":"حروف عربية","col.callig.sub":"حروف وآيات على لوحات مرسومة وبارزة",
-  "own.b":"صمّم لوحتك","own.p":"اختار المقاس والبرواز والألوان والكلام، وشوف اللوحة قدامك قبل ما تطلب.","own.cta":"ابدأ التصميم",
+  "own.b":"صمّم لوحتك","own.p":"ارفع رسمتك، اختار المقاس والبرواز، وشوفها على حيطتك قبل ما تطلب.","own.cta":"ابدأ التصميم",
   "back.cols":"كل الأقسام",
   "des.p":"من أعمالنا التي نصنعها حسب الطلب. اختر أي تصميم وسنصنعه لك بالمقاس والألوان التي تناسبك. اضغط على الصورة لتطلب مثلها.",
   "des.paintings":"لوحات مرسومة","des.paintings.sub":"ورد وتجريدي وكل أنواع الرسم",
@@ -1038,7 +1052,7 @@ const AR = {
   "car.note":"الإطار متاح بخمسة ألوان: ذهبي وأسود وأبيض وفضي وشامبين. اكتب اللون الذي تريده في رسالتك.",
   "ig.b":"تبحث عن شيء غير موجود هنا؟","ig.p":"تصفّح كل أعمالنا على إنستجرام، وأرسل لنا أي لوحة تعجبك مع المقاس والألوان التي تريدها.",
   "ig.link":"حسابنا على إنستجرام","ig.custom":"اطلب لوحة خاصة",
-  "rooms.eyebrow":"على جدران حقيقية","rooms.h2":"كيف تبدو في البيوت",
+  "rooms.eyebrow":"على جدران حقيقية","rooms.h2":"كيف تبدو في البيوت","rooms.prev":"الصور اللي قبلها","rooms.next":"صور أكتر","cus.open":"ابدأ التصميم","cus.close":"اقفل",
   "cus.eyebrow":"حسب الطلب","cus.h2":"صمّم لوحتك",
   "cus.p":"ارفع الرسمة اللي عايزها، جرّبها على صورة حيطتك، اختار المقاس والبرواز، وابعتهالنا. وإحنا هنرد عليك بالسعر.",
   "cus.style":"النوع","cus.size":"المقاس","cus.frame":"لون الإطار",
@@ -1820,8 +1834,22 @@ $("#pickBtn").addEventListener("click", () => { renderPicker(); showOverlay($("#
 $("#pkTabs").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b){ PK_TAB = b.dataset.k; renderPicker(); } });
 $("#pkGrid").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b){ const it = pkSources()[PK_TAB][+b.dataset.i]; it && it.go(); } });
 /* the "See it on your wall" buttons, and the picker, all land here */
+function foldStudio(open){
+  $("#cusBody").hidden = !open; $("#cusBar").setAttribute("aria-expanded", open);
+  if (open) renderStudio();   /* it can only be measured once it is visible */
+}
+$("#cusBar").addEventListener("click", () => {
+  const open = $("#cusBody").hidden; foldStudio(open); if (open) track("صمّم: فتح");
+});
+$("#cusEnd").addEventListener("click", () => { foldStudio(false); $("#custom").scrollIntoView({block: "center"}); $("#cusBar").focus({preventScroll: true}); });
+document.addEventListener("click", e => { if (e.target.closest('a[href="#custom"]')) foldStudio(true); });
+window.addEventListener("hashchange", () => { if (location.hash === "#custom") foldStudio(true); });
+if (location.hash === "#custom") foldStudio(true);
+const slideRooms = d => { const r = $("#rooms"); r.scrollBy({left: d * r.clientWidth * .8 * (document.documentElement.dir === "rtl" ? -1 : 1), behavior: smooth()}); };
+$("#roomsPrev").addEventListener("click", () => slideRooms(-1));
+$("#roomsNext").addEventListener("click", () => slideRooms(1));
 function goStudio(){
-  closeAll(); toast(sx().added);
+  closeAll(); foldStudio(true); toast(sx().added);
   $("#custom").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
 }
 function useDesign(d){ setArt(safeImg(d.img), {ref: d.code + " · " + absUrl(d.img), name: d.code}); goStudio(); track("جرّبها على حيطتك: " + d.code); }
