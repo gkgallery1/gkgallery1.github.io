@@ -2328,7 +2328,8 @@
     {
       "code": "P-377",
       "img": "/images/designs/kids-01.jpg",
-      "kids": true
+      "kids": true,
+      "hidden": true
     },
     {
       "code": "P-378",
