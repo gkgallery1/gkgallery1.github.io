@@ -22,6 +22,7 @@ content:
     - {name: h, label: Height (cm), type: number}
     - {name: price, label: Price (EGP), type: number, required: true}
     - {name: frame, label: Frame colour, type: select, options: {values: [Gold, Black, White, Silver, Champagne]}}
+    - {name: hidden, label: Hide from the site, type: boolean, description: "Ticked = removed from the site, and it can come back any time. Untick to show it again."}
     - {name: status, label: Status, type: select, default: available, description: "available = shown for sale, sold = shown as sold, hidden = not shown", options: {values: [available, sold, hidden]}}
     - {name: best, label: "⭐ Best seller (الأكثر مبيعًا)", type: boolean, description: "Tick it and the painting shows in the Best sellers row at the top of the site. Untick to remove it."}
     - {name: desc, label: Description in English, type: text}
@@ -43,6 +44,7 @@ content:
     - {name: best, label: "⭐ Best seller (الأكثر مبيعًا)", type: boolean, description: "Tick it and the painting shows in the Best sellers row at the top of the site. Untick to remove it."}
     - {name: caption, label: Caption in English, type: string}
     - {name: caption_ar, label: Caption in Arabic, type: string}
+    - {name: hidden, label: Hide from the site, type: boolean, description: "Ticked = removed from the site, and it can come back any time. Untick to show it again."}
   - name: calligraphy
     label: Arabic calligraphy (letters and verses, not carpet)
     type: object
@@ -53,6 +55,7 @@ content:
     - {name: best, label: "⭐ Best seller (الأكثر مبيعًا)", type: boolean, description: "Tick it and the painting shows in the Best sellers row at the top of the site. Untick to remove it."}
     - {name: caption, label: Caption in English, type: string}
     - {name: caption_ar, label: Caption in Arabic, type: string}
+    - {name: hidden, label: Hide from the site, type: boolean, description: "Ticked = removed from the site, and it can come back any time. Untick to show it again."}
 - name: carpets
   label: Carpet catalogue
   type: file

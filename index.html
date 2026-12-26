@@ -113,6 +113,32 @@ nav.links a:hover{color:var(--gold-hi)}
 .fav-ph{padding:0;border:0;background:none;cursor:pointer}
 .item .link-btn{display:block;padding:6px 0;justify-self:start;text-align:start}
 
+/* owner mode (/#edit): remove / price / sold buttons that only the shop owner sees */
+.gko{display:flex;gap:6px;padding:8px 0 4px;font-family:var(--f-arb)}
+.gko button,.gko-bar button{flex:1;min-width:0;min-height:42px;padding:6px 8px;border:1px solid var(--line);background:var(--ink);color:var(--gold-hi);font:500 .92rem/1.2 var(--f-arb);cursor:pointer}
+.gko button.del,#own .btn.del{border-color:#c9705f;color:#f3b9ab}
+.gko button:hover,.gko-bar button:hover{background:var(--wall-2)}
+.gko.v{padding:0 0 4px}
+.gko-bar{position:fixed;inset:auto 0 0;z-index:41;display:flex;justify-content:center;gap:8px;padding:8px max(12px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));background:#1b1a18;border-top:1px solid var(--gold)}
+.gko-bar button{flex:0 1 190px}
+body.gkoer{padding-bottom:64px}
+body.gkoer .fab{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+#own{width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:22px;border:1px solid var(--gold);background:var(--wall);color:var(--ivory);font:400 1rem/1.7 var(--f-arb);overflow:auto}
+#own::backdrop{background:rgba(0,0,0,.72)}
+#own h3{font:700 1.25rem/1.5 var(--f-arb);margin:0 0 6px}
+#own p{margin:0 0 14px;color:#d8d1c3}
+#own .err{color:#f3b9ab}
+#own .ph{display:block;max-width:100%;max-height:34dvh;margin:0 auto 14px}
+#own input{width:100%;margin-bottom:14px;background:var(--ink);border:1px solid var(--line);color:var(--ivory);padding:.7em .9em;border-radius:0;font:inherit;font-size:16px}
+#own .row{display:flex;gap:10px}
+#own .row .btn{flex:1;font-family:var(--f-arb);font-size:1rem;letter-spacing:0;padding:.7em .8em}
+#own li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+#own ul{list-style:none;margin:0 0 16px;padding:0}
+#own li img{width:62px;height:62px;object-fit:cover;flex:none}
+#own li div{flex:1;min-width:0}
+#own li small{display:block;color:var(--muted)}
+#own li .btn{flex:none;font-family:var(--f-arb);font-size:.95rem;letter-spacing:0;padding:.55em .9em}
+
 /* policy window + placing an order */
 #policy{width:min(720px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);background:var(--wall);color:var(--ivory);overflow:hidden}
 #policy[open]{display:flex;flex-direction:column}
@@ -1030,6 +1056,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <p class="any-size" data-i18n="any.size">✦ Available in any size you want</p>
       <p class="big-price num" id="mPrice"></p>
       <div id="mPick" hidden></div>
+      <div id="mOwn"></div>
       <div class="actions">
         <button class="btn solid" type="button" id="mBuy" data-i18n="m.buy">Buy now</button>
         <button class="btn" type="button" id="mAdd">Add to selection</button>
@@ -1068,6 +1095,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <div class="desc-wrap"><p class="note" id="cvNote"></p><button class="desc-lang" type="button" id="cvNoteLang" hidden></button></div>
       <p class="any-size" data-i18n="any.size2">✦ Any other size can be made too</p>
       <div id="cvPick"></div>
+      <div id="cvOwn"></div>
       <p class="big-price num" id="cvPrice"></p>
       <div class="actions">
         <a class="btn solid" id="cvWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="car.order">Order on WhatsApp</span></a>
@@ -1150,6 +1178,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <p class="any-size" data-i18n="any.size">✦ Available in any size you want</p>
       <p style="color:var(--muted)" data-i18n="dv.p">Like this design? Write the size you want, choose the frame, and send it to us. We'll reply with the price.</p>
       <div id="dvPick"></div>
+      <div id="dvOwn"></div>
       <div class="actions">
         <a class="btn solid" id="dvWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="dv.order">Send it and get the price</span></a>
         <button class="btn" type="button" id="dvAdd" data-add=""><svg><use href="#i-bag"/></svg><span class="t"></span></button>
@@ -1242,6 +1271,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   </div>
 </aside>
 
+<dialog id="own" lang="ar" dir="rtl" aria-label="وضع صاحبة الموقع"></dialog>
 <dialog id="policy" aria-labelledby="polH">
   <div class="pol-top"><button class="btn" type="button" id="polLang"></button><button class="x" type="button" id="polX" aria-label="Close" data-i18n-aria="close">×</button></div>
   <div class="pol-body" id="polBody" tabindex="-1"></div>
@@ -1548,6 +1578,34 @@ function sendOrder(payload){
 /* emails: "be the first to know" and "tell me when it's back". Needs startNews to have run in the order system */
 const NEWS_ON = false;
 
+/* ===== owner mode: open https://gkgallery1.github.io/#edit and type the password once on that phone.
+   The password is checked by the order system (OWNER_PASS), never here. A removed painting is only marked "hidden", so it can come back. ===== */
+const OWN = {
+  tok: "", on: false,
+  load(){ try { this.tok = localStorage.getItem("gk-own") || ""; } catch(e){} this.on = !!this.tok; },
+  save(t){ this.tok = t; this.on = !!t; try { t ? localStorage.setItem("gk-own", t) : localStorage.removeItem("gk-own"); } catch(e){} },
+  /* the site takes a minute or two to publish a change: until then this phone applies it itself */
+  recent(){ try { return JSON.parse(localStorage.getItem("gk-own-recent") || "[]").filter(r => Date.now() - r.at < 6e5); } catch(e){ return []; } },
+  note(kind, code, img, set){ try { localStorage.setItem("gk-own-recent", JSON.stringify([...this.recent(), {kind, code, img, set, at: Date.now()}])); } catch(e){} },
+  patch(pd, dd, cd){
+    if (!this.on) return;
+    const arr = a => Array.isArray(a) ? a.filter(Boolean) : [], c = v => String(v == null ? "" : v).trim().toUpperCase();
+    const all = {piece: arr(pd.pieces), design: [...arr(dd.paintings), ...arr(dd.calligraphy)], carpet: arr(cd.collections).flatMap(x => arr(x.items))};
+    this.recent().forEach(r => {
+      const l = all[r.kind] || [], x = l.find(i => c(i.code) && c(i.code) === c(r.code)) || l.find(i => !c(i.code) && i.img === r.img); if (!x) return;
+      Object.assign(x, r.set); if (r.set.hidden === false && x.status === "hidden") x.status = "available";
+    });
+  },
+  async ask(body){
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 45000);
+    try {
+      const r = await fetch(ORDERS_HOOK, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({action: "own", token: this.tok, ...body}), signal: ctl.signal});
+      const x = await r.text(); return x.trim() === "bad" ? {ok: false, err: "old"} : JSON.parse(x);
+    } catch(e){ return {ok: false, err: "fail"}; } finally { clearTimeout(t); }
+  }
+};
+OWN.load();
+
 /* ===== Gallery data lives in data/pieces.json, data/designs.json and data/site.json (edited with Pages CMS) ===== */
 function boot(STATE){
 const CONFIG = STATE.config;
@@ -1674,7 +1732,7 @@ function fillDesign(){
   $("#dvCat").innerHTML = `${esc(L().cat[dcat])} · <span class="ltr">${esc(d.code)}</span>`;
   $("#dvTitle").textContent = d.cap || `${L().design} ${d.code}`;
   $("#dvCount").textContent = `${dindex + 1}${L().of}${list.length}`;
-  viewerPick("dv", d.code);
+  viewerPick("dv", d.code); $("#dvOwn").innerHTML = ownRow(d.code, 1);
   $("#dvPrev").hidden = $("#dvNext").hidden = list.length < 2;
   $("#dvPrev").setAttribute("aria-label", tx(LANG === "ar" ? "dv.next" : "dv.prev"));
   $("#dvNext").setAttribute("aria-label", tx(LANG === "ar" ? "dv.prev" : "dv.next"));
@@ -1725,7 +1783,7 @@ function fillCarpet(){
   $("#cvPrev").hidden = $("#cvNext").hidden = list.length < 2;
   $("#cvPrev").setAttribute("aria-label", tx(LANG === "ar" ? "dv.next" : "dv.prev"));
   $("#cvNext").setAttribute("aria-label", tx(LANG === "ar" ? "dv.prev" : "dv.next"));
-  viewerPick("cv", it.code);
+  viewerPick("cv", it.code); $("#cvOwn").innerHTML = ownRow(it.code, 1);
 }
 function openCarpet(i){ cidx = i; fillCarpet(); showOverlay($("#cview")); track("فتح سجادة: " + ((CITEMS[i] || {}).code || i)); }
 function stepCarpet(k){ const n = cList().length; cidx = (cidx + k + n) % n; fillCarpet(); }
@@ -1744,7 +1802,7 @@ function closeAll(){
   ["#modal","#dview","#cview","#tview","#pview","#drawer","#fav","#scrim"].forEach(s => $(s).hidden = true); document.body.style.overflow = ""; lastFocus && lastFocus.focus && lastFocus.focus();
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-close]") || e.target === $("#scrim") || e.target === $("#modal") || e.target === $("#dview") || e.target === $("#cview") || e.target === $("#tview") || e.target === $("#pview")) closeAll(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#policy").open) closeAll(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#policy").open && !$("#own").open) closeAll(); });
 
 function fillPiece(){
   const p = current; if (!p) return;
@@ -1757,7 +1815,7 @@ function fillPiece(){
   $("#mPrice").innerHTML = p.sold ? esc(L().sold) : !p.price ? esc(L().onRequest) : `${p.price.toLocaleString("en-US")}<small>${L().cur}</small>`;
   if (p.sold) viewerPick("m", p.code); else $("#mPick").innerHTML = "";
   $("#mPick").hidden = !p.sold; $("#mNote").hidden = !!p.sold;
-  $("#mFav").dataset.fav = p.code; syncQuick();
+  $("#mFav").dataset.fav = p.code; syncQuick(); $("#mOwn").innerHTML = ownRow(p.code, 1);
   if (!p.sold && !p.price) $("#mWa").href = waLink(L().askMsg(p.code, codeUrl(p.code)));
   $("#mWa span").textContent = p.sold ? tx("m.like") : L().askPrice;
   $("#mWa").hidden = !p.sold && p.price > 0;
@@ -1851,7 +1909,7 @@ async function placeOrder(payload){
 async function justSold(items){
   try {
     const d = await fetch("/data/pieces.json?v=" + Date.now(), {cache: "no-store"}).then(r => r.json());
-    return items.filter(p => (d.pieces || []).some(x => String(x.code || "").trim() === p.code && (x.status === "sold" || x.status === "hidden"))).map(p => p.code);
+    return items.filter(p => (d.pieces || []).some(x => String(x.code || "").trim() === p.code && (x.status === "sold" || x.status === "hidden" || x.hidden === true))).map(p => p.code);
   } catch(err){ return []; }
 }
 $("#step2").addEventListener("submit", async e => {
@@ -1922,9 +1980,13 @@ const PT = () => ({
 })[LANG];
 const ITEM = new Map();
 const putItem = (code, x) => { if (code && !ITEM.has(code)) ITEM.set(code, x); };
-PIECES.forEach(p => putItem(p.code, {kind: "piece", p}));
-CITEMS.forEach((it, k) => putItem(it.code, {kind: "carpet", it, k}));
-["paintings", "calligraphy"].forEach(cat => DESIGNS[cat].forEach((d, j) => putItem(d.code, {kind: "design", d, cat, j})));
+function fillItems(){
+  ITEM.clear();
+  PIECES.forEach(p => putItem(p.code, {kind: "piece", p}));
+  CITEMS.forEach((it, k) => putItem(it.code, {kind: "carpet", it, k}));
+  ["paintings", "calligraphy"].forEach(cat => DESIGNS[cat].forEach((d, j) => putItem(d.code, {kind: "design", d, cat, j})));
+}
+fillItems();
 function about(code){
   const x = ITEM.get(code) || {};
   return x.kind === "piece" ? {img: x.p.img, name: pTitle(x.p)} : x.kind === "carpet" ? {img: x.it.img, name: colName(CARPETS[x.it.ci])} : {img: x.d.img, name: L().cat[x.cat] + (x.d.cap ? ": " + x.d.cap : "")};
@@ -2043,7 +2105,13 @@ function viewerPick(v, code){
   askLinks(); syncQuick();
 }
 /* the heart and the bag on every photo */
-const quick = code => `<div class="quick"><button class="q" type="button" data-fav="${esc(code)}" aria-pressed="${favs.includes(code)}" aria-label="${esc(PT().addFav)}, ${esc(code)}"><svg fill="none"><use href="#i-heart"/></svg></button>${canAdd(code) ? `<button class="q" type="button" data-add="${esc(code)}" aria-pressed="${inCart(code)}" aria-label="${esc(PT().add)}, ${esc(code)}"><svg><use href="#i-bag"/></svg></button>` : ""}</div>`;
+const quick = code => `<div class="quick"><button class="q" type="button" data-fav="${esc(code)}" aria-pressed="${favs.includes(code)}" aria-label="${esc(PT().addFav)}, ${esc(code)}"><svg fill="none"><use href="#i-heart"/></svg></button>${canAdd(code) ? `<button class="q" type="button" data-add="${esc(code)}" aria-pressed="${inCart(code)}" aria-label="${esc(PT().add)}, ${esc(code)}"><svg><use href="#i-bag"/></svg></button>` : ""}</div>${ownRow(code)}`;
+function ownRow(code, v){
+  if (!OWN.on) return "";
+  const x = ITEM.get(code); if (!x) return "";
+  const b = (op, t, c) => `<button type="button" data-own="${op}" data-own-code="${esc(code)}"${c ? ` class="${c}"` : ""}>${t}</button>`;
+  return `<div class="gko${v ? " v" : ""}" lang="ar" dir="rtl">${b("del", "شيلها", "del")}${x.kind === "piece" ? b("price", "السعر") + b("sold", x.p.sold ? "متاحة تاني" : "اتباعت") : ""}</div>`;
+}
 function syncQuick(){
   const T = PT();
   document.querySelectorAll("[data-fav]").forEach(b => { const on = favs.includes(b.dataset.fav); b.setAttribute("aria-pressed", on); const t = b.querySelector(".t"); if (t) t.textContent = on ? T.inFav : T.addFav; });
@@ -2725,6 +2793,108 @@ document.addEventListener("click", e => {
 renderCols();
 if (!new URLSearchParams(location.search).get("code")) routeHash();
 
+/* ===== owner mode: the buttons and windows ===== */
+const OWN_ERR = {pass: "الباسورد مش مظبوط، جربي تاني.", busy: "محاولات غلط كتير. استني ربع ساعة وجربي تاني.", auth: "محتاجة تكتبي الباسورد تاني.",
+  old: "لسه فاضل تركيب الملف الجديد في نظام الأوردرات.", setup: "لسه ما كتبتيش الباسورد في نظام الأوردرات (OWNER_PASS).", weak: "الباسورد اللي في نظام الأوردرات قصير، خليه 8 حروف أو أكتر.",
+  token: "ناقص GITHUB_TOKEN في نظام الأوردرات.", git: "GitHub ما قبلش التعديل. لو اتكرر، ممكن التوكن يكون انتهى.", again: "في تعديل تاني شغال في نفس الوقت. استني شوية وجربي تاني.",
+  gone: "اللوحة دي مش موجودة في ملف الموقع. اعملي تحديث للصفحة.", price: "اكتبي سعر صحيح بالأرقام.", fail: "النت قطع أو السيرفر ما ردّش. جربي تاني."};
+const ownD = $("#own");
+function ownShow(html){ ownD.innerHTML = html; if (!ownD.open) ownD.showModal(); ownD.scrollTop = 0; }
+const ownBtns = (yes, cls) => `<p class="err" role="alert" hidden></p><div class="row"><button class="btn ${cls || "solid"}" type="submit">${yes}</button><button class="btn" type="button" data-own-x>لأ، ارجعي</button></div>`;
+/* one window for every action: send, wait, then close or say what went wrong */
+function ownForm(html, send, done){
+  ownShow(`<form novalidate>${html}</form>`);
+  const f = ownD.querySelector("form"), go = f.querySelector("[type=submit]"), err = f.querySelector(".err"), t = go.textContent;
+  f.addEventListener("submit", async e => {
+    e.preventDefault(); if (go.disabled) return;
+    const body = send(f); err.hidden = true; if (!body){ err.textContent = OWN_ERR.price; err.hidden = false; return; }
+    go.disabled = true; go.textContent = "ثواني…";
+    const r = await OWN.ask(body);
+    if (r.ok){ if (f.isConnected) ownD.close(); return done(r); }
+    if (r.err === "auth"){ OWN.save(""); ownPaint(); return ownLogin(OWN_ERR.auth); }
+    go.disabled = false; go.textContent = t; err.textContent = OWN_ERR[r.err] || OWN_ERR.fail; err.hidden = false;
+  });
+  const i = f.querySelector("input"); if (i) i.focus();
+}
+function ownLogin(msg){
+  ownForm(`<h3>وضع صاحبة الموقع</h3><p>${msg || "اكتبي الباسورد مرة واحدة، والموبايل ده هيفتكرك."}</p>
+    <input type="password" name="pass" dir="ltr" autocomplete="current-password" aria-label="الباسورد" maxlength="200">${ownBtns("دخول")}`,
+    f => ({op: "login", pass: f.pass.value}), r => { OWN.save(r.token); ownPaint(); toast("تمام، هتلاقي الأزرار تحت كل لوحة"); });
+}
+function ownPaint(){
+  let bar = $("#ownBar");
+  document.body.classList.toggle("owner", OWN.on);
+  if (!OWN.on){ if (bar) bar.remove(); }
+  else if (!bar){
+    bar = document.createElement("div"); bar.id = "ownBar"; bar.className = "gko-bar"; bar.lang = "ar"; bar.dir = "rtl";
+    bar.innerHTML = `<button type="button" data-own="list">اللي اتشال</button><button type="button" data-own="peek">زي العميل</button><button type="button" data-own="out">خروج</button>`;
+    document.body.appendChild(bar);
+  }
+  renderAll();
+}
+/* change it on this page at once; the files behind the site are already saved */
+function ownApply(code, set){
+  const x = ITEM.get(code); if (!x) return;
+  const src = x.p || x.it || x.d; OWN.note(x.kind, code, src.img, set);
+  if (set.hidden){
+    closeAll();
+    const cut = (a, t) => { const i = a.findIndex(o => o.code === code && o.img === t.img); if (i >= 0) a.splice(i, 1); };
+    if (x.kind === "piece") cut(PIECES, x.p);
+    else if (x.kind === "design") cut(DESIGNS[x.cat], x.d);
+    else { cut(CARPETS[x.it.ci].items, x.it); cut(CITEMS, x.it); }
+    favs = favs.filter(c => c !== code); asks = asks.filter(a => a.code !== code); store.set("gk-fav", favs);
+    if (current && current.code === code) current = null;
+  } else if (set.price) x.p.price = set.price;
+  else { x.p.status = set.status; x.p.sold = set.status === "sold"; asks = asks.filter(a => a.code !== code); }
+  bag = bag.filter(c => PIECES.some(p => p.code === c && !p.sold && p.price > 0));
+  fillItems(); saveAsks(); renderAll(); renderCols();
+}
+function ownAct(op, code){
+  const x = ITEM.get(code); if (!x) return;
+  const src = x.p || x.it || x.d, pic = `<img class="ph" src="${safeImg(src.img)}" alt="">`, tag = `<bdi dir="ltr">${esc(code)}</bdi>`;
+  const body = set => ({op: "set", kind: x.kind, code, img: src.img, set});
+  if (op === "del") return ownForm(`<h3>تشيلي اللوحة ${tag} من الموقع؟</h3>${pic}<p>هتختفي عند كل الناس خلال دقيقة أو اتنين، وتقدري ترجّعيها أي وقت من «اللي اتشال».</p>${ownBtns("أيوه، شيليها", "del")}`,
+    () => body({hidden: true}), () => { ownApply(code, {hidden: true}); toast("اتشالت. تقدري ترجّعيها من «اللي اتشال»"); });
+  if (op === "sold"){ const st = x.p.sold ? "available" : "sold";
+    return ownForm(`<h3>${x.p.sold ? "ترجّعي اللوحة " + tag + " متاحة للبيع؟" : "تعلّمي اللوحة " + tag + " إنها اتباعت؟"}</h3>${pic}${ownBtns("أيوه")}`,
+      () => body({status: st}), () => { ownApply(code, {status: st}); toast("اتعدّلت"); }); }
+  let n = 0;
+  ownForm(`<h3>سعر اللوحة ${tag}</h3>${pic}<input name="price" inputmode="numeric" dir="ltr" autocomplete="off" aria-label="السعر بالجنيه" value="${x.p.price || ""}">${ownBtns("احفظي السعر")}`,
+    f => { n = Math.round(+f.price.value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[,،٬\s]/g, "")) || 0; return n >= 1 && n <= 1e6 ? body({price: n}) : null; },
+    () => { ownApply(code, {price: n}); toast("السعر اتعدّل"); });
+}
+async function ownList(){
+  const top = "<h3>اللي اتشال</h3>", x = `<div class="row"><button class="btn" type="button" data-own-x>قفل</button></div>`;
+  ownShow(top + "<p>ثواني…</p>" + x);
+  const mark = ownD.firstChild, r = await OWN.ask({op: "list"});
+  if (ownD.firstChild !== mark || !ownD.open) return;
+  if (r.err === "auth"){ OWN.save(""); ownPaint(); return ownLogin(OWN_ERR.auth); }
+  if (!r.ok) return ownShow(top + `<p class="err">${OWN_ERR[r.err] || OWN_ERR.fail}</p>` + x);
+  ownShow(top + (r.items.length ? `<p>دوسي «رجّعيها» واللوحة ترجع مكانها زي ما كانت.</p><p class="err" role="alert" hidden></p><ul>` + r.items.map((i, k) =>
+    `<li><img src="${safeImg(i.img)}" alt="" loading="lazy"><div><b dir="ltr">${esc(i.code)}</b><small>${esc(i.name)}</small></div><button class="btn solid" type="button" data-own-back="${k}">رجّعيها</button></li>`).join("") + "</ul>" : "<p>مفيش أي لوحة متشالة دلوقتي.</p>") + x);
+  ownD.querySelectorAll("[data-own-back]").forEach(b => b.addEventListener("click", async () => {
+    const i = r.items[+b.dataset.ownBack], all = ownD.querySelectorAll("[data-own-back]"), err = ownD.querySelector(".err");
+    all.forEach(o => o.disabled = true); b.textContent = "ثواني…"; err.hidden = true;
+    const q = await OWN.ask({op: "set", kind: i.kind, code: i.code, img: i.img, set: {hidden: false}});
+    if (q.ok){ OWN.note(i.kind, i.code, i.img, {hidden: false}); location.href = i.code ? "/?code=" + encodeURIComponent(i.code) : "/"; return; }
+    if (q.err === "auth"){ OWN.save(""); ownPaint(); return ownLogin(OWN_ERR.auth); }
+    all.forEach(o => o.disabled = false); b.textContent = "رجّعيها"; err.textContent = OWN_ERR[q.err] || OWN_ERR.fail; err.hidden = false;
+  }));
+}
+ownD.addEventListener("click", e => { if (e.target === ownD || e.target.closest("[data-own-x]")) ownD.close(); });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-own]"); if (!b) return;
+  const op = b.dataset.own;
+  if (op === "list") ownList();
+  else if (op === "peek"){ OWN.on = false; ownPaint(); toast("كده شكله عند العميل. للرجوع اعملي تحديث للصفحة"); }
+  else if (op === "out"){ OWN.save(""); ownPaint(); toast("خرجتي من وضع صاحبة الموقع"); }
+  else ownAct(op, b.dataset.ownCode);
+});
+const ownOpen = () => { if (location.hash === "#edit" && !OWN.on) ownLogin(); };
+window.addEventListener("hashchange", ownOpen);
+if (OWN.on) ownPaint();
+ownOpen();
+
 /* open a piece or carpet straight from its code */
 function findCode(raw){
   const c = String(raw || "").trim().toUpperCase().replace(/\s+/g, "");
@@ -2841,7 +3011,8 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
   const get = u => fetch(u + v, {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
   const opt = u => get(u).catch(() => ({}));
   Promise.all([get("data/pieces.json"), get("data/site.json"), opt("data/designs.json"), opt("data/carpets.json")]).then(([pd, s, dd, cd]) => {
-    const pieces = autoCode((pd.pieces || []).filter(p => p && p.img), "", 1).map(p => ({...p, code: String(p.code).trim(), w: +p.w || 0, h: +p.h || 0, price: +p.price || 0, status: p.status || "available", style: p.style || "Carpet", frame: p.frame || "Gold"}));
+    OWN.patch(pd, dd, cd);
+    const pieces = autoCode((pd.pieces || []).filter(p => p && p.img), "", 1).map(p => ({...p, code: String(p.code).trim(), w: +p.w || 0, h: +p.h || 0, price: +p.price || 0, status: p.status || "available", style: p.style || "Carpet", frame: p.frame || "Gold"})).filter(p => p.hidden !== true);
     function autoCode(list, prefix, width){
       let best = null;
       list.forEach(it => { const m = String(it.code || "").trim().match(/^(.*?)(\d+)$/); if (m && (!best || +m[2] >= best[1])) best = [m[1], +m[2], m[2].length]; });
@@ -2850,14 +3021,15 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
       list.forEach(it => { if (String(it.code || "").trim()) return; let c; do { n++; c = pre + String(n).padStart(w, "0"); } while (used.has(c.toUpperCase())); it.code = c; used.add(c.toUpperCase()); });
       return list;
     }
-    const dl = (a, prefix) => autoCode((Array.isArray(a) ? a : []).filter(d => d && d.img).map(d => ({code: String(d.code || "").trim(), img: d.img, caption: d.caption || "", caption_ar: d.caption_ar || "", best: d.best === true, get cap(){ return LANG === "ar" ? (this.caption_ar || this.caption) : (this.caption || this.caption_ar); }})), prefix, 3);
+    const dl = (a, prefix) => autoCode((Array.isArray(a) ? a : []).filter(d => d && d.img).map(d => ({code: String(d.code || "").trim(), img: d.img, caption: d.caption || "", caption_ar: d.caption_ar || "", best: d.best === true, hidden: d.hidden === true, get cap(){ return LANG === "ar" ? (this.caption_ar || this.caption) : (this.caption || this.caption_ar); }})), prefix, 3).filter(d => !d.hidden);
     const num = x => +String(x == null ? "" : x).replace(/[^\d.]/g, "") || 0;
     const carpets = (Array.isArray(cd.collections) ? cd.collections : []).filter(c => c && (c.name || c.name_ar)).map(c => ({
       name: c.name || "", name_ar: c.name_ar || "",
       sizes: (Array.isArray(c.sizes) ? c.sizes : []).map(z => ({w: num(z.w), h: num(z.h), price: num(z.price)})).filter(z => z.w && z.h && z.price).sort((a, b) => a.price - b.price),
-      items: (Array.isArray(c.items) ? c.items : []).filter(i => i && i.img && i.hidden !== true).map(i => ({code: String(i.code || "").trim(), img: i.img, w: num(i.w), h: num(i.h), price: num(i.price), note: i.note || "", note_ar: i.note_ar || "", wall_img: i.wall_img || "", best: i.best === true}))
+      items: (Array.isArray(c.items) ? c.items : []).filter(i => i && i.img).map(i => ({hidden: i.hidden === true, code: String(i.code || "").trim(), img: i.img, w: num(i.w), h: num(i.h), price: num(i.price), note: i.note || "", note_ar: i.note_ar || "", wall_img: i.wall_img || "", best: i.best === true}))
     }));
     autoCode(carpets.flatMap(c => c.items), "C-", 2);
+    carpets.forEach(c => c.items = c.items.filter(i => !i.hidden));
     const wa = String(s.whatsapp || "").replace(/\D/g, "");
     boot({
       config: {whatsapp: wa, phones: [s.phone1, s.phone2].map(x => String(x || "").trim()).filter(Boolean), instagram: s.instagram || "", facebook: s.facebook || "", address: s.address || "", address_ar: s.address_ar || "", map_link: s.map_link || "", open_from: s.open_from || "", open_to: s.open_to || "", day_off: s.day_off || ""},
