@@ -584,7 +584,8 @@
       "code": "P-096",
       "img": "/images/designs/ig-p-098.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "kids_also": true
     },
     {
       "code": "P-097",
@@ -604,7 +605,8 @@
       "code": "P-099",
       "img": "/images/designs/ig-p-101.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "kids_also": true
     },
     {
       "code": "P-100",
@@ -757,7 +759,8 @@
       "code": "P-124",
       "img": "/images/designs/ig-p-127.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "kids_also": true
     },
     {
       "code": "P-125",
@@ -1118,7 +1121,8 @@
       "code": "P-181",
       "img": "/images/designs/ig-p-194.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "kids_also": true
     },
     {
       "code": "P-182",
@@ -2032,7 +2036,8 @@
       "code": "P-329",
       "img": "/images/designs/ig-p-364.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "kids_also": true
     },
     {
       "code": "P-330",
@@ -2379,6 +2384,41 @@
       "code": "P-384",
       "img": "/images/designs/kids-08.jpg",
       "kids": true
+    },
+    {
+      "code": "P-385",
+      "img": "/images/designs/kids-09.jpg",
+      "kids_also": true
+    },
+    {
+      "code": "P-386",
+      "img": "/images/designs/kids-10.jpg",
+      "kids_also": true
+    },
+    {
+      "code": "P-387",
+      "img": "/images/designs/kids-11.jpg",
+      "kids_also": true
+    },
+    {
+      "code": "P-388",
+      "img": "/images/designs/kids-12.jpg",
+      "kids_also": true
+    },
+    {
+      "code": "P-389",
+      "img": "/images/designs/kids-13.jpg",
+      "kids_also": true
+    },
+    {
+      "code": "P-390",
+      "img": "/images/designs/kids-14.jpg",
+      "kids_also": true
+    },
+    {
+      "code": "P-391",
+      "img": "/images/designs/kids-15.jpg",
+      "kids_also": true
     }
   ],
   "calligraphy": [
