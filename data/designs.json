@@ -1986,7 +1986,8 @@
       "code": "P-322",
       "img": "/images/designs/ig-p-356.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "P-323",
