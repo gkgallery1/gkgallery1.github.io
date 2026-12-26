@@ -3,16 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta property="og:title" content="GK Gallery · Handmade paintings">
-<meta property="og:description" content="Hand-painted, relief and carpet calligraphy pieces, ready to ship or made to order.">
-<meta property="og:image" content="https://gkgallery1.github.io/images/hero.jpg">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="GK Gallery">
+<meta property="og:url" content="https://gkgallery1.github.io/">
+<meta property="og:title" content="GK Gallery">
+<meta property="og:description" content="Handmade paintings from Egypt. Ready to hang, or made in your size.">
+<meta property="og:image" content="https://gkgallery1.github.io/images/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GK Gallery logo">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#22211f">
 <link rel="icon" type="image/png" href="/images/logo-mark.png">
 <link rel="apple-touch-icon" href="/images/logo-mark.png">
 <title>GK Gallery</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Handmade Islamic calligraphy on Turkish carpet. Ready-to-ship pieces and custom orders from GK Gallery.">
+<meta name="description" content="Handmade paintings from Egypt: hand-painted canvases, sculpted relief and calligraphy on Turkish carpet. Ready to hang, or made in your size.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Reem+Kufi:wght@600&family=Italiana&family=Jost:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap">
@@ -110,6 +117,13 @@ nav.links a:hover{color:var(--gold-hi)}
 #policy{width:min(720px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);background:var(--wall);color:var(--ivory);overflow:hidden}
 #policy[open]{display:flex;flex-direction:column}
 #policy::backdrop{background:rgba(0,0,0,.72)}
+#policy{font-family:var(--f-body)}
+#policy[dir=ltr]{--f-display:"Italiana","Didot","Bodoni 72",Georgia,serif;--f-body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif}
+#policy[dir=rtl]{line-height:1.8;font-weight:400}
+#polLang[lang=ar],.desc-lang[lang=ar]{font-family:"Amiri","Geeza Pro",serif;font-weight:700;letter-spacing:0;text-transform:none}
+#polLang[lang=ar]{font-size:1.3rem;line-height:1.2;padding:.35em 1em .5em}
+.desc-lang[lang=ar]{font-size:1.1rem}
+#polLang[lang=en]{font-family:"Jost",system-ui,sans-serif}
 .pol-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line-soft)}
 .pol-top .x{position:static;flex:none}
 .pol-body{overflow:auto;padding:24px clamp(20px,5vw,40px) 36px;overscroll-behavior:contain}
@@ -165,7 +179,7 @@ nav.links a:hover{color:var(--gold-hi)}
 
 /* hero */
 .hero{padding-block:clamp(40px,7vw,96px) clamp(48px,7vw,88px)}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(32px,5vw,72px);align-items:center}
 .hero h1{font-size:clamp(2.9rem,7vw,5.6rem);line-height:.98;margin:.35em 0 .3em}
 .hero h1 em{font-style:normal;color:var(--gold-hi)}
 .hero .lede{color:var(--muted);max-width:34em;font-size:1.06rem}
@@ -173,11 +187,11 @@ nav.links a:hover{color:var(--gold-hi)}
 .facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line-soft)}
 .facts div{font-size:.8rem;color:var(--muted);letter-spacing:.06em}
 .facts b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.7rem;color:var(--ivory);letter-spacing:0;line-height:1.1}
-.hero-art{position:relative;padding:18px;border:1px solid var(--line)}
+.hero-art{position:relative;padding:14px;border:1px solid var(--line);width:100%;max-width:380px;justify-self:end}
 .hero-art img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .hero-art .tag{position:absolute;left:-1px;bottom:34px;background:var(--ink);border:1px solid var(--line);border-left:0;padding:10px 16px 10px 18px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .hero-art .tag .ar{display:block;font-size:1.2rem;color:var(--gold-hi);letter-spacing:0;text-transform:none;line-height:1.4}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:460px}}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:300px;justify-self:center}}
 
 /* ornament divider: an eight-pointed star between two hairlines */
 .orn{display:flex;align-items:center;gap:14px;color:var(--gold);margin:0 auto}
@@ -524,6 +538,29 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .btn.big{padding:1.1em 1.5em;font-size:.9rem}
 .drawer .field input{width:100%;background:var(--ink);border:1px solid var(--line-soft);padding:.7em .8em}
 
+/* "See it on your wall": one photo, and the painting hangs on it */
+.tw{position:fixed;inset:0;z-index:88;background:var(--ink);display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top,0px)) var(--gutter-r) calc(14px + env(safe-area-inset-bottom,0px)) var(--gutter-l)}
+.tw .x{top:calc(10px + env(safe-area-inset-top,0px));z-index:5}
+.tw-ask{margin:auto;display:grid;gap:16px;justify-items:center;text-align:center;width:min(420px,100%)}
+.tw-ask canvas{max-width:min(230px,60vw);max-height:30vh;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.tw-ask h3{font-size:1.9rem;line-height:1.2;margin:0}
+.tw-ask p{margin:0;color:var(--muted)}
+.tw-ask .btn{width:100%;justify-content:center;min-height:54px}
+.tw-on{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.tw-area{flex:1;min-height:0;display:grid;place-items:center;margin-top:46px}
+.tw-stage{position:relative;overflow:hidden;line-height:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.tw-stage img{display:block;width:100%;height:100%;pointer-events:none}
+.tw-art{position:absolute;cursor:grab;touch-action:none;box-shadow:0 1px 2px rgba(0,0,0,.4),0 10px 22px rgba(0,0,0,.42)}
+.tw-art:active{cursor:grabbing}
+.tw-art canvas{display:block;width:100%;height:100%}
+.tw-art.round,.tw-art.round canvas{border-radius:50%}
+.tw-ctl{display:grid;gap:10px;width:min(560px,100%);margin-inline:auto}
+.tw-ctl .note{margin:0;text-align:center}
+.tw-size{display:flex;align-items:center;gap:12px}
+.tw-size input{flex:1;min-width:0;accent-color:var(--gold);height:32px}
+.tw-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tw-btns .btn{justify-content:center;padding-inline:10px}
+@media (max-height:480px){.tw-on{flex-direction:row}.tw-area{flex:1.6;margin-top:0}.tw-ctl{flex:1;align-content:center;padding-top:40px}}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;background:var(--ivory);color:#16120a;padding:.7em 1.2em;font-size:.86rem;max-width:calc(100% - 32px)}
 /* language button */
 .lang-btn{background:none;border:1px solid var(--line);height:44px;min-width:44px;padding:0 14px;color:var(--gold-hi);cursor:pointer;font-family:var(--f-body);font-size:.82rem;letter-spacing:.08em;flex:none;transition:background .2s}
@@ -874,7 +911,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
             <a class="btn solid" id="sendCustom" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="sum.send">Send design on WhatsApp</span></a>
             <a class="link-btn alt-ig" id="sendCustomIg" href="#" target="_blank" rel="noopener" hidden data-i18n="alt.ig">Or send it on Instagram</a>
             <p class="note" id="st6p"></p>
-            <p class="note"><a href="#policy" data-policy data-i18n="pol.link">Read our order &amp; return policy</a></p>
+            <p class="note"><a href="#policy" data-policy data-i18n="pol.link">Read our order &amp; exchange policy</a></p>
           </div></li>
         </ol>
       </div>
@@ -907,7 +944,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <li><h3 data-i18n="how.2t">Confirm</h3><p data-i18n="how.2">Ready pieces: add your details and place your order right here. Custom pieces: send us the design and we agree on the size and price with you.</p></li>
         <li><h3 data-i18n="how.3t">Receive</h3><p data-i18n="how.3">We call you to confirm the deposit and delivery to your area, then your piece is on its way.</p></li>
       </ol>
-      <p style="margin-top:28px"><a href="#policy" data-policy data-i18n="pol.link">Read our order &amp; return policy</a></p>
+      <p style="margin-top:28px"><a href="#policy" data-policy data-i18n="pol.link">Read our order &amp; exchange policy</a></p>
     </div>
   </section>
 
@@ -964,7 +1001,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <input id="findIn" dir="ltr" autocomplete="off" spellcheck="false" placeholder="GK-01 / C-12">
       <button class="btn" type="submit" data-i18n="find.b">Show</button>
     </form>
-    <a href="#policy" data-policy data-i18n="pol.short">Order &amp; return policy</a>
+    <a href="#policy" data-policy data-i18n="pol.short">Order &amp; exchange policy</a>
     <button class="btn track-open" type="button" id="trackOpen" hidden data-i18n="trk.open">Track your order</button>
     <span class="ar" style="color:var(--gold)">فن إسلامي مصنوع باليد</span>
   </div>
@@ -1011,7 +1048,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <p class="mail-out" id="backOut" role="status" hidden></p>
       </div>
       <p class="note" id="mNote" data-i18n="m.note">Want it in another size or with different text? Mention it in your message.</p>
-      <p class="note"><a href="#policy" data-policy data-i18n="pol.link">Read our order &amp; return policy</a></p>
+      <p class="note"><a href="#policy" data-policy data-i18n="pol.link">Read our order &amp; exchange policy</a></p>
     </div>
   </div>
 </div>
@@ -1040,12 +1077,33 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <button class="btn" type="button" id="cvCustom">See it on your wall</button>
       </div>
       <p class="note" data-i18n="car.note">Want another size or different text? Choose "Other size", write what you want in the notes, and we'll reply with the price.</p>
-      <p class="note"><a href="#policy" data-policy data-i18n="pol.link">Read our order &amp; return policy</a></p>
+      <p class="note"><a href="#policy" data-policy data-i18n="pol.link">Read our order &amp; exchange policy</a></p>
     </div>
   </div>
 </div>
 
 <!-- pick one of our pieces for the studio -->
+<div class="tw" id="tw" hidden role="dialog" aria-modal="true" aria-labelledby="twT">
+  <button class="x" type="button" id="twX" aria-label="Close" data-i18n-aria="close">×</button>
+  <div class="tw-ask" id="twAsk">
+    <div id="twThumb"></div>
+    <h3 id="twT"></h3>
+    <p id="twP"></p>
+    <button class="btn solid" type="button" id="twCam"></button>
+    <button class="btn" type="button" id="twUp"></button>
+    <p class="note" id="twPriv"></p>
+  </div>
+  <div class="tw-on" id="twOn" hidden>
+    <div class="tw-area" id="twArea"><div class="tw-stage" id="twStage"><img id="twPhoto" alt=""><div class="tw-art" id="twArt"></div></div></div>
+    <div class="tw-ctl">
+      <p class="note" id="twTip"></p>
+      <div class="tw-size ltr" dir="ltr"><button class="st-pm" type="button" id="twMinus">−</button><input type="range" id="twSize" min="8" max="100" step="1"><button class="st-pm" type="button" id="twPlus">+</button></div>
+      <div class="tw-btns"><button class="btn solid" type="button" id="twDone"></button><button class="btn" type="button" id="twAgain"></button></div>
+    </div>
+  </div>
+  <input class="vh" type="file" id="twCamFile" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
+  <input class="vh" type="file" id="twFile" accept="image/*" tabindex="-1" aria-hidden="true">
+</div>
 <div class="modal" id="pview" hidden role="dialog" aria-modal="true" aria-labelledby="pkTitle">
   <div class="modal-box pk-box">
     <button class="x" type="button" data-close aria-label="Close" data-i18n-aria="close">×</button>
@@ -1099,7 +1157,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <button class="btn" type="button" id="dvCustom">See it on your wall</button>
       </div>
       <p class="note" data-i18n="dv.note">We confirm the size, colours and price with you on WhatsApp before we start.</p>
-      <p class="note"><a href="#policy" data-policy data-i18n="pol.link">Read our order &amp; return policy</a></p>
+      <p class="note"><a href="#policy" data-policy data-i18n="pol.link">Read our order &amp; exchange policy</a></p>
     </div>
   </div>
 </div>
@@ -1152,7 +1210,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <p id="payInfo" hidden></p>
       </fieldset>
       <p class="note" data-i18n="pay.ship">Delivery isn't included in the total. It depends on your area and the size of the piece, and we'll tell you the cost when we call.</p>
-      <label class="agree" for="bAgree"><input type="checkbox" id="bAgree"><span><span data-i18n="pol.agree">I've read and agree to the</span> <a href="#policy" data-policy data-i18n="pol.name">order &amp; return policy</a></span></label>
+      <label class="agree" for="bAgree"><input type="checkbox" id="bAgree"><span><span data-i18n="pol.agree">I've read and agree to the</span> <a href="#policy" data-policy data-i18n="pol.name">order &amp; exchange policy</a></span></label>
       <p class="err" id="formErr" hidden></p>
     </div>
     <footer>
@@ -1231,7 +1289,7 @@ const AR = {
   "fav.open":"افتح المفضلة","fav.h":"المفضلة","ask.send":"ابعت التصميمات واعرف السعر",
   "pay.h":"تحب تدفع إزاي؟ *","pay.vf":"فودافون كاش","pay.cash":"كاش عند الاستلام",
   "pay.ship":"التوصيل مش محسوب في الإجمالي. تكلفته حسب منطقتك وحجم اللوحة، وهنبلغك بيها لما نكلمك.",
-  "pol.link":"اقرأ سياسة الطلب والاسترجاع","pol.short":"سياسة الطلب والاسترجاع","pol.agree":"قريت ووافقت على","pol.name":"سياسة الطلب والاسترجاع",
+  "pol.link":"اقرأ سياسة الطلب والاستبدال","pol.short":"سياسة الطلب والاستبدال","pol.agree":"قريت ووافقت على","pol.name":"سياسة الطلب والاستبدال",
   "strip.1":"شغل يدوي في مصر","strip.2":"أي مقاس تختاره","strip.3":"أي رسمة تحبها",
   "best.eyebrow":"اللي الناس بتحبه","best.h2":"الأكثر مبيعًا",
   "news.h2":"اعرف الجديد قبل أي حد","news.p":"اللوحات الجديدة واللي بترجع تاني، توصلك على إيميلك.","news.ph":"الإيميل بتاعك","news.go":"اشترك","news.note":"إيميل واحد في اليوم بالكتير، وتقدر تلغي الاشتراك في أي وقت.",
@@ -1629,7 +1687,7 @@ document.addEventListener("keydown", e => {
   if ($("#dview").hidden || !["ArrowLeft","ArrowRight"].includes(e.key)) return;
   stepDesign((e.key === "ArrowRight") === (LANG !== "ar") ? 1 : -1);
 });
-$("#dvCustom").addEventListener("click", () => { const d = DESIGNS[dcat][dindex]; if (d) useDesign(d); });
+$("#dvCustom").addEventListener("click", () => { const d = DESIGNS[dcat][dindex]; if (d) openWall({code: d.code, img: d.img}); });
 
 /* ===== carpet catalogue (data/carpets.json): collections, each with photos; sizes either per photo or for the whole collection ===== */
 const CARPETS = STATE.carpets;
@@ -1677,7 +1735,7 @@ document.addEventListener("keydown", e => {
   if ($("#cview").hidden || !["ArrowLeft","ArrowRight"].includes(e.key)) return;
   stepCarpet((e.key === "ArrowRight") === (LANG !== "ar") ? 1 : -1);
 });
-$("#cvCustom").addEventListener("click", () => { const it = cList()[cidx]; if (it){ const a = pickOf(it.code); tryCarpet(it, Math.max(0, cSizes(it).findIndex(z => z.w === a.w && z.h === a.h))); } });
+$("#cvCustom").addEventListener("click", () => { const it = cList()[cidx]; if (it) openWall({code: it.code, img: it.wall_img || it.img}); });
 
 /* ===== overlays ===== */
 let lastFocus = null, current = null;
@@ -2052,6 +2110,8 @@ const ST = {
     fixed: (w, h) => `This piece is ready to ship. Its size is ${w} × ${h} cm.`,
     s5h: "Pick the frame colour", s6h: "Send us your order", s6p: "When the chat opens, send us the design photo too (and a screenshot of it on your wall if you like). We'll reply with the price.",
     orderPiece: "Order this piece", tryWall: "📷 See it on your wall",
+    tw: {t: "See it on your wall", p: "Add a photo of your wall and the painting hangs on it right away.", cam: "📷 Take a photo of your wall", up: "🖼 Upload a photo of your wall", priv: "Your photo stays on your device. We never see it.",
+      tip: "Drag the painting to move it, and use the bar to make it bigger or smaller. The size here is approximate.", done: "Back to the painting", again: "Another photo", bad: "This photo couldn't be opened. Please try another one.", wait: "One moment…", size: "Size on the photo", less: "Smaller", more: "Bigger"},
     kinds: {sofa: "Sofa", bed: "Bed", console: "Sideboard", wall: "The whole wall"}, kindsS: {sofa: "sofa", bed: "bed", console: "sideboard", wall: "wall"}, kindsN: {sofa: "sofa", bed: "bed", console: "sideboard", wall: "wall"},
     sample: "Example", pic: "Your design", size: (w, h) => `${w} × ${h} cm`, mine: "Your design",
     pkTitle: "Pick one of our pieces", pkTabs: {paintings: "Paintings", calligraphy: "Arabic calligraphy", carpets: "Carpets", ready: "Ready to ship"},
@@ -2071,6 +2131,8 @@ const ST = {
     fixed: (w, h) => `اللوحة دي جاهزة للشحن، ومقاسها ${w} × ${h} سم.`,
     s5h: "اختار لون البرواز", s6h: "ابعت طلبك", s6p: "لما الشات يفتح، ابعت لنا صورة الرسمة كمان (ولو تحب سكرين شوت من شكلها على حيطتك). وإحنا هنرد عليك بالسعر.",
     orderPiece: "اطلب اللوحة دي", tryWall: "📷 جرّبها على حيطتك",
+    tw: {t: "شوفها على حيطتك", p: "حط صورة حيطتك، واللوحة هتتعلّق عليها على طول.", cam: "📷 صوّر الحيطة دلوقتي", up: "🖼 ارفع صورة الحيطة", priv: "صورتك بتفضل على جهازك، إحنا مش بنشوفها.",
+      tip: "اسحب اللوحة عشان تحرّكها، وكبّرها أو صغّرها من الشريط. الحجم هنا تقريبي.", done: "ارجع للوحة", again: "صورة تانية", bad: "الصورة دي مش راضية تفتح. جرّب صورة تانية.", wait: "ثواني…", size: "الحجم على الصورة", less: "أصغر", more: "أكبر"},
     kinds: {sofa: "كنبة", bed: "سرير", console: "بوفيه", wall: "الحيطة كلها"}, kindsS: {sofa: "الكنبة", bed: "السرير", console: "البوفيه", wall: "الحيطة"}, kindsN: {sofa: "كنبة", bed: "سرير", console: "بوفيه", wall: "حيطة"},
     sample: "مثال", pic: "رسمتك هنا", size: (w, h) => `${w} × ${h} سم`, mine: "رسمتك",
     pkTitle: "اختار من لوحاتنا", pkTabs: {paintings: "رسومات", calligraphy: "خط عربي", carpets: "سجاد", ready: "لوحات جاهزة"},
@@ -2285,8 +2347,123 @@ function tryPiece(p){
   setArt(safeImg(p.wall_img || p.img), {name: p.code, lock: p.h / p.w, fixed: {w: p.w, h: p.h, code: p.code}});
   goStudio(); track("جرّبها على حيطتك: " + p.code);
 }
-$("#mWall").addEventListener("click", () => current && current.w && current.h && tryPiece(current));
+$("#mWall").addEventListener("click", () => current && openWall({code: current.code, img: current.wall_img || current.img, r: current.w && current.h ? current.h / current.w : 0}));
 $("#stOrderPiece").addEventListener("click", () => S.fixed && openPiece(S.fixed.code));
+/* "See it on your wall": pick a photo of the wall and the painting is on it.
+   data/wall.json holds the painting's four corners inside each of our photos, so only the painting hangs there, not its background. */
+let WALLQ = null;
+const wallCorners = () => WALLQ || (WALLQ = fetch("/data/wall.json").then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => { if (!Object.keys(d).length) WALLQ = null; return d; }));
+const loadImg = (src, cors) => new Promise((ok, no) => { const im = new Image(); if (cors) im.crossOrigin = "anonymous"; im.onload = () => ok(im); im.onerror = no; im.src = src; });
+/* straighten the painting: q = its corners (left-top, right-top, right-bottom, left-bottom) as fractions of the photo; ratio = height / width if known */
+function flatArt(im, q, ratio, max){
+  const k0 = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), W = Math.round(im.naturalWidth * k0), H = Math.round(im.naturalHeight * k0);
+  const a = document.createElement("canvas"); a.width = W; a.height = H;
+  const ag = a.getContext("2d", {willReadFrequently: true}); ag.drawImage(im, 0, 0, W, H);
+  if (!q) return a;
+  const p = [0, 1, 2, 3].map(i => [q[2 * i] * W, q[2 * i + 1] * H]), len = (i, j) => Math.hypot(p[i][0] - p[j][0], p[i][1] - p[j][1]);
+  let w = (len(0, 1) + len(3, 2)) / 2, h = (len(0, 3) + len(1, 2)) / 2;
+  if (ratio && Math.abs(Math.log(ratio / (h / w))) < .35) h = w * ratio;   /* the real size, unless the photo clearly shows another shape */
+  const k = Math.min(max, Math.max(w, h)) / Math.max(w, h); w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = p;
+  const ax = x1 - x2, bx = x3 - x2, cx = x0 - x1 + x2 - x3, ay = y1 - y2, by = y3 - y2, cy = y0 - y1 + y2 - y3, det = ax * by - bx * ay;
+  const g = (cx * by - bx * cy) / det, m = (ax * cy - cx * ay) / det;
+  const A = x1 - x0 + g * x1, B = x3 - x0 + m * x3, D = y1 - y0 + g * y1, E = y3 - y0 + m * y3;
+  const src = ag.getImageData(0, 0, W, H).data, o = document.createElement("canvas"); o.width = w; o.height = h;
+  const og = o.getContext("2d"), id = og.createImageData(w, h), t = id.data, R = W * 4; let n = 0;
+  for (let y = 0; y < h; y++){
+    const v = (y + .5) / h;
+    for (let x = 0; x < w; x++){
+      const u = (x + .5) / w, z = g * u + m * v + 1;
+      const X = clamp((A * u + B * v + x0) / z - .5, 0, W - 1.001), Y = clamp((D * u + E * v + y0) / z - .5, 0, H - 1.001);
+      const xi = X | 0, yi = Y | 0, fx = X - xi, fy = Y - yi, i = yi * R + xi * 4;
+      for (let c = 0; c < 3; c++) t[n + c] = (src[i + c] * (1 - fx) + src[i + 4 + c] * fx) * (1 - fy) + (src[i + R + c] * (1 - fx) + src[i + R + 4 + c] * fx) * fy;
+      t[n + 3] = 255; n += 4;
+    }
+  }
+  og.putImageData(id, 0, 0);
+  return o;
+}
+const TW = {url: "", x: .5, y: .36, s: 40, r: 1, art: null, n: 0, back: null};
+function twDraw(){
+  const ph = $("#twPhoto"), box = $("#twArea"), st = $("#twStage"), a = $("#twArt");
+  if ($("#twOn").hidden || !ph.naturalWidth) return;
+  const k = Math.min(box.clientWidth / ph.naturalWidth, box.clientHeight / ph.naturalHeight), W = ph.naturalWidth * k, H = ph.naturalHeight * k;
+  Object.assign(st.style, {width: W + "px", height: H + "px"});
+  const w = W * TW.s / 100, h = w * TW.r;
+  Object.assign(a.style, {width: w + "px", height: h + "px", left: TW.x * W - w / 2 + "px", top: TW.y * H - h / 2 + "px"});
+  $("#twSize").value = TW.s;
+}
+function twShow(){   /* the photo step, or the painting on the wall if we already have the photo */
+  const on = !!TW.url, T = sx().tw;
+  $("#twAsk").hidden = on; $("#twOn").hidden = !on;
+  if (!TW.art) return;
+  (on ? $("#twArt") : $("#twThumb")).replaceChildren(TW.art);
+  if (on){ twDraw(); $("#twPhoto").alt = T.t; }
+}
+function twFit(){   /* first look: about the size a painting takes on a wall, never taller than half the photo */
+  const ph = $("#twPhoto"); if (!ph.naturalWidth) return;
+  TW.s = clamp(Math.round(Math.min(50, 50 * ph.naturalHeight / ph.naturalWidth / TW.r)), 8, 100);
+}
+async function openWall(it){
+  const T = sx().tw, n = ++TW.n;
+  $("#twT").textContent = T.t; $("#twP").textContent = T.p; $("#twPriv").textContent = T.priv; $("#twTip").textContent = T.wait;
+  $("#twCam").textContent = T.cam; $("#twUp").textContent = T.up; $("#twDone").textContent = T.done; $("#twAgain").textContent = T.again;
+  $("#twSize").setAttribute("aria-label", T.size); $("#twMinus").setAttribute("aria-label", T.less); $("#twPlus").setAttribute("aria-label", T.more);
+  const phone = matchMedia("(pointer:coarse)").matches;   /* a computer has no camera to point at the wall */
+  $("#twCam").hidden = !phone; $("#twUp").classList.toggle("solid", !phone);
+  TW.back = document.activeElement; TW.art = null; $("#twArt").replaceChildren(); $("#twThumb").replaceChildren();
+  $("#twArt").hidden = true; $("#tw").hidden = false; twShow();
+  (TW.url ? $("#twDone") : phone ? $("#twCam") : $("#twUp")).focus({preventScroll: true});
+  track("جرّبها على حيطتك: " + it.code);
+  const src = safeImg(it.img);
+  try {
+    const [qs, im] = await Promise.all([wallCorners(), loadImg(src, !/^data:/.test(src))]);
+    if (n !== TW.n) return;
+    const q = qs["/" + String(it.img).replace(/^https:\/\/gkgallery1\.github\.io/, "").replace(/^\//, "")];
+    TW.art = flatArt(im, q, it.r, 1100); TW.r = TW.art.height / TW.art.width;
+    $("#twArt").classList.toggle("round", !!(q && q[8]));
+  } catch(_){ if (n === TW.n){ closeWall(); toast(T.bad); } return; }
+  $("#twArt").hidden = false; $("#twTip").textContent = T.tip; twFit(); twShow();
+}
+function closeWall(){ TW.n++; $("#tw").hidden = true; TW.back && TW.back.focus && TW.back.focus({preventScroll: true}); }
+$("#twX").addEventListener("click", closeWall); $("#twDone").addEventListener("click", closeWall);
+$("#twCam").addEventListener("click", () => $("#twCamFile").click());
+$("#twUp").addEventListener("click", () => $("#twFile").click());
+$("#twAgain").addEventListener("click", () => { $("#twAsk").hidden = false; $("#twOn").hidden = true; if (TW.art) $("#twThumb").replaceChildren(TW.art); });
+[$("#twCamFile"), $("#twFile")].forEach(i => pickImage(i, f => {
+  const url = URL.createObjectURL(f), ph = $("#twPhoto");
+  loadImg(url).then(() => {
+    const old = TW.url; TW.url = url; TW.x = .5; TW.y = .36;
+    ph.onload = () => { if (old) URL.revokeObjectURL(old); twFit(); twShow(); };
+    ph.src = url; track("جرّبها على حيطتك: صورة حيطة");
+  }).catch(() => { URL.revokeObjectURL(url); toast(sx().tw.bad); });
+}));
+const twSize = v => { TW.s = clamp(v, 8, 100); twDraw(); };
+$("#twSize").addEventListener("input", e => twSize(+e.target.value));
+$("#twMinus").addEventListener("click", () => twSize(TW.s - 3)); $("#twPlus").addEventListener("click", () => twSize(TW.s + 3));
+(() => {   /* one finger moves the painting, two fingers resize it */
+  const st = $("#twStage"), P = new Map(); let gap = 0, s0 = 0, grab = false;
+  const span = () => { const [a, b] = [...P.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+  st.addEventListener("pointerdown", e => {
+    e.preventDefault(); try { st.setPointerCapture(e.pointerId); } catch(_){}
+    if (!P.size) grab = !!e.target.closest("#twArt");
+    P.set(e.pointerId, {x: e.clientX, y: e.clientY}); if (P.size === 2){ gap = span(); s0 = TW.s; }
+  });
+  st.addEventListener("pointermove", e => {
+    const p = P.get(e.pointerId); if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (P.size === 2){ if (gap > 10) twSize(s0 * span() / gap); return; }
+    if (!grab || P.size > 1) return;
+    TW.x = clamp(TW.x + dx / st.clientWidth, 0, 1); TW.y = clamp(TW.y + dy / st.clientHeight, 0, 1); twDraw();
+  });
+  const up = e => { P.delete(e.pointerId); }; st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
+})();
+window.addEventListener("resize", twDraw);
+if (window.ResizeObserver) new ResizeObserver(twDraw).observe($("#twArea"));
+window.addEventListener("keydown", e => {   /* this screen sits above the painting's own window: keys must not reach that one */
+  if ($("#tw").hidden) return;
+  if (e.key === "Escape"){ e.stopPropagation(); closeWall(); } else if (/^Arrow/.test(e.key)) e.stopPropagation();
+}, true);
 /* wall photo and measuring */
 $("#wallBtn").addEventListener("click", () => $("#wallFile").click());
 pickImage($("#wallFile"), f => {
@@ -2398,29 +2575,29 @@ function renderSite(){
 }
 /* order & return policy: opens in the site's language, one tap switches it */
 const POLICY = {
-  en: {title: "Orders, Returns & Exchanges", other: "اقرأها بالعربي",
+  en: {title: "Orders & Exchanges", other: "اقرأها بالعربي",
     intro: "At GK Gallery we want buying from us to be clear and enjoyable, and we care about every piece from the first brushstroke until it reaches you. Please read these policies before you confirm your order.",
     end: "Thank you for trusting GK Gallery and choosing our art.",
     parts: [
       ["1. Production time", "How long your order takes depends on the type of piece and the detail in the design:", ["Hand-painted pieces: 15 to 20 working days.", "Pieces with Arabic lettering or carpet: 20 to 25 working days."], "Very detailed or specially made designs may need more time. If yours does, we'll tell you in advance."],
       ["2. Payment and deposit", ["Every order is confirmed with a deposit of 50% of the order total.", "The remaining balance is paid when you receive your piece.", "You can pay the deposit by InstaPay or Vodafone Cash.", "You can cancel and get your deposit back within 24 hours of confirming your order.", "After 24 hours, the deposit is non-refundable."]],
-      ["3. Returns and exchanges", "#Ready-made pieces", "You can return or exchange a ready-made piece within 48 hours of purchase, as long as:", ["It is in its original condition, unused and undamaged.", "It is complete, with all its parts and original packaging.", "You cover the shipping cost of the return or exchange."], "#Custom-made pieces", "These are made especially for you, to the choices and specifications we agree on, so the deposit and cancellation terms above apply. This does not affect your legal rights if a piece is faulty or doesn't match what we agreed."],
+      ["3. Exchanges", "#Ready-made pieces", "Ready-made pieces can be exchanged within 48 hours of purchase, but they can't be returned for a refund. To exchange a piece:", ["It must be in its original condition, unused and undamaged.", "It must be complete, with all its parts and original packaging.", "You cover the shipping cost of the exchange."], "#Custom-made pieces", "These are made especially for you, to the choices and specifications we agree on, so the deposit and cancellation terms above apply. This does not affect your legal rights if a piece is faulty or doesn't match what we agreed."],
       ["4. Delivery and shipping", ["The shipping cost depends on your area and the size of the piece.", "If you don't accept the delivery, you still pay the shipping cost for your area.", "The tallest piece we can ship to governorates outside Cairo is 150 cm high."]],
-      ["5. How long we keep your order", "We keep finished pieces at the gallery for up to 30 days from the agreed handover date.", "If a piece hasn't been collected or received by then, we'll contact you to agree on the next step, in line with our legal obligations."],
+      ["5. How long we keep your order", "We keep finished pieces at the gallery for up to 30 days from the agreed handover date.", "Because we need to make room for new work and new orders, we kindly ask you to receive your piece within this time.", "If a piece hasn't been collected or received by then, we'll contact you to agree on the next step, in line with our legal obligations."],
       ["6. The nature of handmade art", "Because our pieces are made by hand, colours and small artistic details may differ slightly from the photos.", "These small differences are part of handmade work. They are not a defect as long as the piece matches the agreed specifications."],
       ["7. Quality and colour guarantee", "Every piece is guaranteed for one full year from the day you receive it. The guarantee covers workmanship, and colours that change because of a manufacturing defect.", "It applies as long as the piece is kept away from direct sunlight, heat and damp, and you follow the care instructions below."],
       ["8. Cleaning and care", "To keep your piece looking its best:", ["Clean it with a soft, dry cloth.", "Don't use chemical cleaners or polish.", "Keep it away from heat, damp and direct sunlight."]],
       ["9. Packaging", "We pack every piece with care, using protection suited to it, so it reaches you in the best possible condition."]
     ]},
-  ar: {title: "سياسة الطلبات والاسترجاع والاستبدال", other: "Read in English",
+  ar: {title: "سياسة الطلبات والاستبدال", other: "Read in English",
     intro: "في GK Gallery نحرص على تقديم تجربة شراء واضحة ومميزة، ونهتم بجودة كل قطعة فنية من بداية تنفيذها وحتى وصولها إليكم. لذلك نرجو مراجعة السياسات التالية قبل تأكيد الطلب.",
     end: "شكرًا لثقتكم في GK Gallery واختياركم أعمالنا الفنية.",
     parts: [
       ["1. مدة التنفيذ والتجهيز", "تختلف مدة تجهيز الطلب وفقًا لنوع المنتج وتفاصيل التصميم:", ["اللوحات المرسومة يدويًا: من 15 إلى 20 يوم عمل.", "اللوحات التي تحتوي على حروف عربية أو خامة السجاد: من 20 إلى 25 يوم عمل."], "قد تتطلب بعض التصميمات ذات التفاصيل الدقيقة أو التنفيذ الخاص مدة إضافية، ويتم إبلاغ العميل بذلك مسبقًا."],
       ["2. سياسة الدفع والعربون", ["يتطلب تأكيد أي طلب دفع مقدم بنسبة 50% من إجمالي قيمة الأوردر.", "يتم سداد المبلغ المتبقي عند استلام المنتج.", "يمكن دفع العربون من خلال InstaPay أو Vodafone Cash.", "يمكن للعميل إلغاء الطلب واسترداد العربون خلال 24 ساعة من وقت تأكيد الطلب.", "بعد مرور 24 ساعة من تأكيد الطلب، يصبح العربون غير قابل للاسترداد."]],
-      ["3. سياسة الاسترجاع والاستبدال", "#المنتجات الجاهزة", "حرصًا على رضا عملائنا، يمكن طلب استرجاع أو استبدال المنتجات الجاهزة خلال 48 ساعة من تاريخ الشراء، وفقًا للشروط التالية:", ["أن يكون المنتج بحالته الأصلية دون استخدام أو تلف.", "أن يكون المنتج محتفظًا بكامل مكوناته وتغليفه الأصلي.", "يتحمل العميل تكاليف الشحن الخاصة بعملية الاسترجاع أو الاستبدال."], "#المنتجات المصممة والمنفذة حسب الطلب", "نظرًا لأن هذه المنتجات يتم تنفيذها خصيصًا وفقًا لاختيارات العميل والمواصفات المتفق عليها، تخضع لسياسة العربون والإلغاء الموضحة أعلاه، مع مراعاة حقوق العميل القانونية في حالات العيوب أو عدم مطابقة المنتج للمواصفات المتفق عليها."],
+      ["3. سياسة الاستبدال", "#المنتجات الجاهزة", "حرصًا على رضا عملائنا، يمكن استبدال المنتجات الجاهزة خلال 48 ساعة من تاريخ الشراء، ولا يمكن استرجاعها أو رد قيمتها. ويتم الاستبدال وفقًا للشروط التالية:", ["أن يكون المنتج بحالته الأصلية دون استخدام أو تلف.", "أن يكون المنتج محتفظًا بكامل مكوناته وتغليفه الأصلي.", "يتحمل العميل تكاليف الشحن الخاصة بعملية الاستبدال."], "#المنتجات المصممة والمنفذة حسب الطلب", "نظرًا لأن هذه المنتجات يتم تنفيذها خصيصًا وفقًا لاختيارات العميل والمواصفات المتفق عليها، تخضع لسياسة العربون والإلغاء الموضحة أعلاه، مع مراعاة حقوق العميل القانونية في حالات العيوب أو عدم مطابقة المنتج للمواصفات المتفق عليها."],
       ["4. سياسة التوصيل والشحن", ["يتم تحديد تكلفة الشحن وفقًا لمنطقة التوصيل وحجم المنتج.", "في حالة عدم استلام الطلب، يتحمل العميل تكلفة الشحن المقررة حسب المنطقة.", "الحد الأقصى لارتفاع اللوحات القابلة للشحن إلى المحافظات هو 150 سم."]],
-      ["5. مدة الاحتفاظ بالطلبات", "يحتفظ المعرض بالمنتجات المنفذة لمدة أقصاها 30 يومًا من تاريخ الاتفاق على الاستلام.", "في حالة عدم استلام المنتج خلال هذه المدة، يتم التواصل مع العميل لتحديد موقف الطلب، مع مراعاة الالتزامات القانونية المترتبة على ذلك."],
+      ["5. مدة الاحتفاظ بالطلبات", "يحتفظ المعرض بالمنتجات المنفذة لمدة أقصاها 30 يومًا من تاريخ الاتفاق على الاستلام.", "ونظرًا لضرورة توفير مساحة للأعمال والطلبات الجديدة، نرجو من حضرتك مراعاة استلام اللوحة خلال المدة المحددة.", "في حالة عدم استلام المنتج خلال هذه المدة، يتم التواصل مع العميل لتحديد موقف الطلب، مع مراعاة الالتزامات القانونية المترتبة على ذلك."],
       ["6. طبيعة الأعمال الفنية", "نظرًا لأن اللوحات تُنفذ يدويًا، قد تظهر اختلافات بسيطة في درجات الألوان أو بعض التفاصيل الفنية مقارنة بالصور المعروضة.", "هذه الاختلافات البسيطة من طبيعة العمل اليدوي، ولا تُعد عيبًا في المنتج طالما أنه مطابق للمواصفات المتفق عليها."],
       ["7. ضمان الجودة وثبات الألوان", "تقدم GK Gallery ضمانًا لمدة عام كامل من تاريخ استلام المنتج، يشمل جودة التنفيذ وثبات الألوان وعدم تغيرها نتيجة عيوب التصنيع.", "يسري الضمان بشرط الحفاظ على المنتج بعيدًا عن أشعة الشمس المباشرة ومصادر الحرارة والرطوبة، والالتزام بتعليمات العناية الموصى بها."],
       ["8. إرشادات التنظيف والعناية", "للحفاظ على جودة اللوحة ومظهرها:", ["يُستخدم قماش ناعم وجاف للتنظيف.", "يُمنع استخدام المنظفات الكيميائية أو الملمعات.", "يُفضل إبعاد اللوحات عن مصادر الحرارة والرطوبة وأشعة الشمس المباشرة."]],
