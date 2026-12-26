@@ -1727,7 +1727,8 @@
       "code": "P-285",
       "img": "/images/designs/ig-p-313.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "P-286",
