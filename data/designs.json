@@ -2042,7 +2042,8 @@
       "code": "P-337",
       "img": "/images/designs/ig-p-374.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "P-338",
