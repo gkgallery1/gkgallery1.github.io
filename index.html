@@ -80,6 +80,32 @@ nav.links a:hover{color:var(--gold-hi)}
 .bag-count{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--gold);color:#16120a;font-size:.7rem;font-weight:600;display:grid;place-items:center}
 @media (max-width:860px){nav.links{display:none}.lang-btn{margin-inline-start:auto}}
 
+/* favourites + add buttons on every photo, and the size / frame choices */
+.cell{position:relative;display:grid;min-width:0}
+.quick{position:absolute;top:16px;inset-inline-end:16px;display:grid;gap:6px;z-index:2}
+.dgrid .quick{top:8px;inset-inline-end:8px}
+.q{width:38px;height:38px;padding:0;display:grid;place-items:center;border:1px solid var(--line);background:rgba(34,33,31,.82);color:var(--gold-hi);cursor:pointer;transition:background .2s,color .2s}
+.q svg{width:18px;height:18px}
+.q:hover{background:rgba(34,33,31,1)}
+.q[aria-pressed=true]{background:var(--gold);color:#16120a;border-color:var(--gold)}
+[data-fav][aria-pressed=true] svg{fill:currentColor}
+#favBtn{margin-inline-end:-6px}
+@media (max-width:560px){.card .badge{top:14px;inset-inline-start:14px;font-size:.54rem;letter-spacing:.05em;padding:.35em .55em}.quick{top:14px;inset-inline-end:14px}.q{width:36px;height:36px}}
+@media (max-width:520px){header.top .wrap{gap:8px}header.top .lang-btn{padding:0 9px;height:40px;min-width:40px}header.top .bag-btn{width:40px;height:40px}#favBtn{margin-inline-end:0}header.top .mark .word{height:16px}header.top .mono{height:38px}}
+@media (max-width:365px){header.top .mono{display:none}}
+.pick{display:grid;gap:14px}
+.pick .wh{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick .field{gap:6px}
+.pick fieldset{border:0;margin:0;padding:0}
+.pick legend{margin-bottom:8px}
+.pick input:not([type=radio]),.pick select{font-size:16px}
+.pick [aria-invalid=true],.pick [aria-invalid=true] .opt span{border-color:#e6b9a8}
+.pick .sw{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);display:inline-block}
+.bag-h{font-family:var(--f-body);font-weight:500;font-size:1rem!important;color:var(--gold-hi);margin:0}
+.ask-it{display:grid;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line-soft)}
+.fav-ph{padding:0;border:0;background:none;cursor:pointer}
+.item .link-btn{display:block;padding:6px 0;justify-self:start;text-align:start}
+
 /* policy window + placing an order */
 #policy{width:min(720px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);background:var(--wall);color:var(--ivory);overflow:hidden}
 #policy[open]{display:flex;flex-direction:column}
@@ -119,9 +145,9 @@ nav.links a:hover{color:var(--gold-hi)}
 
 /* best sellers, sign-up, tell me when it's back */
 #best{padding-block:clamp(28px,4vw,48px) 0}
-.best .card{flex:0 0 220px;scroll-snap-align:start}
+.best .cell{flex:0 0 220px;scroll-snap-align:start}
 .best .frame{padding:8px}
-@media (max-width:760px){.best .card{flex-basis:44vw}}
+@media (max-width:760px){.best .cell{flex-basis:44vw}}
 .back-hint{color:var(--gold-hi)}
 .news{text-align:center}
 .news .wrap{max-width:620px}
@@ -594,6 +620,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 [dir=rtl] .bag-count{right:auto;left:-7px}
 [dir=rtl] .fab{right:auto;left:calc(18px + env(safe-area-inset-left,0px))}
 [dir=rtl] #mCode{text-align:right}
+[dir=rtl] .dcard .code-tag{right:auto;left:8px}
 [dir=rtl] .code-tag,[dir=rtl] .ltr{font-family:"Jost",system-ui,sans-serif}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
@@ -608,6 +635,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M6.6 3.5h2.6l1.5 4-1.9 1.3a11 11 0 0 0 6.4 6.4l1.3-1.9 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.500 2.800c0 6.200-8.500 11.300-8.500 11.300Z"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M5 8h14l-1 13H6L5 8Zm3.5 0V6.5a3.5 3.5 0 0 1 7 0V8"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="5.5" y="5.5" width="13" height="13"/><rect x="5.5" y="5.5" width="13" height="13" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2.2"/></g></symbol>
 </svg>
@@ -627,6 +655,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <a href="#visit" data-i18n="nav.contact">Contact</a>
     </nav>
     <button class="lang-btn" id="langBtn" type="button" lang="ar">عربي</button>
+    <button class="bag-btn" id="favBtn" type="button" aria-label="Open your favourites" data-i18n-aria="fav.open">
+      <svg fill="none"><use href="#i-heart"/></svg>
+      <span class="bag-count num" id="favCount" hidden>0</span>
+    </button>
     <button class="bag-btn" id="bagBtn" type="button" aria-label="Open your selection" data-i18n-aria="bag.open">
       <svg><use href="#i-bag"/></svg>
       <span class="bag-count num" id="bagCount" hidden>0</span>
@@ -960,9 +992,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       </dl>
       <p class="any-size" data-i18n="any.size">✦ Available in any size you want</p>
       <p class="big-price num" id="mPrice"></p>
+      <div id="mPick" hidden></div>
       <div class="actions">
         <button class="btn solid" type="button" id="mBuy" data-i18n="m.buy">Buy now</button>
         <button class="btn" type="button" id="mAdd">Add to selection</button>
+        <button class="btn" type="button" id="mFav" data-fav=""><svg fill="none"><use href="#i-heart"/></svg><span class="t"></span></button>
         <button class="btn" type="button" id="mWall">See it on your wall</button>
         <a class="btn" id="mWa" href="#" target="_blank" rel="noopener" hidden><svg><use href="#i-wa"/></svg><span data-i18n="m.like">Ask for one like it</span></a>
       </div>
@@ -976,7 +1010,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         </form>
         <p class="mail-out" id="backOut" role="status" hidden></p>
       </div>
-      <p class="note" data-i18n="m.note">Want it in another size or with different text? Mention it in your message.</p>
+      <p class="note" id="mNote" data-i18n="m.note">Want it in another size or with different text? Mention it in your message.</p>
       <p class="note"><a href="#policy" data-policy data-i18n="pol.link">Read our order &amp; return policy</a></p>
     </div>
   </div>
@@ -995,15 +1029,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <p class="eyebrow"><span class="ltr" id="cvCode"></span></p>
       <h3 id="cvTitle"></h3>
       <div class="desc-wrap"><p class="note" id="cvNote"></p><button class="desc-lang" type="button" id="cvNoteLang" hidden></button></div>
-      <fieldset class="field"><legend data-i18n="car.size">Size &amp; price</legend><div class="sizes" id="cvSizes"></div></fieldset>
       <p class="any-size" data-i18n="any.size2">✦ Any other size can be made too</p>
+      <div id="cvPick"></div>
       <p class="big-price num" id="cvPrice"></p>
       <div class="actions">
         <a class="btn solid" id="cvWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="car.order">Order on WhatsApp</span></a>
         <a class="link-btn alt-ig" id="cvIg" href="#" target="_blank" rel="noopener" hidden data-i18n="alt.ig">Or send it on Instagram</a>
+        <button class="btn" type="button" id="cvAdd" data-add=""><svg><use href="#i-bag"/></svg><span class="t"></span></button>
+        <button class="btn" type="button" id="cvFav" data-fav=""><svg fill="none"><use href="#i-heart"/></svg><span class="t"></span></button>
         <button class="btn" type="button" id="cvCustom">See it on your wall</button>
       </div>
-      <p class="note" data-i18n="car.note">Frames come in five colours: gold, black, white, silver and champagne. Write the colour you want in your message.</p>
+      <p class="note" data-i18n="car.note">Want another size or different text? Choose "Other size", write what you want in the notes, and we'll reply with the price.</p>
       <p class="note"><a href="#policy" data-policy data-i18n="pol.link">Read our order &amp; return policy</a></p>
     </div>
   </div>
@@ -1054,9 +1090,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <h3 id="dvTitle"></h3>
       <p class="note num" id="dvCount"></p>
       <p class="any-size" data-i18n="any.size">✦ Available in any size you want</p>
-      <p style="color:var(--muted)" data-i18n="dv.p">Like this design? We'll make one for you in your size and colours. Tell us what to keep and what to change.</p>
+      <p style="color:var(--muted)" data-i18n="dv.p">Like this design? Write the size you want, choose the frame, and send it to us. We'll reply with the price.</p>
+      <div id="dvPick"></div>
       <div class="actions">
-        <a class="btn solid" id="dvWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="dv.order">Order one like this</span></a>
+        <a class="btn solid" id="dvWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="dv.order">Send it and get the price</span></a>
+        <button class="btn" type="button" id="dvAdd" data-add=""><svg><use href="#i-bag"/></svg><span class="t"></span></button>
+        <button class="btn" type="button" id="dvFav" data-fav=""><svg fill="none"><use href="#i-heart"/></svg><span class="t"></span></button>
         <button class="btn" type="button" id="dvCustom">See it on your wall</button>
       </div>
       <p class="note" data-i18n="dv.note">We confirm the size, colours and price with you on WhatsApp before we start.</p>
@@ -1064,6 +1103,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     </div>
   </div>
 </div>
+
+<!-- favourites -->
+<aside class="drawer" id="fav" hidden aria-label="Your favourites" data-i18n-aria="fav.h">
+  <header>
+    <h3 data-i18n="fav.h">Your favourites</h3>
+    <button class="x" type="button" data-close aria-label="Close" data-i18n-aria="close">×</button>
+  </header>
+  <div class="items" id="favItems"></div>
+</aside>
 
 <!-- selection drawer -->
 <aside class="drawer" id="drawer" hidden aria-label="Your order" data-i18n-aria="drawer">
@@ -1078,6 +1126,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <footer>
       <div class="total"><span class="note" data-i18n="total">Total</span><b class="num" id="bagTotal">0 EGP</b></div>
       <button class="btn solid" type="button" id="toDetails" data-i18n="checkout">Checkout</button>
+      <a class="btn" id="askSend" href="#" target="_blank" rel="noopener" hidden><svg><use href="#i-wa"/></svg><span data-i18n="ask.send">Send designs and get the price</span></a>
+      <a class="link-btn alt-ig" id="askSendIg" href="#" target="_blank" rel="noopener" hidden data-i18n="alt.ig">Or send it on Instagram</a>
+      <p class="note" id="askNote" role="status" hidden></p>
     </footer>
   </div>
 
@@ -1174,9 +1225,10 @@ const AR = {
   "car.eyebrow":"كتالوج السجاد","car.h2":"لوحات السجاد بالمقاسات والأسعار",
   "car.p":"تصميمات السجاد بمقاساتها وأسعارها، ولكل لوحة كود خاص بها. اضغط على أي لوحة لتطلبها عبر واتساب. ويمكن عمل أي تصميم بمقاس أو لون أو نص مختلف.",
   "car.filter":"تصفية حسب المجموعة","car.size":"المقاس والسعر","car.order":"اطلب عبر واتساب",
-  "car.note":"الإطار متاح بخمسة ألوان: ذهبي وأسود وأبيض وفضي وشامبين. اكتب اللون الذي تريده في رسالتك.",
+  "car.note":"عايز مقاس تاني أو نص مختلف؟ اختار «مقاس تاني» واكتب اللي عايزه في الملاحظات، وهنرد عليك بالسعر.",
   "ig.b":"تبحث عن شيء غير موجود هنا؟","ig.p":"تصفّح كل أعمالنا على إنستجرام، وأرسل لنا أي لوحة تعجبك مع المقاس والألوان التي تريدها.",
   "ig.link":"حسابنا على إنستجرام","ig.custom":"اطلب لوحة خاصة",
+  "fav.open":"افتح المفضلة","fav.h":"المفضلة","ask.send":"ابعت التصميمات واعرف السعر",
   "pay.h":"تحب تدفع إزاي؟ *","pay.vf":"فودافون كاش","pay.cash":"كاش عند الاستلام",
   "pay.ship":"التوصيل مش محسوب في الإجمالي. تكلفته حسب منطقتك وحجم اللوحة، وهنبلغك بيها لما نكلمك.",
   "pol.link":"اقرأ سياسة الطلب والاسترجاع","pol.short":"سياسة الطلب والاسترجاع","pol.agree":"قريت ووافقت على","pol.name":"سياسة الطلب والاسترجاع",
@@ -1217,8 +1269,8 @@ const AR = {
   "m.code":"الكود","m.frame":"الإطار","m.status":"الحالة","m.buy":"اشترِ الآن","m.like":"اطلب واحدة مثلها",
   "m.note":"تريدها بمقاس آخر أو بنص مختلف؟ اذكر ذلك في رسالتك.",
   "dv.prev":"التصميم السابق","dv.next":"التصميم التالي",
-  "dv.p":"أعجبك هذا التصميم؟ سنصنع لك واحدة مثله بالمقاس والألوان التي تريدها. قل لنا ما الذي نبقيه وما الذي نغيّره.",
-  "dv.order":"اطلب واحدة مثلها","dv.custom":"عدّل عليها","dv.note":"نتفق معك على المقاس والألوان والسعر عبر واتساب قبل أن نبدأ.",
+  "dv.p":"عاجبك التصميم ده؟ اكتب المقاس اللي عايزه، اختار لون الفريم، وابعتهولنا. وإحنا هنرد عليك بالسعر.",
+  "dv.order":"ابعت الطلب واعرف السعر","dv.custom":"عدّل عليها","dv.note":"نتفق معك على المقاس والألوان والسعر عبر واتساب قبل أن نبدأ.",
   "drawer":"طلبك","total":"الإجمالي","checkout":"إتمام الطلب",
   "f.name":"الاسم بالكامل *","f.phone":"رقم الموبايل *","f.phone2":"رقم موبايل تاني (احتياطي)","f.gov":"المحافظة *","f.area":"المدينة / المنطقة *","f.area.ph":"مثال: مدينة نصر",
   "f.addr":"العنوان بالتفصيل *","f.addr.ph":"الشارع، العمارة، الدور، الشقة","f.notes":"ملاحظات","f.notes.ph":"أنسب وقت للاتصال، تغليف هدية…",
@@ -1261,13 +1313,10 @@ const W = {
     wa:{
       hello:"Hello GK Gallery",
       fab:"Hello GK Gallery, I have a question about your paintings.",
-      soldLike:(p)=>`Hello GK Gallery, ${p.code} (${p.t}) is sold. Can you make one like it?\n${p.url}`,
       order:(o)=>`Hello GK Gallery, I'd like to confirm my order.\nOrder no: ${o.no}\n\n${o.lines}\nTotal: ${o.total}\n\nName: ${o.name}\nPhone: ${o.phone}\nArea: ${o.area}` + (o.addr ? `\nAddress: ${o.addr}` : "") + (o.notes ? `\nNotes: ${o.notes}` : ""),
       line:(p)=>`• ${p.code} · ${p.t} · ${p.dims} cm · ${p.frame} frame · ${p.price}\n  ${p.url}`,
       custom:(c)=>`Hello GK Gallery, I'd like a custom piece:\nStyle: ${c.style}\nSize: ${c.size}\nFrame: ${c.frame}` + (c.carpet ? `\nCarpet: ${c.carpet}` : "") + (c.bg ? `\nBackground: ${c.bg}` : "") + `\nScript: ${c.font}\nLetters: ${c.letters}\nColours: ${c.colours || "open to suggestions"}\nText: ${c.text || "to discuss"}` + (c.ref ? `\nReference design: ${c.ref}` : "") + (c.changes ? `\nChanges I want: ${c.changes}` : "") + (c.price ? `\nListed price: ${c.price}` : ""),
-      customSize:"custom (I'll send measurements)",
-      carpet:(c)=>`Hello GK Gallery, I'd like to order from the carpet catalogue:\nCode: ${c.code} (${c.col})\nSize: ${c.size} cm\nPrice: ${c.price}` + (c.note ? `\n${c.note}` : "") + `\n${c.url}\n\nFrame colour: \nChanges (if any): `,
-      design:(d)=>`Hello GK Gallery, I'd like a piece like this design:\nCode: ${d.code} (${d.cat}${d.caption ? ": " + d.caption : ""})\n${d.url}\n\nSize I want: \nColours I want: \nText (if any): `
+      customSize:"custom (I'll send measurements)"
     }
   },
   ar:{
@@ -1305,13 +1354,10 @@ const W = {
     wa:{
       hello:"مرحبًا GK Gallery",
       fab:"مرحبًا GK Gallery، عندي سؤال عن اللوحات.",
-      soldLike:(p)=>`مرحبًا GK Gallery، اللوحة ${p.code} (${p.t}) مُباعة. هل يمكن عمل واحدة مثلها؟\n${p.url}`,
       order:(o)=>`مرحبًا GK Gallery، أريد تأكيد طلبي.\nرقم الطلب: ${o.no}\n\n${o.lines}\nالإجمالي: ${o.total}\n\nالاسم: ${o.name}\nالموبايل: ${o.phone}\nالمنطقة: ${o.area}` + (o.addr ? `\nالعنوان: ${o.addr}` : "") + (o.notes ? `\nملاحظات: ${o.notes}` : ""),
       line:(p)=>`• ${p.code} · ${p.t} · ${p.dims} سم · إطار ${p.frame} · ${p.price}\n  ${p.url}`,
       custom:(c)=>`مرحبًا GK Gallery، أريد لوحة خاصة:\nالنوع: ${c.style}\nالمقاس: ${c.size}\nالإطار: ${c.frame}` + (c.carpet ? `\nشكل السجادة: ${c.carpet}` : "") + (c.bg ? `\nالخلفية: ${c.bg}` : "") + `\nالخط: ${c.font}\nلون الحروف: ${c.letters}\nالألوان: ${c.colours || "أنتظر اقتراحاتكم"}\nالنص: ${c.text || "نتفق عليه"}` + (c.ref ? `\nالتصميم المرجعي: ${c.ref}` : "") + (c.changes ? `\nالتعديلات المطلوبة: ${c.changes}` : "") + (c.price ? `\nالسعر المعروض: ${c.price}` : ""),
-      customSize:"مقاس خاص (سأرسل المقاسات)",
-      carpet:(c)=>`مرحبًا GK Gallery، أريد الطلب من كتالوج السجاد:\nالكود: ${c.code} (${c.col})\nالمقاس: ${c.size} سم\nالسعر: ${c.price}` + (c.note ? `\n${c.note}` : "") + `\n${c.url}\n\nلون الإطار: \nالتعديلات (إن وُجدت): `,
-      design:(d)=>`مرحبًا GK Gallery، أريد لوحة مثل هذا التصميم:\nالكود: ${d.code} (${d.cat}${d.caption ? ": " + d.caption : ""})\n${d.url}\n\nالمقاس المطلوب: \nالألوان المطلوبة: \nالنص (إن وُجد): `
+      customSize:"مقاس خاص (سأرسل المقاسات)"
     }
   }
 };
@@ -1412,7 +1458,7 @@ document.addEventListener("click", e => {
   const id = el.id, href = el.getAttribute("href") || "";
   const via = /wa\.me|whatsapp/.test(href) ? "واتساب" : /instagram\.com|ig\.me/.test(href) ? "إنستجرام" : "";
   const ORDERS = {bagSend:"طلب: لوحات جاهزة", bagSendIg:"طلب: لوحات جاهزة", sendCustom:"طلب: صمّم لوحتك", sendCustomIg:"طلب: صمّم لوحتك",
-    cvWa:"طلب: سجادة", cvIg:"طلب: سجادة", dvWa:"طلب: زي التصميم ده", mWa:"سؤال عن لوحة جاهزة"};
+    cvWa:"طلب: سجادة", cvIg:"طلب: سجادة", dvWa:"طلب: زي التصميم ده", mWa:"سؤال عن لوحة جاهزة", askSend:"طلب: تصميمات من السلة", askSendIg:"طلب: تصميمات من السلة"};
   if (ORDERS[id]) return track(ORDERS[id] + (via ? " (" + via + ")" : ""));
   if (id === "mAdd") return track("إضافة لوحة للطلب");
   if (id === "mBuy") return track("ضغط اشتري الآن");
@@ -1430,7 +1476,7 @@ function newWebId(prefix){
   const d = new Date(), p = n => String(n).padStart(2, "0");
   return (prefix || "W") + "-" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + (Math.floor(Math.random() * 9000) + 1000);
 }
-const WEBID = {custom: newWebId(), carpet: newWebId(), design: newWebId()};
+const WEBID = {custom: newWebId(), carpet: newWebId(), design: newWebId(), piece: newWebId(), ask: newWebId()};
 const webRef = k => "\n\n" + (LANG === "ar" ? "رقم الطلب: " : "Order no: ") + WEBID[k];
 function sendOrder(payload){
   if (!ORDERS_HOOK || !/^https:\/\/script\.google\.com\//.test(ORDERS_HOOK)) return;
@@ -1520,7 +1566,7 @@ function renderGrid(){
   if (sort === "high") list = [...list].sort((a,b) => b.price - a.price);
   if (sort === "size") list = [...list].sort((a,b) => a.w*a.h - b.w*b.h);
   $("#grid").innerHTML = list.length ? list.map(p => `
-    <button class="card${p.sold ? " is-sold" : ""}" type="button" data-code="${esc(p.code)}" aria-label="${esc(p.code)}, ${esc(pTitle(p))}, ${sizeTxt(p)}, ${p.sold ? L().sold : fmt(p.price)}">
+    <div class="cell"><button class="card${p.sold ? " is-sold" : ""}" type="button" data-code="${esc(p.code)}" aria-label="${esc(p.code)}, ${esc(pTitle(p))}, ${sizeTxt(p)}, ${p.sold ? L().sold : fmt(p.price)}">
       <div class="frame">
         <div class="clip"><img src="${safeImg(p.img)}" alt="" loading="lazy"></div>
         <span class="badge${p.sold ? " sold" : ""}">${p.sold ? L().sold : L().ready}</span>
@@ -1531,7 +1577,7 @@ function renderGrid(){
         <h3>${esc(pTitle(p))}</h3>
         <div class="meta"><span class="num">${sizeHtml(p)}</span><span class="price num">${p.sold ? soldHint() : fmt(p.price)}</span></div>
       </div>
-    </button>`).join("") : `<p class="empty">${L().noStyle}</p>`;
+    </button>${quick(p.code)}</div>`).join("") : `<p class="empty">${L().noStyle}</p>`;
   $("#factCount").textContent = PIECES.filter(p => !p.sold).length;
 }
 $("#chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; filter = b.dataset.s; renderChips(); renderGrid(); });
@@ -1549,11 +1595,11 @@ function renderDesigns(){
   $("#desH2").textContent = L().catH[dcat];
   $("#dgrid").setAttribute("aria-labelledby", "desH2");
   $("#dgrid").innerHTML = list.length ? list.slice(0, dshown).map((d, i) => `
-    <button class="dcard" type="button" data-i="${i}" aria-label="${esc(d.code + " · " + (d.cap || L().design))}">
+    <div class="cell"><button class="dcard" type="button" data-i="${i}" aria-label="${esc(d.code + " · " + (d.cap || L().design))}">
       <img src="${safeImg(d.img)}" alt="" loading="lazy">
       <em class="code-tag ltr">${esc(d.code)}</em>
       ${d.cap ? `<span>${esc(d.cap)}</span>` : ""}
-    </button>`).join("") : `<p class="empty">${L().noDesigns}</p>`;
+    </button>${quick(d.code)}</div>`).join("") : `<p class="empty">${L().noDesigns}</p>`;
   $("#desMore").hidden = list.length <= dshown;
   $("#factDesigns").textContent = DESIGNS.paintings.length + DESIGNS.calligraphy.length + (typeof CITEMS !== "undefined" ? CITEMS.length : 0);
 }
@@ -1570,7 +1616,7 @@ function fillDesign(){
   $("#dvCat").innerHTML = `${esc(L().cat[dcat])} · <span class="ltr">${esc(d.code)}</span>`;
   $("#dvTitle").textContent = d.cap || `${L().design} ${d.code}`;
   $("#dvCount").textContent = `${dindex + 1}${L().of}${list.length}`;
-  $("#dvWa").href = waLink(L().wa.design({cat: L().cat[dcat], caption: d.cap, code: d.code, url: codeUrl(d.code)}) + webRef("design"));
+  viewerPick("dv", d.code);
   $("#dvPrev").hidden = $("#dvNext").hidden = list.length < 2;
   $("#dvPrev").setAttribute("aria-label", tx(LANG === "ar" ? "dv.next" : "dv.prev"));
   $("#dvNext").setAttribute("aria-label", tx(LANG === "ar" ? "dv.prev" : "dv.next"));
@@ -1588,7 +1634,7 @@ $("#dvCustom").addEventListener("click", () => { const d = DESIGNS[dcat][dindex]
 /* ===== carpet catalogue (data/carpets.json): collections, each with photos; sizes either per photo or for the whole collection ===== */
 const CARPETS = STATE.carpets;
 const CITEMS = CARPETS.flatMap((c, ci) => c.items.map(it => ({...it, ci})));
-let cfilter = -1, cshown = 12, cidx = 0, csel = 0;
+let cfilter = -1, cshown = 12, cidx = 0;
 const colName = c => LANG === "ar" ? (c.name_ar || c.name) : (c.name || c.name_ar);
 const cSizes = it => (it.w && it.h && it.price) ? [{w: it.w, h: it.h, price: it.price}] : CARPETS[it.ci].sizes;
 const cNote = it => LANG === "ar" ? (it.note_ar || "") : (it.note || it.note_ar || "");
@@ -1602,53 +1648,42 @@ function renderCarpets(){
     const sz = cSizes(it), many = sz.length > 1, min = sz.length ? Math.min(...sz.map(x => x.price)) : null;
     const left = !sz.length ? "" : many ? L().sizesN(sz.length) : `${dims(sz[0].w, sz[0].h)} ${L().cm}`;
     const right = !sz.length ? L().onRequest : many ? L().from + fmt(min) : fmt(sz[0].price);
-    return `<button class="card ccard" type="button" data-i="${i}" aria-label="${esc(it.code)}, ${esc(colName(CARPETS[it.ci]))}, ${esc(right)}">
+    return `<div class="cell"><button class="card ccard" type="button" data-i="${i}" aria-label="${esc(it.code)}, ${esc(colName(CARPETS[it.ci]))}, ${esc(right)}">
       <div class="frame"><div class="clip"><img src="${safeImg(it.img)}" alt="" loading="lazy"></div><span class="code-tag ltr">${esc(it.code)}</span></div>
       <div class="info"><span class="col">${esc(colName(CARPETS[it.ci]))}</span>${cNote(it) ? `<span class="cnote">${esc(cNote(it))}</span>` : ""}
         <div class="meta"><span class="num">${left}</span><span class="price num">${right}</span></div></div>
-    </button>`; }).join("") : `<p class="empty">${L().carpetsEmpty}</p>`;
+    </button>${quick(it.code)}</div>`; }).join("") : `<p class="empty">${L().carpetsEmpty}</p>`;
   $("#carMore").hidden = list.length <= cshown;
 }
 $("#cchips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; cfilter = +b.dataset.ci; cshown = 12; renderCarpets(); });
 $("#carMore").addEventListener("click", () => { cshown += 12; renderCarpets(); });
 $("#cgrid").addEventListener("click", e => { const c = e.target.closest(".ccard"); if (c) openCarpet(+c.dataset.i); });
-function carpetWa(){
-  const it = cList()[cidx]; if (!it) return;
-  const sz = cSizes(it)[csel];
-  $("#cvPrice").innerHTML = sz ? `${sz.price.toLocaleString("en-US")}<small>${L().cur}</small>` : esc(L().onRequest);
-  const carpetText = L().wa.carpet({code: it.code, col: colName(CARPETS[it.ci]), size: sz ? LRI(sz.w + "×" + sz.h) : L().onRequest, price: sz ? fmt(sz.price) : L().onRequest, note: cNote(it), url: codeUrl(it.code)});
-  $("#cvWa").href = waLink(carpetText + webRef("carpet")); altIg("#cvIg", carpetText + webRef("carpet"));
-}
 function fillCarpet(){
   const list = cList(), it = list[cidx]; if (!it) return;
-  const sz = cSizes(it); if (csel >= sz.length) csel = 0;
   $("#cvImg").src = safeImg(it.img); $("#cvImg").alt = colName(CARPETS[it.ci]) + " " + it.code;
   $("#cvCode").textContent = it.code;
   $("#cvTitle").textContent = colName(CARPETS[it.ci]);
   setDescText($("#cvNote"), $("#cvNoteLang"), lg => cNoteIn(it, lg) || (lg === LANG ? cNote(it) : ""));
-  $("#cvSizes").innerHTML = sz.map((x, i) => `<label class="opt"><input type="radio" name="csize" value="${i}"${i === csel ? " checked" : ""}><span><span class="num">${dims(x.w, x.h)} ${L().cm}</span><b class="num">${fmt(x.price)}</b></span></label>`).join("");
-  $("#cvSizes").closest("fieldset").hidden = !sz.length;
   $("#cvPrev").hidden = $("#cvNext").hidden = list.length < 2;
   $("#cvPrev").setAttribute("aria-label", tx(LANG === "ar" ? "dv.next" : "dv.prev"));
   $("#cvNext").setAttribute("aria-label", tx(LANG === "ar" ? "dv.prev" : "dv.next"));
-  carpetWa();
+  viewerPick("cv", it.code);
 }
-function openCarpet(i){ cidx = i; csel = 0; fillCarpet(); showOverlay($("#cview")); track("فتح سجادة: " + ((CITEMS[i] || {}).code || i)); }
-function stepCarpet(k){ const n = cList().length; cidx = (cidx + k + n) % n; csel = 0; fillCarpet(); }
-$("#cvSizes").addEventListener("change", e => { csel = +e.target.value; carpetWa(); });
+function openCarpet(i){ cidx = i; fillCarpet(); showOverlay($("#cview")); track("فتح سجادة: " + ((CITEMS[i] || {}).code || i)); }
+function stepCarpet(k){ const n = cList().length; cidx = (cidx + k + n) % n; fillCarpet(); }
 $("#cvPrev").addEventListener("click", () => stepCarpet(LANG === "ar" ? 1 : -1));
 $("#cvNext").addEventListener("click", () => stepCarpet(LANG === "ar" ? -1 : 1));
 document.addEventListener("keydown", e => {
   if ($("#cview").hidden || !["ArrowLeft","ArrowRight"].includes(e.key)) return;
   stepCarpet((e.key === "ArrowRight") === (LANG !== "ar") ? 1 : -1);
 });
-$("#cvCustom").addEventListener("click", () => { const it = cList()[cidx]; if (it) tryCarpet(it, csel); });
+$("#cvCustom").addEventListener("click", () => { const it = cList()[cidx]; if (it){ const a = pickOf(it.code); tryCarpet(it, Math.max(0, cSizes(it).findIndex(z => z.w === a.w && z.h === a.h))); } });
 
 /* ===== overlays ===== */
 let lastFocus = null, current = null;
 function showOverlay(el){ if ($("#scrim").hidden) lastFocus = document.activeElement; $("#scrim").hidden = false; el.hidden = false; document.body.style.overflow = "hidden"; const f = el.querySelector("[data-close]"); f && f.focus(); }
 function closeAll(){
-  ["#modal","#dview","#cview","#tview","#pview","#drawer","#scrim"].forEach(s => $(s).hidden = true); document.body.style.overflow = ""; lastFocus && lastFocus.focus && lastFocus.focus();
+  ["#modal","#dview","#cview","#tview","#pview","#drawer","#fav","#scrim"].forEach(s => $(s).hidden = true); document.body.style.overflow = ""; lastFocus && lastFocus.focus && lastFocus.focus();
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-close]") || e.target === $("#scrim") || e.target === $("#modal") || e.target === $("#dview") || e.target === $("#cview") || e.target === $("#tview") || e.target === $("#pview")) closeAll(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#policy").open) closeAll(); });
@@ -1662,13 +1697,15 @@ function fillPiece(){
   $("#mStyle").textContent = tStyle(p.style); $("#mSize").innerHTML = sizeHtml(p); $("#mFrame").textContent = tColour(p.frame);
   $("#mStatus").textContent = p.sold ? L().statusSold : L().statusOk;
   $("#mPrice").innerHTML = p.sold ? esc(L().sold) : !p.price ? esc(L().onRequest) : `${p.price.toLocaleString("en-US")}<small>${L().cur}</small>`;
-  $("#mWa").href = waLink(L().wa.soldLike({code: p.code, t: pTitle(p), url: codeUrl(p.code)}));
+  if (p.sold) viewerPick("m", p.code); else $("#mPick").innerHTML = "";
+  $("#mPick").hidden = !p.sold; $("#mNote").hidden = !!p.sold;
+  $("#mFav").dataset.fav = p.code; syncQuick();
   if (!p.sold && !p.price) $("#mWa").href = waLink(L().askMsg(p.code, codeUrl(p.code)));
   $("#mWa span").textContent = p.sold ? tx("m.like") : L().askPrice;
   $("#mWa").hidden = !p.sold && p.price > 0;
   $("#mBack").hidden = !(NEWS_ON && p.sold);
-  $("#mAdd").hidden = $("#mBuy").hidden = p.sold || !p.price;
-  $("#mAdd").textContent = bag.includes(p.code) ? L().inBag : L().addBag;
+  $("#mBuy").hidden = p.sold || !p.price; $("#mAdd").hidden = !canAdd(p.code);
+  $("#mAdd").textContent = inCart(p.code) ? L().inBag : L().addBag;
 }
 function openPiece(code){
   const p = PIECES.find(x => x.code === code); if (!p) return; current = p;
@@ -1704,19 +1741,25 @@ function goStep(n){
   if (n === 2){ $("#mini").innerHTML = miniHtml(); fillPay(); setTimeout(() => $("#bName").focus(), 30); }
 }
 function renderBag(){
-  const items = bagItems(), n = items.length;
-  $("#bagCount").hidden = !n; $("#bagCount").textContent = n;
-  $("#items").innerHTML = n ? items.map(p => `
+  const items = bagItems(), n = items.length, all = n + asks.length;
+  $("#bagCount").hidden = !all; $("#bagCount").textContent = all;
+  const head = t => n && asks.length ? `<h4 class="bag-h">${esc(t)}</h4>` : "";
+  $("#items").innerHTML = !all ? `<p class="note" style="padding:24px 0">${L().bagEmpty}</p>` : head(PT().ready) + items.map(p => `
     <div class="item"><img src="${safeImg(p.img)}" alt="">
       <div><b>${esc(pTitle(p))}</b><small class="num"><span class="ltr">${esc(p.code)}</span> · ${dims(p.w, p.h)} ${L().cm} · ${fmt(p.price)}</small></div>
       <button class="rm" type="button" data-rm="${esc(p.code)}">${L().remove}</button></div>`).join("")
-    : `<p class="note" style="padding:24px 0">${L().bagEmpty}</p>`;
+    + head(PT().made) + (asks.length ? `<p class="note">${esc(PT().hint)}</p>` : "") + asks.map((a, i) => { const x = about(a.code); return `
+    <div class="ask-it"><div class="item"><img src="${safeImg(x.img)}" alt="">
+      <div><b>${esc(x.name)}</b><small class="num"><span class="ltr">${esc(a.code)}</span> · <span data-price="${esc(a.code)}">${esc(priceTxt(a))}</span></small></div>
+      <button class="rm" type="button" data-ask-rm="${esc(a.code)}">${L().remove}</button></div>${pickForm(a.code, "b" + i, false)}</div>`; }).join("");
   $("#bagTotal").textContent = $("#bagTotal2").textContent = fmt(bagTotal());
   $("#toDetails").disabled = !n;
-  store.set("gk-bag", bag);
+  $("#toDetails").hidden = $("#bagTotal").parentElement.hidden = !n && asks.length > 0;
+  $("#askSend").hidden = !asks.length; $("#askSend").classList.toggle("solid", !n);
+  store.set("gk-bag", bag); askLinks(); syncQuick();
 }
 function openBag(s){ if (!bag.length) s = 1; goStep(s || 1); showOverlay($("#drawer")); }
-$("#items").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (!b) return; bag = bag.filter(c => c !== b.dataset.rm); renderBag(); });
+$("#items").addEventListener("click", e => { const k = e.target.closest("[data-ask-rm]"); if (k) return toggleAdd(k.dataset.askRm, true); const b = e.target.closest("[data-rm]"); if (!b) return; bag = bag.filter(c => c !== b.dataset.rm); renderBag(); });
 $("#toDetails").addEventListener("click", () => bag.length && goStep(2));
 $("#backSel").addEventListener("click", () => goStep(1));
 function buildOrder(){
@@ -1791,17 +1834,203 @@ $("#step2").addEventListener("submit", async e => {
 });
 $("#newOrder").addEventListener("click", () => { bag = []; lastOrder = null; renderBag(); ["#bAddr","#bNotes"].forEach(i => $(i).value = ""); goStep(1); closeAll(); });
 ["#bName","#bPhone","#bPhone2","#bGov","#bArea","#bAddr"].forEach(id => $(id).addEventListener("input", () => $(id).removeAttribute("aria-invalid")));
-$("#mAdd").addEventListener("click", () => {
-  if (!current) return;
-  if (!bag.includes(current.code)) { bag.push(current.code); renderBag(); toast(L().added); }
-  $("#mAdd").textContent = L().inBag;
-});
+$("#mAdd").addEventListener("click", () => { if (current && !inCart(current.code)) toggleAdd(current.code); });
 $("#mBuy").addEventListener("click", () => {
   if (!current) return;
   if (!bag.includes(current.code)) { bag.push(current.code); renderBag(); }
   $("#modal").hidden = true; openBag(2);
 });
 $("#bagBtn").addEventListener("click", () => openBag(1));
+
+/* ===== favourites, "add" on every photo, and the size / frame choices for anything made to order =====
+   ready pieces go to the normal checkout; everything else is sent to us in the chat and we reply with the price */
+const PT = () => ({
+  en: {ready: "Ready to ship", made: "Made for you", hint: "Write the size and choose the frame for each one, then send them to us. We'll reply with the price.",
+    size: "Size", listed: "Size & price", choose: "Choose", other: "Other size", w: "Width (cm)", h: "Height (cm)", frame: "Frame colour", note: "Notes", notePh: "Colours, text, anything to change…",
+    err: "Please write the width and height in cm (20 to 400) and choose the frame colour.", tbd: "We'll send you the price",
+    addFav: "Add to favourites", inFav: "In your favourites", favOn: "Added to your favourites", favOff: "Removed from your favourites", favEmpty: "Nothing here yet. Tap the heart on any photo to keep it here.",
+    add: "Add to order", inCart: "In your order", askOn: "Added. Choose the size and frame in your order.", off: "Removed from your order", full: "You can send up to 20 designs at a time.",
+    sent: id => `Order no. ${id}. Didn't send it in the chat? Tap the button again. Already sent? You can remove the designs from here.`,
+    hi: (n, priced) => "Hello GK Gallery, " + (priced ? "I'd like to order:" : n > 1 ? "I'd like pieces like these. How much would they cost?" : "I'd like a piece like this. How much would it cost?"),
+    line: x => `Code: ${x.code} (${x.name})\nSize: ${x.size} cm (width × height)\nFrame: ${x.frame}` + (x.note ? `\nNotes: ${x.note}` : "") + (x.price ? `\nListed price: ${x.price}` : "") + `\n${x.url}`},
+  ar: {ready: "جاهز فوري", made: "حسب الطلب", hint: "اكتب المقاس واختار لون الفريم لكل لوحة، وابعتهم لنا. وإحنا هنرد عليك بالسعر.",
+    size: "المقاس", listed: "المقاس والسعر", choose: "اختار", other: "مقاس تاني", w: "العرض (سم)", h: "الارتفاع (سم)", frame: "لون الفريم", note: "ملاحظات", notePh: "الألوان، النص، أي حاجة عايز تغيّرها…",
+    err: "من فضلك اكتب العرض والارتفاع بالسنتيمتر (من 20 لـ 400) واختار لون الفريم.", tbd: "هنبلغك بالسعر",
+    addFav: "ضيف للمفضلة", inFav: "في المفضلة", favOn: "اتضافت للمفضلة", favOff: "اتشالت من المفضلة", favEmpty: "لسه مفيش حاجة هنا. دوس على القلب اللي على أي صورة عشان تحفظها.",
+    add: "ضيف لطلبك", inCart: "في طلبك", askOn: "اتضافت. اختار المقاس ولون الفريم من طلبك.", off: "اتشالت من طلبك", full: "تقدر تبعت لحد 20 تصميم في المرة.",
+    sent: id => `رقم الطلب \u2066${id}\u2069. لسه ما بعتّوش في الشات؟ دوس على الزرار تاني. بعتّه خلاص؟ تقدر تشيل التصميمات من هنا.`,
+    hi: (n, priced) => "مرحبًا GK Gallery، " + (priced ? "عايز أطلب:" : n > 1 ? "عايز لوحات زي دي. هتتكلف كام؟" : "عايز لوحة زي دي. هتتكلف كام؟"),
+    line: x => `الكود: ${x.code} (${x.name})\nالمقاس: ${x.size} سم (العرض × الارتفاع)\nلون الفريم: ${x.frame}` + (x.note ? `\nملاحظات: ${x.note}` : "") + (x.price ? `\nالسعر المعروض: ${x.price}` : "") + `\n${x.url}`}
+})[LANG];
+const ITEM = new Map();
+const putItem = (code, x) => { if (code && !ITEM.has(code)) ITEM.set(code, x); };
+PIECES.forEach(p => putItem(p.code, {kind: "piece", p}));
+CITEMS.forEach((it, k) => putItem(it.code, {kind: "carpet", it, k}));
+["paintings", "calligraphy"].forEach(cat => DESIGNS[cat].forEach((d, j) => putItem(d.code, {kind: "design", d, cat, j})));
+function about(code){
+  const x = ITEM.get(code) || {};
+  return x.kind === "piece" ? {img: x.p.img, name: pTitle(x.p)} : x.kind === "carpet" ? {img: x.it.img, name: colName(CARPETS[x.it.ci])} : {img: x.d.img, name: L().cat[x.cat] + (x.d.cap ? ": " + x.d.cap : "")};
+}
+const forSale = code => { const x = ITEM.get(code); return !!x && x.kind === "piece" && !x.p.sold && x.p.price > 0; };
+const canAsk = code => { const x = ITEM.get(code); return !!x && (x.kind !== "piece" || x.p.sold); };
+const canAdd = code => forSale(code) || canAsk(code);
+const sizesOf = code => { const x = ITEM.get(code); return x && x.kind === "carpet" ? cSizes(x.it) : []; };
+let favs = store.get("gk-fav", []).filter(c => ITEM.has(c));
+let asks = store.get("gk-ask", []).filter(a => a && canAsk(a.code));
+let askSent = store.get("gk-ask-sent", false) && asks.length > 0;
+if (asks.length && store.get("gk-ask-id", "")) WEBID.ask = store.get("gk-ask-id", "");
+const drafts = {};
+const inCart = code => bag.includes(code) || asks.some(a => a.code === code);
+/* what the visitor chose for this design: one object, shared by the viewer and the order */
+function pickOf(code){
+  const a = asks.find(x => x.code === code); if (a) return a;
+  if (!drafts[code]){
+    const x = ITEM.get(code) || {}, sz = sizesOf(code), one = sz.length === 1 ? sz[0] : null;
+    drafts[code] = x.kind === "piece" ? {code, w: x.p.w || "", h: x.p.h || "", frame: FRAMES.some(f => f[0] === x.p.frame) ? x.p.frame : "", note: ""}
+      : {code, w: one ? one.w : "", h: one ? one.h : "", other: false, frame: "", note: ""};
+  }
+  return drafts[code];
+}
+const okSide = v => Number.isInteger(v) && v >= 20 && v <= 400;
+const listed = a => sizesOf(a.code).find(z => z.w === a.w && z.h === a.h);
+const priceOf = a => (listed(a) || {}).price || 0;
+function priceTxt(a){
+  const sz = sizesOf(a.code), p = priceOf(a);
+  return p ? fmt(p) : sz.length && !a.other ? L().from + fmt(Math.min(...sz.map(z => z.price))) : PT().tbd;
+}
+/* full = the viewer (buttons), otherwise the compact form in the order */
+function pickForm(code, ns, full){
+  const a = pickOf(code), T = PT(), sz = sizesOf(code), l = listed(a), id = f => `pk-${ns}-${f}`;
+  const val = z => z.w + "x" + z.h, cur = a.other ? "other" : l ? val(l) : "";
+  const rad = (f, v, html, on) => `<label class="opt"><input type="radio" name="${id(f)}" data-f="${f}" value="${v}"${on ? " checked" : ""}><span>${html}</span></label>`;
+  const size = !sz.length ? "" : full
+    ? `<fieldset class="field" data-g="size"><legend>${esc(T.listed)}</legend><div class="sizes">${sz.map(z => rad("size", val(z), `<span class="num">${dims(z.w, z.h)} ${L().cm}</span><b class="num">${fmt(z.price)}</b>`, cur === val(z))).join("")}${rad("size", "other", `<span>${esc(T.other)}</span><b>${esc(T.tbd)}</b>`, a.other)}</div></fieldset>`
+    : `<div class="field"><label for="${id("size")}">${esc(T.listed)}</label><select id="${id("size")}" data-f="size" data-g="size"><option value="">${esc(T.choose)}</option>${sz.map(z => `<option value="${val(z)}"${cur === val(z) ? " selected" : ""}>${LRI(z.w + " × " + z.h)} ${L().cm} · ${fmt(z.price)}</option>`).join("")}<option value="other"${a.other ? " selected" : ""}>${esc(T.other)}</option></select></div>`;
+  const side = f => `<div class="field"><label for="${id(f)}">${esc(T[f])}</label><input type="text" id="${id(f)}" data-f="${f}" inputmode="numeric" dir="ltr" maxlength="3" autocomplete="off" value="${esc(sz.length && !a.other ? "" : a[f])}"></div>`;
+  const frame = full
+    ? `<fieldset class="field" data-g="frame"><legend>${esc(T.frame)}</legend><div class="opts">${FRAMES.map(([f, c]) => rad("frame", f, `<i class="sw" style="background:${c}"></i>${esc(tColour(f))}`, a.frame === f)).join("")}</div></fieldset>`
+    : `<div class="field"><label for="${id("frame")}">${esc(T.frame)}</label><select id="${id("frame")}" data-f="frame" data-g="frame"><option value="">${esc(T.choose)}</option>${FRAMES.map(([f]) => `<option value="${f}"${a.frame === f ? " selected" : ""}>${esc(tColour(f))}</option>`).join("")}</select></div>`;
+  return `<div class="pick" data-pick="${esc(code)}">${size}<div class="wh" data-wh${sz.length && !a.other ? " hidden" : ""}>${side("w")}${side("h")}</div>${frame}
+    <div class="field"><label for="${id("note")}">${esc(T.note)}</label><input type="text" id="${id("note")}" data-f="note" dir="auto" maxlength="300" placeholder="${esc(T.notePh)}" value="${esc(a.note)}"></div><p class="err" hidden></p></div>`;
+}
+function onPick(e){
+  const box = e.target.closest("[data-pick]"), f = e.target.dataset.f; if (!box || !f) return;
+  const a = pickOf(box.dataset.pick), v = e.target.value;
+  if (f === "size"){
+    a.other = v === "other";
+    [a.w, a.h] = a.other || !v ? ["", ""] : v.split("x").map(Number);
+    const wh = box.querySelector("[data-wh]"); wh.hidden = !a.other;
+    if (e.type === "change" && a.other) wh.querySelectorAll("input").forEach(i => i.value = "");
+  } else if (f === "w" || f === "h") a[f] = /^\d+$/.test(digits(v)) ? +digits(v) : "";
+  else a[f] = f === "note" ? v.trim() : v;
+  (e.target.closest("[data-g]") || e.target).removeAttribute("aria-invalid"); box.querySelector(".err").hidden = true;
+  saveAsks(); askLinks();
+}
+document.addEventListener("change", onPick);
+document.addEventListener("input", e => { if (e.target.matches("[data-f=w],[data-f=h],[data-f=note]")) onPick(e); });
+function pickOk(box){
+  const a = pickOf(box.dataset.pick), bad = [], g = n => box.querySelector(`[data-g="${n}"]`), i = n => box.querySelector(`[data-f="${n}"]`);
+  if (sizesOf(a.code).length && !a.other){ if (!listed(a)) bad.push(g("size")); }
+  else ["w", "h"].forEach(n => { if (!okSide(a[n])) bad.push(i(n)); });
+  if (!a.frame) bad.push(g("frame"));
+  bad.forEach(el => el.setAttribute("aria-invalid", "true"));
+  const er = box.querySelector(".err"); er.hidden = !bad.length; er.textContent = PT().err;
+  return bad[0];
+}
+/* the message for the chat, and the same order for the order system */
+const askText = (list, k) => PT().hi(list.length, list.every(priceOf)) + "\n\n" + list.map((a, i) => (list.length > 1 ? (i + 1) + ") " : "") + PT().line({code: a.code, name: about(a.code).name, size: LRI((a.w || "…") + " × " + (a.h || "…")), frame: a.frame ? tColour(a.frame) : "…", note: a.note, price: priceOf(a) ? fmt(priceOf(a)) : "", url: codeUrl(a.code)})).join("\n\n") + webRef(k);
+function askPayload(list, k){
+  return {id: WEBID[k], kind: list.every(a => ITEM.get(a.code).kind === "carpet") ? "carpet" : "design", items: list.map(a => {
+    const x = ITEM.get(a.code), p = priceOf(a);
+    const title = x.kind === "piece" ? (x.p.title_ar || x.p.title || "") : x.kind === "carpet" ? (CARPETS[x.it.ci].name_ar || CARPETS[x.it.ci].name) : W.ar.cat[x.cat] + (x.d.caption_ar || x.d.caption ? ": " + (x.d.caption_ar || x.d.caption) : "");
+    return {code: a.code, title, style: x.kind === "piece" ? x.p.style : x.kind === "carpet" ? "Carpet" : x.cat === "calligraphy" ? "Relief" : "Hand-painted", w: a.w, h: a.h, frame: a.frame, price: p, img: absUrl(about(a.code).img), url: codeUrl(a.code),
+      details: [x.kind === "piece" ? "عايز واحدة زي اللوحة دي (الأصلية اتباعت)" : x.kind === "carpet" ? (x.it.note_ar || x.it.note || "") : "", a.note ? "📝 " + a.note : "", p ? "" : "💰 السعر: مستني نبلغه"].filter(Boolean).join("\n")};
+  })};
+}
+/* which designs each send button sends */
+function askOf(id){
+  if (/^askSend/.test(id)) return {k: "ask", list: asks, root: $("#items")};
+  if (id === "dvWa"){ const d = DESIGNS[dcat][dindex]; return d && {k: "design", list: [pickOf(d.code)], root: $("#dvPick")}; }
+  if (/^cv(Wa|Ig)$/.test(id)){ const it = cList()[cidx]; return it && {k: "carpet", list: [pickOf(it.code)], root: $("#cvPick")}; }
+  if (id === "mWa" && current && current.sold) return {k: "piece", list: [pickOf(current.code)], root: $("#mPick")};
+  return null;
+}
+function askLinks(){
+  [["dvWa", "#dview"], ["cvWa", "#cview"], ["mWa", "#modal"], ["askSend", ""]].forEach(([id]) => {
+    const o = askOf(id); if (!o || !o.list.length) return;
+    const t = askText(o.list, o.k); $("#" + id).href = waLink(t);
+    if (id === "cvWa"){ altIg("#cvIg", t); $("#cvPrice").textContent = priceTxt(o.list[0]); }
+    if (id === "askSend") altIg("#askSendIg", t);
+  });
+  if (!asks.length) $("#askSendIg").hidden = true;
+  $("#askNote").hidden = !(askSent && asks.length); $("#askNote").textContent = PT().sent(WEBID.ask);
+  asks.forEach(a => document.querySelectorAll(`[data-price="${CSS.escape(a.code)}"]`).forEach(el => el.textContent = priceTxt(a)));
+}
+function saveAsks(){
+  if (!asks.length || (askSent && WEBID.ask.slice(0, 8) !== newWebId().slice(0, 8))){ WEBID.ask = newWebId(); askSent = false; }
+  store.set("gk-ask", asks); store.set("gk-ask-id", WEBID.ask); store.set("gk-ask-sent", askSent);
+}
+/* size and frame first: runs before anything else reacts to the send buttons */
+window.addEventListener("click", e => {
+  const el = e.target.closest && e.target.closest("#askSend,#askSendIg,#dvWa,#cvWa,#cvIg,#mWa"); if (!el) return;
+  const o = askOf(el.id); if (!o) return;
+  const bad = [...o.root.querySelectorAll("[data-pick]")].map(pickOk).filter(Boolean)[0];
+  if (!bad) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  bad.scrollIntoView({block: "center"}); (bad.matches("input,select") ? bad : bad.querySelector("input")).focus({preventScroll: true});
+}, true);
+function viewerPick(v, code){
+  $(`#${v}Pick`).innerHTML = pickForm(code, v, true);
+  $(`#${v}Fav`).dataset.fav = code; if (v !== "m") $(`#${v}Add`).dataset.add = code;
+  askLinks(); syncQuick();
+}
+/* the heart and the bag on every photo */
+const quick = code => `<div class="quick"><button class="q" type="button" data-fav="${esc(code)}" aria-pressed="${favs.includes(code)}" aria-label="${esc(PT().addFav)}, ${esc(code)}"><svg fill="none"><use href="#i-heart"/></svg></button>${canAdd(code) ? `<button class="q" type="button" data-add="${esc(code)}" aria-pressed="${inCart(code)}" aria-label="${esc(PT().add)}, ${esc(code)}"><svg><use href="#i-bag"/></svg></button>` : ""}</div>`;
+function syncQuick(){
+  const T = PT();
+  document.querySelectorAll("[data-fav]").forEach(b => { const on = favs.includes(b.dataset.fav); b.setAttribute("aria-pressed", on); const t = b.querySelector(".t"); if (t) t.textContent = on ? T.inFav : T.addFav; });
+  document.querySelectorAll("[data-add]").forEach(b => { const on = inCart(b.dataset.add); b.setAttribute("aria-pressed", on); const t = b.querySelector(".t"); if (t) t.textContent = on ? T.inCart + " ✓" : T.add; });
+  $("#favCount").hidden = !favs.length; $("#favCount").textContent = favs.length;
+  if (current) $("#mAdd").textContent = inCart(current.code) ? L().inBag : L().addBag;
+}
+function toggleFav(code){
+  const on = !favs.includes(code);
+  favs = on ? [code, ...favs] : favs.filter(c => c !== code); store.set("gk-fav", favs);
+  if (on) track("مفضلة: " + code);
+  toast(on ? PT().favOn : PT().favOff); syncQuick(); renderFav();
+}
+function toggleAdd(code, quiet){
+  if (!canAdd(code)) return;
+  const on = !inCart(code);
+  if (!on){ const a = asks.find(x => x.code === code); if (a) drafts[code] = a; asks = asks.filter(x => x.code !== code); bag = bag.filter(c => c !== code); }
+  else if (forSale(code)) bag.push(code);
+  else if (asks.length >= 20) return toast(PT().full);
+  else asks.push(pickOf(code));
+  if (on) track("إضافة للطلب: " + code);
+  saveAsks(); renderBag(); renderFav();
+  if (!quiet) toast(!on ? PT().off : forSale(code) ? L().added : PT().askOn);
+}
+function renderFav(){
+  $("#favItems").innerHTML = favs.length ? favs.map(c => { const x = about(c), it = ITEM.get(c), p = it.p;
+    const sub = p ? (p.sold ? L().sold : fmt(p.price)) : it.kind === "carpet" ? priceTxt({code: c}) : PT().tbd;
+    return `<div class="item"><button class="fav-ph" type="button" data-open="${esc(c)}" aria-label="${esc(x.name)}"><img src="${safeImg(x.img)}" alt=""></button>
+      <div><b>${esc(x.name)}</b><small class="num"><span class="ltr">${esc(c)}</span> · ${esc(sub)}</small>${canAdd(c) ? `<button class="link-btn" type="button" data-add="${esc(c)}"><span class="t"></span></button>` : ""}</div>
+      <button class="rm" type="button" data-fav-rm="${esc(c)}">${L().remove}</button></div>`; }).join("") : `<p class="note" style="padding:24px 0">${esc(PT().favEmpty)}</p>`;
+  syncQuick();
+}
+function openItem(code){
+  const x = ITEM.get(code); if (!x) return; closeAll();
+  if (x.kind === "piece") return openPiece(code);
+  if (x.kind === "carpet"){ openCol("carpet", false); cfilter = -1; cshown = Math.max(cshown, x.k + 1); renderCarpets(); return openCarpet(x.k); }
+  openCol(x.cat === "paintings" ? "painted" : "calligraphy", false); openDesign(x.j);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-fav],[data-add],[data-open],[data-fav-rm]"); if (!b) return;
+  if (b.dataset.open) openItem(b.dataset.open);
+  else if (b.dataset.favRm || b.dataset.fav) toggleFav(b.dataset.favRm || b.dataset.fav);
+  else if (b.dataset.add) toggleAdd(b.dataset.add);
+});
+$("#favBtn").addEventListener("click", () => { renderFav(); showOverlay($("#fav")); });
 
 /* ===== design studio: the visitor picks or uploads a design, crops it to the frame, tries it on a photo of their wall at its real size ===== */
 const FRAME_BG = {Gold:"linear-gradient(135deg,#8c6a2c,#e9cf8c 28%,#b48c46 52%,#f1dc9e 74%,#9a7633)",
@@ -2227,10 +2456,10 @@ let BEST = [];
 function renderBest(){
   BEST = bestList();
   $("#best").hidden = !BEST.length;
-  $("#bestRow").innerHTML = BEST.map((b, i) => `<button class="card${b.sold ? " is-sold" : ""}" type="button" data-i="${i}">
+  $("#bestRow").innerHTML = BEST.map((b, i) => `<div class="cell"><button class="card${b.sold ? " is-sold" : ""}" type="button" data-i="${i}">
       <div class="frame"><div class="clip"><img src="${safeImg(b.img)}" alt="" loading="lazy"></div>${b.sold ? `<span class="badge sold">${L().sold}</span>` : ""}<span class="code-tag ltr">${esc(b.code)}</span></div>
       <div class="info"><h3>${esc(b.name)}</h3>${b.sub ? `<div class="meta"><span class="price num">${b.sub}</span></div>` : ""}</div>
-    </button>`).join("");
+    </button>${quick(b.code)}</div>`).join("");
 }
 $("#bestRow").addEventListener("click", e => { const c = e.target.closest(".card"); if (!c) return; track("الأكثر مبيعًا: " + BEST[+c.dataset.i].code); BEST[+c.dataset.i].go(); });
 
@@ -2269,7 +2498,7 @@ if (NEWS_ON && unsub){
   });
 }
 function renderAll(){
-  renderSite(); renderChips(); renderGrid(); renderBest(); fillGov(); renderBag(); renderStudio(); renderContacts(); renderDesigns(); renderCarpets();
+  renderSite(); renderChips(); renderGrid(); renderBest(); fillGov(); renderBag(); renderStudio(); renderContacts(); renderDesigns(); renderCarpets(); renderFav();
   goStep(step); buildOrder();
   if (!$("#modal").hidden) fillPiece();
   if (!$("#dview").hidden) fillDesign();
@@ -2346,24 +2575,15 @@ function customPayload(){
   ].filter(x => x && x[1]).map(([k, v]) => k + ": " + v).join("\n");
   return {id: WEBID.custom, kind: "custom", items: [{title: S.ref ? "تصميم من الجاليري" : "تصميم خاص من العميل", style: "Custom", w, h, frame: S.frame, details: lines, price: 0}]};
 }
-function carpetPayload(){
-  const it = cList()[cidx]; if (!it) return null;
-  const sz = cSizes(it)[csel], c = CARPETS[it.ci];
-  return {id: WEBID.carpet, kind: "carpet", items: [{code: it.code, title: c.name_ar || c.name, style: "Carpet", w: sz ? sz.w : 0, h: sz ? sz.h : 0,
-    price: sz ? sz.price : 0, img: absUrl(it.img), url: codeUrl(it.code), details: it.note_ar || it.note || ""}]};
-}
-function designPayload(){
-  const d = DESIGNS[dcat][dindex]; if (!d) return null;
-  return {id: WEBID.design, kind: "design", items: [{code: d.code, title: W.ar.cat[dcat], style: dcat === "calligraphy" ? "Relief" : "Hand-painted",
-    img: absUrl(d.img), url: codeUrl(d.code), details: d.caption_ar || d.caption || ""}]};
-}
 document.addEventListener("click", e => {
-  const el = e.target.closest("#sendCustom,#sendCustomIg,#cvWa,#cvIg,#dvWa"); if (!el) return;
-  const k = /Custom/.test(el.id) ? "custom" : /^cv/.test(el.id) ? "carpet" : "design";
-  const pl = k === "custom" ? customPayload() : k === "carpet" ? carpetPayload() : designPayload();
-  if (pl) sendOrder(pl);
+  const el = e.target.closest("#sendCustom,#sendCustomIg,#cvWa,#cvIg,#dvWa,#mWa,#askSend,#askSendIg"); if (!el) return;
+  const own = /Custom/.test(el.id), o = own ? null : askOf(el.id); if (!own && !o) return;
+  const k = own ? "custom" : o.k;
+  sendOrder(own ? customPayload() : askPayload(o.list, k));
+  /* the order list keeps its number, so sending it again updates the same order */
+  if (k === "ask"){ askSent = true; saveAsks(); return void setTimeout(askLinks, 300); }
   /* a new number for the next order, after this one has left */
-  setTimeout(() => { WEBID[k] = newWebId(); if (k === "custom") stSend(); else if (k === "carpet") carpetWa(); else fillDesign(); }, 1500);
+  setTimeout(() => { WEBID[k] = newWebId(); if (own) stSend(); else askLinks(); }, 1500);
 }, true);
 
 /* ===== track your order (asks the order system; needs ORDERS_HOOK) ===== */
