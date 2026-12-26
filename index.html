@@ -625,6 +625,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 @media (max-width:560px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 .dcard{position:relative;padding:0;border:1px solid var(--line-soft);background:var(--wall);cursor:pointer;overflow:hidden;display:block;color:var(--ivory)}
 .dcard img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s ease}
+.dcard.whole img{object-fit:contain}   /* sets of 2-3 pieces: show all of them */
 .dcard:hover{border-color:var(--gold)}
 .dcard:hover img{transform:scale(1.04)}
 .dcard .code-tag{bottom:8px;inset-inline-end:8px;font-style:normal;z-index:1}
@@ -1732,13 +1733,13 @@ function renderDesigns(){
   $("#desH2").textContent = L().catH[dcat];
   $("#dgrid").setAttribute("aria-labelledby", "desH2");
   $("#dgrid").innerHTML = list.length ? list.slice(0, dshown).map((d, i) => `
-    <div class="cell"><button class="dcard" type="button" data-i="${i}" aria-label="${esc(d.code + " · " + (d.cap || L().design))}">
+    <div class="cell"><button class="dcard${dcat === "kids" && d.also ? " whole" : ""}" type="button" data-i="${i}" aria-label="${esc(d.code + " · " + (d.cap || L().design))}">
       <img src="${safeImg(d.img)}" alt="" loading="lazy">
       <em class="code-tag ltr">${esc(d.code)}</em>
       ${d.cap ? `<span>${esc(d.cap)}</span>` : ""}
     </button>${quick(d.code)}</div>`).join("") : `<p class="empty">${L().noDesigns}</p>`;
   $("#desMore").hidden = list.length <= dshown;
-  $("#factDesigns").textContent = DESIGNS.paintings.length + DESIGNS.calligraphy.length + DESIGNS.kids.length + (typeof CITEMS !== "undefined" ? CITEMS.length : 0);
+  $("#factDesigns").textContent = DESIGNS.paintings.length + DESIGNS.calligraphy.length + DESIGNS.kids.filter(d => d.kids).length + (typeof CITEMS !== "undefined" ? CITEMS.length : 0);
 }
 $("#desTabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; dcat = b.dataset.cat; dshown = 24; renderDesigns(); });
 $("#desTabs").addEventListener("keydown", e => {
@@ -2729,7 +2730,7 @@ function bestList(){
   return [
     ...PIECES.filter(p => p.best === true).map(p => ({img: p.img, code: p.code, name: pTitle(p), sub: p.sold ? soldHint() : fmt(p.price), sold: p.sold, go: () => openPiece(p.code)})),
     ...CITEMS.map((it, k) => ({it, k})).filter(x => x.it.best).map(({it, k}) => ({img: it.img, code: it.code, name: L_C(it), sub: "", go(){ openCol("carpet", false); cfilter = -1; cshown = Math.max(cshown, k + 1); renderCarpets(); openCarpet(k); }})),
-    ...["paintings", "calligraphy", "kids"].flatMap(cat => DESIGNS[cat].map((d, j) => ({d, j})).filter(x => x.d.best).map(({d, j}) => ({img: d.img, code: d.code, name: d.cap || L().cat[cat], sub: "", go(){ openCol(CATCOL[cat], false); openDesign(j); }})))
+    ...["paintings", "calligraphy", "kids"].flatMap(cat => DESIGNS[cat].map((d, j) => ({d, j})).filter(x => x.d.best && (cat !== "kids" || x.d.kids)).map(({d, j}) => ({img: d.img, code: d.code, name: d.cap || L().cat[cat], sub: "", go(){ openCol(CATCOL[cat], false); openDesign(j); }})))
   ];
 }
 const L_C = it => { const c = CARPETS[it.ci] || {}; return LANG === "ar" ? (c.name_ar || c.name) : (c.name || c.name_ar); };
@@ -2878,7 +2879,7 @@ function ownApply(code, set){
     closeAll();
     const cut = (a, t) => { const i = a.findIndex(o => o.code === code && o.img === t.img); if (i >= 0) a.splice(i, 1); };
     if (x.kind === "piece") cut(PIECES, x.p);
-    else if (x.kind === "design")cut(DESIGNS[x.cat], x.d);
+    else if (x.kind === "design"){ cut(DESIGNS[x.cat], x.d); cut(DESIGNS.kids, x.d); }
     else { cut(CARPETS[x.it.ci].items, x.it); cut(CITEMS, x.it); }
     favs = favs.filter(c => c !== code); asks = asks.filter(a => a.code !== code); store.set("gk-fav", favs);
     if (current && current.code === code) current = null;
@@ -3059,7 +3060,7 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
       list.forEach(it => { if (String(it.code || "").trim()) return; let c; do { n++; c = pre + String(n).padStart(w, "0"); } while (used.has(c.toUpperCase())); it.code = c; used.add(c.toUpperCase()); });
       return list;
     }
-    const dl = (a, prefix) => autoCode((Array.isArray(a) ? a : []).filter(d => d && d.img).map(d => ({code: String(d.code || "").trim(), img: d.img, caption: d.caption || "", caption_ar: d.caption_ar || "", best: d.best === true, kids: d.kids === true, hidden: d.hidden === true, get cap(){ return LANG === "ar" ? (this.caption_ar || this.caption) : (this.caption || this.caption_ar); }})), prefix, 3).filter(d => !d.hidden);
+    const dl = (a, prefix) => autoCode((Array.isArray(a) ? a : []).filter(d => d && d.img).map(d => ({code: String(d.code || "").trim(), img: d.img, caption: d.caption || "", caption_ar: d.caption_ar || "", best: d.best === true, kids: d.kids === true, also: d.kids_also === true, hidden: d.hidden === true, get cap(){ return LANG === "ar" ? (this.caption_ar || this.caption) : (this.caption || this.caption_ar); }})), prefix, 3).filter(d => !d.hidden);
     const num = x => +String(x == null ? "" : x).replace(/[^\d.]/g, "") || 0;
     const carpets = (Array.isArray(cd.collections) ? cd.collections : []).filter(c => c && (c.name || c.name_ar)).map(c => ({
       name: c.name || "", name_ar: c.name_ar || "",
@@ -3072,8 +3073,8 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
     boot({
       config: {whatsapp: wa, phones: [s.phone1, s.phone2].map(x => String(x || "").trim()).filter(Boolean), instagram: s.instagram || "", facebook: s.facebook || "", address: s.address || "", address_ar: s.address_ar || "", map_link: s.map_link || "", open_from: s.open_from || "", open_to: s.open_to || "", day_off: s.day_off || ""},
       pieces,
-      /* ticked "kids": shown in the Kids' rooms section only, newest first */
-      designs: (([p, a]) => ({paintings: p.filter(d => !d.kids), calligraphy: a.filter(d => !d.kids), kids: [...p, ...a].filter(d => d.kids).reverse()}))([dl(dd.paintings, "P-"), dl(dd.calligraphy, "A-")]),
+      /* "kids": shown in the Kids' rooms section only. "kids_also": shown there and in its own section. Newest first */
+      designs: (([p, a]) => ({paintings: p.filter(d => !d.kids), calligraphy: a.filter(d => !d.kids), kids: [d => d.kids, d => d.also && !d.kids].flatMap(f => [...p, ...a].filter(f).reverse())}))([dl(dd.paintings, "P-"), dl(dd.calligraphy, "A-")]),
       carpets,
       site: {hero: s.hero, store: s.store, rooms: s.rooms || []}
     });

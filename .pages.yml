@@ -45,6 +45,7 @@ content:
     - {name: caption, label: Caption in English, type: string}
     - {name: caption_ar, label: Caption in Arabic, type: string}
     - {name: kids, label: "🧸 Kids' rooms (لغرف الأطفال)", type: boolean, description: "Tick it and the painting moves to the Kids' rooms section. Untick to bring it back to its own section."}
+    - {name: kids_also, label: "🧸 In both: its own section + Kids' rooms (في القسمين)", type: boolean, description: "Tick it and the painting stays in its own section and shows in Kids' rooms too."}
     - {name: hidden, label: Hide from the site, type: boolean, description: "Ticked = removed from the site, and it can come back any time. Untick to show it again."}
   - name: calligraphy
     label: Arabic calligraphy (letters and verses, not carpet)
@@ -57,6 +58,7 @@ content:
     - {name: caption, label: Caption in English, type: string}
     - {name: caption_ar, label: Caption in Arabic, type: string}
     - {name: kids, label: "🧸 Kids' rooms (لغرف الأطفال)", type: boolean, description: "Tick it and the painting moves to the Kids' rooms section. Untick to bring it back to its own section."}
+    - {name: kids_also, label: "🧸 In both: its own section + Kids' rooms (في القسمين)", type: boolean, description: "Tick it and the painting stays in its own section and shows in Kids' rooms too."}
     - {name: hidden, label: Hide from the site, type: boolean, description: "Ticked = removed from the site, and it can come back any time. Untick to show it again."}
 - name: carpets
   label: Carpet catalogue
