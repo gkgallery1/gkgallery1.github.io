@@ -632,6 +632,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .more-row{display:flex;justify-content:center;margin-top:24px}
 /* collections hub */
 .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cols.five{grid-template-columns:repeat(5,1fr)}
 .col-tile{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line-soft);color:var(--ivory);text-decoration:none;background:var(--ink)}
 .col-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s,opacity .3s;opacity:.85}
 .col-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.6) 55%,rgba(0,0,0,.93) 100%)}
@@ -648,7 +649,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .own>span>span{color:var(--muted);font-size:.9rem}
 .own:hover{background:rgba(var(--gold-rgb),.13)}
 /* design studio folds away until it's wanted */
-#custom{padding-block:clamp(28px,4vw,48px)}
+.shop{padding-bottom:14px}
+.sec.panel{padding-top:clamp(16px,2vw,28px)}
+#custom{padding-block:0 clamp(56px,8vw,104px);scroll-margin-top:calc(var(--hdr) + 14px)}
 #custom .cus-hd{margin:0;font:inherit;letter-spacing:normal}
 .cus-bar{width:100%;margin:0;font:inherit;text-align:start;cursor:pointer}
 .cus-bar>span:first-child{flex:1 1 280px}
@@ -660,7 +663,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .back-cols:hover{color:var(--gold-hi)}
 [dir=rtl] .back-cols .arr{transform:scaleX(-1);display:inline-block}
 .panel,.shop{scroll-margin-top:var(--hdr)}
-@media (max-width:860px){.cols{grid-template-columns:1fr 1fr;gap:10px}.col-txt{padding:12px}.col-txt b{font-size:1.3rem}.col-txt>span{font-size:.74rem}}
+@media (max-width:860px){.cols,.cols.five{grid-template-columns:1fr 1fr;gap:10px}.five .col-tile.wide{grid-column:1/-1;aspect-ratio:16/10}.col-txt{padding:12px}.col-txt b{font-size:1.3rem}.col-txt>span{font-size:.74rem}}
 @media (max-width:380px){.col-txt>span{display:none}}
 .designs .ig-band{margin-top:32px}
 .nav-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;background:rgba(var(--ink-rgb),.8);border:1px solid var(--line);color:var(--gold-hi);font-size:1.9rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
@@ -794,11 +797,80 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <a class="col-tile" href="#carpet" data-col="carpet"><img alt="" data-cover="carpet"><span class="col-txt"><small class="num" data-count="carpet"></small><b data-i18n="col.carpet">Carpet</b><span data-i18n="col.carpet.sub">Calligraphy on Turkish carpet, all sizes &amp; prices</span></span></a>
         <a class="col-tile" href="#painted" data-col="painted"><img alt="" data-cover="painted"><span class="col-txt"><small class="num" data-count="painted"></small><b data-i18n="col.painted">Hand-painted</b><span data-i18n="col.painted.sub">Flowers, abstract and every kind of painting</span></span></a>
         <a class="col-tile" href="#calligraphy" data-col="calligraphy"><img alt="" data-cover="calligraphy"><span class="col-txt"><small class="num" data-count="calligraphy"></small><b data-i18n="col.callig">Arabic calligraphy</b><span data-i18n="col.callig.sub">Arabic letters and verses on painted and relief art</span></span></a>
+        <a class="col-tile wide" href="#kids" data-col="kids" hidden><img alt="" data-cover="kids"><span class="col-txt"><small class="num" data-count="kids"></small><b data-i18n="col.kids">Kids' rooms</b><span data-i18n="col.kids.sub">Simple, cheerful paintings for children's rooms</span></span></a>
       </div>
-      <a class="own" href="#custom">
-        <span><b data-i18n="own.b">Design your own piece</b><span data-i18n="own.p">Upload your design, choose the size and frame, and see it on your wall before you order.</span></span>
-        <span class="btn solid" data-i18n="own.cta">Start designing</span>
-      </a>
+    </div>
+  </section>
+
+  <section class="sec" id="custom">
+    <div class="wrap">
+      <h2 class="cus-hd"><button type="button" class="own cus-bar" id="cusBar" aria-expanded="false" aria-controls="cusBody">
+        <span><b data-i18n="cus.h2">Design your own piece</b><span data-i18n="cus.p">Upload the design you want, try it on a photo of your wall, pick the size and frame, and send it to us. We'll reply with the price.</span></span>
+        <span class="btn solid cus-o" data-i18n="cus.open">Start designing</span><span class="btn cus-c" data-i18n="cus.close">Close</span>
+      </button></h2>
+      <div id="cusBody" hidden>
+      <div class="studio">
+        <div class="st-view">
+          <div class="st-stage" id="stStage">
+            <img id="stPhoto" alt="" hidden>
+            <div id="stRoom"><div class="st-floor"></div><div class="st-furn" id="stFurn"><span id="stFurnL"></span></div></div>
+            <div class="st-art" id="stArt"><div class="st-pic" id="stPic"><span id="stPicT"></span></div><span class="st-tag" id="stTag"></span><button class="st-resize" type="button" id="stResize" aria-label="Resize"></button></div>
+            <svg class="wv-ruler" id="stRuler" hidden><line id="stLine"/></svg>
+            <button class="wv-h" type="button" id="stH1" hidden aria-label="Ruler start"></button>
+            <button class="wv-h" type="button" id="stH2" hidden aria-label="Ruler end"></button>
+            <p class="st-hint" id="stHint" hidden></p>
+          </div>
+          <p class="st-cap" id="stCap"></p>
+        </div>
+        <ol class="st-steps">
+          <li class="st" id="st1"><span class="st-n">1</span><div class="st-b">
+            <h3 id="st1h"></h3><p class="note" id="st1p"></p>
+            <div class="st-row"><button class="btn solid" type="button" id="artBtn"></button><button class="btn" type="button" id="pickBtn"></button></div>
+            <div class="st-row"><img class="st-thumb" id="artThumb" alt="" hidden><span class="st-ok" id="artName"></span><button class="link-btn" type="button" id="cropOpen" hidden></button><button class="link-btn" type="button" id="artClear" hidden></button></div>
+            <div class="crop" id="crop" hidden>
+              <p class="note" id="cropTip"></p>
+              <div class="crop-wrap" id="cropWrap"><img id="cropImg" alt=""><div class="crop-box" id="cropBox"><i data-c="nw"></i><i data-c="ne"></i><i data-c="sw"></i><i data-c="se"></i></div></div>
+              <div class="st-row"><button class="btn solid" type="button" id="cropDone"></button><button class="link-btn" type="button" id="cropAll"></button></div>
+            </div>
+            <input class="vh" type="file" id="artFile" accept="image/*" tabindex="-1" aria-hidden="true">
+          </div></li>
+          <li class="st" id="st2"><span class="st-n">2</span><div class="st-b">
+            <h3 id="st2h"></h3><p class="note" id="st2p"></p>
+            <div class="st-row"><button class="btn solid" type="button" id="wallBtn"></button><button class="link-btn" type="button" id="wallClear" hidden></button></div>
+            <input class="vh" type="file" id="wallFile" accept="image/*" tabindex="-1" aria-hidden="true">
+          </div></li>
+          <li class="st" id="st3"><span class="st-n">3</span><div class="st-b">
+            <h3 id="st3h"></h3>
+            <div class="opts" id="stKinds"></div>
+            <div class="st-row"><label class="note" for="stCm" id="stCmL"></label><input type="number" id="stCm" inputmode="numeric" min="20" max="2000" placeholder="220"><span class="note" id="stCmU"></span></div>
+            <p class="note" id="st3p"></p>
+            <div class="st-row"><button class="btn solid" type="button" id="stMDone" hidden></button><button class="link-btn" type="button" id="stRe" hidden></button></div>
+          </div></li>
+          <li class="st" id="st4"><span class="st-n">4</span><div class="st-b">
+            <h3 id="st4h"></h3><p class="note" id="st4p"></p>
+            <div class="st-size" id="stSize"></div>
+            <div id="stFree">
+              <div class="st-wrow"><label class="note" for="stWIn" id="stWL"></label><button class="st-pm" type="button" id="stMinus" aria-label="Smaller">−</button><input type="number" id="stWIn" inputmode="numeric" min="20" max="400" step="1"><button class="st-pm" type="button" id="stPlus" aria-label="Bigger">+</button><span class="note" id="stWU"></span></div>
+              <div class="st-w" style="margin-top:10px"><input type="range" id="stW" min="20" max="400" step="1" value="100" aria-label="Width"></div>
+            </div>
+            <p class="note" id="stAcc" hidden></p>
+          </div></li>
+          <li class="st" id="st5"><span class="st-n">5</span><div class="st-b">
+            <h3 id="st5h"></h3>
+            <div class="opts" id="frameOpts"></div>
+          </div></li>
+          <li class="st" id="st6"><span class="st-n">6</span><div class="st-b">
+            <h3 id="st6h"></h3>
+            <button class="btn solid" type="button" id="stOrderPiece" hidden></button>
+            <div class="agree-box" id="cusAgreeBox"><label class="agree" for="cusAgree"><input type="checkbox" id="cusAgree" data-agree><span><span data-i18n="pol.agree">I've read and agree to the</span> <a href="#policy" data-policy data-i18n="pol.name">order &amp; exchange policy</a></span></label><p class="err agree-err" role="alert" hidden></p></div>
+<a class="btn solid" id="sendCustom" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="sum.send">Send design on WhatsApp</span></a>
+            <a class="link-btn alt-ig" id="sendCustomIg" href="#" target="_blank" rel="noopener" hidden data-i18n="alt.ig">Or send it on Instagram</a>
+            <p class="note" id="st6p"></p>
+          </div></li>
+        </ol>
+      </div>
+      <button class="btn cus-end" type="button" id="cusEnd" data-i18n="cus.close">Close</button>
+      </div>
     </div>
   </section>
 
@@ -886,78 +958,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <div class="rooms-nav"><button type="button" id="roomsPrev" aria-label="Previous photos" data-i18n-aria="rooms.prev">←</button><button type="button" id="roomsNext" aria-label="More photos" data-i18n-aria="rooms.next">→</button></div>
       </div>
       <div class="rooms" id="rooms"></div>
-    </div>
-  </section>
-
-  <section class="sec custom" id="custom">
-    <div class="wrap">
-      <h2 class="cus-hd"><button type="button" class="own cus-bar" id="cusBar" aria-expanded="false" aria-controls="cusBody">
-        <span><b data-i18n="cus.h2">Design your own piece</b><span data-i18n="cus.p">Upload the design you want, try it on a photo of your wall, pick the size and frame, and send it to us. We'll reply with the price.</span></span>
-        <span class="btn solid cus-o" data-i18n="cus.open">Start designing</span><span class="btn cus-c" data-i18n="cus.close">Close</span>
-      </button></h2>
-      <div id="cusBody" hidden>
-      <div class="studio">
-        <div class="st-view">
-          <div class="st-stage" id="stStage">
-            <img id="stPhoto" alt="" hidden>
-            <div id="stRoom"><div class="st-floor"></div><div class="st-furn" id="stFurn"><span id="stFurnL"></span></div></div>
-            <div class="st-art" id="stArt"><div class="st-pic" id="stPic"><span id="stPicT"></span></div><span class="st-tag" id="stTag"></span><button class="st-resize" type="button" id="stResize" aria-label="Resize"></button></div>
-            <svg class="wv-ruler" id="stRuler" hidden><line id="stLine"/></svg>
-            <button class="wv-h" type="button" id="stH1" hidden aria-label="Ruler start"></button>
-            <button class="wv-h" type="button" id="stH2" hidden aria-label="Ruler end"></button>
-            <p class="st-hint" id="stHint" hidden></p>
-          </div>
-          <p class="st-cap" id="stCap"></p>
-        </div>
-        <ol class="st-steps">
-          <li class="st" id="st1"><span class="st-n">1</span><div class="st-b">
-            <h3 id="st1h"></h3><p class="note" id="st1p"></p>
-            <div class="st-row"><button class="btn solid" type="button" id="artBtn"></button><button class="btn" type="button" id="pickBtn"></button></div>
-            <div class="st-row"><img class="st-thumb" id="artThumb" alt="" hidden><span class="st-ok" id="artName"></span><button class="link-btn" type="button" id="cropOpen" hidden></button><button class="link-btn" type="button" id="artClear" hidden></button></div>
-            <div class="crop" id="crop" hidden>
-              <p class="note" id="cropTip"></p>
-              <div class="crop-wrap" id="cropWrap"><img id="cropImg" alt=""><div class="crop-box" id="cropBox"><i data-c="nw"></i><i data-c="ne"></i><i data-c="sw"></i><i data-c="se"></i></div></div>
-              <div class="st-row"><button class="btn solid" type="button" id="cropDone"></button><button class="link-btn" type="button" id="cropAll"></button></div>
-            </div>
-            <input class="vh" type="file" id="artFile" accept="image/*" tabindex="-1" aria-hidden="true">
-          </div></li>
-          <li class="st" id="st2"><span class="st-n">2</span><div class="st-b">
-            <h3 id="st2h"></h3><p class="note" id="st2p"></p>
-            <div class="st-row"><button class="btn solid" type="button" id="wallBtn"></button><button class="link-btn" type="button" id="wallClear" hidden></button></div>
-            <input class="vh" type="file" id="wallFile" accept="image/*" tabindex="-1" aria-hidden="true">
-          </div></li>
-          <li class="st" id="st3"><span class="st-n">3</span><div class="st-b">
-            <h3 id="st3h"></h3>
-            <div class="opts" id="stKinds"></div>
-            <div class="st-row"><label class="note" for="stCm" id="stCmL"></label><input type="number" id="stCm" inputmode="numeric" min="20" max="2000" placeholder="220"><span class="note" id="stCmU"></span></div>
-            <p class="note" id="st3p"></p>
-            <div class="st-row"><button class="btn solid" type="button" id="stMDone" hidden></button><button class="link-btn" type="button" id="stRe" hidden></button></div>
-          </div></li>
-          <li class="st" id="st4"><span class="st-n">4</span><div class="st-b">
-            <h3 id="st4h"></h3><p class="note" id="st4p"></p>
-            <div class="st-size" id="stSize"></div>
-            <div id="stFree">
-              <div class="st-wrow"><label class="note" for="stWIn" id="stWL"></label><button class="st-pm" type="button" id="stMinus" aria-label="Smaller">−</button><input type="number" id="stWIn" inputmode="numeric" min="20" max="400" step="1"><button class="st-pm" type="button" id="stPlus" aria-label="Bigger">+</button><span class="note" id="stWU"></span></div>
-              <div class="st-w" style="margin-top:10px"><input type="range" id="stW" min="20" max="400" step="1" value="100" aria-label="Width"></div>
-            </div>
-            <p class="note" id="stAcc" hidden></p>
-          </div></li>
-          <li class="st" id="st5"><span class="st-n">5</span><div class="st-b">
-            <h3 id="st5h"></h3>
-            <div class="opts" id="frameOpts"></div>
-          </div></li>
-          <li class="st" id="st6"><span class="st-n">6</span><div class="st-b">
-            <h3 id="st6h"></h3>
-            <button class="btn solid" type="button" id="stOrderPiece" hidden></button>
-            <div class="agree-box" id="cusAgreeBox"><label class="agree" for="cusAgree"><input type="checkbox" id="cusAgree" data-agree><span><span data-i18n="pol.agree">I've read and agree to the</span> <a href="#policy" data-policy data-i18n="pol.name">order &amp; exchange policy</a></span></label><p class="err agree-err" role="alert" hidden></p></div>
-<a class="btn solid" id="sendCustom" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="sum.send">Send design on WhatsApp</span></a>
-            <a class="link-btn alt-ig" id="sendCustomIg" href="#" target="_blank" rel="noopener" hidden data-i18n="alt.ig">Or send it on Instagram</a>
-            <p class="note" id="st6p"></p>
-          </div></li>
-        </ol>
-      </div>
-      <button class="btn cus-end" type="button" id="cusEnd" data-i18n="cus.close">Close</button>
-      </div>
     </div>
   </section>
 
@@ -1318,6 +1318,7 @@ const AR = {
   "col.ready":"جاهز فوري","col.ready.sub":"لوحات جاهزة بالكود والمقاس والسعر",
   "col.carpet":"سجاد","col.carpet.sub":"خط عربي على سجاد تركي بكل المقاسات والأسعار",
   "col.painted":"رسم يدوي","col.painted.sub":"ورد وتجريدي وكل أنواع الرسم",
+  "col.kids":"لغرف الأطفال","col.kids.sub":"لوحات بسيطة ومبهجة لأوض الأولاد والبنات",
   "col.callig":"حروف عربية","col.callig.sub":"حروف وآيات على لوحات مرسومة وبارزة",
   "own.b":"صمّم لوحتك","own.p":"ارفع رسمتك، اختار المقاس والبرواز، وشوفها على حيطتك قبل ما تطلب.","own.cta":"ابدأ التصميم",
   "back.cols":"كل الأقسام",
@@ -1413,7 +1414,7 @@ const W = {
     hoursLine:(a,b,off)=>`${a} – ${b}, ` + (off ? `every day except ${off}` : "every day"),
     igCopied:"Your message is copied. Paste it in the Instagram chat and send.", noCode:(c)=>`No piece with code ${c}`,
     from:"From ", sizesN:(n)=>`${n} sizes`, address:"Visit us", carpetsEmpty:"Carpet photos coming soon.",
-    cat:{paintings:"Hand-painted", calligraphy:"Arabic calligraphy"}, catH:{paintings:"Hand-painted art", calligraphy:"Arabic calligraphy paintings"}, pieces:(n)=>`${n} pieces`, design:"Design", of:" of ", noDesigns:"Photos coming soon.",
+    cat:{paintings:"Hand-painted", calligraphy:"Arabic calligraphy", kids:"Kids' rooms"}, catH:{paintings:"Hand-painted art", calligraphy:"Arabic calligraphy paintings", kids:"Paintings for kids' rooms"}, pieces:(n)=>`${n} pieces`, design:"Design", of:" of ", noDesigns:"Photos coming soon.",
     refAdded:"Design added to your custom order", defaultDesc:(p)=>"",
     styles:{}, colours:{}, rooms:{},
     wa:{
@@ -1450,7 +1451,7 @@ const W = {
     hoursLine:(a,b,off)=>`من ${a} إلى ${b}، ` + (off ? `كل يوم ما عدا ${off}` : "كل يوم"),
     igCopied:"تم نسخ رسالتك. الصقها في محادثة إنستجرام واضغط إرسال.", noCode:(c)=>`لا توجد لوحة بالكود ${c}`,
     from:"يبدأ من ", sizesN:(n)=> n === 2 ? "مقاسان" : `${n} مقاسات`, address:"العنوان", carpetsEmpty:"صور السجاد قريبًا.",
-    cat:{paintings:"رسم يدوي", calligraphy:"حروف عربية"}, catH:{paintings:"لوحات مرسومة يدويًا", calligraphy:"لوحات بالحروف العربية"}, pieces:(n)=>`${n} لوحة`, design:"تصميم", of:" من ", noDesigns:"الصور قريبًا.",
+    cat:{paintings:"رسم يدوي", calligraphy:"حروف عربية", kids:"لغرف الأطفال"}, catH:{paintings:"لوحات مرسومة يدويًا", calligraphy:"لوحات بالحروف العربية", kids:"لوحات لغرف الأطفال"}, pieces:(n)=>`${n} لوحة`, design:"تصميم", of:" من ", noDesigns:"الصور قريبًا.",
     refAdded:"أُضيف التصميم إلى طلبك الخاص",
     defaultDesc:(p)=>`${p.styleT} بإطار ${p.frameT}، مقاس ${p.w} × ${p.h} سم.`,
     styles:{"Hand-painted":"مرسومة يدويًا","Relief":"بارزة","Carpet":"سجاد","Half & Half":"نص ونص"},
@@ -1631,6 +1632,7 @@ NO_WA = !CONFIG.whatsapp; applyStatic();
 const IG_USER = ((CONFIG.instagram || "").match(/instagram\.com\/([A-Za-z0-9._]+)/) || [])[1] || "";
 const PIECES = STATE.pieces.filter(p => p.status !== "hidden").map(p => ({...p, sold: p.status === "sold"}));
 const DESIGNS = STATE.designs;
+DESIGNS.kids = DESIGNS.kids || [];
 const safeImg = src => (typeof src === "string" && (/^data:image\/(jpeg|png|webp|gif);base64,/.test(src) || /^\/?images\//.test(src) || /^https:\/\//.test(src))) ? src : "";
 const absUrl = src => /^https:\/\//.test(src) ? src : location.origin + "/" + String(src).replace(/^\//, "");
 
@@ -1719,6 +1721,7 @@ $("#sortSel").addEventListener("change", e => { sort = e.target.value; renderGri
 $("#grid").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openPiece(c.dataset.code); });
 
 /* ===== design galleries (not for direct sale: order one like it) ===== */
+const CATCOL = {paintings: "painted", calligraphy: "calligraphy", kids: "kids"};
 let dcat = DESIGNS.paintings.length ? "paintings" : "calligraphy", dshown = 24, dindex = 0;
 function renderDesigns(){
   document.querySelectorAll("#desTabs .tab").forEach(b => {
@@ -1735,7 +1738,7 @@ function renderDesigns(){
       ${d.cap ? `<span>${esc(d.cap)}</span>` : ""}
     </button>${quick(d.code)}</div>`).join("") : `<p class="empty">${L().noDesigns}</p>`;
   $("#desMore").hidden = list.length <= dshown;
-  $("#factDesigns").textContent = DESIGNS.paintings.length + DESIGNS.calligraphy.length + (typeof CITEMS !== "undefined" ? CITEMS.length : 0);
+  $("#factDesigns").textContent = DESIGNS.paintings.length + DESIGNS.calligraphy.length + DESIGNS.kids.length + (typeof CITEMS !== "undefined" ? CITEMS.length : 0);
 }
 $("#desTabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; dcat = b.dataset.cat; dshown = 24; renderDesigns(); });
 $("#desTabs").addEventListener("keydown", e => {
@@ -2002,7 +2005,7 @@ function fillItems(){
   ITEM.clear();
   PIECES.forEach(p => putItem(p.code, {kind: "piece", p}));
   CITEMS.forEach((it, k) => putItem(it.code, {kind: "carpet", it, k}));
-  ["paintings", "calligraphy"].forEach(cat => DESIGNS[cat].forEach((d, j) => putItem(d.code, {kind: "design", d, cat, j})));
+  ["paintings", "calligraphy", "kids"].forEach(cat => DESIGNS[cat].forEach((d, j) => putItem(d.code, {kind: "design", d, cat, j})));
 }
 fillItems();
 function about(code){
@@ -2178,7 +2181,7 @@ function openItem(code){
   const x = ITEM.get(code); if (!x) return; closeAll();
   if (x.kind === "piece") return openPiece(code);
   if (x.kind === "carpet"){ openCol("carpet", false); cfilter = -1; cshown = Math.max(cshown, x.k + 1); renderCarpets(); return openCarpet(x.k); }
-  openCol(x.cat === "paintings" ? "painted" : "calligraphy", false); openDesign(x.j);
+  openCol(CATCOL[x.cat], false); openDesign(x.j);
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-fav],[data-add],[data-open],[data-fav-rm]"); if (!b) return;
@@ -2212,7 +2215,7 @@ const ST = {
       tip: "Drag the painting to move it, and use the bar to make it bigger or smaller. The size here is approximate.", done: "Back to the painting", again: "Another photo", bad: "This photo couldn't be opened. Please try another one.", wait: "One moment…", size: "Size on the photo", less: "Smaller", more: "Bigger"},
     kinds: {sofa: "Sofa", bed: "Bed", console: "Sideboard", wall: "The whole wall"}, kindsS: {sofa: "sofa", bed: "bed", console: "sideboard", wall: "wall"}, kindsN: {sofa: "sofa", bed: "bed", console: "sideboard", wall: "wall"},
     sample: "Example", pic: "Your design", size: (w, h) => `${w} × ${h} cm`, mine: "Your design",
-    pkTitle: "Pick one of our pieces", pkTabs: {paintings: "Paintings", calligraphy: "Arabic calligraphy", carpets: "Carpets", ready: "Ready to ship"},
+    pkTitle: "Pick one of our pieces", pkTabs: {paintings: "Paintings", calligraphy: "Arabic calligraphy", kids: "Kids' rooms", carpets: "Carpets", ready: "Ready to ship"},
     msg: o => (o.ref ? "Hello GK Gallery, I'd like this design made for me:" : "Hello GK Gallery, I'd like a painting made from my own design:") + `\nSize: ${o.size} cm\nFrame: ${o.frame}` + (o.over ? `\nIt will hang over: ${o.over}` : "") + (o.ref ? `\nDesign: ${o.ref}` : "\nI'll send the design photo in the chat."),
     over: (kind, cm) => `${kind}, ${cm} cm wide`, added: "Adjust the edges of the design, then take a photo of your wall."},
   ar: {cap: "اسحب اللوحة بصباعك عشان تحركها، واسحب الركن الدهبي عشان تكبّرها أو تصغّرها. صورك بتفضل على موبايلك، إحنا مش بنرفعها ولا بنحتفظ بيها.",
@@ -2233,7 +2236,7 @@ const ST = {
       tip: "اسحب اللوحة عشان تحرّكها، وكبّرها أو صغّرها من الشريط. الحجم هنا تقريبي.", done: "ارجع للوحة", again: "صورة تانية", bad: "الصورة دي مش راضية تفتح. جرّب صورة تانية.", wait: "ثواني…", size: "الحجم على الصورة", less: "أصغر", more: "أكبر"},
     kinds: {sofa: "كنبة", bed: "سرير", console: "بوفيه", wall: "الحيطة كلها"}, kindsS: {sofa: "الكنبة", bed: "السرير", console: "البوفيه", wall: "الحيطة"}, kindsN: {sofa: "كنبة", bed: "سرير", console: "بوفيه", wall: "حيطة"},
     sample: "مثال", pic: "رسمتك هنا", size: (w, h) => `${w} × ${h} سم`, mine: "رسمتك",
-    pkTitle: "اختار من لوحاتنا", pkTabs: {paintings: "رسومات", calligraphy: "خط عربي", carpets: "سجاد", ready: "لوحات جاهزة"},
+    pkTitle: "اختار من لوحاتنا", pkTabs: {paintings: "رسومات", calligraphy: "خط عربي", kids: "لغرف الأطفال", carpets: "سجاد", ready: "لوحات جاهزة"},
     msg: o => (o.ref ? "مرحبًا GK Gallery، عايز لوحة بالتصميم ده:" : "مرحبًا GK Gallery، عايز لوحة بتصميم من عندي:") + `\nالمقاس: ${o.size} سم\nالبرواز: ${o.frame}` + (o.over ? `\nهتتعلّق فوق: ${o.over}` : "") + (o.ref ? `\nالتصميم: ${o.ref}` : "\nهبعت صورة الرسمة في الشات."),
     over: (kind, cm) => `${kind} عرض${pr(kind)} ${cm} سم`, added: "ظبّط حدود الرسمة، وبعدين صوّر حيطتك."}
 };
@@ -2402,6 +2405,7 @@ function pkSources(){
   return {
     paintings: DESIGNS.paintings.map(d => ({img: d.img, label: d.code, go: () => useDesign(d)})),
     calligraphy: DESIGNS.calligraphy.map(d => ({img: d.img, label: d.code, go: () => useDesign(d)})),
+    kids: DESIGNS.kids.map(d => ({img: d.img, label: d.code, go: () => useDesign(d)})),
     carpets: CITEMS.map(it => ({img: it.img, label: it.code, go: () => tryCarpet(it, 0)})),
     ready: PIECES.filter(p => !p.sold && p.w && p.h).map(p => ({img: p.wall_img || p.img, label: p.code, go: () => tryPiece(p)}))
   };
@@ -2725,7 +2729,7 @@ function bestList(){
   return [
     ...PIECES.filter(p => p.best === true).map(p => ({img: p.img, code: p.code, name: pTitle(p), sub: p.sold ? soldHint() : fmt(p.price), sold: p.sold, go: () => openPiece(p.code)})),
     ...CITEMS.map((it, k) => ({it, k})).filter(x => x.it.best).map(({it, k}) => ({img: it.img, code: it.code, name: L_C(it), sub: "", go(){ openCol("carpet", false); cfilter = -1; cshown = Math.max(cshown, k + 1); renderCarpets(); openCarpet(k); }})),
-    ...["paintings", "calligraphy"].flatMap(cat => DESIGNS[cat].map((d, j) => ({d, j})).filter(x => x.d.best).map(({d, j}) => ({img: d.img, code: d.code, name: d.cap || tx(cat === "paintings" ? "col.painted" : "col.callig"), sub: "", go(){ openCol(cat === "paintings" ? "painted" : "calligraphy", false); openDesign(j); }})))
+    ...["paintings", "calligraphy", "kids"].flatMap(cat => DESIGNS[cat].map((d, j) => ({d, j})).filter(x => x.d.best).map(({d, j}) => ({img: d.img, code: d.code, name: d.cap || L().cat[cat], sub: "", go(){ openCol(CATCOL[cat], false); openDesign(j); }})))
   ];
 }
 const L_C = it => { const c = CARPETS[it.ci] || {}; return LANG === "ar" ? (c.name_ar || c.name) : (c.name || c.name_ar); };
@@ -2790,23 +2794,25 @@ document.getElementById("langBtn").addEventListener("click", () => {
 renderAll();
 
 /* ===== collections: one open at a time ===== */
-const COLS = {ready: "gallery", carpet: "carpets", painted: "designs", calligraphy: "designs"};
+const COLS = {ready: "gallery", carpet: "carpets", painted: "designs", calligraphy: "designs", kids: "designs"};
+const DCOL = {painted: "paintings", calligraphy: "calligraphy", kids: "kids"};
 const OLD_HASH = {gallery: "ready", carpets: "carpet", designs: "painted"};
 var openColName = "";
 const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 function renderCols(){
-  const cover = {ready: PIECES.find(p => !p.sold) || PIECES[0], carpet: CITEMS[0], painted: DESIGNS.paintings[0], calligraphy: DESIGNS.calligraphy[0]};
-  const count = {ready: PIECES.filter(p => !p.sold).length, carpet: CITEMS.length, painted: DESIGNS.paintings.length, calligraphy: DESIGNS.calligraphy.length};
+  const cover = {ready: PIECES.find(p => !p.sold) || PIECES[0], carpet: CITEMS[0], painted: DESIGNS.paintings[0], calligraphy: DESIGNS.calligraphy[0], kids: DESIGNS.kids[0]};
+  const count = {ready: PIECES.filter(p => !p.sold).length, carpet: CITEMS.length, painted: DESIGNS.paintings.length, calligraphy: DESIGNS.calligraphy.length, kids: DESIGNS.kids.length};
+  $("#cols").classList.toggle("five", !!DESIGNS.kids.length); $('.col-tile[data-col="kids"]').hidden = !DESIGNS.kids.length;
   document.querySelectorAll("[data-cover]").forEach(img => { const c = cover[img.dataset.cover]; if (c && c.img) img.src = safeImg(c.img); });
   document.querySelectorAll("[data-count]").forEach(el => el.textContent = L().pieces(count[el.dataset.count]));
   document.querySelectorAll(".col-tile").forEach(t => t.setAttribute("aria-current", t.dataset.col === openColName));
 }
 function openCol(name, scroll){
   if (!COLS[name]) return;
-  if (openColName !== name) track("فتح قسم: " + ({ready:"جاهز فوري", carpet:"سجاد", painted:"رسم يدوي", calligraphy:"حروف عربية"})[name]);
+  if (openColName !== name) track("فتح قسم: " + ({ready:"جاهز فوري", carpet:"سجاد", painted:"رسم يدوي", calligraphy:"حروف عربية", kids:"لغرف الأطفال"})[name]);
   openColName = name;
   Object.values(COLS).forEach(id => $("#" + id).hidden = id !== COLS[name]);
-  if (name === "painted" || name === "calligraphy"){ dcat = name === "painted" ? "paintings" : "calligraphy"; dshown = 24; renderDesigns(); }
+  if (DCOL[name]){ dcat = DCOL[name]; dshown = 24; renderDesigns(); }
   renderCols();
   if (scroll !== false) $("#" + COLS[name]).scrollIntoView({behavior: smooth()});
 }
@@ -2872,7 +2878,7 @@ function ownApply(code, set){
     closeAll();
     const cut = (a, t) => { const i = a.findIndex(o => o.code === code && o.img === t.img); if (i >= 0) a.splice(i, 1); };
     if (x.kind === "piece") cut(PIECES, x.p);
-    else if (x.kind === "design") cut(DESIGNS[x.cat], x.d);
+    else if (x.kind === "design")cut(DESIGNS[x.cat], x.d);
     else { cut(CARPETS[x.it.ci].items, x.it); cut(CITEMS, x.it); }
     favs = favs.filter(c => c !== code); asks = asks.filter(a => a.code !== code); store.set("gk-fav", favs);
     if (current && current.code === code) current = null;
@@ -2937,9 +2943,9 @@ function findCode(raw){
   if (p){ openCol("ready"); openPiece(p.code); return true; }
   const k = CITEMS.findIndex(x => norm(x.code) === c);
   if (k >= 0){ openCol("carpet"); cfilter = -1; cshown = Math.max(cshown, k + 1); renderCarpets(); openCarpet(k); return true; }
-  for (const cat of ["paintings", "calligraphy"]){
+  for (const cat of ["paintings", "calligraphy", "kids"]){
     const j = DESIGNS[cat].findIndex(x => norm(x.code) === c);
-    if (j >= 0){ openCol(cat === "paintings" ? "painted" : "calligraphy"); dshown = Math.max(dshown, Math.ceil((j + 1) / 24) * 24); renderDesigns(); openDesign(j); return true; }
+    if (j >= 0){ openCol(CATCOL[cat]); dshown = Math.max(dshown, Math.ceil((j + 1) / 24) * 24); renderDesigns(); openDesign(j); return true; }
   }
   toast(L().noCode(raw)); return false;
 }
@@ -3053,7 +3059,7 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
       list.forEach(it => { if (String(it.code || "").trim()) return; let c; do { n++; c = pre + String(n).padStart(w, "0"); } while (used.has(c.toUpperCase())); it.code = c; used.add(c.toUpperCase()); });
       return list;
     }
-    const dl = (a, prefix) => autoCode((Array.isArray(a) ? a : []).filter(d => d && d.img).map(d => ({code: String(d.code || "").trim(), img: d.img, caption: d.caption || "", caption_ar: d.caption_ar || "", best: d.best === true, hidden: d.hidden === true, get cap(){ return LANG === "ar" ? (this.caption_ar || this.caption) : (this.caption || this.caption_ar); }})), prefix, 3).filter(d => !d.hidden);
+    const dl = (a, prefix) => autoCode((Array.isArray(a) ? a : []).filter(d => d && d.img).map(d => ({code: String(d.code || "").trim(), img: d.img, caption: d.caption || "", caption_ar: d.caption_ar || "", best: d.best === true, kids: d.kids === true, hidden: d.hidden === true, get cap(){ return LANG === "ar" ? (this.caption_ar || this.caption) : (this.caption || this.caption_ar); }})), prefix, 3).filter(d => !d.hidden);
     const num = x => +String(x == null ? "" : x).replace(/[^\d.]/g, "") || 0;
     const carpets = (Array.isArray(cd.collections) ? cd.collections : []).filter(c => c && (c.name || c.name_ar)).map(c => ({
       name: c.name || "", name_ar: c.name_ar || "",
@@ -3066,7 +3072,8 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
     boot({
       config: {whatsapp: wa, phones: [s.phone1, s.phone2].map(x => String(x || "").trim()).filter(Boolean), instagram: s.instagram || "", facebook: s.facebook || "", address: s.address || "", address_ar: s.address_ar || "", map_link: s.map_link || "", open_from: s.open_from || "", open_to: s.open_to || "", day_off: s.day_off || ""},
       pieces,
-      designs: {paintings: dl(dd.paintings, "P-"), calligraphy: dl(dd.calligraphy, "A-")},
+      /* ticked "kids": shown in the Kids' rooms section only, newest first */
+      designs: (([p, a]) => ({paintings: p.filter(d => !d.kids), calligraphy: a.filter(d => !d.kids), kids: [...p, ...a].filter(d => d.kids).reverse()}))([dl(dd.paintings, "P-"), dl(dd.calligraphy, "A-")]),
       carpets,
       site: {hero: s.hero, store: s.store, rooms: s.rooms || []}
     });
