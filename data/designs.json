@@ -1316,7 +1316,8 @@
       "code": "P-215",
       "img": "/images/designs/ig-p-234.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "P-216",
