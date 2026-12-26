@@ -7,6 +7,12 @@
       "caption_ar": "ورد أبيض"
     },
     {
+      "code": "P-394",
+      "img": "/images/designs/new-p-394.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
       "code": "P-002",
       "img": "/images/designs/ig-p-001.jpg",
       "caption": "",
@@ -2359,12 +2365,12 @@
     },
     {
       "code": "P-382",
-      "img": "/images/designs/kids-06.jpg",
+      "img": "/images/designs/kids-19.jpg",
       "kids": true
     },
     {
       "code": "P-383",
-      "img": "/images/designs/kids-07.jpg",
+      "img": "/images/designs/kids-18.jpg",
       "kids": true
     },
     {
@@ -2420,12 +2426,46 @@
       "code": "P-391",
       "img": "/images/designs/kids-15.jpg",
       "kids_also": true
+    },
+    {
+      "code": "P-392",
+      "img": "/images/designs/kids-16.jpg",
+      "kids": true
+    },
+    {
+      "code": "P-393",
+      "img": "/images/designs/kids-17.jpg",
+      "kids": true
     }
   ],
   "calligraphy": [
     {
       "code": "A-001",
       "img": "/images/designs/callig-01.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "code": "A-087",
+      "img": "/images/designs/new-a-087.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "code": "A-088",
+      "img": "/images/designs/new-a-088.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "code": "A-089",
+      "img": "/images/designs/new-a-089.jpg",
+      "caption": "",
+      "caption_ar": ""
+    },
+    {
+      "code": "A-090",
+      "img": "/images/designs/new-a-090.jpg",
       "caption": "",
       "caption_ar": ""
     },
