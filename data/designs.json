@@ -2794,7 +2794,8 @@
       "code": "A-075",
       "img": "/images/designs/ig-v-072.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "A-076",
