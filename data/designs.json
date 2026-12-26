@@ -1001,7 +1001,8 @@
       "code": "P-166",
       "img": "/images/designs/ig-p-178.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "P-167",
