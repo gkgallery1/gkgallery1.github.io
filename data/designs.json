@@ -1087,7 +1087,8 @@
       "code": "P-180",
       "img": "/images/designs/ig-p-193.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "P-181",
