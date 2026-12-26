@@ -2827,7 +2827,8 @@
       "code": "A-080",
       "img": "/images/designs/ig-v-081.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "A-081",
