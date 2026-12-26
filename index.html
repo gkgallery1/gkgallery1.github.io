@@ -80,6 +80,31 @@ nav.links a:hover{color:var(--gold-hi)}
 .bag-count{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--gold);color:#16120a;font-size:.7rem;font-weight:600;display:grid;place-items:center}
 @media (max-width:860px){nav.links{display:none}.lang-btn{margin-inline-start:auto}}
 
+/* policy window + placing an order */
+#policy{width:min(720px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);background:var(--wall);color:var(--ivory);overflow:hidden}
+#policy[open]{display:flex;flex-direction:column}
+#policy::backdrop{background:rgba(0,0,0,.72)}
+.pol-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line-soft)}
+.pol-top .x{position:static;flex:none}
+.pol-body{overflow:auto;padding:24px clamp(20px,5vw,40px) 36px;overscroll-behavior:contain}
+.pol-body h2{font-size:clamp(1.8rem,5vw,2.5rem)}
+.pol-body h3{font-family:var(--f-body);font-weight:500;font-size:1.08rem;color:var(--gold-hi);margin:28px 0 8px}
+.pol-body h4{margin:16px 0 4px;font-weight:500;font-size:1rem}
+.pol-body p{margin:8px 0;color:#d8d1c3}
+.pol-body ul{margin:8px 0;padding-inline-start:1.2em;color:#d8d1c3}
+.pol-body li{margin:5px 0}
+.pol-body li::marker{color:var(--gold)}
+[data-policy]{color:var(--gold-hi);text-underline-offset:4px}
+.btn.buy{background:#b3261e;border-color:#b3261e;color:#fff;font-weight:600}
+.btn.buy:hover{background:#c8342b;border-color:#c8342b}
+.drawer .field select{font-size:16px;padding:.7em .8em}
+.pay{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
+.pay legend{padding:0 0 8px}
+.pay[aria-invalid=true] .opt span{border-color:#e6b9a8}
+#payInfo{color:var(--ivory);background:var(--ink);border-inline-start:2px solid var(--gold);padding:12px 14px;font-size:.9rem}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;cursor:pointer}
+.agree input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:var(--gold)}
+
 /* moving strip at the very top; scrolls away with the page */
 .strip{overflow:hidden;background:#0d0c0b;color:var(--gold-hi);border-bottom:1px solid var(--line-soft)}
 .strip-in{display:flex;width:max-content;animation:strip 70s linear infinite}
@@ -676,7 +701,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
           <h2 data-i18n="gal.h2">Ready to take home</h2>
           <p class="any-pill" data-i18n="any.pill">Any size available</p>
         </div>
-        <p data-i18n="gal.p">Finished pieces in the gallery, each with its own code, priced and ready to ship. Tap any piece for details, then order it on WhatsApp.</p>
+        <p data-i18n="gal.p">Finished pieces in the gallery, each with its own code, priced and ready to ship. Tap any piece for details, then order it right here.</p>
       </div>
       <div class="toolbar">
         <div class="chips" id="chips" role="group" aria-label="Filter by style" data-i18n-aria="gal.filter"></div>
@@ -817,6 +842,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
             <a class="btn solid" id="sendCustom" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="sum.send">Send design on WhatsApp</span></a>
             <a class="link-btn alt-ig" id="sendCustomIg" href="#" target="_blank" rel="noopener" hidden data-i18n="alt.ig">Or send it on Instagram</a>
             <p class="note" id="st6p"></p>
+            <p class="note"><a href="#policy" data-policy data-i18n="pol.link">Read our order &amp; return policy</a></p>
           </div></li>
         </ol>
       </div>
@@ -846,9 +872,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <div class="sec-head"><div><p class="eyebrow" data-i18n="how.eyebrow">Ordering</p><h2 data-i18n="how.h2">How it works</h2></div></div>
       <ol class="steps">
         <li><h3 data-i18n="how.1t">Choose</h3><p data-i18n="how.1">Pick a ready piece by its code, choose a design from the gallery, or set up your own above.</p></li>
-        <li><h3 data-i18n="how.2t">Confirm</h3><p data-i18n="how.2">Check out, add your details and confirm. Your order opens in WhatsApp, written out and ready to send.</p></li>
-        <li><h3 data-i18n="how.3t">Receive</h3><p data-i18n="how.3">We confirm availability, price and delivery to your area, then your piece is on its way.</p></li>
+        <li><h3 data-i18n="how.2t">Confirm</h3><p data-i18n="how.2">Ready pieces: add your details and place your order right here. Custom pieces: send us the design and we agree on the size and price with you.</p></li>
+        <li><h3 data-i18n="how.3t">Receive</h3><p data-i18n="how.3">We call you to confirm the deposit and delivery to your area, then your piece is on its way.</p></li>
       </ol>
+      <p style="margin-top:28px"><a href="#policy" data-policy data-i18n="pol.link">Read our order &amp; return policy</a></p>
     </div>
   </section>
 
@@ -858,7 +885,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <div class="faq">
         <details><summary data-i18n="faq.1q">Can I change the text on a piece I like?</summary><p data-i18n="faq.1a">Yes. Any piece can be remade with your own verse, name or phrase. Send us the piece code and the text you want.</p></details>
         <details><summary data-i18n="faq.2q">Can I order a size that isn't listed?</summary><p data-i18n="faq.2a">Yes. Sizes, colours and designs are all customisable. Send us your wall measurements and we'll suggest the right size and price.</p></details>
-        <details><summary data-i18n="faq.3q">How do I clean it?</summary><p data-i18n="faq.3a">The carpet background is easy to clean. A soft brush or a light vacuum keeps it fresh. Avoid soaking it with water.</p></details>
+        <details><summary data-i18n="faq.3q">How do I clean it?</summary><p data-i18n="faq.3a">Wipe it with a soft, dry cloth. Don't use chemical cleaners or polish, and keep it away from heat, damp and direct sunlight.</p></details>
         <details><summary data-i18n="faq.4q">Do you deliver?</summary><p data-i18n="faq.4a">Message us on WhatsApp with your area and we'll confirm the delivery time and cost before you pay.</p></details>
       </div>
     </div>
@@ -905,6 +932,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <input id="findIn" dir="ltr" autocomplete="off" spellcheck="false" placeholder="GK-01 / C-12">
       <button class="btn" type="submit" data-i18n="find.b">Show</button>
     </form>
+    <a href="#policy" data-policy data-i18n="pol.short">Order &amp; return policy</a>
     <button class="btn track-open" type="button" id="trackOpen" hidden data-i18n="trk.open">Track your order</button>
     <span class="ar" style="color:var(--gold)">فن إسلامي مصنوع باليد</span>
   </div>
@@ -949,6 +977,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <p class="mail-out" id="backOut" role="status" hidden></p>
       </div>
       <p class="note" data-i18n="m.note">Want it in another size or with different text? Mention it in your message.</p>
+      <p class="note"><a href="#policy" data-policy data-i18n="pol.link">Read our order &amp; return policy</a></p>
     </div>
   </div>
 </div>
@@ -975,6 +1004,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <button class="btn" type="button" id="cvCustom">See it on your wall</button>
       </div>
       <p class="note" data-i18n="car.note">Frames come in five colours: gold, black, white, silver and champagne. Write the colour you want in your message.</p>
+      <p class="note"><a href="#policy" data-policy data-i18n="pol.link">Read our order &amp; return policy</a></p>
     </div>
   </div>
 </div>
@@ -1030,6 +1060,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <button class="btn" type="button" id="dvCustom">See it on your wall</button>
       </div>
       <p class="note" data-i18n="dv.note">We confirm the size, colours and price with you on WhatsApp before we start.</p>
+      <p class="note"><a href="#policy" data-policy data-i18n="pol.link">Read our order &amp; return policy</a></p>
     </div>
   </div>
 </div>
@@ -1056,14 +1087,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <div class="mini" id="mini"></div>
       <div class="field"><label for="bName" data-i18n="f.name">Full name *</label><input type="text" id="bName" dir="auto" autocomplete="name" required></div>
       <div class="field"><label for="bPhone" data-i18n="f.phone">Phone number *</label><input type="text" id="bPhone" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></div>
-      <div class="field"><label for="bArea" data-i18n="f.area">City / area *</label><input type="text" id="bArea" dir="auto" placeholder="e.g. Nasr City, Cairo" data-i18n-ph="f.area.ph" required></div>
-      <div class="field"><label for="bAddr" data-i18n="f.addr">Address</label><input type="text" id="bAddr" dir="auto" autocomplete="street-address" placeholder="Street, building, floor" data-i18n-ph="f.addr.ph"></div>
-      <div class="field"><label for="bNotes" data-i18n="f.notes">Notes</label><input type="text" id="bNotes" dir="auto" placeholder="Best time to call, gift wrapping…" data-i18n-ph="f.notes.ph"></div>
+      <div class="field"><label for="bPhone2" data-i18n="f.phone2">Second phone number (backup)</label><input type="text" id="bPhone2" dir="ltr" inputmode="tel" autocomplete="off" maxlength="20" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label for="bGov" data-i18n="f.gov">Governorate *</label><select id="bGov" autocomplete="address-level1" required></select></div>
+      <div class="field"><label for="bArea" data-i18n="f.area">City / area *</label><input type="text" id="bArea" dir="auto" maxlength="55" autocomplete="address-level2" placeholder="e.g. Nasr City" data-i18n-ph="f.area.ph" required></div>
+      <div class="field"><label for="bAddr" data-i18n="f.addr">Street address *</label><input type="text" id="bAddr" dir="auto" maxlength="280" autocomplete="street-address" placeholder="Street, building, floor, flat" data-i18n-ph="f.addr.ph" required></div>
+      <div class="field"><label for="bNotes" data-i18n="f.notes">Notes</label><input type="text" id="bNotes" dir="auto" maxlength="280" placeholder="Best time to call, gift wrapping…" data-i18n-ph="f.notes.ph"></div>
+      <fieldset class="pay" id="payBox"><legend data-i18n="pay.h">How would you like to pay? *</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="pay" value="instapay"><span>InstaPay</span></label>
+          <label class="opt"><input type="radio" name="pay" value="vodafone"><span data-i18n="pay.vf">Vodafone Cash</span></label>
+          <label class="opt"><input type="radio" name="pay" value="cash"><span data-i18n="pay.cash">Cash on delivery</span></label>
+        </div>
+        <p id="payInfo" hidden></p>
+      </fieldset>
+      <p class="note" data-i18n="pay.ship">Delivery isn't included in the total. It depends on your area and the size of the piece, and we'll tell you the cost when we call.</p>
+      <label class="agree" for="bAgree"><input type="checkbox" id="bAgree"><span><span data-i18n="pol.agree">I've read and agree to the</span> <a href="#policy" data-policy data-i18n="pol.name">order &amp; return policy</a></span></label>
       <p class="err" id="formErr" hidden></p>
     </div>
     <footer>
       <div class="total"><span class="note" data-i18n="total">Total</span><b class="num" id="bagTotal2">0 EGP</b></div>
-      <button class="btn solid" type="submit" data-i18n="confirm">Confirm order</button>
+      <button class="btn buy big" type="submit" id="placeBtn" data-i18n="confirm">Place order</button>
       <button class="link-btn" type="button" id="backSel" data-i18n="back">Back to selection</button>
     </footer>
   </form>
@@ -1074,18 +1117,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <div class="seal"><svg><use href="#i-star"/></svg></div>
       <p class="eyebrow" data-i18n="orderno">Order number</p>
       <p class="order-no num ltr" id="orderNo"></p>
-      <p data-i18n="done.p">Your order is ready. Tap the button below to send it to us on WhatsApp, and we'll reply to arrange payment and delivery.</p>
+      <p id="okP" hidden></p>
+      <p id="failP" data-i18n="done.p">Your order hasn't reached us yet, maybe because of the connection. Tap the button below to send it to us on WhatsApp, and we'll confirm it with you.</p>
       <div class="mini" id="mini3"></div>
     </div>
     <footer>
+      <div id="sendRow" style="display:grid;gap:12px">
       <a class="btn solid big" id="bagSend" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="send">Send order on WhatsApp</span></a>
       <a class="link-btn alt-ig" id="bagSendIg" href="#" target="_blank" rel="noopener" hidden data-i18n="alt.ig">Or send it on Instagram</a>
       <p class="note"><span data-i18n="fallback">WhatsApp didn't open? Message us with your order number on</span> <span id="fallbackNums"></span></p>
+      </div>
       <button class="link-btn" type="button" id="trackThis" hidden data-i18n="trk.this">Track this order later</button>
       <button class="link-btn" type="button" id="newOrder" data-i18n="neworder">Start a new order</button>
     </footer>
   </div>
 </aside>
+
+<dialog id="policy" aria-labelledby="polH">
+  <div class="pol-top"><button class="btn" type="button" id="polLang"></button><button class="x" type="button" id="polX" aria-label="Close" data-i18n-aria="close">×</button></div>
+  <div class="pol-body" id="polBody" tabindex="-1"></div>
+</dialog>
 
 <div class="toast" id="toast" hidden role="status"></div>
 
@@ -1102,7 +1153,7 @@ const AR = {
   "fact.ready":"لوحة جاهزة الآن","fact.designs":"تصميم تختار منه","fact.any":"أي","fact.size":"مقاس ونص ولون",
   "hero.alt":"خط عربي ذهبي بارز على خلفية زرقاء مع لافتة GK Gallery","hero.tag":"GK Gallery",
   "gal.eyebrow":"موجودة في الجاليري الآن","gal.h2":"جاهزة للشراء الفوري",
-  "gal.p":"لوحات جاهزة في الجاليري بسعرها ومقاسها، ولكل لوحة كود خاص بها. اضغط على أي لوحة لترى التفاصيل، ثم اطلبها عبر واتساب.",
+  "gal.p":"لوحات جاهزة في الجاليري بسعرها ومقاسها، ولكل لوحة كود خاص بها. اضغط على أي لوحة لترى التفاصيل، ثم اطلبها من هنا مباشرة.",
   "gal.filter":"تصفية حسب النوع",
   "sort.label":"ترتيب","sort.featured":"المميزة","sort.low":"السعر: من الأقل للأعلى","sort.high":"السعر: من الأعلى للأقل","sort.size":"المقاس: من الأصغر للأكبر",
   "des.eyebrow":"حسب الطلب",
@@ -1126,6 +1177,9 @@ const AR = {
   "car.note":"الإطار متاح بخمسة ألوان: ذهبي وأسود وأبيض وفضي وشامبين. اكتب اللون الذي تريده في رسالتك.",
   "ig.b":"تبحث عن شيء غير موجود هنا؟","ig.p":"تصفّح كل أعمالنا على إنستجرام، وأرسل لنا أي لوحة تعجبك مع المقاس والألوان التي تريدها.",
   "ig.link":"حسابنا على إنستجرام","ig.custom":"اطلب لوحة خاصة",
+  "pay.h":"تحب تدفع إزاي؟ *","pay.vf":"فودافون كاش","pay.cash":"كاش عند الاستلام",
+  "pay.ship":"التوصيل مش محسوب في الإجمالي. تكلفته حسب منطقتك وحجم اللوحة، وهنبلغك بيها لما نكلمك.",
+  "pol.link":"اقرأ سياسة الطلب والاسترجاع","pol.short":"سياسة الطلب والاسترجاع","pol.agree":"قريت ووافقت على","pol.name":"سياسة الطلب والاسترجاع",
   "strip.1":"شغل يدوي في مصر","strip.2":"أي مقاس تختاره","strip.3":"أي رسمة تحبها",
   "best.eyebrow":"اللي الناس بتحبه","best.h2":"الأكثر مبيعًا",
   "news.h2":"اعرف الجديد قبل أي حد","news.p":"اللوحات الجديدة واللي بترجع تاني، توصلك على إيميلك.","news.ph":"الإيميل بتاعك","news.go":"اشترك","news.note":"إيميل واحد في اليوم بالكتير، وتقدر تلغي الاشتراك في أي وقت.",
@@ -1150,12 +1204,12 @@ const AR = {
   "mat.carpet":"خلفية من السجاد التركي الناعم، وإطار خشبي متين بخمسة ألوان، وحروف مقصوصة من الخشب. سهلة التنظيف.",
   "how.eyebrow":"طريقة الطلب","how.h2":"كيف تطلب",
   "how.1t":"اختر","how.1":"اختر لوحة جاهزة بالكود الخاص بها، أو تصميمًا من المعرض، أو صمّم لوحتك بنفسك.",
-  "how.2t":"أكّد","how.2":"أكمل الطلب وأضف بياناتك. يفتح طلبك في واتساب مكتوبًا وجاهزًا للإرسال.",
-  "how.3t":"استلم","how.3":"نؤكد معك التوفر والسعر والتوصيل لمنطقتك، ثم تصلك لوحتك.",
+  "how.2t":"أكّد","how.2":"اللوحات الجاهزة: اكتب بياناتك واطلبها من هنا مباشرة. اللوحات الخاصة: أرسل لنا التصميم ونتفق معك على المقاس والسعر.",
+  "how.3t":"استلم","how.3":"نكلمك لتأكيد العربون والتوصيل لمنطقتك، ثم تصلك لوحتك.",
   "faq.eyebrow":"أسئلة","faq.h2":"معلومات تهمك",
   "faq.1q":"هل يمكنني تغيير النص في لوحة أعجبتني؟","faq.1a":"نعم. يمكن إعادة صنع أي لوحة بالآية أو الاسم أو العبارة التي تريدها. أرسل لنا كود اللوحة والنص المطلوب.",
   "faq.2q":"هل يمكنني طلب مقاس غير موجود؟","faq.2a":"نعم. المقاسات والألوان والتصميمات كلها قابلة للتعديل. أرسل لنا مقاس الحائط وسنقترح عليك المقاس والسعر المناسبين.",
-  "faq.3q":"كيف أنظّفها؟","faq.3a":"خلفية السجاد سهلة التنظيف بفرشاة ناعمة أو مكنسة خفيفة. تجنّب غسلها بالماء.",
+  "faq.3q":"كيف أنظّفها؟","faq.3a":"امسحها بقماشة ناعمة وجافة. لا تستخدم منظفات كيميائية أو ملمّعات، وأبعدها عن الحرارة والرطوبة والشمس المباشرة.",
   "faq.4q":"هل يوجد توصيل؟","faq.4a":"راسلنا على واتساب بمنطقتك وسنؤكد لك موعد التوصيل وتكلفته قبل الدفع.",
   "visit.alt":"واجهة GK Gallery مع لوحات الخط العربي","visit.eyebrow":"زرنا أو راسلنا","visit.h2":"شاهدها على الطبيعة",
   "visit.p":"كل لوحة تبدو أجمل في الضوء الطبيعي. زر الجاليري، أو تواصل معنا بأي طريقة وسنرد عليك بالصور والفيديوهات.",
@@ -1166,10 +1220,10 @@ const AR = {
   "dv.p":"أعجبك هذا التصميم؟ سنصنع لك واحدة مثله بالمقاس والألوان التي تريدها. قل لنا ما الذي نبقيه وما الذي نغيّره.",
   "dv.order":"اطلب واحدة مثلها","dv.custom":"عدّل عليها","dv.note":"نتفق معك على المقاس والألوان والسعر عبر واتساب قبل أن نبدأ.",
   "drawer":"طلبك","total":"الإجمالي","checkout":"إتمام الطلب",
-  "f.name":"الاسم بالكامل *","f.phone":"رقم الموبايل *","f.area":"المدينة / المنطقة *","f.area.ph":"مثال: مدينة نصر، القاهرة",
-  "f.addr":"العنوان","f.addr.ph":"الشارع، العمارة، الدور","f.notes":"ملاحظات","f.notes.ph":"أنسب وقت للاتصال، تغليف هدية…",
-  "confirm":"تأكيد الطلب","back":"الرجوع لطلبك","orderno":"رقم الطلب",
-  "done.p":"طلبك جاهز. اضغط على الزر بالأسفل لإرساله لنا على واتساب، وسنرد عليك لترتيب الدفع والتوصيل.",
+  "f.name":"الاسم بالكامل *","f.phone":"رقم الموبايل *","f.phone2":"رقم موبايل تاني (احتياطي)","f.gov":"المحافظة *","f.area":"المدينة / المنطقة *","f.area.ph":"مثال: مدينة نصر",
+  "f.addr":"العنوان بالتفصيل *","f.addr.ph":"الشارع، العمارة، الدور، الشقة","f.notes":"ملاحظات","f.notes.ph":"أنسب وقت للاتصال، تغليف هدية…",
+  "confirm":"اطلب الآن","back":"الرجوع لطلبك","orderno":"رقم الطلب",
+  "done.p":"طلبك لسه ما وصلناش، ممكن بسبب النت. اضغط على الزر اللي تحت عشان تبعته لنا على واتساب، وهنأكده معاك.",
   "send":"أرسل الطلب على واتساب","fallback":"لم يفتح واتساب؟ راسلنا برقم طلبك على","neworder":"ابدأ طلبًا جديدًا",
   "c.Gold":"ذهبي","c.Black":"أسود","c.White":"أبيض","c.Silver":"فضي","c.Champagne":"شامبين",
   "s.Hand-painted":"مرسومة يدويًا","s.Relief":"بارزة","s.Carpet":"سجاد"
@@ -1183,8 +1237,10 @@ const W = {
     statusSold:"Sold. We can make one like it.", statusOk:"In the gallery, ready to ship",
     inBag:"In your selection ✓", addBag:"Add to selection", added:"Added to your selection", remove:"Remove",
     bagEmpty:"Nothing here yet. Add pieces from the gallery and order them together.",
-    step:(n)=>`Step ${n} of 3`, steps:{1:"Your selection",2:"Your details",3:"Send your order"},
-    need:{name:"your name",phone:"a phone number",area:"your city or area"}, pleaseAdd:"Please add ", and:", ",
+    step:(n)=>`Step ${n} of 3`, steps:{1:"Your selection",2:"Your details",3:"Send your order"}, placed:"Order received", placing:"Placing your order…", needPay:"Please choose how you'd like to pay.", needAgree:"Please read and agree to our policy first.", gone:(c)=>`Sorry, ${c} has just been sold. Remove it from your selection to continue.`, askPrice:"Ask about the price", askMsg:(c,u)=>`Hello GK Gallery, how much is ${c}?\n${u}`,
+    payInfo:(m,a,b)=> m === "cash" ? `A 50% deposit (${a}) by InstaPay or Vodafone Cash confirms your order. You pay the rest (${b}) in cash on delivery. We'll call you with the transfer details.` : `A 50% deposit (${a}) by ${m === "vodafone" ? "Vodafone Cash" : "InstaPay"} confirms your order, and you pay the rest (${b}) on delivery. We'll call you with the transfer details.`,
+    placedP:(ph,a)=>`Thank you! We've received your order. We'll call you on ${ph} to arrange the 50% deposit (${a}) and delivery. You don't need to send us anything.`,
+    need:{name:"your name",phone:"a phone number",area:"your city or area",gov:"your governorate",addr:"your street address"}, pleaseAdd:"Please add ", and:", ",
     badPhone:"Please check the phone number. Use digits only, e.g. 01012345678.", frameWord:"frame",
     piece:(p)=>`${p} piece`, or:" or ",
     sumRows:{style:"Style",size:"Size",frame:"Frame",carpet:"Carpet",bg:"Background",font:"Script",letters:"Letters",colours:"Colours",text:"Text",ref:"Reference",changes:"Changes"},
@@ -1221,8 +1277,10 @@ const W = {
     statusSold:"مُباعة، ويمكننا صنع واحدة مثلها.", statusOk:"موجودة في الجاليري وجاهزة للشحن",
     inBag:"في طلبك ✓", addBag:"أضف إلى طلبك", added:"أُضيفت إلى طلبك", remove:"حذف",
     bagEmpty:"لا يوجد شيء بعد. أضف لوحات من المعرض واطلبها معًا.",
-    step:(n)=>`الخطوة ${n} من 3`, steps:{1:"طلبك",2:"بياناتك",3:"أرسل طلبك"},
-    need:{name:"اسمك",phone:"رقم الموبايل",area:"المدينة أو المنطقة"}, pleaseAdd:"من فضلك أضف ", and:"، ",
+    step:(n)=>`الخطوة ${n} من 3`, steps:{1:"طلبك",2:"بياناتك",3:"أرسل طلبك"}, placed:"استلمنا طلبك", placing:"بنسجّل طلبك…", needPay:"من فضلك اختار طريقة الدفع.", needAgree:"من فضلك اقرأ السياسة ووافق عليها الأول.", gone:(c)=>`معلش، اللوحة ${c} لسه متباعة حالًا. شيلها من طلبك عشان تكمّل.`, askPrice:"اسأل عن السعر", askMsg:(c,u)=>`مرحبًا GK Gallery، اللوحة ${c} بكام؟\n${u}`,
+    payInfo:(m,a,b)=> m === "cash" ? `الطلب بيتأكد بعربون 50% (${a}) على InstaPay أو فودافون كاش، والباقي (${b}) كاش عند الاستلام. هنكلمك ونبعتلك بيانات التحويل.` : `الطلب بيتأكد بعربون 50% (${a}) على ${m === "vodafone" ? "فودافون كاش" : "InstaPay"}، والباقي (${b}) عند الاستلام. هنكلمك ونبعتلك بيانات التحويل.`,
+    placedP:(ph,a)=>`شكرًا ليك! استلمنا طلبك. هنكلمك على ${ph} عشان نتفق على عربون 50% (${a}) والتوصيل. مش محتاج تبعتلنا أي حاجة.`,
+    need:{name:"اسمك",phone:"رقم الموبايل",area:"المدينة أو المنطقة",gov:"المحافظة",addr:"العنوان بالتفصيل"}, pleaseAdd:"من فضلك أضف ", and:"، ",
     badPhone:"تأكد من رقم الموبايل. اكتب أرقامًا فقط، مثل 01012345678.", frameWord:"إطار",
     piece:(p)=>`لوحة ${p}`, or:" أو ",
     sumRows:{style:"النوع",size:"المقاس",frame:"الإطار",carpet:"شكل السجادة",bg:"الخلفية",font:"الخط",letters:"الحروف",colours:"الألوان",text:"النص",ref:"التصميم المرجعي",changes:"التعديلات"},
@@ -1274,31 +1332,27 @@ const L = () => W[LANG];
 let NO_WA = false;
 const IG_TXT = {
   en:{
-    "gal.p":"Finished pieces in the gallery, each with its own code, priced and ready to ship. Tap any piece for details, then send us your order on Instagram.",
     "car.p":"Our carpet designs with their sizes and prices. Every piece has a code: tap it to order on Instagram. Any design can also be made in another size, colour or text.",
     "cus.p":"Upload the design you want, try it on a photo of your wall, pick the size and frame, and send it to us. We'll reply with the price.",
     "cus.ref.note":"Pick one from the design gallery above, or copy the post link from our Instagram. A screenshot works too: send it in the Instagram chat after you tap Send.",
     "sum.send":"Send design on Instagram",
     "sum.note":"Final price is confirmed with you before work starts. Tapping Send copies your design details: paste them in the Instagram chat that opens.",
-    "how.2":"Check out, add your details and confirm. Your order is written out and copied for you: paste it in our Instagram chat and send.",
     "faq.4a":"Message us with your area and we'll confirm the delivery time and cost before you pay.",
     "fab":"Message us on Instagram", "car.order":"Order on Instagram",
     "dv.note":"We confirm the size, colours and price with you before we start.",
-    "done.p":"Your order is ready. Tap the button below: your order is copied and our Instagram chat opens. Paste it there and send, and we'll reply to arrange payment and delivery.",
+    "done.p":"Your order hasn't reached us yet, maybe because of the connection. Tap the button below: your order is copied and our Instagram chat opens. Paste it there and send, and we'll confirm it with you.",
     "send":"Send order on Instagram", "fallback":"Instagram didn't open? Call us with your order number on"
   },
   ar:{
-    "gal.p":"لوحات جاهزة في الجاليري بسعرها ومقاسها، ولكل لوحة كود خاص بها. اضغط على أي لوحة لترى التفاصيل، ثم أرسل لنا طلبك على إنستجرام.",
     "car.p":"تصميمات السجاد بمقاساتها وأسعارها، ولكل لوحة كود خاص بها. اضغط على أي لوحة لتطلبها عبر إنستجرام. ويمكن عمل أي تصميم بمقاس أو لون أو نص مختلف.",
     "cus.p":"ارفع الرسمة اللي عايزها، جرّبها على صورة حيطتك، اختار المقاس والبرواز، وابعتهالنا. وإحنا هنرد عليك بالسعر.",
     "cus.ref.note":"اختره من معرض التصميمات بالأعلى، أو انسخ رابط المنشور من إنستجرام. ويمكنك أيضًا إرسال صورة شاشة في محادثة إنستجرام بعد الضغط على إرسال.",
     "sum.send":"أرسل التصميم على إنستجرام",
     "sum.note":"نؤكد معك السعر النهائي قبل أن نبدأ العمل. عند الضغط على إرسال تُنسخ تفاصيل تصميمك، فالصقها في محادثة إنستجرام التي ستفتح.",
-    "how.2":"أكمل الطلب وأضف بياناتك. يُكتب طلبك ويُنسخ تلقائيًا، فالصقه في محادثتنا على إنستجرام وأرسله.",
     "faq.4a":"راسلنا بمنطقتك وسنؤكد لك موعد التوصيل وتكلفته قبل الدفع.",
     "fab":"راسلنا على إنستجرام", "car.order":"اطلب عبر إنستجرام",
     "dv.note":"نتفق معك على المقاس والألوان والسعر قبل أن نبدأ.",
-    "done.p":"طلبك جاهز. اضغط على الزر بالأسفل: سيُنسخ طلبك وتفتح محادثتنا على إنستجرام. الصقه هناك وأرسله، وسنرد عليك لترتيب الدفع والتوصيل.",
+    "done.p":"طلبك لسه ما وصلناش، ممكن بسبب النت. اضغط على الزر اللي تحت: طلبك هيتنسخ ومحادثتنا على إنستجرام هتفتح. الصقه هناك وابعته، وهنأكده معاك.",
     "send":"أرسل الطلب على إنستجرام", "fallback":"لم يفتح إنستجرام؟ اتصل بنا برقم طلبك على"
   }
 };
@@ -1405,7 +1459,7 @@ const FRAMES = [["Gold","#c9a55c"],["Black","#111"],["White","#f3f0ea"],["Silver
 
 /* ===== helpers ===== */
 const $ = s => document.querySelector(s);
-const fmt = n => n == null ? L().onRequest : n.toLocaleString("en-US") + " " + L().cur;
+const fmt = n => !n ? L().onRequest : n.toLocaleString("en-US") + " " + L().cur;
 const igLink = text => IG_USER ? "https://ig.me/m/" + IG_USER + "#gk=" + encodeURIComponent(text) : "";
 const waLink = text => !NO_WA ? "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text) : (igLink(text) || "#visit");
 /* when WhatsApp is set, customers can still choose Instagram */
@@ -1445,7 +1499,7 @@ const cNoteIn = (it, lg) => lg === "ar" ? (it.note_ar || "") : (it.note || "");
 const pDesc = p => LANG === "ar" ? (p.desc_ar || W.ar.defaultDesc({...p, styleT: W.ar.styleLong[p.style] || ("لوحة " + tStyle(p.style)), frameT: tColour(p.frame)})) : (p.desc || "");
 const sizeTxt = p => `${p.w} × ${p.h} ${L().cm}`;
 const dims = (w, h) => `<bdi dir="ltr">${w} × ${h}</bdi>`;
-const sizeHtml = p => `${dims(p.w, p.h)} ${L().cm}`;
+const sizeHtml = p => p.w && p.h ? `${dims(p.w, p.h)} ${L().cm}` : "";
 const LRI = s => LANG === "ar" ? "\u2066" + s + "\u2069" : s;
 let toastT;
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2200); }
@@ -1597,7 +1651,7 @@ function closeAll(){
   ["#modal","#dview","#cview","#tview","#pview","#drawer","#scrim"].forEach(s => $(s).hidden = true); document.body.style.overflow = ""; lastFocus && lastFocus.focus && lastFocus.focus();
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-close]") || e.target === $("#scrim") || e.target === $("#modal") || e.target === $("#dview") || e.target === $("#cview") || e.target === $("#tview") || e.target === $("#pview")) closeAll(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#policy").open) closeAll(); });
 
 function fillPiece(){
   const p = current; if (!p) return;
@@ -1607,11 +1661,13 @@ function fillPiece(){
   $("#mTitle").textContent = pTitle(p); setDescText($("#mDesc"), $("#mDescLang"), lg => pDescIn(p, lg));
   $("#mStyle").textContent = tStyle(p.style); $("#mSize").innerHTML = sizeHtml(p); $("#mFrame").textContent = tColour(p.frame);
   $("#mStatus").textContent = p.sold ? L().statusSold : L().statusOk;
-  $("#mPrice").innerHTML = p.sold ? esc(L().sold) : `${p.price.toLocaleString("en-US")}<small>${L().cur}</small>`;
+  $("#mPrice").innerHTML = p.sold ? esc(L().sold) : !p.price ? esc(L().onRequest) : `${p.price.toLocaleString("en-US")}<small>${L().cur}</small>`;
   $("#mWa").href = waLink(L().wa.soldLike({code: p.code, t: pTitle(p), url: codeUrl(p.code)}));
-  $("#mWa").hidden = !p.sold;
+  if (!p.sold && !p.price) $("#mWa").href = waLink(L().askMsg(p.code, codeUrl(p.code)));
+  $("#mWa span").textContent = p.sold ? tx("m.like") : L().askPrice;
+  $("#mWa").hidden = !p.sold && p.price > 0;
   $("#mBack").hidden = !(NEWS_ON && p.sold);
-  $("#mAdd").hidden = !!p.sold; $("#mBuy").hidden = !!p.sold;
+  $("#mAdd").hidden = $("#mBuy").hidden = p.sold || !p.price;
   $("#mAdd").textContent = bag.includes(p.code) ? L().inBag : L().addBag;
 }
 function openPiece(code){
@@ -1621,16 +1677,31 @@ function openPiece(code){
 }
 
 /* ===== selection (bag) + checkout ===== */
-let bag = store.get("gk-bag", []).filter(c => PIECES.some(p => p.code === c && !p.sold));
+let bag = store.get("gk-bag", []).filter(c => PIECES.some(p => p.code === c && !p.sold && p.price > 0));
 let step = 1, lastOrder = null;
 const bagItems = () => bag.map(c => PIECES.find(p => p.code === c));
-const bagTotal = () => bagItems().reduce((s,p) => s + p.price, 0);
-const miniHtml = () => bagItems().map(p => `<div><span><span class="ltr">${esc(p.code)}</span> · ${esc(pTitle(p))} <span class="num">(${dims(p.w, p.h)})</span></span><span class="num">${fmt(p.price)}</span></div>`).join("") + `<div><b>${esc(tx("total"))}</b><b class="num">${fmt(bagTotal())}</b></div>`;
+const sum = items => items.reduce((s,p) => s + p.price, 0);
+const bagTotal = () => sum(bagItems());
+const money = n => n.toLocaleString("en-US") + " " + L().cur;
+const deposit = total => Math.ceil(total / 2);      /* policy: 50% confirms any order */
+const GOVS = [["القاهرة","Cairo"],["الجيزة","Giza"],["القليوبية","Qalyubia"],["الإسكندرية","Alexandria"],["الإسماعيلية","Ismailia"],["أسوان","Aswan"],["أسيوط","Asyut"],["الأقصر","Luxor"],["البحر الأحمر","Red Sea"],["البحيرة","Beheira"],["بني سويف","Beni Suef"],["بورسعيد","Port Said"],["جنوب سيناء","South Sinai"],["الدقهلية","Dakahlia"],["دمياط","Damietta"],["سوهاج","Sohag"],["السويس","Suez"],["الشرقية","Sharqia"],["شمال سيناء","North Sinai"],["الغربية","Gharbia"],["الفيوم","Faiyum"],["قنا","Qena"],["كفر الشيخ","Kafr El Sheikh"],["مطروح","Matrouh"],["المنوفية","Monufia"],["المنيا","Minya"],["الوادي الجديد","New Valley"]];
+function fillGov(){
+  const el = $("#bGov"), v = el.value;
+  el.innerHTML = `<option value="">${LANG === "ar" ? "اختار المحافظة" : "Choose"}</option>` + GOVS.map(([a, e]) => `<option value="${a}">${LANG === "ar" ? a : e}</option>`).join("");
+  el.value = v;
+}
+const payWay = () => (document.querySelector('[name=pay]:checked') || {}).value || "";
+function fillPay(){
+  const m = payWay(), t = bagTotal(), d = deposit(t);
+  $("#payInfo").hidden = !m; if (m) $("#payInfo").textContent = L().payInfo(m, money(d), money(t - d));
+}
+$("#payBox").addEventListener("change", () => { $("#payBox").removeAttribute("aria-invalid"); fillPay(); });
+const miniHtml = (items = bagItems()) => items.map(p => `<div><span><span class="ltr">${esc(p.code)}</span> · ${esc(pTitle(p))} <span class="num">(${dims(p.w, p.h)})</span></span><span class="num">${fmt(p.price)}</span></div>`).join("") + `<div><b>${esc(tx("total"))}</b><b class="num">${fmt(sum(items))}</b></div>`;
 function goStep(n){
   step = n;
   [1,2,3].forEach(i => $("#step"+i).hidden = i !== n);
-  $("#stepLbl").textContent = L().step(n); $("#stepTitle").textContent = L().steps[n];
-  if (n === 2){ $("#mini").innerHTML = miniHtml(); setTimeout(() => $("#bName").focus(), 30); }
+  $("#stepLbl").textContent = L().step(n); $("#stepTitle").textContent = n === 3 && lastOrder && lastOrder.sent ? L().placed : L().steps[n];
+  if (n === 2){ $("#mini").innerHTML = miniHtml(); fillPay(); setTimeout(() => $("#bName").focus(), 30); }
 }
 function renderBag(){
   const items = bagItems(), n = items.length;
@@ -1650,37 +1721,76 @@ $("#toDetails").addEventListener("click", () => bag.length && goStep(2));
 $("#backSel").addEventListener("click", () => goStep(1));
 function buildOrder(){
   if (!lastOrder) return;
-  const o = lastOrder;
-  const lines = bagItems().map(p => L().wa.line({code: p.code, t: pTitle(p), dims: LRI(p.w + "×" + p.h), frame: tColour(p.frame), price: fmt(p.price), url: codeUrl(p.code)})).join("\n");
+  const o = lastOrder, items = o.items, total = sum(items);
+  const lines = items.map(p => L().wa.line({code: p.code, t: pTitle(p), dims: LRI(p.w + "×" + p.h), frame: tColour(p.frame), price: fmt(p.price), url: codeUrl(p.code)})).join("\n");
   $("#orderNo").textContent = o.no;
-  $("#mini3").innerHTML = miniHtml();
-  const orderText = L().wa.order({...o, lines, total: fmt(bagTotal())});
+  $("#mini3").innerHTML = miniHtml(items);
+  /* sent = it's in the order system, nothing left to do. Otherwise the customer sends it to us in the chat */
+  $("#okP").hidden = !o.sent; $("#failP").hidden = $("#sendRow").hidden = !!o.sent;
+  $("#sendRow").style.display = o.sent ? "none" : "grid";
+  $("#okP").textContent = L().placedP(LRI(o.phone), money(deposit(total)));
+  const orderText = L().wa.order({...o, lines, total: fmt(total)});
   $("#bagSend").href = waLink(orderText); altIg("#bagSendIg", orderText);
 }
-$("#step2").addEventListener("submit", e => {
-  e.preventDefault();
-  const req = [["#bName","name"],["#bPhone","phone"],["#bArea","area"]];
-  const missing = req.filter(([id]) => !$(id).value.trim());
-  req.forEach(([id]) => $(id).setAttribute("aria-invalid", !$(id).value.trim()));
-  const phone = $("#bPhone").value.replace(/[\s-]/g,"").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
-  const badPhone = phone && !/^\+?\d{8,15}$/.test(phone);
-  if (badPhone) $("#bPhone").setAttribute("aria-invalid","true");
-  if (missing.length || badPhone){
-    $("#formErr").textContent = missing.length ? L().pleaseAdd + missing.map(m => L().need[m[1]]).join(L().and) + (LANG === "ar" ? "." : ".") : L().badPhone;
-    $("#formErr").hidden = false; return;
+const digits = v => v.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[\s-]/g, "");
+/* true only when the order system answers "ok"; the order number makes a second try safe */
+async function placeOrder(payload){
+  if (!/^https:\/\/script\.google\.com\/|^\/hook/.test(ORDERS_HOOK)) return false;
+  const body = JSON.stringify({lang: LANG, ...payload});
+  for (let i = 0; i < 2; i++){
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), 25000);
+    try {
+      const r = await fetch(ORDERS_HOOK, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body, signal: stop.signal});
+      if ((await r.text()).trim() === "ok") return true;
+    } catch(err){} finally { clearTimeout(t); }
   }
+  return false;
+}
+/* someone else may have bought it since this page was opened */
+async function justSold(items){
+  try {
+    const d = await fetch("/data/pieces.json?v=" + Date.now(), {cache: "no-store"}).then(r => r.json());
+    return items.filter(p => (d.pieces || []).some(x => String(x.code || "").trim() === p.code && (x.status === "sold" || x.status === "hidden"))).map(p => p.code);
+  } catch(err){ return []; }
+}
+$("#step2").addEventListener("submit", async e => {
+  e.preventDefault();
+  if ($("#placeBtn").disabled) return;
+  const say = msg => { $("#formErr").textContent = msg; $("#formErr").hidden = false; $("#formErr").scrollIntoView({block: "nearest"}); };
+  const val = id => $(id).value.trim();
+  const req = [["#bName","name"],["#bPhone","phone"],["#bGov","gov"],["#bArea","area"],["#bAddr","addr"]];
+  const missing = req.filter(([id]) => !val(id));
+  req.forEach(([id]) => $(id).setAttribute("aria-invalid", !val(id)));
+  const phone = digits(val("#bPhone")), phone2 = digits(val("#bPhone2")), okPhone = v => /^\+?\d{10,15}$/.test(v);
+  const bad = [["#bPhone", phone], ["#bPhone2", phone2]].filter(([, v]) => v && !okPhone(v)).map(x => x[0]);
+  $("#bPhone2").removeAttribute("aria-invalid"); bad.forEach(id => $(id).setAttribute("aria-invalid", "true"));
+  const pay = payWay();
+  if (missing.length){ say(L().pleaseAdd + missing.map(m => L().need[m[1]]).join(L().and) + "."); $(missing[0][0]).focus(); return; }
+  if (bad.length){ say(L().badPhone); $(bad[0]).focus(); return; }
+  if (!pay){ $("#payBox").setAttribute("aria-invalid", "true"); say(L().needPay); return; }
+  if (!$("#bAgree").checked){ say(L().needAgree); return; }
   $("#formErr").hidden = true;
-  const d = new Date(), no = `GK-${String(d.getFullYear()).slice(2)}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}-${String(Math.floor(Math.random()*9000)+1000)}`;
-  lastOrder = {no, name: $("#bName").value.trim(), phone, area: $("#bArea").value.trim(), addr: $("#bAddr").value.trim(), notes: $("#bNotes").value.trim()};
-  buildOrder();
-  $("#trackThis").hidden = !trackOn;
-  sendOrder({id: no, kind: "ready", customer: {name: lastOrder.name, phone, area: lastOrder.area, addr: lastOrder.addr, notes: lastOrder.notes},
-    items: bagItems().filter(Boolean).map(p => ({code: p.code, title: p.title_ar || p.title || p.ar || "", style: p.style, w: p.w, h: p.h, frame: p.frame, price: p.price, img: absUrl(p.img), url: codeUrl(p.code)}))});
-  goStep(3);
-  setTimeout(() => $("#bagSend").focus(), 30);
+  const btn = $("#placeBtn"), items = bagItems().filter(Boolean), total = sum(items), dep = deposit(total);
+  btn.disabled = $("#backSel").disabled = true; btn.textContent = L().placing;
+  const free = () => { btn.disabled = $("#backSel").disabled = false; btn.textContent = tx("confirm"); };
+  const gone = await justSold(items);
+  if (gone.length){ free(); say(L().gone(gone.join(", "))); return; }
+  const gov = $("#bGov").value, city = val("#bArea"), area = gov + " - " + city;
+  const payAr = {instapay: "InstaPay", vodafone: "فودافون كاش", cash: "كاش عند الاستلام"}[pay];
+  /* staff read these lines under the order in the order system */
+  const notes = ["💳 طريقة الدفع: " + payAr + " (عربون 50% = " + dep + " ج، والباقي " + (total - dep) + " ج عند الاستلام)", phone2 ? "📞 رقم تاني: " + phone2 : "", "✅ وافق على السياسة", val("#bNotes") ? "📝 " + val("#bNotes") : ""].filter(Boolean).join("\n");
+  lastOrder = {no: newWebId("GK"), name: val("#bName"), phone, area, addr: val("#bAddr"), notes, items, sent: false};
+  lastOrder.sent = await placeOrder({id: lastOrder.no, kind: "ready", customer: {name: lastOrder.name, phone, area, addr: lastOrder.addr, notes},
+    items: items.map(p => ({code: p.code, title: p.title_ar || p.title || p.ar || "", style: p.style, w: p.w, h: p.h, frame: p.frame, price: p.price, img: absUrl(p.img), url: codeUrl(p.code)}))});
+  free();
+  $("#trackThis").hidden = !trackOn || !lastOrder.sent;
+  track(lastOrder.sent ? "طلب جاهز: اتسجّل" : "طلب جاهز: ما وصلش، راح للشات");
+  if (lastOrder.sent){ bag = []; renderBag(); $("#bNotes").value = ""; $("#bAgree").checked = false; }
+  buildOrder(); goStep(3);
+  setTimeout(() => (lastOrder.sent ? $("#newOrder") : $("#bagSend")).focus(), 30);
 });
 $("#newOrder").addEventListener("click", () => { bag = []; lastOrder = null; renderBag(); ["#bAddr","#bNotes"].forEach(i => $(i).value = ""); goStep(1); closeAll(); });
-["#bName","#bPhone","#bArea"].forEach(id => $(id).addEventListener("input", () => $(id).removeAttribute("aria-invalid")));
+["#bName","#bPhone","#bPhone2","#bGov","#bArea","#bAddr"].forEach(id => $(id).addEventListener("input", () => $(id).removeAttribute("aria-invalid")));
 $("#mAdd").addEventListener("click", () => {
   if (!current) return;
   if (!bag.includes(current.code)) { bag.push(current.code); renderBag(); toast(L().added); }
@@ -2057,6 +2167,53 @@ function renderSite(){
   $("#fallbackNums").innerHTML = CONFIG.phones.filter(Boolean).map(p => `<span class="num ltr" style="user-select:all">${esc(p)}</span>`).join(L().or);
   $("#fab").href = waLink(L().wa.fab);
 }
+/* order & return policy: opens in the site's language, one tap switches it */
+const POLICY = {
+  en: {title: "Orders, Returns & Exchanges", other: "اقرأها بالعربي",
+    intro: "At GK Gallery we want buying from us to be clear and enjoyable, and we care about every piece from the first brushstroke until it reaches you. Please read these policies before you confirm your order.",
+    end: "Thank you for trusting GK Gallery and choosing our art.",
+    parts: [
+      ["1. Production time", "How long your order takes depends on the type of piece and the detail in the design:", ["Hand-painted pieces: 15 to 20 working days.", "Pieces with Arabic lettering or carpet: 20 to 25 working days."], "Very detailed or specially made designs may need more time. If yours does, we'll tell you in advance."],
+      ["2. Payment and deposit", ["Every order is confirmed with a deposit of 50% of the order total.", "The remaining balance is paid when you receive your piece.", "You can pay the deposit by InstaPay or Vodafone Cash.", "You can cancel and get your deposit back within 24 hours of confirming your order.", "After 24 hours, the deposit is non-refundable."]],
+      ["3. Returns and exchanges", "#Ready-made pieces", "You can return or exchange a ready-made piece within 48 hours of purchase, as long as:", ["It is in its original condition, unused and undamaged.", "It is complete, with all its parts and original packaging.", "You cover the shipping cost of the return or exchange."], "#Custom-made pieces", "These are made especially for you, to the choices and specifications we agree on, so the deposit and cancellation terms above apply. This does not affect your legal rights if a piece is faulty or doesn't match what we agreed."],
+      ["4. Delivery and shipping", ["The shipping cost depends on your area and the size of the piece.", "If you don't accept the delivery, you still pay the shipping cost for your area.", "The tallest piece we can ship to governorates outside Cairo is 150 cm high."]],
+      ["5. How long we keep your order", "We keep finished pieces at the gallery for up to 30 days from the agreed handover date.", "If a piece hasn't been collected or received by then, we'll contact you to agree on the next step, in line with our legal obligations."],
+      ["6. The nature of handmade art", "Because our pieces are made by hand, colours and small artistic details may differ slightly from the photos.", "These small differences are part of handmade work. They are not a defect as long as the piece matches the agreed specifications."],
+      ["7. Quality and colour guarantee", "Every piece is guaranteed for one full year from the day you receive it. The guarantee covers workmanship, and colours that change because of a manufacturing defect.", "It applies as long as the piece is kept away from direct sunlight, heat and damp, and you follow the care instructions below."],
+      ["8. Cleaning and care", "To keep your piece looking its best:", ["Clean it with a soft, dry cloth.", "Don't use chemical cleaners or polish.", "Keep it away from heat, damp and direct sunlight."]],
+      ["9. Packaging", "We pack every piece with care, using protection suited to it, so it reaches you in the best possible condition."]
+    ]},
+  ar: {title: "سياسة الطلبات والاسترجاع والاستبدال", other: "Read in English",
+    intro: "في GK Gallery نحرص على تقديم تجربة شراء واضحة ومميزة، ونهتم بجودة كل قطعة فنية من بداية تنفيذها وحتى وصولها إليكم. لذلك نرجو مراجعة السياسات التالية قبل تأكيد الطلب.",
+    end: "شكرًا لثقتكم في GK Gallery واختياركم أعمالنا الفنية.",
+    parts: [
+      ["1. مدة التنفيذ والتجهيز", "تختلف مدة تجهيز الطلب وفقًا لنوع المنتج وتفاصيل التصميم:", ["اللوحات المرسومة يدويًا: من 15 إلى 20 يوم عمل.", "اللوحات التي تحتوي على حروف عربية أو خامة السجاد: من 20 إلى 25 يوم عمل."], "قد تتطلب بعض التصميمات ذات التفاصيل الدقيقة أو التنفيذ الخاص مدة إضافية، ويتم إبلاغ العميل بذلك مسبقًا."],
+      ["2. سياسة الدفع والعربون", ["يتطلب تأكيد أي طلب دفع مقدم بنسبة 50% من إجمالي قيمة الأوردر.", "يتم سداد المبلغ المتبقي عند استلام المنتج.", "يمكن دفع العربون من خلال InstaPay أو Vodafone Cash.", "يمكن للعميل إلغاء الطلب واسترداد العربون خلال 24 ساعة من وقت تأكيد الطلب.", "بعد مرور 24 ساعة من تأكيد الطلب، يصبح العربون غير قابل للاسترداد."]],
+      ["3. سياسة الاسترجاع والاستبدال", "#المنتجات الجاهزة", "حرصًا على رضا عملائنا، يمكن طلب استرجاع أو استبدال المنتجات الجاهزة خلال 48 ساعة من تاريخ الشراء، وفقًا للشروط التالية:", ["أن يكون المنتج بحالته الأصلية دون استخدام أو تلف.", "أن يكون المنتج محتفظًا بكامل مكوناته وتغليفه الأصلي.", "يتحمل العميل تكاليف الشحن الخاصة بعملية الاسترجاع أو الاستبدال."], "#المنتجات المصممة والمنفذة حسب الطلب", "نظرًا لأن هذه المنتجات يتم تنفيذها خصيصًا وفقًا لاختيارات العميل والمواصفات المتفق عليها، تخضع لسياسة العربون والإلغاء الموضحة أعلاه، مع مراعاة حقوق العميل القانونية في حالات العيوب أو عدم مطابقة المنتج للمواصفات المتفق عليها."],
+      ["4. سياسة التوصيل والشحن", ["يتم تحديد تكلفة الشحن وفقًا لمنطقة التوصيل وحجم المنتج.", "في حالة عدم استلام الطلب، يتحمل العميل تكلفة الشحن المقررة حسب المنطقة.", "الحد الأقصى لارتفاع اللوحات القابلة للشحن إلى المحافظات هو 150 سم."]],
+      ["5. مدة الاحتفاظ بالطلبات", "يحتفظ المعرض بالمنتجات المنفذة لمدة أقصاها 30 يومًا من تاريخ الاتفاق على الاستلام.", "في حالة عدم استلام المنتج خلال هذه المدة، يتم التواصل مع العميل لتحديد موقف الطلب، مع مراعاة الالتزامات القانونية المترتبة على ذلك."],
+      ["6. طبيعة الأعمال الفنية", "نظرًا لأن اللوحات تُنفذ يدويًا، قد تظهر اختلافات بسيطة في درجات الألوان أو بعض التفاصيل الفنية مقارنة بالصور المعروضة.", "هذه الاختلافات البسيطة من طبيعة العمل اليدوي، ولا تُعد عيبًا في المنتج طالما أنه مطابق للمواصفات المتفق عليها."],
+      ["7. ضمان الجودة وثبات الألوان", "تقدم GK Gallery ضمانًا لمدة عام كامل من تاريخ استلام المنتج، يشمل جودة التنفيذ وثبات الألوان وعدم تغيرها نتيجة عيوب التصنيع.", "يسري الضمان بشرط الحفاظ على المنتج بعيدًا عن أشعة الشمس المباشرة ومصادر الحرارة والرطوبة، والالتزام بتعليمات العناية الموصى بها."],
+      ["8. إرشادات التنظيف والعناية", "للحفاظ على جودة اللوحة ومظهرها:", ["يُستخدم قماش ناعم وجاف للتنظيف.", "يُمنع استخدام المنظفات الكيميائية أو الملمعات.", "يُفضل إبعاد اللوحات عن مصادر الحرارة والرطوبة وأشعة الشمس المباشرة."]],
+      ["9. التغليف", "يتم تجهيز وتغليف جميع المنتجات بعناية، مع استخدام وسائل حماية مناسبة لطبيعة كل قطعة، لضمان وصولها إلى العميل بأفضل حالة ممكنة."]
+    ]}
+};
+let polLang = "en";
+function drawPolicy(lg){
+  polLang = lg; const P = POLICY[lg], el = $("#polBody");
+  $("#policy").lang = lg; $("#policy").dir = lg === "ar" ? "rtl" : "ltr";
+  $("#polLang").textContent = P.other; $("#polLang").lang = lg === "ar" ? "en" : "ar";
+  el.innerHTML = `<h2 id="polH">${esc(P.title)}</h2><p>${esc(P.intro)}</p>` + P.parts.map(([h, ...rest]) => `<h3>${esc(h)}</h3>` +
+    rest.map(x => Array.isArray(x) ? `<ul>${x.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : x[0] === "#" ? `<h4>${esc(x.slice(1))}</h4>` : `<p>${esc(x)}</p>`).join("")).join("") + `<p style="margin-top:28px">${esc(P.end)}</p>`;
+  el.scrollTop = 0;
+}
+function openPolicy(){ drawPolicy(LANG); if (!$("#policy").open) $("#policy").showModal(); $("#polBody").scrollTop = 0; track("فتح السياسة"); }
+document.addEventListener("click", e => { if (e.target.closest("[data-policy]")){ e.preventDefault(); openPolicy(); } });
+$("#polLang").addEventListener("click", () => drawPolicy(polLang === "ar" ? "en" : "ar"));
+$("#polX").addEventListener("click", () => $("#policy").close());
+$("#policy").addEventListener("click", e => { if (e.target === $("#policy")) $("#policy").close(); });
+if (location.hash === "#policy") setTimeout(openPolicy, 200);
+
 /* best sellers: whatever is ticked "Best seller" in Pages CMS, from any collection */
 function bestList(){
   return [
@@ -2112,7 +2269,7 @@ if (NEWS_ON && unsub){
   });
 }
 function renderAll(){
-  renderSite(); renderChips(); renderGrid(); renderBest(); renderBag(); renderStudio(); renderContacts(); renderDesigns(); renderCarpets();
+  renderSite(); renderChips(); renderGrid(); renderBest(); fillGov(); renderBag(); renderStudio(); renderContacts(); renderDesigns(); renderCarpets();
   goStep(step); buildOrder();
   if (!$("#modal").hidden) fillPiece();
   if (!$("#dview").hidden) fillDesign();
