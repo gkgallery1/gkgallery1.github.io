@@ -2860,7 +2860,8 @@
       "code": "A-085",
       "img": "/images/designs/ig-v-089.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "A-086",
