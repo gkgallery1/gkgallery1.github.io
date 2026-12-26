@@ -1154,7 +1154,8 @@
       "code": "P-187",
       "img": "/images/designs/ig-p-201.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "P-188",
