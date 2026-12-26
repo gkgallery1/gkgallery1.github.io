@@ -2820,7 +2820,8 @@
       "code": "A-079",
       "img": "/images/designs/ig-v-080.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "A-080",
