@@ -88,7 +88,8 @@
       "code": "P-015",
       "img": "/images/designs/ig-p-015.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "P-016",
