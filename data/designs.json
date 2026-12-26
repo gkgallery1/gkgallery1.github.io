@@ -2768,7 +2768,8 @@
       "code": "A-071",
       "img": "/images/designs/ig-v-067.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "A-072",
