@@ -1563,7 +1563,8 @@
       "code": "P-252",
       "img": "/images/designs/ig-p-279.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "P-253",
