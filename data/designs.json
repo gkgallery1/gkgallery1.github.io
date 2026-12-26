@@ -1964,7 +1964,8 @@
       "code": "P-324",
       "img": "/images/designs/ig-p-359.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "P-325",
