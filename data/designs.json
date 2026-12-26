@@ -2163,7 +2163,8 @@
       "code": "P-357",
       "img": "/images/designs/ig-p-403.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "P-358",
