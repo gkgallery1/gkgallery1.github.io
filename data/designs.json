@@ -1861,7 +1861,8 @@
       "code": "P-307",
       "img": "/images/designs/ig-p-338.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "P-308",
