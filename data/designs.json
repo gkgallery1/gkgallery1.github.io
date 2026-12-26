@@ -894,7 +894,8 @@
       "code": "P-147",
       "img": "/images/designs/ig-p-156.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "P-148",
