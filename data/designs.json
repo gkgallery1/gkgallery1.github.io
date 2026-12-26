@@ -1405,7 +1405,8 @@
       "code": "P-229",
       "img": "/images/designs/ig-p-250.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "P-230",
