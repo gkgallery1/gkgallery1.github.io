@@ -2346,7 +2346,8 @@
       "code": "A-004",
       "img": "/images/designs/callig-15.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "A-005",
