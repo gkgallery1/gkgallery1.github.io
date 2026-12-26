@@ -643,7 +643,8 @@
       "code": "P-106",
       "img": "/images/designs/ig-p-108.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "P-107",
