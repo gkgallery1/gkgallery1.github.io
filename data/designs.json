@@ -1737,7 +1737,8 @@
       "code": "P-282",
       "img": "/images/designs/ig-p-309.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "P-283",
