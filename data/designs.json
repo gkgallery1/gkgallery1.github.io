@@ -438,7 +438,8 @@
       "code": "P-073",
       "img": "/images/designs/ig-p-073.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "P-074",
