@@ -246,7 +246,8 @@
       "code": "P-041",
       "img": "/images/designs/ig-p-041.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "P-042",
