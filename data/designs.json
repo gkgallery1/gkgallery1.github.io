@@ -781,7 +781,8 @@
       "code": "P-128",
       "img": "/images/designs/ig-p-131.jpg",
       "caption": "",
-      "caption_ar": ""
+      "caption_ar": "",
+      "hidden": true
     },
     {
       "code": "P-129",
