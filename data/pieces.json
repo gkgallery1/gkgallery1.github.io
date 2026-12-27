@@ -10,7 +10,9 @@
       "h": 80,
       "price": 3300,
       "frame": "Gold",
+      "hidden": false,
       "status": "available",
+      "best": false,
       "desc": "Two quiet boats rest on a misty lake, The painting captures a peaceful moment of stillness, away from the noise of daily life. Its warm oranges and golds, balanced with soft calming blues, bring warmth and light to any living room, bedroom, or office.\nFully hand-painted, finished with an elegant gold frame.",
       "desc_ar": "قاربان راسيان على بحيرة هادية، اللوحة بتنقل إحساس السكينة والراحة بعد يوم طويل، وكأنها لحظة سكون بعيد عن زحمة الحياة. ألوانها الدافية من برتقالي ودهبي، مع الأزرق الفاتح الهادي، بتدّي دفا ونور لأي مكان، وتناسب الصالة وأوضة النوم والمكاتب.\nلوحة مرسومة يدويًا بالكامل، ببرواز دهبي فخم"
     },
@@ -24,7 +26,9 @@
       "h": 80,
       "price": 3300,
       "frame": "Black",
+      "hidden": false,
       "status": "available",
+      "best": false,
       "desc": "Tall, graceful trees with leaves that glow in gold, as if touched by the morning sun. This piece symbolizes growth, abundance, and new beginnings, and fills your space with positive energy every time you look at it. The gold catches the light and adds a touch of luxury, making it the first thing your guests notice.\nHand-painted with real gold leaf accents and framed in sleek black.",
       "desc_ar": "أشجار واقفة شامخة، وأوراقها بتلمع بالدهب كأن الشمس لسه لامساها. اللوحة دي رمز للنمو والخير والبدايات الحلوة، وكل ما تبصّي لها تحسّي بطاقة إيجابية وتفاؤل. الدهبي جواها بيعكس النور ويخلّي المكان كله أفخم وأدفى، فتبقى هي أول حاجة الضيوف يلاحظوها.\nمرسومة يدويًا بلمسات ورق دهب حقيقية، وببرواز أسود يبرز جمالها."
     },
@@ -38,7 +42,9 @@
       "h": 80,
       "price": 2950,
       "frame": "Gold",
+      "hidden": false,
       "status": "available",
+      "best": false,
       "desc": "A bold abstract piece where deep black meets warm beige and soft white, connected by free-flowing lines. It's all about balance: strength beside calm, boldness beside softness. With its modern, minimal style, it adds character and refined taste to any space without overwhelming it. A perfect match for lovers of contemporary design and neutral tones.\nFully hand-painted and finished with an elegant gold frame.",
       "desc_ar": "لوحة تجريدية بتلعب على التناغم بين الأسود القوي والبيج والأبيض الدافي، مع خطوط حرة بتربط الأشكال ببعض. هي ببساطة عن التوازن: القوة جنب الهدوء، والجرأة جنب النعومة. ستايلها عصري ومينيمال، وبتدّي أي مكان شخصية وذوق راقي من غير ما تزحمه، ومعمولة لعشاق الديكور المودرن والألوان النيوترال.\nمرسومة يدويًا بالكامل، ببرواز دهبي يكمّل فخامتها."
     },
@@ -52,7 +58,9 @@
       "h": 80,
       "price": 3850,
       "frame": "Gold",
+      "hidden": false,
       "status": "available",
+      "best": true,
       "desc": "An abstract piece where gold spreads across the canvas like the first light of morning, glowing over layers of white and soft grey. Textured palette-knife strokes and gold leaf accents make it shimmer and change with every angle of light, so it feels alive on your wall. It carries a sense of hope, luxury, and fresh beginnings, and its large size makes it a true statement piece for any living room or reception area.\nFully hand-painted with a textured technique, gold leaf accents, and a gold frame.",
       "desc_ar": "لوحة تجريدية فيها الدهبي بيفرش اللوحة زي أول ضوء في الصباح، وطبقاته بتنعكس على الأبيض والرمادي الفاتح. ضربات السكينة البارزة ولمسات ورق الدهب بتخلّيها تلمع وتتغيّر مع كل زاوية نور، فتحسّي إنها حيّة على الحيطة. لوحة بتدّي إحساس بالأمل والفخامة والبداية الجديدة، ومقاسها الكبير بيخلّيها قطعة أساسية في الصالة أو الريسبشن.\nمرسومة يدويًا بالكامل بتقنية التكستشر، بلمسات ورق دهب وبرواز دهبي."
     },
@@ -66,7 +74,9 @@
       "h": 120,
       "price": 2950,
       "frame": "Gold",
+      "hidden": false,
       "status": "available",
+      "best": true,
       "desc": "Soft waves of beige, cream, and warm brown flow across the canvas like drifting silk, laced with ribbons of gold leaf. Full of movement, grace, and femininity, it brings a feeling of comfort and quiet luxury to your space. Its neutral palette blends easily with any interior, while the gold adds a royal shine that catches the eye at first glance.\nFully hand-painted with real gold leaf accents and a gold frame.",
       "desc_ar": "موجات ناعمة من البيج والكريمي والبني بتتحرك على اللوحة زي قماش حرير بيتطاير، وبتجري بينها خيوط من ورق الدهب. اللوحة كلها حركة وأنوثة ورقّة، وبتعكس إحساس بالراحة والفخامة الهادية. ألوانها النيوترال بتتماشى بسهولة مع أي ديكور، والدهبي بيدّيها لمعة ملكية تخطف العين من أول نظرة.\nمرسومة يدويًا بالكامل، بلمسات ورق دهب حقيقية وبرواز دهبي."
     },
@@ -80,7 +90,9 @@
       "h": 50,
       "price": 4250,
       "frame": "Champagne",
+      "hidden": false,
       "status": "available",
+      "best": true,
       "desc": "Majestic mountains in soft peach, white, and light blue rise above a clear lake that mirrors gold-leaf trees. At the center, a small boat carries two people, with birds soaring freely above them. The painting tells a story of freedom, adventure, and a beautiful journey shared with someone you love, filling your space with joy and a sense of new horizons. It makes a perfect gift for newlyweds and a standout piece for any living room.",
       "desc_ar": "جبال شامخة بألوان الخوخي والأبيض والأزرق الفاتح، وتحتها بحيرة صافية بتعكس أشجار متلمّعة بورق الدهب. في النص قارب صغير شايل اتنين، والطيور طايرة فوقهم في السما. اللوحة بتحكي عن الحرية والمغامرة والرحلة الحلوة مع الشخص اللي بتحبيه، وبتملا المكان بإحساس الانطلاق والسعادة. هدية مثالية للمتجوزين الجداد، وقطعة مميزة للصالة."
     },
@@ -94,7 +106,9 @@
       "h": 120,
       "price": 3300,
       "frame": "Silver",
+      "hidden": false,
       "status": "available",
+      "best": false,
       "desc": "Soft arches and geometric shapes in black, white, beige, and grey come together in a composition that's bold yet easy on the eye. Raised textures and visible brushstrokes give the piece depth and a true handmade feel you can almost touch. It expresses confidence, elegance, and contemporary taste, making it ideal for modern and minimalist homes and offices.",
       "desc_ar": "أقواس وأشكال هندسية ناعمة بالأسود والأبيض والبيج والرمادي، متداخلة مع بعض في تكوين جريء ومريح للعين في نفس الوقت. التكستشر البارز وضربات الفرشاة الظاهرة بيدّوا اللوحة عمق وإحساس فني حقيقي تقدري تلمسيه. لوحة بتعبّر عن الثقة والأناقة والذوق العصري، ومناسبة جدًا للبيوت والمكاتب اللي بتحب ستايل المودرن والمينيمال."
     },
@@ -108,7 +122,9 @@
       "h": 90,
       "price": 4350,
       "frame": "Gold",
+      "hidden": false,
       "status": "available",
+      "best": false,
       "desc": "A bold wave of gold, brown, and white sweeps across the canvas, built from raised palette-knife layers full of movement and energy. The piece embodies abundance, success, and moving forward, as if gold were flowing through your space. Its wide format and warm tones make it a luxurious statement for any living room, office, or reception, adding a sense of elegance the moment you walk in.",
       "desc_ar": "موجة جريئة من الدهبي والبني والأبيض ماشية بعرض اللوحة، وفيها طبقات بارزة معمولة بالسكينة بتدّيها حركة وطاقة. اللوحة بتجسّد الوفرة والنجاح والانطلاق للأمام، وكأن الدهب بيجري في المكان. مقاسها العريض وألوانها الدافية بيخلّوها قطعة فاخرة تنوّر الصالة أو المكتب أو الريسبشن، وتدّي إحساس بالرقي من أول ما تدخلي."
     },
@@ -123,7 +139,9 @@
       "h": 100,
       "price": 3700,
       "frame": "Black",
+      "hidden": false,
       "status": "available",
+      "best": true,
       "desc": "The prayer \"O Allah, bless the people of this home and all who visit\" adding warmth and heritage. This piece blends blessing and beauty, welcoming every guest with a prayer of goodness. A perfect housewarming or wedding gift, ideal for your entrance or living room.",
       "desc_ar": "دعاء \"اللهم بارك أهل هذا البيت ومن زاره\" بتدّي اللوحة دفا وأصالة. اللوحة دي بتجمع بين البركة والجمال، وكل ضيف يدخل بيتك يتقابل بدعوة خير. هدية مثالية للبيت الجديد والمتجوزين الجداد، ومكانها المثالي المدخل أو الصالة."
     },
@@ -137,7 +155,9 @@
       "h": 100,
       "price": 4900,
       "frame": "Champagne",
+      "hidden": false,
       "status": "available",
+      "best": true,
       "desc": "Ayat Al-Kursi, the greatest verse in the Holy Quran, crafted in raised gold 3D relief lettering over a cream background filled with engraved Arabic calligraphy and delicate patterns. The gold letters catch the light and cast soft shadows, giving the piece depth and elegance. It fills your home with peace, tranquility, and blessing, like a constant remembrance and protection. Its wide format makes it a centerpiece for your living room, above the sofa, or at the entrance.",
       "desc_ar": "آيه الكرسي، أعظم آية في كتاب الله، مكتوبة بحروف ذهبي بارزة بستايل 3D relief، فوق خلفية كريمي مليانة حروف عربية محفورة وزخارف ناعمة. الحروف الذهبي بتلمع مع النور وبتعمل ظلال بتدّي اللوحة عمق وفخامة. لوحة بتملا البيت سكينة وطمأنينة وبركة، وكأنها حماية وذكر دايم في المكان. مقاسها العريض بيخلّيها قطعة أساسية في الصالة أو فوق الكنبة أو في المدخل."
     },
@@ -151,7 +171,9 @@
       "h": 150,
       "price": 7250,
       "frame": "Black",
+      "hidden": false,
       "status": "available",
+      "best": true,
       "desc": "The complete Ayat Al-Kursi is sculpted in layers of raised calligraphy, with \"His Kursi extends over the heavens and the earth\" and \"He is the Most High, the Most Great\" highlighted in gold. The warm beige background is engraved with Islamic ornaments and decorative medallions. The multiple layers make the piece look truly sculpted, revealing new details the closer you look. It combines the majesty of the verse with the luxury of gold, bringing dignity and tranquility to your home, ideal for elegant living rooms, majlis spaces, and offices.",
       "desc_ar": "آية الكرسي كاملة متشكّلة في طبقات من الحروف البارزة، وكلمات \"وسع كرسيه السماوات والأرض\" و\"وهو العلي العظيم\" طالعة بالدهبي فوق الكل. الخلفية بلون بيج دافي، ومحفور فيها زخارف إسلامية ودواير منقوشة. تعدد الطبقات بيخلّي اللوحة تبان وكأنها منحوتة، وكل ما تقرّبي منها تكتشفي تفاصيل جديدة. لوحة بتجمع بين جلال الآية وفخامة الدهب، وبتدّي البيت هيبة وطمأنينة، وتليق بالصالات والمجالس والمكاتب الراقية."
     },
@@ -166,7 +188,9 @@
       "h": 80,
       "price": 3300,
       "frame": "Gold",
+      "hidden": false,
       "status": "available",
+      "best": false,
       "desc": "The verse \"Verily, in the remembrance of Allah do hearts find peace\" is written in elegant black Arabic calligraphy , Crafted in relief, the flowers seem to bloom right off the canvas. This piece brings together the comfort of remembrance and the joy of spring, filling your space with happiness and peace. Lovely for bedrooms, living rooms, and girls' rooms, and a thoughtful gift that brings a smile to anyone.",
       "desc_ar": "آية \"ألا بذكر الله تطمئن القلوب\" مكتوبة بخط عربي أسود أنيق،الورد معمول بتقنية الـ Relief فتحسّيه طالع من اللوحة كأنه حقيقي. اللوحة بتجمع بين راحة الذكر وبهجة الربيع، وبتملا المكان فرحة وسلام كل ما تبصّي لها. مناسبة جدًا لأوض النوم والصالات وأوض البنات، وهدية رقيقة تفرّح أي حد."
     },
@@ -180,7 +204,9 @@
       "h": 0,
       "price": 0,
       "frame": "White",
+      "hidden": false,
       "status": "available",
+      "best": false,
       "desc": "The prayer \"O Allah, unite our hearts, mend what is between us, and guide us to the paths of peace\" كThe blue brings calm and freshness, while the white lettering stands out clean and pure. This piece spreads love, harmony, and peace in your home, a beautiful prayer that brings the family together every day. A perfect wedding gift, and its vertical shape suits entrances, hallways, and dining areas.",
       "desc_ar": "دعاء \"اللهم ألّف بين قلوبنا وأصلح ذات بيننا واهدنا سبل السلام\" الأزرق بيدّي اللوحة هدوء وانتعاش، والحروف البيضا بتبان واضحة ونقية. لوحة بتنشر المحبة والوئام والسلام في البيت، ودعاء جميل يجمع الأسرة كل يوم. هدية مثالية للمتجوزين الجداد، وشكلها الطولي بيخلّيها مناسبة للمدخل والطرقات وجنب السفرة وعلي العمود ."
     },
@@ -194,7 +220,9 @@
       "h": 120,
       "price": 3200,
       "frame": "Black",
+      "hidden": false,
       "status": "available",
+      "best": false,
       "desc": "Curves and geometric shapes in graceful gradients of white, grey, and black flow into one another as if moving in perfect rhythm. Fine gold lines weave between the forms, adding a subtle touch of luxury. The soft shading creates a sense of depth, making the shapes appear to rise from the canvas. This piece expresses harmony, movement, and modern energy, suiting contemporary homes, offices, and lobbies, and pairing easily with any color palette.",
       "desc_ar": "منحنيات وأشكال هندسية متدرّجة من الأبيض للرمادي للأسود، بتتداخل مع بعض كأنها بترقص في حركة متناسقة. وبينها خطوط دهبي رفيعة ماشية بين الأشكال، بتدّي اللوحة لمسة فخامة هادية. التدرّج في الظلال بيعمل إحساس بالعمق كأن الأشكال طالعة من اللوحة. لوحة بتعبّر عن الانسجام والحركة والطاقة العصرية، وتناسب البيوت الحديثة والمكاتب واللوبيهات، وبتتماشى بسهولة مع أي ألوان."
     },
@@ -208,7 +236,9 @@
       "h": 70,
       "price": 2900,
       "frame": "Gold",
+      "hidden": false,
       "status": "available",
+      "best": false,
       "desc": "A graceful branch stretches across the canvas, with delicate leaves in olive green and turquoise and soft hints of orange, over a gentle background of cream and light green. The piece symbolizes life, growth, and renewal, bringing nature into your home with a fresh, soothing feel. Its calm tones make any room feel brighter and more open, perfect for bedrooms, living rooms, and open kitchens, and a lovely match for natural and boho interiors.",
       "desc_ar": "غصن أخضر ممدود بأوراق رقيقة بدرجات الأخضر الزيتوني والتركواز، وفيها لمسات خفيفة من البرتقالي. الخلفية ناعمة بألوان الكريمي والأخضر الفاتح. اللوحة رمز للحياة والنمو والتجدد، وبتدخّل الطبيعة جوه بيتك بإحساس منعش ومريح للعين. ألوانها الهادية بتخلّي المكان أوسع وأفتح، ومناسبة لأوض النوم والصالات والمطابخ المفتوحة، وبتليق جدًا على ديكورات الستايل الطبيعي والبوهو."
     }
