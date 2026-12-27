@@ -32,121 +32,147 @@
       ],
       "items": [
         {
-          "code": "C-01",
           "img": "/images/carpets/c-01.jpg",
+          "code": "C-01",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": true,
+          "hidden": false
         },
         {
-          "code": "C-72",
           "img": "/images/carpets/c-72.jpg",
+          "code": "C-72",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-73",
           "img": "/images/carpets/c-73.jpg",
+          "code": "C-73",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-74",
           "img": "/images/carpets/c-74.jpg",
+          "code": "C-74",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-02",
           "img": "/images/carpets/c-02.jpg",
+          "code": "C-02",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-03",
           "img": "/images/carpets/c-03.jpg",
+          "code": "C-03",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-04",
           "img": "/images/carpets/c-04.jpg",
+          "code": "C-04",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-05",
           "img": "/images/carpets/c-05.jpg",
+          "code": "C-05",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-06",
           "img": "/images/carpets/c-06.jpg",
+          "code": "C-06",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-07",
           "img": "/images/carpets/c-07.jpg",
+          "code": "C-07",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-08",
           "img": "/images/carpets/c-08.jpg",
+          "code": "C-08",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-09",
           "img": "/images/carpets/c-09.jpg",
+          "code": "C-09",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-10",
           "img": "/images/carpets/c-10.jpg",
+          "code": "C-10",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         }
       ]
     },
@@ -172,31 +198,37 @@
       ],
       "items": [
         {
-          "code": "C-11",
           "img": "/images/carpets/c-11.jpg",
+          "code": "C-11",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-12",
           "img": "/images/carpets/c-12.jpg",
+          "code": "C-12",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-13",
           "img": "/images/carpets/c-13.jpg",
+          "code": "C-13",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         }
       ]
     },
@@ -206,85 +238,103 @@
       "sizes": [],
       "items": [
         {
-          "code": "C-75",
           "img": "/images/carpets/c-75.jpg",
+          "code": "C-75",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-76",
           "img": "/images/carpets/c-76.jpg",
+          "code": "C-76",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-14",
           "img": "/images/carpets/c-14.jpg",
+          "code": "C-14",
           "w": 90,
           "h": 120,
           "price": 3600,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-15",
           "img": "/images/carpets/c-15.jpg",
+          "code": "C-15",
           "w": 100,
           "h": 150,
           "price": 4850,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-16",
           "img": "/images/carpets/c-16.jpg",
+          "code": "C-16",
           "w": 70,
           "h": 90,
           "price": 2950,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-17",
           "img": "/images/carpets/c-17.jpg",
+          "code": "C-17",
           "w": 140,
           "h": 70,
           "price": 3950,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-18",
           "img": "/images/carpets/c-18.jpg",
+          "code": "C-18",
           "w": 80,
           "h": 120,
           "price": 3950,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-19",
           "img": "/images/carpets/c-19.jpg",
+          "code": "C-19",
           "w": 100,
           "h": 180,
           "price": 5350,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-20",
           "img": "/images/carpets/c-20.jpg",
+          "code": "C-20",
           "w": 200,
           "h": 140,
           "price": 5950,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         }
       ]
     },
@@ -315,112 +365,136 @@
       ],
       "items": [
         {
-          "code": "C-77",
           "img": "/images/carpets/c-77.jpg",
+          "code": "C-77",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-78",
           "img": "/images/carpets/c-78.jpg",
+          "code": "C-78",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-79",
           "img": "/images/carpets/c-79.jpg",
+          "code": "C-79",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-80",
           "img": "/images/carpets/c-80.jpg",
+          "code": "C-80",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-21",
           "img": "/images/carpets/c-21.jpg",
+          "code": "C-21",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-22",
           "img": "/images/carpets/c-22.jpg",
+          "code": "C-22",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-23",
           "img": "/images/carpets/c-23.jpg",
+          "code": "C-23",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-24",
           "img": "/images/carpets/c-24.jpg",
+          "code": "C-24",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-25",
           "img": "/images/carpets/c-25.jpg",
+          "code": "C-25",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-26",
           "img": "/images/carpets/c-26.jpg",
+          "code": "C-26",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-27",
           "img": "/images/carpets/c-27.jpg",
+          "code": "C-27",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-28",
           "img": "/images/carpets/c-28.jpg",
+          "code": "C-28",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         }
       ]
     },
@@ -430,148 +504,180 @@
       "sizes": [],
       "items": [
         {
-          "code": "C-81",
           "img": "/images/carpets/c-81.jpg",
+          "code": "C-81",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-82",
           "img": "/images/carpets/c-82.jpg",
+          "code": "C-82",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-29",
           "img": "/images/carpets/c-29.jpg",
+          "code": "C-29",
           "w": 50,
           "h": 70,
           "price": 1450,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-30",
           "img": "/images/carpets/c-30.jpg",
+          "code": "C-30",
           "w": 100,
           "h": 80,
           "price": 2600,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-31",
           "img": "/images/carpets/c-31.jpg",
+          "code": "C-31",
           "w": 80,
           "h": 120,
           "price": 3300,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-32",
           "img": "/images/carpets/c-32.jpg",
+          "code": "C-32",
           "w": 80,
           "h": 120,
           "price": 3300,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-33",
           "img": "/images/carpets/c-33.jpg",
+          "code": "C-33",
           "w": 60,
           "h": 80,
           "price": 2000,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-34",
           "img": "/images/carpets/c-34.jpg",
+          "code": "C-34",
           "w": 100,
           "h": 70,
           "price": 2500,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-35",
           "img": "/images/carpets/c-35.jpg",
+          "code": "C-35",
           "w": 100,
           "h": 80,
           "price": 2600,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-36",
           "img": "/images/carpets/c-36.jpg",
+          "code": "C-36",
           "w": 70,
           "h": 140,
           "price": 3650,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-37",
           "img": "/images/carpets/c-37.jpg",
+          "code": "C-37",
           "w": 100,
           "h": 120,
           "price": 3350,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-38",
           "img": "/images/carpets/c-38.jpg",
+          "code": "C-38",
           "w": 100,
           "h": 70,
           "price": 2500,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-39",
           "img": "/images/carpets/c-39.jpg",
+          "code": "C-39",
           "w": 100,
           "h": 80,
           "price": 2600,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-40",
           "img": "/images/carpets/c-40.jpg",
+          "code": "C-40",
           "w": 80,
           "h": 120,
           "price": 3350,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-41",
           "img": "/images/carpets/c-41.jpg",
+          "code": "C-41",
           "w": 50,
           "h": 70,
           "price": 1450,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-42",
           "img": "/images/carpets/c-42.jpg",
+          "code": "C-42",
           "w": 100,
           "h": 70,
           "price": 2500,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         }
       ]
     },
@@ -581,139 +687,169 @@
       "sizes": [],
       "items": [
         {
-          "code": "C-83",
           "img": "/images/carpets/c-83.jpg",
+          "code": "C-83",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-84",
           "img": "/images/carpets/c-84.jpg",
+          "code": "C-84",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-85",
           "img": "/images/carpets/c-85.jpg",
+          "code": "C-85",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-43",
           "img": "/images/carpets/c-43.jpg",
+          "code": "C-43",
           "w": 80,
           "h": 120,
           "price": 3300,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-44",
           "img": "/images/carpets/c-44.jpg",
+          "code": "C-44",
           "w": 100,
           "h": 80,
           "price": 2600,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-45",
           "img": "/images/carpets/c-45.jpg",
+          "code": "C-45",
           "w": 100,
           "h": 80,
           "price": 2600,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-46",
           "img": "/images/carpets/c-46.jpg",
+          "code": "C-46",
           "w": 60,
           "h": 120,
           "price": 2800,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-47",
           "img": "/images/carpets/c-47.jpg",
+          "code": "C-47",
           "w": 100,
           "h": 200,
           "price": 5200,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-48",
           "img": "/images/carpets/c-48.jpg",
+          "code": "C-48",
           "w": 80,
           "h": 120,
           "price": 3300,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-49",
           "img": "/images/carpets/c-49.jpg",
+          "code": "C-49",
           "w": 100,
           "h": 80,
           "price": 2600,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-50",
           "img": "/images/carpets/c-50.jpg",
+          "code": "C-50",
           "w": 100,
           "h": 80,
           "price": 2600,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-51",
           "img": "/images/carpets/c-51.jpg",
+          "code": "C-51",
           "w": 50,
           "h": 70,
           "price": 1450,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-52",
           "img": "/images/carpets/c-52.jpg",
+          "code": "C-52",
           "w": 80,
           "h": 120,
           "price": 3300,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-53",
           "img": "/images/carpets/c-53.jpg",
+          "code": "C-53",
           "w": 100,
           "h": 80,
           "price": 2600,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-54",
           "img": "/images/carpets/c-54.jpg",
+          "code": "C-54",
           "w": 100,
           "h": 160,
           "price": 4150,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         }
       ]
     },
@@ -723,85 +859,103 @@
       "sizes": [],
       "items": [
         {
-          "code": "C-86",
           "img": "/images/carpets/c-86.jpg",
+          "code": "C-86",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-87",
           "img": "/images/carpets/c-87.jpg",
+          "code": "C-87",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-55",
           "img": "/images/carpets/c-55.jpg",
+          "code": "C-55",
           "w": 100,
           "h": 80,
           "price": 2600,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-56",
           "img": "/images/carpets/c-56.jpg",
+          "code": "C-56",
           "w": 100,
           "h": 80,
           "price": 2600,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-57",
           "img": "/images/carpets/c-57.jpg",
+          "code": "C-57",
           "w": 100,
           "h": 80,
           "price": 2600,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-58",
           "img": "/images/carpets/c-58.jpg",
+          "code": "C-58",
           "w": 100,
           "h": 140,
           "price": 3750,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-59",
           "img": "/images/carpets/c-59.jpg",
+          "code": "C-59",
           "w": 70,
           "h": 140,
           "price": 3600,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-60",
           "img": "/images/carpets/c-60.jpg",
+          "code": "C-60",
           "w": 70,
           "h": 80,
           "price": 2300,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-61",
           "img": "/images/carpets/c-61.jpg",
+          "code": "C-61",
           "w": 90,
           "h": 90,
           "price": 2900,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         }
       ]
     },
@@ -811,31 +965,37 @@
       "sizes": [],
       "items": [
         {
-          "code": "C-62",
           "img": "/images/carpets/c-62.jpg",
+          "code": "C-62",
           "w": 100,
           "h": 50,
           "price": 2100,
           "note": "Set of 2 · price per piece",
-          "note_ar": "طقم قطعتين · السعر للقطعة"
+          "note_ar": "طقم قطعتين · السعر للقطعة",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-63",
           "img": "/images/carpets/c-63.jpg",
+          "code": "C-63",
           "w": 50,
           "h": 70,
           "price": 1450,
           "note": "Set of 3 · price per piece",
-          "note_ar": "طقم ٣ قطع · السعر للقطعة"
+          "note_ar": "طقم ٣ قطع · السعر للقطعة",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-64",
           "img": "/images/carpets/c-64.jpg",
+          "code": "C-64",
           "w": 70,
           "h": 150,
           "price": 3550,
           "note": "Set of 3 · price per piece",
-          "note_ar": "طقم ٣ قطع · السعر للقطعة"
+          "note_ar": "طقم ٣ قطع · السعر للقطعة",
+          "best": false,
+          "hidden": false
         }
       ]
     },
@@ -871,49 +1031,59 @@
       ],
       "items": [
         {
-          "code": "C-65",
           "img": "/images/carpets/c-65.jpg",
+          "code": "C-65",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-66",
           "img": "/images/carpets/c-66.jpg",
+          "code": "C-66",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-67",
           "img": "/images/carpets/c-67.jpg",
+          "code": "C-67",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-68",
           "img": "/images/carpets/c-68.jpg",
+          "code": "C-68",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-69",
           "img": "/images/carpets/c-69.jpg",
+          "code": "C-69",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         }
       ]
     },
@@ -934,22 +1104,26 @@
       ],
       "items": [
         {
-          "code": "C-70",
           "img": "/images/carpets/c-70.jpg",
+          "code": "C-70",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         },
         {
-          "code": "C-71",
           "img": "/images/carpets/c-71.jpg",
+          "code": "C-71",
           "w": null,
           "h": null,
           "price": null,
           "note": "",
-          "note_ar": ""
+          "note_ar": "",
+          "best": false,
+          "hidden": false
         }
       ]
     }
