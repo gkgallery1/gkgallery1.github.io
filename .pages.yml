@@ -42,6 +42,7 @@ content:
     - {name: img, label: Photo, type: image}
     - {name: code, label: Code, type: string, description: "Filled in by itself a minute after you save (P-001... hand-painted, A-001... calligraphy). Leave it empty for new photos; don't change old codes."}
     - {name: best, label: "⭐ Best seller (الأكثر مبيعًا)", type: boolean, description: "Tick it and the painting shows in the Best sellers row at the top of the site. Untick to remove it."}
+    - {name: kind, label: "🎨 Abstract or Figurative (أبستراكت / رسومات وأشكال)", type: select, options: {values: [{value: abstract, label: "Abstract (أبستراكت)"}, {value: figurative, label: "Figurative (رسومات وأشكال)"}]}, description: "Which half of Hand-painted it shows in."}
     - {name: caption, label: Caption in English, type: string}
     - {name: caption_ar, label: Caption in Arabic, type: string}
     - {name: kids, label: "🧸 Kids' rooms (لغرف الأطفال)", type: boolean, description: "Tick it and the painting moves to the Kids' rooms section. Untick to bring it back to its own section."}

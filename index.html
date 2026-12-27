@@ -127,8 +127,8 @@ nav.links a:hover{color:var(--gold-hi)}
 .gko.v{padding:0 0 4px}
 .gko-bar{position:fixed;inset:auto 0 0;z-index:41;display:flex;justify-content:center;gap:8px;padding:8px max(12px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));background:#1b1a18;border-top:1px solid var(--gold)}
 .gko-bar button{flex:0 1 190px}
-body.gkoer{padding-bottom:64px}
-body.gkoer .fab{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+body.owner{padding-bottom:64px}
+body.owner .fab{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 #own{width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:22px;border:1px solid var(--gold);background:var(--wall);color:var(--ivory);font:400 1rem/1.7 var(--f-arb);overflow:auto}
 #own::backdrop{background:rgba(0,0,0,.72)}
 #own h3{font:700 1.25rem/1.5 var(--f-arb);margin:0 0 6px}
@@ -629,7 +629,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .dcard:hover{border-color:var(--gold)}
 .dcard:hover img{transform:scale(1.04)}
 .dcard .code-tag{bottom:8px;inset-inline-end:8px;font-style:normal;z-index:1}
-.dcard span{position:absolute;inset:auto 0 0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(20,19,17,.88));font-size:.82rem;text-align:start}
+.dcard .cap{position:absolute;inset:auto 0 0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(20,19,17,.88));font-size:.82rem;text-align:start}
 .more-row{display:flex;justify-content:center;margin-top:24px}
 /* collections hub */
 .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -704,6 +704,105 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 [dir=rtl] #mCode{text-align:right}
 [dir=rtl] .dcard .code-tag{right:auto;left:8px}
 [dir=rtl] .code-tag,[dir=rtl] .ltr{font-family:"Jost",system-ui,sans-serif}
+/* best seller mark */
+.bs{display:block;padding:.38em .5em;background:linear-gradient(90deg,var(--gold),var(--gold-hi),var(--gold));color:var(--on-gold);font:500 .74rem/1.35 var(--f-body);letter-spacing:.08em;text-align:center}
+.bs.in{display:inline-block;justify-self:start;padding:.38em 1em}
+.is-best .frame,.dcard.is-best{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+/* "order it" on every photo */
+.go{display:block;font:500 .84rem/1.4 var(--f-body);color:var(--gold-hi)}
+.card .go{padding-top:4px}
+.dcard .go{padding:9px 10px 10px;border-top:1px solid var(--line-soft);text-align:center}
+.card:hover .go,.dcard:hover .go{text-decoration:underline;text-underline-offset:4px}
+.dcard .ph{position:relative;display:block;overflow:hidden}
+.cell>.card,.cell>.dcard{align-self:start;width:100%}
+/* one-tap way between the sections */
+.secbar{border-top:1px solid var(--line-soft);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.secbar::-webkit-scrollbar{display:none}
+.secbar div{display:flex;gap:4px;width:max-content;margin:0 auto;padding:0 max(8px,env(safe-area-inset-left,0px))}
+.secbar a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;font-size:.88rem;color:var(--soft);text-decoration:none;border-bottom:2px solid transparent}
+.secbar a:hover{color:var(--gold-hi)}
+.secbar a[aria-current=true]{color:var(--gold-hi);border-color:var(--gold)}
+@media (min-width:861px){body:not(.in-col) .secbar{display:none}}
+@media (max-width:1040px){nav.links{gap:16px}nav.links a{letter-spacing:.08em}}
+.mini-steps{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 22px;padding:0;color:var(--soft);font-size:.95rem}
+.mini-steps li{display:flex;align-items:center;gap:9px}
+.mini-steps b{display:grid;place-items:center;width:26px;height:26px;flex:none;border:1px solid var(--gold);color:var(--gold-hi);font:500 .85rem/1 var(--f-body)}
+#shop .find{margin-top:20px;justify-content:center}
+/* hand-painted: abstract / figurative */
+#desTabs{grid-template-columns:1fr 1fr .55fr}
+#desTabs .tab{align-content:center}
+@media (max-width:760px){#desTabs{grid-template-columns:1fr 1fr;gap:8px}#desTabs .tab{padding:12px}#desTabs .tab b{font-size:1.2rem}#desTabs .tab small{font-size:.78rem;line-height:1.45}#desTabs .tab .cnt{font-size:1.1rem;grid-row:1;align-self:start}#desTabs .tab small{grid-column:1/-1}#desTabs .tab.all{grid-column:1/-1;padding:8px 12px}#desTabs .tab.all small{display:none}#desTabs .tab.all b{font:400 .95rem/1.4 var(--f-body)}}
+/* the price and the order button stay in reach on a phone */
+.buybar{display:none}
+@media (max-width:760px){
+  #modal,#cview,#dview{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .buybar{position:absolute;inset:auto 0 0;z-index:3;pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--gutter-r) calc(12px + env(safe-area-inset-bottom,0px)) var(--gutter-l);background:var(--wall);border-top:1px solid var(--gold)}
+  .buybar b{font-weight:500;font-size:1.02rem;line-height:1.35;color:var(--ivory);min-width:0}
+  .buybar .btn{flex:none;padding:.85em 1.3em}
+}
+@media (min-width:761px){#modal .pic,#cview .pic,#dview .pic{position:sticky;top:0;align-self:start;min-height:82vh}}
+.pick.look{animation:look 1.2s ease 2}
+@keyframes look{50%{box-shadow:0 0 0 8px rgba(var(--gold-rgb),.28)}}
+/* designers and showrooms */
+.pros-in{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(22px,4vw,56px);align-items:center;padding:clamp(22px,3.6vw,46px);border:1px solid var(--line);background:var(--wall)}
+.pros-in p{color:var(--soft)}
+.pros-in h2{margin:6px 0 12px;font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.pros-in ol{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.pros-in li{display:grid;grid-template-columns:auto 1fr;gap:2px 14px}
+.pros-in li>b:first-child{grid-row:1/3;display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--gold);color:var(--gold-hi);font:500 1.05rem/1 var(--f-body)}
+.pros-in li strong{font-weight:500}
+.pros-in li span{color:var(--muted);font-size:.92rem}
+.pros-in .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media (max-width:760px){.pros-in{grid-template-columns:1fr}.pros-in .btn{width:100%}}
+.fav-foot .btn{width:100%}
+.fav-foot .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fav-foot .two .btn{padding:.8em .5em}
+/* the list as a page: shared by link, printed or saved as PDF */
+.sheet{position:fixed;inset:0;z-index:85;overflow:auto;background:#fff;color:#1d1c1a;padding-top:env(safe-area-inset-top,0px)}
+.sheet .bar{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;background:#22211f}
+.sheet .bar .btn{padding:.7em 1.1em}
+.sheet .bar .end{margin-inline-start:auto}
+.sheet .pg{max-width:1000px;margin:0 auto;padding:26px 20px 60px}
+.sheet .hd{display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1.5px solid #b08d45}
+.sheet .hd img{height:58px;width:auto}
+.sheet .hd h2{font-size:1.7rem;line-height:1.25;color:#1d1c1a}
+.sheet .hd p{color:#5d584f;font-size:.92rem}
+.sheet ul{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sheet li{break-inside:avoid;border:1px solid #ddd6c8}
+.sheet li button{display:block;width:100%;padding:0;border:0;background:#f5f2ec;cursor:pointer}
+.sheet li img{width:100%;aspect-ratio:1;object-fit:contain}
+.sheet li div{padding:10px 12px 12px;font-size:.9rem;line-height:1.55}
+.sheet li b{font-weight:600}
+.sheet li small{display:flex;justify-content:space-between;gap:8px;font-size:.86rem;color:#4b463e}
+.sheet .ft{margin-top:22px;padding-top:12px;border-top:1px solid #ddd6c8;color:#5d584f;font-size:.86rem}
+@media (max-width:700px){.sheet ul{grid-template-columns:1fr 1fr;gap:10px}.sheet .bar .btn{flex:1;font-size:.86rem;padding:.7em .6em}}
+@media print{@page{margin:11mm}
+  body.sheet-on{background:#fff;overflow:visible!important;padding:0}body.sheet-on::before{display:none}
+  body.sheet-on>*:not(#sheet){display:none!important}
+  body.sheet-on .sheet{position:static;overflow:visible;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.sheet-on .sheet .bar{display:none}body.sheet-on .sheet .pg{padding:0;max-width:none}body.sheet-on .sheet ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* owner: add and edit */
+body.owner .fab{display:none}
+.gko{flex-wrap:wrap}.gko button{flex:1 1 42%}
+.gko button[aria-pressed=true]{background:var(--gold);color:var(--on-gold)}
+.gko-add{display:grid;place-content:center;gap:4px;min-height:190px;width:100%;border:1.5px dashed var(--gold);background:rgba(var(--gold-rgb),.06);color:var(--gold-hi);font:500 1rem/1.5 var(--f-arb);cursor:pointer;text-align:center}
+.gko-add b{font-size:2.2rem;font-weight:400;line-height:1}
+.gko-bar .plus{background:var(--gold);color:var(--on-gold);font-weight:700}
+#own label.f{display:block;margin-bottom:12px;color:var(--soft)}
+#own label.f>input,#own label.f>select,#own label.f>textarea{display:block;width:100%;margin:4px 0 0;background-color:var(--ink);border:1px solid var(--line);color:var(--ivory);padding:.65em .8em;border-radius:0;font:inherit;font-size:16px}
+#own label.f>select{padding-inline-end:2em}
+#own .duo{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+#own label.ck{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+#own label.ck input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--gold)}
+#own details{margin:4px 0 14px}#own summary{cursor:pointer;color:var(--gold-hi);min-height:40px;display:flex;align-items:center}
+#own .pickp{width:100%;margin-bottom:12px;font-family:var(--f-arb);font-size:1.05rem;letter-spacing:0}
+#own .qd{position:relative;width:fit-content;max-width:100%;margin:0 auto 8px;touch-action:none;user-select:none;-webkit-user-select:none}
+#own .qd img{display:block;max-width:100%;max-height:44dvh}
+#own .qd svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#own .qd polygon{fill:rgba(201,165,92,.12);stroke:var(--gold-hi);stroke-width:2;vector-effect:non-scaling-stroke}
+#own .qd i{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;cursor:grab;touch-action:none}
+#own .qd i::after{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 0 2px #16120a}
+#own .tip{font-size:.92rem;color:var(--muted)}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 </head>
@@ -734,6 +833,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <a href="#ready" data-i18n="nav.ready">Ready to ship</a>
       <a href="#shop" data-i18n="nav.cols">Collections</a>
       <a href="#custom" data-i18n="nav.custom">Custom order</a>
+      <a href="#pros" data-i18n="nav.pros">For designers</a>
       <a href="#visit" data-i18n="nav.contact">Contact</a>
     </nav>
     <button class="lang-btn" id="langBtn" type="button" lang="ar">عربي</button>
@@ -746,6 +846,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <span class="bag-count num" id="bagCount" hidden>0</span>
     </button>
   </div>
+  <nav class="secbar" id="secbar" aria-label="Sections" data-i18n-aria="sec.nav"><div>
+    <a href="#ready" data-sec="ready" data-i18n="col.ready">Ready to ship</a>
+    <a href="#carpet" data-sec="carpet" data-i18n="col.carpet">Carpet</a>
+    <a href="#abstract" data-sec="abstract" data-i18n="k.abstract">Abstract</a>
+    <a href="#figurative" data-sec="figurative" data-i18n="k.figurative">Figurative</a>
+    <a href="#calligraphy" data-sec="calligraphy" data-i18n="col.callig">Arabic calligraphy</a>
+    <a href="#kids" data-sec="kids" data-i18n="col.kids">Kids' rooms</a>
+    <a href="#custom" data-i18n="cus.h2">Design your own piece</a>
+  </div></nav>
 </header>
 
 <main id="top">
@@ -793,13 +902,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         </div>
         <p data-i18n="shop.p">Choose a collection to see everything in it. Or design your own piece in any size, colour and text.</p>
       </div>
+      <ol class="mini-steps">
+        <li><b>1</b><span data-i18n="ms.1">Pick a painting</span></li>
+        <li><b>2</b><span data-i18n="ms.2">Choose the size and frame</span></li>
+        <li><b>3</b><span data-i18n="ms.3">Send your order and we'll get back to you</span></li>
+      </ol>
       <div class="cols" id="cols">
         <a class="col-tile" href="#ready" data-col="ready"><img alt="" data-cover="ready"><span class="col-txt"><small class="num" data-count="ready"></small><b data-i18n="col.ready">Ready to ship</b><span data-i18n="col.ready.sub">Finished pieces with code, size and price</span></span></a>
         <a class="col-tile" href="#carpet" data-col="carpet"><img alt="" data-cover="carpet"><span class="col-txt"><small class="num" data-count="carpet"></small><b data-i18n="col.carpet">Carpet</b><span data-i18n="col.carpet.sub">Calligraphy on Turkish carpet, all sizes &amp; prices</span></span></a>
-        <a class="col-tile" href="#painted" data-col="painted"><img alt="" data-cover="painted"><span class="col-txt"><small class="num" data-count="painted"></small><b data-i18n="col.painted">Hand-painted</b><span data-i18n="col.painted.sub">Flowers, abstract and every kind of painting</span></span></a>
+        <a class="col-tile" href="#painted" data-col="painted"><img alt="" data-cover="painted"><span class="col-txt"><small class="num" data-count="painted"></small><b data-i18n="col.painted">Hand-painted</b><span data-i18n="col.painted.sub">Abstract, flowers, birds, faces and more</span></span></a>
         <a class="col-tile" href="#calligraphy" data-col="calligraphy"><img alt="" data-cover="calligraphy"><span class="col-txt"><small class="num" data-count="calligraphy"></small><b data-i18n="col.callig">Arabic calligraphy</b><span data-i18n="col.callig.sub">Arabic letters and verses on painted and relief art</span></span></a>
         <a class="col-tile wide" href="#kids" data-col="kids" hidden><img alt="" data-cover="kids"><span class="col-txt"><small class="num" data-count="kids"></small><b data-i18n="col.kids">Kids' rooms</b><span data-i18n="col.kids.sub">Simple, cheerful paintings for children's rooms</span></span></a>
       </div>
+      <form class="find" id="findCode" role="search">
+        <label for="findIn" data-i18n="find.l">Have a code?</label>
+        <input id="findIn" dir="ltr" autocomplete="off" spellcheck="false" placeholder="GK-01 / C-12">
+        <button class="btn" type="submit" data-i18n="find.b">Show</button>
+      </form>
     </div>
   </section>
 
@@ -875,6 +994,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     </div>
   </section>
 
+  <section class="sec" id="pros" style="padding-top:0;scroll-margin-top:calc(var(--hdr) + 14px)">
+    <div class="wrap"><div class="pros-in">
+      <div>
+        <p class="eyebrow" data-i18n="pro.eyebrow">For interior designers &amp; showrooms</p>
+        <h2 data-i18n="pro.h2">Working on a project?</h2>
+        <p data-i18n="pro.p">Put the pieces that suit your project in one list, with their photos, codes, sizes and prices, and send it to your client as a link or a PDF.</p>
+        <div class="row"><button class="btn solid" type="button" id="proList" data-i18n="pro.list">Open my list</button>
+          <a class="btn" id="proChat" href="#" target="_blank" rel="noopener" data-i18n="pro.chat">Talk to us about a project</a></div>
+      </div>
+      <ol>
+        <li><b>1</b><strong data-i18n="pro.1t">Tap the heart</strong><span data-i18n="pro.1">On every piece you like, from any section.</span></li>
+        <li><b>2</b><strong data-i18n="pro.2t">Share the list</strong><span data-i18n="pro.2">Your client opens it from the link, or you save it as a PDF.</span></li>
+        <li><b>3</b><strong data-i18n="pro.3t">Order it together</strong><span data-i18n="pro.3">Write the size and frame of each piece and send them to us in one go.</span></li>
+      </ol>
+    </div></div>
+  </section>
+
   <section class="sec panel" id="gallery" hidden>
     <div class="wrap">
       <a class="back-cols" href="#shop"><span aria-hidden="true" class="arr">←</span> <span data-i18n="back.cols">All collections</span></a>
@@ -929,13 +1065,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         </div>
         <p data-i18n="des.p">More of our work, made to order. Choose any design and we'll make it in your size and colours. Tap a photo to order one like it.</p>
       </div>
-      <div class="tabs" id="desTabs" role="tablist" hidden>
-        <button class="tab" type="button" role="tab" id="tab-paintings" data-cat="paintings" aria-selected="true">
-          <b data-i18n="des.paintings">Paintings</b><small data-i18n="des.paintings.sub">Flowers, abstract and every kind of painting</small><span class="cnt num" data-cnt="paintings"></span>
-        </button>
-        <button class="tab" type="button" role="tab" id="tab-calligraphy" data-cat="calligraphy" aria-selected="false">
-          <b data-i18n="des.callig">Calligraphy &amp; carpet</b><small data-i18n="des.callig.sub">Carpet, Quranic verses and Arabic lettering</small><span class="cnt num" data-cnt="calligraphy"></span>
-        </button>
+      <div class="tabs" id="desTabs" hidden>
+        <button class="tab" type="button" data-k="abstract"><b data-i18n="k.abstract">Abstract</b><small data-i18n="k.abstract.sub">Blended colours, gold leaf and texture</small><span class="cnt num"></span></button>
+        <button class="tab" type="button" data-k="figurative"><b data-i18n="k.figurative">Figurative</b><small data-i18n="k.figurative.sub">Flowers, birds, animals, faces and cubist shapes</small><span class="cnt num"></span></button>
+        <button class="tab all" type="button" data-k=""><b data-i18n="k.all">See all</b><small data-i18n="k.all.sub">Both kinds together</small><span class="cnt num"></span></button>
       </div>
       <div class="dgrid" id="dgrid" role="tabpanel"></div>
       <div class="more-row"><button class="btn" type="button" id="desMore" hidden data-i18n="des.more">Show more</button></div>
@@ -1038,11 +1171,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <footer>
   <div class="wrap">
     <span>© <span class="num" id="yr">2026</span> GK Gallery · <span data-i18n="brand.sub">Handmade paintings</span></span>
-    <form class="find" id="findCode" role="search">
-      <label for="findIn" data-i18n="find.l">Have a code?</label>
-      <input id="findIn" dir="ltr" autocomplete="off" spellcheck="false" placeholder="GK-01 / C-12">
-      <button class="btn" type="submit" data-i18n="find.b">Show</button>
-    </form>
     <a class="btn" href="#policy" data-policy><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span data-i18n="pol.short">Order &amp; exchange policy</span></a>
     <button class="btn track-open" type="button" id="trackOpen" hidden data-i18n="trk.open">Track your order</button>
     <span class="ar" style="color:var(--gold)">فن إسلامي مصنوع باليد</span>
@@ -1059,9 +1187,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <div class="pic"><img id="mImg" alt=""></div>
     <div class="body">
       <p class="eyebrow ltr" id="mCode"></p>
+      <span class="bs in" id="mBest" data-i18n="bs" hidden>★ Best seller</span>
       <p class="ar" id="mAr"></p>
       <h3 id="mTitle"></h3>
-      <div class="desc-wrap"><p id="mDesc" style="color:var(--muted)"></p><button class="desc-lang" type="button" id="mDescLang" hidden></button></div>
       <dl class="specs">
         <dt data-i18n="m.code">Code</dt><dd class="num ltr" id="mCode2"></dd>
         <dt data-i18n="cus.style">Style</dt><dd id="mStyle"></dd>
@@ -1091,10 +1219,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         </form>
         <p class="mail-out" id="backOut" role="status" hidden></p>
       </div>
+      <div class="desc-wrap"><p id="mDesc" style="color:var(--muted)"></p><button class="desc-lang" type="button" id="mDescLang" hidden></button></div>
       <p class="note" id="mNote" data-i18n="m.note">Want it in another size or with different text? Mention it in your message.</p>
       <p class="note"><a href="#policy" data-policy data-i18n="pol.link">Read our order &amp; exchange policy</a></p>
     </div>
   </div>
+  <div class="buybar"><b class="num" id="mBarP"></b><button class="btn solid" type="button" data-bar="m"></button></div>
 </div>
 
 <!-- carpet viewer -->
@@ -1108,6 +1238,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     </div>
     <div class="body">
       <p class="eyebrow"><span class="ltr" id="cvCode"></span></p>
+      <span class="bs in" id="cvBest" data-i18n="bs" hidden>★ Best seller</span>
       <h3 id="cvTitle"></h3>
       <div class="desc-wrap"><p class="note" id="cvNote"></p><button class="desc-lang" type="button" id="cvNoteLang" hidden></button></div>
       <p class="any-size" data-i18n="any.size2">✦ Any other size can be made too</p>
@@ -1125,6 +1256,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <p class="note" data-i18n="car.note">Want another size or different text? Choose "Other size", write what you want in the notes, and we'll reply with the price.</p>
     </div>
   </div>
+  <div class="buybar"><b class="num" id="cvBarP"></b><button class="btn solid" type="button" data-bar="cv"></button></div>
 </div>
 
 <!-- pick one of our pieces for the studio -->
@@ -1190,6 +1322,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     </div>
     <div class="body">
       <p class="eyebrow" id="dvCat"></p>
+      <span class="bs in" id="dvBest" data-i18n="bs" hidden>★ Best seller</span>
       <h3 id="dvTitle"></h3>
       <p class="note num" id="dvCount"></p>
       <p class="any-size" data-i18n="any.size">✦ Available in any size you want</p>
@@ -1206,6 +1339,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <p class="note" data-i18n="dv.note">We confirm the size, colours and price with you on WhatsApp before we start.</p>
     </div>
   </div>
+  <div class="buybar"><b class="num" id="dvBarP"></b><button class="btn solid" type="button" data-bar="dv"></button></div>
 </div>
 
 <!-- favourites -->
@@ -1215,7 +1349,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <button class="x" type="button" data-close aria-label="Close" data-i18n-aria="close">×</button>
   </header>
   <div class="items" id="favItems"></div>
+  <footer class="fav-foot" id="favFoot" hidden>
+    <button class="btn solid" type="button" id="favAsk" data-i18n="fav.ask">Order these</button>
+    <div class="two"><button class="btn" type="button" id="favShare" data-i18n="fav.share">Share the list</button>
+    <button class="btn" type="button" id="favPdf" data-i18n="fav.pdf">Save as PDF</button></div>
+  </footer>
 </aside>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="bar"><button class="btn solid" type="button" id="shPrint" data-i18n="sh.print">Print / PDF</button><button class="btn" type="button" id="shShare" data-i18n="fav.share">Share the list</button><button class="btn" type="button" id="shFav" data-i18n="sh.fav">Add to my favourites</button><button class="btn end" type="button" id="shX" data-i18n="cus.close">Close</button></div>
+  <div class="pg"><div class="hd"><img src="/images/logo-mark.png" alt=""><div><h2 id="shT"></h2><p id="shP"></p></div></div><ul id="shL"></ul><p class="ft" id="shF"></p></div>
+</div>
 
 <!-- selection drawer -->
 <aside class="drawer" id="drawer" hidden aria-label="Your order" data-i18n-aria="drawer">
@@ -1318,7 +1462,7 @@ const AR = {
   "shop.eyebrow":"أقسامنا","shop.h2":"حابب تتفرج على إيه؟","shop.p":"اختار قسم وشوف كل اللي فيه. أو صمّم لوحتك بالمقاس واللون والكلام اللي تحبه.",
   "col.ready":"جاهز فوري","col.ready.sub":"لوحات جاهزة بالكود والمقاس والسعر",
   "col.carpet":"سجاد","col.carpet.sub":"خط عربي على سجاد تركي بكل المقاسات والأسعار",
-  "col.painted":"رسم يدوي","col.painted.sub":"ورد وتجريدي وكل أنواع الرسم",
+  "col.painted":"رسم يدوي","col.painted.sub":"أبستراكت، وورد وطيور ووشوش ورسومات",
   "col.kids":"لغرف الأطفال","col.kids.sub":"لوحات بسيطة ومبهجة لأوض الأولاد والبنات",
   "col.callig":"حروف عربية","col.callig.sub":"حروف وآيات على لوحات مرسومة وبارزة",
   "own.b":"صمّم لوحتك","own.p":"ارفع رسمتك، اختار المقاس والبرواز، وشوفها على حيطتك قبل ما تطلب.","own.cta":"ابدأ التصميم",
@@ -1341,6 +1485,12 @@ const AR = {
   "pay.ship":"التوصيل مش محسوب في الإجمالي. تكلفته حسب منطقتك وحجم اللوحة، وهنبلغك بيها لما نكلمك.",
   "pol.link":"اقرأ سياسة الطلب والاستبدال","pol.short":"سياسة الطلب والاستبدال","pol.agree":"قريت ووافقت على","pol.name":"سياسة الطلب والاستبدال",
   "strip.1":"شغل يدوي في مصر","strip.2":"أي مقاس تختاره","strip.3":"أي رسمة تحبها",
+  "bs":"★ الأكثر مبيعًا","nav.pros":"للمهندسين","sec.nav":"الأقسام",
+  "ms.1":"اختار اللوحة","ms.2":"حدد المقاس ولون الفريم","ms.3":"ابعت طلبك، وإحنا نرد عليك",
+  "k.abstract":"أبستراكت","k.abstract.sub":"ألوان متداخلة، وورق دهب، وملمس بارز","k.figurative":"رسومات وأشكال","k.figurative.sub":"ورد وطيور وحيوانات ووشوش وتكعيبي","k.all":"شوف الكل","k.all.sub":"النوعين مع بعض",
+  "pro.eyebrow":"لمهندسين الديكور والمعارض","pro.h2":"شغّال على مشروع؟","pro.p":"اجمع اللوحات اللي تناسب مشروعك في قايمة واحدة بالصور والأكواد والمقاسات والأسعار، وابعتها للعميل لينك أو PDF.",
+  "pro.list":"افتح قايمتي","pro.chat":"كلّمنا عن مشروعك","pro.1t":"دوس على القلب","pro.1":"على كل لوحة تعجبك، من أي قسم.","pro.2t":"ابعت القايمة","pro.2":"العميل يفتحها من اللينك، أو تحفظها PDF.","pro.3t":"اطلبهم مرة واحدة","pro.3":"اكتب مقاس وفريم كل لوحة، وابعتهم لنا مع بعض.",
+  "fav.ask":"اطلب اللوحات دي","fav.share":"ابعت القايمة","fav.pdf":"احفظها PDF","sh.print":"اطبع / PDF","sh.fav":"ضيفهم للمفضلة",
   "best.eyebrow":"اللي الناس بتحبه","best.h2":"الأكثر مبيعًا",
   "news.h2":"اعرف الجديد قبل أي حد","news.p":"اللوحات الجديدة واللي بترجع تاني، توصلك على إيميلك.","news.ph":"الإيميل بتاعك","news.go":"اشترك","news.note":"إيميل واحد في اليوم بالكتير، وتقدر تلغي الاشتراك في أي وقت.",
   "news.offp":"نوقف كل إيميلات GK Gallery على العنوان ده؟","news.off":"إلغاء الاشتراك",
@@ -1387,6 +1537,15 @@ const AR = {
   "send":"أرسل الطلب على واتساب","fallback":"لم يفتح واتساب؟ راسلنا برقم طلبك على","neworder":"ابدأ طلبًا جديدًا",
   "c.Gold":"ذهبي","c.Black":"أسود","c.White":"أبيض","c.Silver":"فضي","c.Champagne":"شامبين",
   "s.Hand-painted":"مرسومة يدويًا","s.Relief":"بارزة","s.Carpet":"سجاد"
+};
+/* the project list, the "order" line on every photo */
+const LS = {
+  en: {go: "Order it →", like: "Order one like it →", see: "Choose the size and order →", bySize: "Price depends on the size", order: "Order now",
+    title: "Project list", shared: "Pieces chosen for you", n: k => k === 1 ? "1 piece" : k + " pieces", any: "Any piece can be made in another size, colour or text. Order with the code.", copied: "The link is copied. Send it to anyone.", added: "Added to your favourites", kindH: {abstract: "Abstract paintings", figurative: "Figurative paintings"},
+    chat: "Hello GK Gallery, I'm working on a project and I'd like to ask about paintings for it.\nProject type: \nNumber of pieces: \nArea: "},
+  ar: {go: "اطلبها الآن ←", like: "اطلب زيها ←", see: "اختار المقاس واطلبها ←", bySize: "السعر حسب المقاس", order: "اطلبها الآن",
+    title: "قايمة لوحات المشروع", shared: "لوحات مختارة ليك", n: k => k === 1 ? "لوحة واحدة" : k === 2 ? "لوحتين" : k <= 10 ? k + " لوحات" : k + " لوحة", any: "أي لوحة ممكن تتعمل بمقاس أو لون أو نص تاني. اطلبها بالكود.", copied: "اللينك اتنسخ، ابعته لأي حد.", added: "اتضافوا للمفضلة", kindH: {abstract: "لوحات أبستراكت", figurative: "لوحات رسومات وأشكال"},
+    chat: "مرحبًا GK Gallery، شغّال على مشروع وعايز أسأل عن لوحات ليه.\nنوع المشروع: \nعدد اللوحات: \nالمنطقة: "}
 };
 /* words used inside the page's scripts */
 const W = {
@@ -1601,23 +1760,33 @@ const NEWS_ON = true;
 /* ===== owner mode: open https://gkgallery1.github.io/#edit and type the password once on that phone.
    The password is checked by the order system (OWNER_PASS), never here. A removed painting is only marked "hidden", so it can come back. ===== */
 const OWN = {
-  tok: "", on: false,
-  load(){ try { this.tok = localStorage.getItem("gk-own") || ""; } catch(e){} this.on = !!this.tok; },
+  tok: "", on: false, v: 1,   /* v: 2 = the order system has the file that can add and edit */
+  load(){ try { this.tok = localStorage.getItem("gk-own") || ""; this.v = +localStorage.getItem("gk-own-v") || 1; } catch(e){} this.on = !!this.tok; },
+  async ready(){ if (this.v >= 2) return true; const r = await this.ask({op: "ping"}); if (r.ok && r.v >= 2){ this.v = 2; try { localStorage.setItem("gk-own-v", "2"); } catch(e){} } return this.v >= 2; },
   save(t){ this.tok = t; this.on = !!t; try { t ? localStorage.setItem("gk-own", t) : localStorage.removeItem("gk-own"); } catch(e){} },
   /* the site takes a minute or two to publish a change: until then this phone applies it itself */
   recent(){ try { return JSON.parse(localStorage.getItem("gk-own-recent") || "[]").filter(r => Date.now() - r.at < 6e5); } catch(e){ return []; } },
   note(kind, code, img, set){ try { localStorage.setItem("gk-own-recent", JSON.stringify([...this.recent(), {kind, code, img, set, at: Date.now()}])); } catch(e){} },
+  noteAdd(add){ try { localStorage.setItem("gk-own-recent", JSON.stringify([...this.recent(), {add, at: Date.now()}])); } catch(e){} },
+  RAW: "https://raw.githubusercontent.com/gkgallery1/gkgallery1.github.io/main",   /* a new photo opens from here until the site publishes it */
   patch(pd, dd, cd){
     if (!this.on) return;
     const arr = a => Array.isArray(a) ? a.filter(Boolean) : [], c = v => String(v == null ? "" : v).trim().toUpperCase();
-    const all = {piece: arr(pd.pieces), design: [...arr(dd.paintings), ...arr(dd.calligraphy)], carpet: arr(cd.collections).flatMap(x => arr(x.items))};
     this.recent().forEach(r => {
+      const all = {piece: arr(pd.pieces), design: [...arr(dd.paintings), ...arr(dd.calligraphy)], carpet: arr(cd.collections).flatMap(x => arr(x.items))};
+      if (r.add){
+        const a = r.add; if (Object.values(all).flat().some(i => i.img === a.item.img)) return;
+        const g = a.place === "carpet" ? arr(cd.collections).find(x => (x.name || x.name_ar) === a.group) : null;
+        const l = a.place === "ready" ? (pd.pieces = pd.pieces || []) : a.place === "carpet" ? g && (g.items = g.items || []) : a.place === "calligraphy" ? (dd.calligraphy = dd.calligraphy || []) : (dd.paintings = dd.paintings || []);
+        const it = {...a.item, img: this.RAW + a.item.img}; if (!l) return;
+        a.place === "kids" ? l.push(it) : l.splice(l.length ? 1 : 0, 0, it); return;
+      }
       const l = all[r.kind] || [], x = l.find(i => c(i.code) && c(i.code) === c(r.code)) || l.find(i => !c(i.code) && i.img === r.img); if (!x) return;
       Object.assign(x, r.set); if (r.set.hidden === false && x.status === "hidden") x.status = "available";
     });
   },
   async ask(body){
-    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 45000);
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), body.op === "add" ? 120000 : 45000);
     try {
       const r = await fetch(ORDERS_HOOK, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({action: "own", token: this.tok, ...body}), signal: ctl.signal});
       const x = await r.text(); return x.trim() === "bad" ? {ok: false, err: "old"} : JSON.parse(x);
@@ -1687,6 +1856,10 @@ const LRI = s => LANG === "ar" ? "\u2066" + s + "\u2069" : s;
 let toastT;
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2200); }
 
+const bestTag = x => x.best === true ? `<b class="bs">${tx("bs")}</b>` : "";
+const goLine = t => `<i class="go" style="font-style:normal">${esc(t)}</i>`;
+const ownTile = (place, group) => OWN.on ? `<button class="gko-add" type="button" lang="ar" dir="rtl" data-own="add" data-own-place="${place}"${group >= 0 ? ` data-own-group="${group}"` : ""}><b>＋</b>ضيفي لوحة هنا</button>` : "";
+
 /* ===== gallery ===== */
 const STYLES = ["All", "Hand-painted", "Relief", "Carpet"];
 let filter = "All", sort = "featured";
@@ -1702,19 +1875,20 @@ function renderGrid(){
   if (sort === "low") list = [...list].sort((a,b) => a.price - b.price);
   if (sort === "high") list = [...list].sort((a,b) => b.price - a.price);
   if (sort === "size") list = [...list].sort((a,b) => a.w*a.h - b.w*b.h);
-  $("#grid").innerHTML = list.length ? list.map(p => `
-    <div class="cell"><button class="card${p.sold ? " is-sold" : ""}" type="button" data-code="${esc(p.code)}" aria-label="${esc(p.code)}, ${esc(pTitle(p))}, ${sizeTxt(p)}, ${p.sold ? L().sold : fmt(p.price)}">
+  $("#grid").innerHTML = ownTile("ready") + (list.length ? list.map(p => `
+    <div class="cell"><button class="card${p.sold ? " is-sold" : ""}${p.best === true ? " is-best" : ""}" type="button" data-code="${esc(p.code)}" aria-label="${esc(p.code)}, ${esc(pTitle(p))}, ${sizeTxt(p)}, ${p.sold ? L().sold : fmt(p.price)}">
       <div class="frame">
         <div class="clip"><img src="${safeImg(p.img)}" alt="" loading="lazy"></div>
         <span class="badge${p.sold ? " sold" : ""}">${p.sold ? L().sold : L().ready}</span>
         <span class="code-tag ltr">${esc(p.code)}</span>
-      </div>
+      </div>${bestTag(p)}
       <div class="info">
         ${pLine(p) ? `<span class="ar">${esc(pLine(p))}</span>` : ""}
         <h3>${esc(pTitle(p))}</h3>
         <div class="meta"><span class="num">${sizeHtml(p)}</span><span class="price num">${p.sold ? soldHint() : fmt(p.price)}</span></div>
+        ${goLine(p.sold ? LS[LANG].like : LS[LANG].go)}
       </div>
-    </button>${quick(p.code)}</div>`).join("") : `<p class="empty">${L().noStyle}</p>`;
+    </button>${quick(p.code)}</div>`).join("") : `<p class="empty">${L().noStyle}</p>`);
   $("#factCount").textContent = PIECES.filter(p => !p.sold).length;
 }
 $("#chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; filter = b.dataset.s; renderChips(); renderGrid(); });
@@ -1723,33 +1897,34 @@ $("#grid").addEventListener("click", e => { const c = e.target.closest(".card");
 
 /* ===== design galleries (not for direct sale: order one like it) ===== */
 const CATCOL = {paintings: "painted", calligraphy: "calligraphy", kids: "kids"};
-let dcat = DESIGNS.paintings.length ? "paintings" : "calligraphy", dshown = 24, dindex = 0;
+let dcat = DESIGNS.paintings.length ? "paintings" : "calligraphy", dkind = "", dshown = 24, dindex = 0;
+/* hand-painted has two halves: "abstract" and "figurative" ("kind" in data/designs.json); no kind = figurative */
+const kindOf = d => d.kind === "abstract" ? "abstract" : "figurative";
+const dList = () => dcat === "paintings" && dkind ? DESIGNS.paintings.filter(d => kindOf(d) === dkind) : DESIGNS[dcat];
 function renderDesigns(){
+  $("#desTabs").hidden = dcat !== "paintings";
   document.querySelectorAll("#desTabs .tab").forEach(b => {
-    b.setAttribute("aria-selected", b.dataset.cat === dcat);
-    b.querySelector("[data-cnt]").textContent = DESIGNS[b.dataset.cat].length;
+    const k = b.dataset.k; b.setAttribute("aria-pressed", k === dkind); b.setAttribute("aria-selected", k === dkind);
+    b.querySelector(".cnt").textContent = k ? DESIGNS.paintings.filter(d => kindOf(d) === k).length : DESIGNS.paintings.length;
   });
-  const list = DESIGNS[dcat];
-  $("#desH2").textContent = L().catH[dcat];
+  const list = dList();
+  $("#desH2").textContent = dcat === "paintings" && dkind ? LS[LANG].kindH[dkind] : L().catH[dcat];
   $("#dgrid").setAttribute("aria-labelledby", "desH2");
-  $("#dgrid").innerHTML = list.length ? list.slice(0, dshown).map((d, i) => `
-    <div class="cell"><button class="dcard${dcat === "kids" && d.also ? " whole" : ""}" type="button" data-i="${i}" aria-label="${esc(d.code + " · " + (d.cap || L().design))}">
-      <img src="${safeImg(d.img)}" alt="" loading="lazy">
+  $("#dgrid").innerHTML = ownTile(dcat === "paintings" ? dkind || "abstract" : dcat) + (list.length ? list.slice(0, dshown).map((d, i) => `
+    <div class="cell"><button class="dcard${dcat === "kids" && d.also ? " whole" : ""}${d.best ? " is-best" : ""}" type="button" data-i="${i}" aria-label="${esc(d.code + " · " + (d.cap || L().design))}">
+      <span class="ph"><img src="${safeImg(d.img)}" alt="" loading="lazy">
       <em class="code-tag ltr">${esc(d.code)}</em>
-      ${d.cap ? `<span>${esc(d.cap)}</span>` : ""}
-    </button>${quick(d.code)}</div>`).join("") : `<p class="empty">${L().noDesigns}</p>`;
+      ${d.cap ? `<span class="cap">${esc(d.cap)}</span>` : ""}</span>${bestTag(d)}${goLine(LS[LANG].like)}
+    </button>${quick(d.code)}</div>`).join("") : `<p class="empty">${L().noDesigns}</p>`);
   $("#desMore").hidden = list.length <= dshown;
   $("#factDesigns").textContent = DESIGNS.paintings.length + DESIGNS.calligraphy.length + DESIGNS.kids.filter(d => d.kids).length + (typeof CITEMS !== "undefined" ? CITEMS.length : 0);
 }
-$("#desTabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; dcat = b.dataset.cat; dshown = 24; renderDesigns(); });
-$("#desTabs").addEventListener("keydown", e => {
-  if (!["ArrowLeft","ArrowRight"].includes(e.key)) return;
-  dcat = dcat === "paintings" ? "calligraphy" : "paintings"; dshown = 24; renderDesigns(); $("#tab-" + dcat).focus();
-});
+$("#desTabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) location.hash = b.dataset.k || "painted"; });
 $("#desMore").addEventListener("click", () => { dshown += 24; renderDesigns(); });
 $("#dgrid").addEventListener("click", e => { const c = e.target.closest(".dcard"); if (c) openDesign(+c.dataset.i); });
 function fillDesign(){
-  const list = DESIGNS[dcat], d = list[dindex]; if (!d) return;
+  const list = dList(), d = list[dindex]; if (!d) return;
+  $("#dvBest").hidden = !d.best;
   $("#dvImg").src = safeImg(d.img); $("#dvImg").alt = d.cap || L().cat[dcat];
   $("#dvCat").innerHTML = `${esc(L().cat[dcat])} · <span class="ltr">${esc(d.code)}</span>`;
   $("#dvTitle").textContent = d.cap || `${L().design} ${d.code}`;
@@ -1759,15 +1934,15 @@ function fillDesign(){
   $("#dvPrev").setAttribute("aria-label", tx(LANG === "ar" ? "dv.next" : "dv.prev"));
   $("#dvNext").setAttribute("aria-label", tx(LANG === "ar" ? "dv.prev" : "dv.next"));
 }
-function openDesign(i){ dindex = i; fillDesign(); showOverlay($("#dview")); track("فتح تصميم: " + ((DESIGNS[dcat][i] || {}).code || "")); }
-function stepDesign(k){ const n = DESIGNS[dcat].length; dindex = (dindex + k + n) % n; fillDesign(); }
+function openDesign(i){ dindex = i; fillDesign(); showOverlay($("#dview")); track("فتح تصميم: " + ((dList()[i] || {}).code || "")); }
+function stepDesign(k){ const n = dList().length; dindex = (dindex + k + n) % n; fillDesign(); }
 $("#dvPrev").addEventListener("click", () => stepDesign(LANG === "ar" ? 1 : -1));
 $("#dvNext").addEventListener("click", () => stepDesign(LANG === "ar" ? -1 : 1));
 document.addEventListener("keydown", e => {
   if ($("#dview").hidden || !["ArrowLeft","ArrowRight"].includes(e.key)) return;
   stepDesign((e.key === "ArrowRight") === (LANG !== "ar") ? 1 : -1);
 });
-$("#dvCustom").addEventListener("click", () => { const d = DESIGNS[dcat][dindex]; if (d) openWall({code: d.code, img: d.img}); });
+$("#dvCustom").addEventListener("click", () => { const d = dList()[dindex]; if (d) openWall({code: d.code, img: d.img}); });
 
 /* ===== carpet catalogue (data/carpets.json): collections, each with photos; sizes either per photo or for the whole collection ===== */
 const CARPETS = STATE.carpets;
@@ -1782,15 +1957,15 @@ function renderCarpets(){
   $("#cchips").innerHTML = [[-1, L().all, CITEMS.length], ...CARPETS.map((c, i) => [i, colName(c), c.items.length]).filter(x => x[2])]
     .map(([i, name, n]) => `<button class="chip" type="button" aria-pressed="${i === cfilter}" data-ci="${i}">${esc(name)} <span class="num">(${n})</span></button>`).join("");
   const list = cList();
-  $("#cgrid").innerHTML = list.length ? list.slice(0, cshown).map((it, i) => {
+  $("#cgrid").innerHTML = ownTile("carpet", cfilter) + (list.length ? list.slice(0, cshown).map((it, i) => {
     const sz = cSizes(it), many = sz.length > 1, min = sz.length ? Math.min(...sz.map(x => x.price)) : null;
     const left = !sz.length ? "" : many ? L().sizesN(sz.length) : `${dims(sz[0].w, sz[0].h)} ${L().cm}`;
     const right = !sz.length ? L().onRequest : many ? L().from + fmt(min) : fmt(sz[0].price);
-    return `<div class="cell"><button class="card ccard" type="button" data-i="${i}" aria-label="${esc(it.code)}, ${esc(colName(CARPETS[it.ci]))}, ${esc(right)}">
-      <div class="frame"><div class="clip"><img src="${safeImg(it.img)}" alt="" loading="lazy"></div><span class="code-tag ltr">${esc(it.code)}</span></div>
+    return `<div class="cell"><button class="card ccard${it.best ? " is-best" : ""}" type="button" data-i="${i}" aria-label="${esc(it.code)}, ${esc(colName(CARPETS[it.ci]))}, ${esc(right)}">
+      <div class="frame"><div class="clip"><img src="${safeImg(it.img)}" alt="" loading="lazy"></div><span class="code-tag ltr">${esc(it.code)}</span></div>${bestTag(it)}
       <div class="info"><span class="col">${esc(colName(CARPETS[it.ci]))}</span>${cNote(it) ? `<span class="cnote">${esc(cNote(it))}</span>` : ""}
-        <div class="meta"><span class="num">${left}</span><span class="price num">${right}</span></div></div>
-    </button>${quick(it.code)}</div>`; }).join("") : `<p class="empty">${L().carpetsEmpty}</p>`;
+        <div class="meta"><span class="num">${left}</span><span class="price num">${right}</span></div>${goLine(LS[LANG].see)}</div>
+    </button>${quick(it.code)}</div>`; }).join("") : `<p class="empty">${L().carpetsEmpty}</p>`);
   $("#carMore").hidden = list.length <= cshown;
 }
 $("#cchips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; cfilter = +b.dataset.ci; cshown = 12; renderCarpets(); });
@@ -1799,7 +1974,7 @@ $("#cgrid").addEventListener("click", e => { const c = e.target.closest(".ccard"
 function fillCarpet(){
   const list = cList(), it = list[cidx]; if (!it) return;
   $("#cvImg").src = safeImg(it.img); $("#cvImg").alt = colName(CARPETS[it.ci]) + " " + it.code;
-  $("#cvCode").textContent = it.code;
+  $("#cvCode").textContent = it.code; $("#cvBest").hidden = !it.best;
   $("#cvTitle").textContent = colName(CARPETS[it.ci]);
   setDescText($("#cvNote"), $("#cvNoteLang"), lg => cNoteIn(it, lg) || (lg === LANG ? cNote(it) : ""));
   $("#cvPrev").hidden = $("#cvNext").hidden = list.length < 2;
@@ -1829,7 +2004,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#polic
 function fillPiece(){
   const p = current; if (!p) return;
   $("#mImg").src = safeImg(p.img); $("#mImg").alt = L().piece(tStyle(p.style)) + ", " + pTitle(p);
-  $("#mCode").textContent = p.code; $("#mCode2").textContent = p.code;
+  $("#mBest").hidden = p.best !== true; $("#mCode").textContent = p.code; $("#mCode2").textContent = p.code;
   $("#mAr").textContent = pLine(p); $("#mAr").hidden = !pLine(p);
   $("#mTitle").textContent = pTitle(p); setDescText($("#mDesc"), $("#mDescLang"), lg => pDescIn(p, lg));
   $("#mStyle").textContent = tStyle(p.style); $("#mSize").innerHTML = sizeHtml(p); $("#mFrame").textContent = tColour(p.frame);
@@ -1843,8 +2018,24 @@ function fillPiece(){
   $("#mWa").hidden = !p.sold && p.price > 0; $("#mAgreeBox").hidden = !p.sold;
   $("#mBack").hidden = !(NEWS_ON && p.sold);
   $("#mBuy").hidden = p.sold || !p.price; $("#mAdd").hidden = !canAdd(p.code);
-  $("#mAdd").textContent = inCart(p.code) ? L().inBag : L().addBag;
+  $("#mAdd").textContent = inCart(p.code) ? L().inBag : L().addBag; barSync();
 }
+/* phones: price and order button always at the bottom of the open painting */
+const BAR = {m: () => $("#mBuy").hidden ? $("#mWa") : $("#mBuy"), cv: () => $("#cvWa"), dv: () => $("#dvWa")};
+function barSync(){
+  const set = (v, p, t) => { $(`#${v}BarP`).textContent = p; document.querySelector(`[data-bar="${v}"]`).textContent = t; };
+  if (current) set("m", current.sold ? L().sold : fmt(current.price), $("#mBuy").hidden ? $("#mWa span").textContent : tx("m.buy"));
+  set("cv", $("#cvPrice").textContent, LS[LANG].order); set("dv", LS[LANG].bySize, LS[LANG].order);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-bar]"); if (!b) return;
+  const v = b.dataset.bar, box = $(`#${v}Pick`).querySelector("[data-pick]"), a = box && pickOf(box.dataset.pick);
+  /* size and frame first: take the visitor there */
+  if (a && !$(`#${v}Pick`).hidden && (!a.frame || !((sizesOf(a.code).length && !a.other) ? listed(a) : okSide(a.w) && okSide(a.h)))){
+    box.scrollIntoView({block: "start", behavior: smooth()}); box.classList.remove("look"); void box.offsetWidth; box.classList.add("look"); return;
+  }
+  BAR[v]().click();
+});
 function openPiece(code){
   const p = PIECES.find(x => x.code === code); if (!p) return; current = p;
   track("فتح لوحة جاهزة: " + p.code);
@@ -2092,7 +2283,7 @@ function askPayload(list, k){
 /* which designs each send button sends */
 function askOf(id){
   if (/^askSend/.test(id)) return {k: "ask", list: asks, root: $("#items")};
-  if (id === "dvWa"){ const d = DESIGNS[dcat][dindex]; return d && {k: "design", list: [pickOf(d.code)], root: $("#dvPick")}; }
+  if (id === "dvWa"){ const d = dList()[dindex]; return d && {k: "design", list: [pickOf(d.code)], root: $("#dvPick")}; }
   if (/^cv(Wa|Ig)$/.test(id)){ const it = cList()[cidx]; return it && {k: "carpet", list: [pickOf(it.code)], root: $("#cvPick")}; }
   if (id === "mWa" && current && current.sold) return {k: "piece", list: [pickOf(current.code)], root: $("#mPick")};
   return null;
@@ -2102,6 +2293,7 @@ function askLinks(){
     const o = askOf(id); if (!o || !o.list.length) return;
     const t = askText(o.list, o.k); $("#" + id).href = waLink(t);
     if (id === "cvWa"){ altIg("#cvIg", t); $("#cvPrice").textContent = priceTxt(o.list[0]); }
+    barSync();
     if (id === "askSend") altIg("#askSendIg", t);
   });
   if (!asks.length) $("#askSendIg").hidden = true;
@@ -2144,6 +2336,8 @@ function ownRow(code, v){
   if (!OWN.on) return "";
   const x = ITEM.get(code); if (!x) return "";
   const b = (op, t, c) => `<button type="button" data-own="${op}" data-own-code="${esc(code)}"${c ? ` class="${c}"` : ""}>${t}</button>`;
+  if (OWN.v >= 2){ const on = (x.p || x.it || x.d).best === true;
+    return `<div class="gko${v ? " v" : ""}" lang="ar" dir="rtl">${b("edit", "عدّليها")}<button type="button" data-own="best" data-own-code="${esc(code)}" aria-pressed="${on}">${on ? "★" : "☆"} بيست سيلر</button>${x.kind === "piece" ? b("sold", x.p.sold ? "متاحة تاني" : "اتباعت") : ""}${b("del", "شيلها", "del")}</div>`; }
   return `<div class="gko${v ? " v" : ""}" lang="ar" dir="rtl">${b("del", "شيلها", "del")}${x.kind === "piece" ? b("price", "السعر") + b("sold", x.p.sold ? "متاحة تاني" : "اتباعت") : ""}</div>`;
 }
 function syncQuick(){
@@ -2176,6 +2370,7 @@ function renderFav(){
     return `<div class="item"><button class="fav-ph" type="button" data-open="${esc(c)}" aria-label="${esc(x.name)}"><img src="${safeImg(x.img)}" alt=""></button>
       <div><b>${esc(x.name)}</b><small class="num"><span class="ltr">${esc(c)}</span> · ${esc(sub)}</small>${canAdd(c) ? `<button class="link-btn" type="button" data-add="${esc(c)}"><span class="t"></span></button>` : ""}</div>
       <button class="rm" type="button" data-fav-rm="${esc(c)}">${L().remove}</button></div>`; }).join("") : `<p class="note" style="padding:24px 0">${esc(PT().favEmpty)}</p>`;
+  $("#favFoot").hidden = !favs.length; $("#proChat").href = waLink(LS[LANG].chat);
   syncQuick();
 }
 function openItem(code){
@@ -2191,6 +2386,46 @@ document.addEventListener("click", e => {
   else if (b.dataset.add) toggleAdd(b.dataset.add);
 });
 $("#favBtn").addEventListener("click", () => { renderFav(); showOverlay($("#fav")); });
+$("#proList").addEventListener("click", () => { renderFav(); showOverlay($("#fav")); });
+$("#favAsk").addEventListener("click", () => { favs.filter(c => canAdd(c) && !inCart(c)).slice(0, 40).forEach(c => toggleAdd(c, true)); closeAll(); openBag(1); track("طلب من المفضلة"); });
+/* the project list: a page of its own, opened from the favourites or from a shared link (?list=P-001,C-12) */
+let SHEET = [];
+function sheetPrice(code){
+  const x = ITEM.get(code), row = (a, b) => `<small class="num"><span>${a}</span><span>${esc(b)}</span></small>`;
+  if (x.kind === "piece") return row(sizeHtml(x.p), x.p.sold ? L().sold : fmt(x.p.price));
+  const sz = sizesOf(code); return sz.length ? sz.map(z => row(`${dims(z.w, z.h)} ${L().cm}`, fmt(z.price))).join("") : row(esc(LS[LANG].bySize), "");
+}
+function fillSheet(shared){
+  const T = LS[LANG], c = CONFIG;
+  $("#shT").textContent = shared ? T.shared : T.title;
+  $("#shP").innerHTML = `<bdi>GK Gallery</bdi> · ${T.n(SHEET.length)} · ${new Date().toLocaleDateString(LANG === "ar" ? "ar-EG-u-nu-latn" : "en-GB", {day: "numeric", month: "long", year: "numeric"})}`;
+  $("#shL").innerHTML = SHEET.map(code => { const a = about(code); return `<li><button type="button" data-sh="${esc(code)}" aria-label="${esc(code)}"><img src="${safeImg(a.img)}" alt=""></button><div><b class="ltr">${esc(code)}</b> · ${esc(a.name)}${sheetPrice(code)}</div></li>`; }).join("");
+  $("#shF").innerHTML = esc(T.any) + `<br><span class="ltr">${esc(location.host)}</span>` + (IG_USER ? ` · <span class="ltr">@${esc(IG_USER)}</span>` : "") + (c.phones.length ? ` · <span class="ltr">${esc(c.phones.join(" / "))}</span>` : "");
+}
+function openSheet(codes, shared){
+  SHEET = [...new Set(codes)].filter(c => ITEM.has(c)).slice(0, 60); if (!SHEET.length) return false;
+  closeAll(); fillSheet(shared); $("#shFav").hidden = !shared; $("#sheet").dataset.shared = shared ? 1 : "";
+  $("#sheet").hidden = false; $("#sheet").scrollTop = 0; document.body.classList.add("sheet-on"); document.body.style.overflow = "hidden"; $("#shX").focus({preventScroll: true});
+  track(shared ? "فتح قايمة مبعوتة" : "قايمة مشروع"); return true;
+}
+function closeSheet(){ $("#sheet").hidden = true; document.body.classList.remove("sheet-on"); document.body.style.overflow = ""; if (/[?&]list=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash); }
+async function shareList(codes){
+  const url = location.origin + "/?list=" + codes.map(encodeURIComponent).join(","), T = LS[LANG];
+  track("بعت قايمة");
+  if (navigator.share && matchMedia("(pointer:coarse)").matches){ try { return await navigator.share({title: "GK Gallery · " + T.title, url}); } catch(e){ if (e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(url); toast(T.copied); } catch(e){ prompt(T.copied, url); }
+}
+async function printSheet(){
+  const im = [...$("#shL").querySelectorAll("img")];
+  await Promise.race([Promise.all(im.map(i => i.complete ? 0 : new Promise(k => i.onload = i.onerror = k))), new Promise(k => setTimeout(k, 8000))]);
+  const t = document.title; document.title = "GK Gallery - " + LS[LANG].title; window.print(); document.title = t;
+}
+$("#favShare").addEventListener("click", () => shareList(favs)); $("#shShare").addEventListener("click", () => shareList(SHEET));
+$("#favPdf").addEventListener("click", () => openSheet(favs) && printSheet()); $("#shPrint").addEventListener("click", printSheet);
+$("#shX").addEventListener("click", closeSheet);
+$("#shFav").addEventListener("click", () => { favs = [...new Set([...favs, ...SHEET])]; store.set("gk-fav", favs); renderFav(); toast(LS[LANG].added); closeSheet(); showOverlay($("#fav")); });
+$("#shL").addEventListener("click", e => { const b = e.target.closest("[data-sh]"); if (b){ closeSheet(); openItem(b.dataset.sh); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#sheet").hidden) closeSheet(); });
 
 /* ===== design studio: the visitor picks or uploads a design, crops it to the frame, tries it on a photo of their wall at its real size ===== */
 const FRAME_BG = {Gold:"linear-gradient(135deg,#8c6a2c,#e9cf8c 28%,#b48c46 52%,#f1dc9e 74%,#9a7633)",
@@ -2522,7 +2757,7 @@ async function openWall(it){
   try {
     const [qs, im] = await Promise.all([wallCorners(), loadImg(src, !/^data:/.test(src))]);
     if (n !== TW.n) return;
-    const q = qs["/" + String(it.img).replace(/^https:\/\/gkgallery1\.github\.io/, "").replace(/^\//, "")];
+    const q = qs["/" + String(it.img).replace(OWN.RAW, "").replace(/^https:\/\/gkgallery1\.github\.io/, "").replace(/^\//, "")];
     TW.art = flatArt(im, q, it.r, 1100); TW.r = TW.art.height / TW.art.width;
     $("#twArt").classList.toggle("round", !!(q && q[8]));
   } catch(_){ if (n === TW.n){ closeWall(); toast(T.bad); } return; }
@@ -2738,7 +2973,7 @@ let BEST = [];
 function renderBest(){
   BEST = bestList();
   $("#best").hidden = !BEST.length;
-  $("#bestRow").innerHTML = BEST.map((b, i) => `<div class="cell"><button class="card${b.sold ? " is-sold" : ""}" type="button" data-i="${i}">
+  $("#bestRow").innerHTML = BEST.map((b, i) => `<div class="cell"><button class="card is-best${b.sold ? " is-sold" : ""}" type="button" data-i="${i}">
       <div class="frame"><div class="clip"><img src="${safeImg(b.img)}" alt="" loading="lazy"></div>${b.sold ? `<span class="badge sold">${L().sold}</span>` : ""}<span class="code-tag ltr">${esc(b.code)}</span></div>
       <div class="info"><h3>${esc(b.name)}</h3>${b.sub ? `<div class="meta"><span class="price num">${b.sub}</span></div>` : ""}</div>
     </button>${quick(b.code)}</div>`).join("");
@@ -2785,6 +3020,7 @@ function renderAll(){
   if (!$("#modal").hidden) fillPiece();
   if (!$("#dview").hidden) fillDesign();
   if (!$("#cview").hidden) fillCarpet();
+  if (!$("#sheet").hidden) fillSheet(!!$("#sheet").dataset.shared);
 }
 document.getElementById("langBtn").addEventListener("click", () => {
   LANG = LANG === "ar" ? "en" : "ar"; DESC_LANG = null;
@@ -2795,8 +3031,8 @@ document.getElementById("langBtn").addEventListener("click", () => {
 renderAll();
 
 /* ===== collections: one open at a time ===== */
-const COLS = {ready: "gallery", carpet: "carpets", painted: "designs", calligraphy: "designs", kids: "designs"};
-const DCOL = {painted: "paintings", calligraphy: "calligraphy", kids: "kids"};
+const COLS = {ready: "gallery", carpet: "carpets", painted: "designs", calligraphy: "designs", kids: "designs", abstract: "designs", figurative: "designs"};
+const DCOL = {painted: "paintings", abstract: "paintings", figurative: "paintings", calligraphy: "calligraphy", kids: "kids"};
 const OLD_HASH = {gallery: "ready", carpets: "carpet", designs: "painted"};
 var openColName = "";
 const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
@@ -2806,14 +3042,17 @@ function renderCols(){
   $("#cols").classList.toggle("five", !!DESIGNS.kids.length); $('.col-tile[data-col="kids"]').hidden = !DESIGNS.kids.length;
   document.querySelectorAll("[data-cover]").forEach(img => { const c = cover[img.dataset.cover]; if (c && c.img) img.src = safeImg(c.img); });
   document.querySelectorAll("[data-count]").forEach(el => el.textContent = L().pieces(count[el.dataset.count]));
-  document.querySelectorAll(".col-tile").forEach(t => t.setAttribute("aria-current", t.dataset.col === openColName));
+  document.querySelectorAll(".col-tile").forEach(t => t.setAttribute("aria-current", t.dataset.col === (/^(abstract|figurative)$/.test(openColName) ? "painted" : openColName)));
+  document.body.classList.toggle("in-col", !!openColName);
+  document.querySelectorAll("[data-sec]").forEach(a => { const on = a.dataset.sec === openColName; a.setAttribute("aria-current", on); if (on){ const b = $("#secbar"), r = a.getBoundingClientRect(), q = b.getBoundingClientRect(); b.scrollLeft += r.left + r.width / 2 - q.left - q.width / 2; } });
+  $('[data-sec="kids"]').hidden = !DESIGNS.kids.length; setHdr();
 }
 function openCol(name, scroll){
   if (!COLS[name]) return;
-  if (openColName !== name) track("فتح قسم: " + ({ready:"جاهز فوري", carpet:"سجاد", painted:"رسم يدوي", calligraphy:"حروف عربية", kids:"لغرف الأطفال"})[name]);
+  if (openColName !== name) track("فتح قسم: " + ({ready:"جاهز فوري", carpet:"سجاد", painted:"رسم يدوي", calligraphy:"حروف عربية", kids:"لغرف الأطفال", abstract:"أبستراكت", figurative:"رسومات وأشكال"})[name]);
   openColName = name;
   Object.values(COLS).forEach(id => $("#" + id).hidden = id !== COLS[name]);
-  if (DCOL[name]){ dcat = DCOL[name]; dshown = 24; renderDesigns(); }
+  if (DCOL[name]){ dcat = DCOL[name]; dkind = LS.en.kindH[name] ? name : ""; dshown = 24; renderDesigns(); }
   renderCols();
   if (scroll !== false) $("#" + COLS[name]).scrollIntoView({behavior: smooth()});
 }
@@ -2831,12 +3070,14 @@ document.addEventListener("click", e => {
 });
 renderCols();
 if (!new URLSearchParams(location.search).get("code")) routeHash();
+/* the letters load a moment later and move the page a little: line the section up again */
+if (openColName && document.fonts) document.fonts.ready.then(() => { setHdr(); const s = openColName && $("#" + COLS[openColName]); if (s && Math.abs(s.getBoundingClientRect().top - hdr.offsetHeight) < 160) s.scrollIntoView({behavior: "instant"}); });
 
 /* ===== owner mode: the buttons and windows ===== */
 const OWN_ERR = {pass: "الباسورد مش مظبوط، جربي تاني.", busy: "محاولات غلط كتير. استني ربع ساعة وجربي تاني.", auth: "محتاجة تكتبي الباسورد تاني.",
   old: "لسه فاضل تركيب الملف الجديد في نظام الأوردرات.", setup: "لسه ما كتبتيش الباسورد في نظام الأوردرات (OWNER_PASS).", weak: "الباسورد اللي في نظام الأوردرات قصير، خليه 8 حروف أو أكتر.",
   token: "ناقص GITHUB_TOKEN في نظام الأوردرات.", git: "GitHub ما قبلش التعديل. لو اتكرر، ممكن التوكن يكون انتهى.", again: "في تعديل تاني شغال في نفس الوقت. استني شوية وجربي تاني.",
-  gone: "اللوحة دي مش موجودة في ملف الموقع. اعملي تحديث للصفحة.", price: "اكتبي سعر صحيح بالأرقام.", fail: "النت قطع أو السيرفر ما ردّش. جربي تاني."};
+  gone: "اللوحة دي مش موجودة في ملف الموقع. اعملي تحديث للصفحة.", price: "اكتبي سعر صحيح بالأرقام.", size: "المقاس لازم يكون أرقام بالسنتيمتر.", photo: "اختاري صورة اللوحة الأول.", badphoto: "الصورة دي مش راضية تفتح. جربي صورة تانية.", dup: "الكود ده موجود على لوحة تانية. اكتبي كود غيره أو سيبيه فاضي.", code: "الكود لازم يكون حروف إنجليزي وأرقام بس.", group: "اختاري مجموعة السجاد.", need: "اكتبي المقاس والسعر.", fail: "النت قطع أو السيرفر ما ردّش. جربي تاني."};
 const ownD = $("#own");
 function ownShow(html){ ownD.innerHTML = html; if (!ownD.open) ownD.showModal(); ownD.scrollTop = 0; }
 const ownBtns = (yes, cls) => `<p class="err" role="alert" hidden></p><div class="row"><button class="btn ${cls || "solid"}" type="submit">${yes}</button><button class="btn" type="button" data-own-x>لأ، ارجعي</button></div>`;
@@ -2846,10 +3087,10 @@ function ownForm(html, send, done){
   const f = ownD.querySelector("form"), go = f.querySelector("[type=submit]"), err = f.querySelector(".err"), t = go.textContent;
   f.addEventListener("submit", async e => {
     e.preventDefault(); if (go.disabled) return;
-    const body = send(f); err.hidden = true; if (!body){ err.textContent = OWN_ERR.price; err.hidden = false; return; }
+    const body = send(f); err.hidden = true; if (!body || typeof body === "string"){ err.textContent = OWN_ERR[body] || OWN_ERR.price; err.hidden = false; return; }
     go.disabled = true; go.textContent = "ثواني…";
     const r = await OWN.ask(body);
-    if (r.ok){ if (f.isConnected) ownD.close(); return done(r); }
+    if (r.ok){ if (f.isConnected && body.op !== "add") ownD.close(); return done(r); }
     if (r.err === "auth"){ OWN.save(""); ownPaint(); return ownLogin(OWN_ERR.auth); }
     go.disabled = false; go.textContent = t; err.textContent = OWN_ERR[r.err] || OWN_ERR.fail; err.hidden = false;
   });
@@ -2866,10 +3107,11 @@ function ownPaint(){
   if (!OWN.on){ if (bar) bar.remove(); }
   else if (!bar){
     bar = document.createElement("div"); bar.id = "ownBar"; bar.className = "gko-bar"; bar.lang = "ar"; bar.dir = "rtl";
-    bar.innerHTML = `<button type="button" data-own="list">اللي اتشال</button><button type="button" data-own="peek">زي العميل</button><button type="button" data-own="out">خروج</button>`;
+    bar.innerHTML = `<button type="button" class="plus" data-own="add">＋ لوحة جديدة</button><button type="button" data-own="list">اللي اتشال</button><button type="button" data-own="peek">زي العميل</button><button type="button" data-own="out">خروج</button>`;
     document.body.appendChild(bar);
   }
   renderAll();
+  if (OWN.on && OWN.v < 2) OWN.ready().then(ok => { if (ok && OWN.on) renderAll(); });
 }
 /* change it on this page at once; the files behind the site are already saved */
 function ownApply(code, set){
@@ -2902,6 +3144,106 @@ function ownAct(op, code){
     f => { n = Math.round(+f.price.value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[,،٬\s]/g, "")) || 0; return n >= 1 && n <= 1e6 ? body({price: n}) : null; },
     () => { ownApply(code, {price: n}); toast("السعر اتعدّل"); });
 }
+/* add a painting or change its details: one form for both */
+const OWN_AT = {ready: "جاهز للشحن", carpet: "سجاد", abstract: "رسم يدوي: أبستراكت", figurative: "رسم يدوي: رسومات وأشكال", calligraphy: "حروف عربية", kids: "لغرف الأطفال"};
+const ownNum = v => { const t = String(v || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[,،٬\s]/g, ""); return t === "" ? 0 : /^\d+(\.\d+)?$/.test(t) ? +t : NaN; };
+const ownIn = (n, t, v, more) => `<label class="f">${t}<input name="${n}" value="${esc(v || "")}" autocomplete="off" ${more || 'dir="auto"'}></label>`;
+const ownSel = (n, t, o, v) => `<label class="f">${t}<select name="${n}">${o.map(([k, l]) => `<option value="${esc(k)}"${String(k) === String(v) ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></label>`;
+const ownCk = (n, t, on) => `<label class="ck"><input type="checkbox" name="${n}"${on ? " checked" : ""}>${t}</label>`;
+function ownFields(place, x, isNew){
+  const num = 'inputmode="decimal" dir="ltr"', size = `<div class="duo">${ownIn("w", "العرض (سم)", x.w, num)}${ownIn("h", "الارتفاع (سم)", x.h, num)}</div>`;
+  const code = isNew ? ownIn("code", "الكود (سيبيه فاضي وهياخد رقم لوحده)", x.code, 'dir="ltr" maxlength="20"') : "";
+  if (place === "ready") return ownIn("title_ar", "اسم اللوحة", x.title_ar) + size + ownIn("price", "السعر بالجنيه", x.price, num)
+    + `<div class="duo">${ownSel("style", "النوع", ["Hand-painted", "Relief", "Carpet"].map(k => [k, W.ar.styles[k]]), x.style || "Hand-painted")}${ownSel("frame", "لون الفريم", FRAMES.map(f => [f[0], W.ar.colours[f[0]]]), x.frame || "Gold")}</div>`
+    + ownCk("best", "★ بيست سيلر", x.best) + `<details><summary>تفاصيل زيادة (اختياري)</summary>${ownIn("title", "الاسم بالإنجليزي", x.title, 'dir="ltr"')}<label class="f">وصف اللوحة<textarea name="desc_ar" rows="3" dir="auto" maxlength="900">${esc(x.desc_ar || "")}</textarea></label>${code}</details>`;
+  if (place === "carpet") return (isNew ? ownSel("group", "المجموعة", CARPETS.map((c, i) => [i, c.name_ar || c.name]), x.group || 0) : "")
+    + `<p class="tip">المقاس والسعر: سيبيهم فاضيين لو اللوحة بنفس مقاسات وأسعار مجموعتها.</p>` + size + ownIn("price", "السعر بالجنيه", x.price, num) + ownCk("best", "★ بيست سيلر", x.best)
+    + `<details><summary>تفاصيل زيادة (اختياري)</summary>${ownIn("note_ar", "ملاحظة تظهر للزبون", x.note_ar)}${code}</details>`;
+  return ownCk("best", "★ بيست سيلر", x.best) + (place === "kids" ? "" : ownCk("kids_also", "تظهر كمان في «لغرف الأطفال»", x.also))
+    + `<details><summary>تفاصيل زيادة (اختياري)</summary>${ownIn("caption_ar", "اسم أو وصف قصير", x.caption_ar)}${code}</details>`;
+}
+/* what the form says, ready to send; a word = the mistake to show */
+function ownRead(f, place){
+  const g = n => f.elements[n] ? f.elements[n].value.trim() : undefined, ck = n => f.elements[n] ? f.elements[n].checked : undefined, set = {best: ck("best")};
+  ["title", "title_ar", "desc_ar", "note_ar", "caption_ar", "style", "frame", "code"].forEach(n => { if (g(n) !== undefined) set[n] = g(n); });
+  if (f.elements.w){
+    const [w, h, price] = ["w", "h", "price"].map(n => ownNum(g(n)));
+    if (!(w >= 0 && w <= 1000 && h >= 0 && h <= 1000)) return "size"; if (!(price >= 0 && price <= 1e6)) return "price";
+    if (place === "ready" ? !(w && h && price) : (w || h || price) && !(w && h && price)) return "need";
+    Object.assign(set, {w, h, price: Math.round(price)});
+  }
+  if (["abstract", "figurative", "kids", "calligraphy"].includes(place)){ set.kids = place === "kids"; set.kids_also = !!ck("kids_also"); if (/^(abs|fig)/.test(place)) set.kind = place; }
+  return set;
+}
+/* the photo leaves this phone small enough to open fast */
+async function ownPhoto(file){
+  const url = URL.createObjectURL(file);
+  try {
+    const im = await loadImg(url), k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
+    c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+    let d = c.toDataURL("image/jpeg", .86); if (d.length > 3e6) d = c.toDataURL("image/jpeg", .6); return d;
+  } finally { URL.revokeObjectURL(url); }
+}
+async function ownAdd(place, group){
+  if (!(await OWN.ready())) return ownShow(`<h3>فاضل خطوة واحدة</h3><p>عشان تضيفي وتعدّلي لوحات من هنا، لازم ملف Website الجديد يتحط في نظام الأوردرات مرة واحدة بس.</p><div class="row"><button class="btn solid" type="button" data-own-x>تمام</button></div>`);
+  place = OWN_AT[place] ? place : openColName === "painted" ? "abstract" : OWN_AT[openColName] ? openColName : "ready";
+  const id = (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)).slice(0, 18);
+  let photo = "", moved = false; const q = [[.04, .04], [.96, .04], [.96, .96], [.04, .96]];
+  ownForm(`<h3>لوحة جديدة</h3><button class="btn solid pickp" type="button" data-p>📷 اختاري صورة اللوحة</button><input class="vh" type="file" accept="image/*" data-file tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;padding:0;margin:0">
+    <div data-prev hidden><div class="qd"><img alt=""><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon/></svg>${q.map((_, i) => `<i data-h="${i}"></i>`).join("")}</div>
+    <p class="tip">اسحبي النقط الدهبي على أركان اللوحة، عشان لما الزبون يجرّبها على حيطته تطلع اللوحة بس. ولو الصورة كلها لوحة، سيبيها.</p></div>
+    ${ownSel("place", "القسم", Object.entries(OWN_AT), place)}<div data-fields>${ownFields(place, {group}, true)}</div>${ownBtns("ضيفيها للموقع")}`,
+    f => {
+      if (!photo) return "photo";
+      const at = f.elements.place.value, set = ownRead(f, at); if (typeof set === "string") return set;
+      const g = at === "carpet" ? CARPETS[+f.elements.group.value] : null;
+      return {op: "add", id, place: at, photo: photo.split(",")[1], set, wall: moved ? q.flat().map(n => +n.toFixed(3)) : undefined, group: g ? +f.elements.group.value : undefined, groupName: g ? g.name || g.name_ar : undefined};
+    },
+    r => {
+      const f = ownD.querySelector("form"), at = f.elements.place.value, set = ownRead(f, at), g = at === "carpet" ? CARPETS[+f.elements.group.value] : null;
+      if (at === "kids") set.kind = "figurative";
+      OWN.noteAdd({place: at, group: g ? g.name || g.name_ar : "", item: {...set, img: r.img, code: r.code, status: "available"}});
+      location.href = "/?code=" + encodeURIComponent(r.code);
+    });
+  const f = ownD.querySelector("form"), file = f.querySelector("[data-file]"), prev = f.querySelector("[data-prev]"), qd = f.querySelector(".qd"), im = qd.querySelector("img");
+  document.activeElement && document.activeElement.blur();
+  const draw = () => { qd.querySelector("polygon").setAttribute("points", q.map(p => p[0] * 100 + "," + p[1] * 100).join(" ")); qd.querySelectorAll("i").forEach((h, i) => { h.style.left = q[i][0] * 100 + "%"; h.style.top = q[i][1] * 100 + "%"; }); };
+  f.querySelector("[data-p]").addEventListener("click", () => file.click());
+  file.addEventListener("change", async () => {
+    const x = file.files[0], err = f.querySelector(".err"); if (!x) return; err.hidden = true;
+    try { photo = await ownPhoto(x); im.src = photo; prev.hidden = false; f.querySelector("[data-p]").textContent = "📷 صورة تانية"; f.querySelector("[data-p]").classList.remove("solid"); draw(); }
+    catch(e){ photo = ""; prev.hidden = true; err.textContent = OWN_ERR.badphoto; err.hidden = false; }
+    file.value = "";
+  });
+  qd.addEventListener("pointerdown", e => {
+    const h = e.target.closest("i"); if (!h) return; e.preventDefault(); h.setPointerCapture(e.pointerId); const i = +h.dataset.h;
+    const mv = v => { const b = qd.getBoundingClientRect(); q[i] = [clamp((v.clientX - b.left) / b.width, 0, 1), clamp((v.clientY - b.top) / b.height, 0, 1)]; moved = true; draw(); };
+    h.onpointermove = mv; h.onpointerup = h.onpointercancel = () => { h.onpointermove = null; };
+  });
+  f.elements.place.addEventListener("change", () => { const best = f.elements.best.checked; f.querySelector("[data-fields]").innerHTML = ownFields(f.elements.place.value, {best}, true); });
+}
+function ownEdit(code){
+  const x = ITEM.get(code); if (!x) return;
+  const src = x.p || x.it || x.d, cal = x.kind === "design" && DESIGNS.calligraphy.includes(src) || /^A-/.test(code);
+  const at = x.kind === "piece" ? "ready" : x.kind === "carpet" ? "carpet" : src.kids ? "kids" : cal ? "calligraphy" : kindOf(src);
+  const opts = x.kind !== "design" ? null : Object.entries(OWN_AT).filter(([k]) => k === "kids" || (cal ? k === "calligraphy" : k === "abstract" || k === "figurative"));
+  let set = {};
+  ownForm(`<h3>تعديل اللوحة <bdi dir="ltr">${esc(code)}</bdi></h3><img class="ph" src="${safeImg(src.img)}" alt="">${opts ? ownSel("place", "القسم", opts, at) : ""}<div data-fields>${ownFields(at, src)}</div>${ownBtns("احفظي")}`,
+    f => { set = ownRead(f, opts ? f.elements.place.value : at); return typeof set === "string" ? set : {op: "set", kind: x.kind, code, img: src.img, set}; },
+    () => { OWN.note(x.kind, code, src.img, set); location.href = "/?code=" + encodeURIComponent(code); });
+  const f = ownD.querySelector("form"); document.activeElement && document.activeElement.blur();
+  if (opts) f.elements.place.addEventListener("change", () => { f.querySelector("[data-fields]").innerHTML = ownFields(f.elements.place.value, {...src, best: f.elements.best.checked}); });
+}
+/* one tap: best seller on / off */
+async function ownBest(b, code){
+  const x = ITEM.get(code); if (!x) return; const src = x.p || x.it || x.d, on = src.best !== true;
+  b.disabled = true; b.textContent = "ثواني…";
+  const r = await OWN.ask({op: "set", kind: x.kind, code, img: src.img, set: {best: on}});
+  if (r.err === "auth"){ OWN.save(""); ownPaint(); return ownLogin(OWN_ERR.auth); }
+  if (r.ok){ src.best = on; OWN.note(x.kind, code, src.img, {best: on}); toast(on ? "★ بقت من البيست سيلر" : "اتشالت من البيست سيلر"); } else toast(OWN_ERR[r.err] || OWN_ERR.fail);
+  renderAll();
+}
 async function ownList(){
   const top = "<h3>اللي اتشال</h3>", x = `<div class="row"><button class="btn" type="button" data-own-x>قفل</button></div>`;
   ownShow(top + "<p>ثواني…</p>" + x);
@@ -2925,6 +3267,9 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-own]"); if (!b) return;
   const op = b.dataset.own;
   if (op === "list") ownList();
+  else if (op === "add") ownAdd(b.dataset.ownPlace, b.dataset.ownGroup);
+  else if (op === "edit") ownEdit(b.dataset.ownCode);
+  else if (op === "best") ownBest(b, b.dataset.ownCode);
   else if (op === "peek"){ OWN.on = false; ownPaint(); toast("كده شكله عند العميل. للرجوع اعملي تحديث للصفحة"); }
   else if (op === "out"){ OWN.save(""); ownPaint(); toast("خرجتي من وضع صاحبة الموقع"); }
   else ownAct(op, b.dataset.ownCode);
@@ -3040,6 +3385,8 @@ $("#tvForm").addEventListener("submit", async e => {
 }));
 
 const startCode = new URLSearchParams(location.search).get("code");
+const startList = new URLSearchParams(location.search).get("list");
+if (startList) setTimeout(() => openSheet(startList.split(",").map(c => c.trim()), true), 60);
 const startTrack = new URLSearchParams(location.search).get("track");
 if (startTrack) setTimeout(() => openTrack(startTrack.slice(0, 30)), 80);
 if (startCode) setTimeout(() => findCode(startCode), 60);
@@ -3060,7 +3407,7 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
       list.forEach(it => { if (String(it.code || "").trim()) return; let c; do { n++; c = pre + String(n).padStart(w, "0"); } while (used.has(c.toUpperCase())); it.code = c; used.add(c.toUpperCase()); });
       return list;
     }
-    const dl = (a, prefix) => autoCode((Array.isArray(a) ? a : []).filter(d => d && d.img).map(d => ({code: String(d.code || "").trim(), img: d.img, caption: d.caption || "", caption_ar: d.caption_ar || "", best: d.best === true, kids: d.kids === true, also: d.kids_also === true, hidden: d.hidden === true, get cap(){ return LANG === "ar" ? (this.caption_ar || this.caption) : (this.caption || this.caption_ar); }})), prefix, 3).filter(d => !d.hidden);
+    const dl = (a, prefix) => autoCode((Array.isArray(a) ? a : []).filter(d => d && d.img).map(d => ({code: String(d.code || "").trim(), img: d.img, caption: d.caption || "", caption_ar: d.caption_ar || "", best: d.best === true, kind: d.kind || "", kids: d.kids === true, also: d.kids_also === true, hidden: d.hidden === true, get cap(){ return LANG === "ar" ? (this.caption_ar || this.caption) : (this.caption || this.caption_ar); }})), prefix, 3).filter(d => !d.hidden);
     const num = x => +String(x == null ? "" : x).replace(/[^\d.]/g, "") || 0;
     const carpets = (Array.isArray(cd.collections) ? cd.collections : []).filter(c => c && (c.name || c.name_ar)).map(c => ({
       name: c.name || "", name_ar: c.name_ar || "",
