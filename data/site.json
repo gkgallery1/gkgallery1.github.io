@@ -11,7 +11,7 @@
   "open_to": "22:00",
   "day_off": "Sunday",
   "hero": "/images/IMG_0750.jpeg",
-  "store": "/images/IMG_0471.jpeg",
+  "store": "/images/light/IMG_0471.jpg",
   "rooms": [
     {
       "img": "/images/home-1.jpg",
@@ -78,7 +78,7 @@
       "img": "/images/IMG_2045.jpeg"
     },
     {
-      "img": "/images/7ACD360F-80B2-4DE6-A835-513BA3AA9F53.png"
+      "img": "/images/light/7ACD360F.jpg"
     },
     {
       "img": "/images/5afef536-a0bd-4a61-9fd2-ce1eb96af2a0.jpeg"
