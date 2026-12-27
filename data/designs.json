@@ -2430,7 +2430,8 @@
     {
       "code": "P-392",
       "img": "/images/designs/kids-16.jpg",
-      "kids": true
+      "kids": true,
+      "hidden": true
     },
     {
       "code": "P-393",
