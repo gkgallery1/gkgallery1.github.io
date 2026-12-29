@@ -18,15 +18,12 @@ html.lenis{scroll-behavior:auto}
 .st-end .h,[dir=rtl] .st-end .h{font-size:clamp(1.9rem,2.9vw,2.9rem)}
 .story .btn{border-color:#2a2018;color:#2a2018}
 .story .btn.solid{background:#2a2018;color:#f6ecdb}
-.st-skip{position:absolute;z-index:2;bottom:calc(58px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:rgba(42,32,24,.82);color:#f6ecdb;text-decoration:none;font-size:.92rem;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
-.st-skip.on{opacity:1;visibility:visible}
 @media (max-width:759px),(max-aspect-ratio:9/11){
-  .st-txt{inset-inline:var(--gutter-l) var(--gutter-r);width:auto;top:auto;bottom:calc(114px + env(safe-area-inset-bottom,0px));transform:none;text-align:center}
+  .st-txt{inset-inline:var(--gutter-l) var(--gutter-r);width:auto;top:var(--tt,66%);bottom:auto;transform:none;text-align:center}
   .st-txt h1,.st-txt .h,[dir=rtl] .st-txt h1,[dir=rtl] .st-txt .h{font-size:clamp(1.6rem,7vw,2.3rem)}
   .st-end{top:22px;bottom:auto;margin:0}
   }
-@media (min-width:760px) and (min-aspect-ratio:9/11){.st-skip{left:auto;transform:none;inset-inline-start:max(var(--gutter-l),calc((100% - 1240px)/2 + 16px));bottom:12%}}
-@media (prefers-reduced-motion:reduce){#hangInfo.w>*,.home *,#hang .hart{animation:none!important;transition:none!important}.st-txt h1,.st-txt .h{-webkit-mask:none;mask:none}.st-txt>*{transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){#hangInfo.w>*,#hang .hart{animation:none!important;transition:none!important}.st-txt h1,.st-txt .h{-webkit-mask:none;mask:none}.st-txt>*{transform:none;filter:none}}
 
 /* the wall at the end of the scene: the painting and, beside it, its details */
 .hung .st-end{visibility:hidden}.hung .st-end>*{opacity:0!important}
@@ -52,24 +49,8 @@ html.lenis{scroll-behavior:auto}
 [dir=rtl] #hangInfo.w>*{animation-name:sayr}@keyframes sayr{from{clip-path:inset(-10% 0 -10% 100%);opacity:.2}to{clip-path:inset(-10% 0 -10% 0);opacity:1}}
 [dir=rtl] #hangInfo.w>.hg{animation:none}
 
-/* paintings at home, on the cards and in the open painting */
-.home{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:#b6a68f;--s:.5}
-.hroom{position:absolute;left:0;top:0;width:400px;height:500px;transform:scale(var(--s));transform-origin:0 0;background:center/cover;opacity:0;transition:opacity .5s}
-.home.up .hroom{opacity:1}
-.home .hart{transform:translateY(-22px);opacity:0;transition:opacity .45s .15s,transform .9s cubic-bezier(.3,1.25,.4,1) .15s}
-.home.up .hart{transform:none;opacity:1}
-.home:not(.plain) .hart img{aspect-ratio:auto!important;transition:none!important}
-.home.plain .hroom{width:100%;height:100%;transform:none;transition:opacity .4s}
-.home.plain .hart{inset:0;width:100%!important;height:100%!important;box-shadow:none;transform:none}.home.plain .hart::after{display:none}
-.home.plain .hart img{width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover}
-.dcard.whole .home.plain img{object-fit:contain}
-@media (hover:hover){.home:not(.plain) .hroom{transition:opacity .5s,transform .9s cubic-bezier(.2,.7,.2,1);transform-origin:50% 40%;left:calc(200px*var(--s) - 200px);top:calc(200px*var(--s) - 200px)}
-.card:hover .home:not(.plain) .hroom,.dcard:hover .home:not(.plain) .hroom{transform:scale(calc(var(--s)*1.045))}}
-.vhome{display:none}.athome .vhome{display:block;width:100%}.pic .vsw{position:absolute}.modal-box .pic.athome>img{display:none!important}
-.modal-box .pic.athome{padding:0;place-items:stretch}
-.vhome .home{width:100%;margin:0 auto}
-.pic:has(.vsw) .vhome{display:block;width:100%}.pic:has(.vsw):not(.athome) .vhome .home{display:none}
-.vsw{z-index:3;inset-inline-start:12px;bottom:12px;min-height:40px;padding:0 16px;border:0;border-radius:20px;background:rgba(32,27,22,.78);color:#f6ecdb;font:inherit;font-size:.86rem;cursor:pointer}
+/* photos come in softly */
+img[data-lite]{opacity:0;transition:opacity .45s,transform .6s ease}img[data-lite].on{opacity:1}
 
 /* moving words and buttons */
 .ink,.st-txt h1,.st-txt .h{--d:90deg;-webkit-mask-image:linear-gradient(var(--d),#000 0 45%,transparent 58%);mask-image:linear-gradient(var(--d),#000 0 45%,transparent 58%);-webkit-mask-size:240% 100%;mask-size:240% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;padding-block:.14em;margin-block:-.14em}
