@@ -1,5 +1,5 @@
 /* GK Gallery, trial version: the opening scene (paint can → brush → painting → home), smooth scrolling and small touches.
-   Everything on the canvas is drawn from one number, p (0 to 1), which follows the scroll, so it plays forwards and backwards. */
+   Everything on the canvas is drawn from one number, p (0 to 1), which runs by itself when the page opens. It waits while it is out of view. */
 (() => {
 "use strict";
 const $ = s => document.querySelector(s), RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -9,7 +9,7 @@ const seg = (p, a, b) => cl((p - a) / (b - a)), io = t => t * t * (3 - 2 * t), o
 /* ---------- smooth scrolling (Lenis) ---------- */
 let lenis = null;
 if (!RM && window.Lenis){
-  lenis = new Lenis({autoRaf: true, lerp: .1, prevent: n => !!(n.closest && n.closest(".modal,.drawer,.sheet,.tw,.scrim,dialog"))});
+  lenis = new Lenis({autoRaf: true, lerp: .15, prevent: n => !!(n.closest && n.closest(".modal,.drawer,.sheet,.tw,.scrim,dialog"))});
   const lock = () => document.body.style.overflow === "hidden" ? lenis.stop() : lenis.start();
   new MutationObserver(lock).observe(document.body, {attributes: true, attributeFilter: ["style"]});
 }
@@ -30,9 +30,9 @@ window.addEventListener("click", e => {
 /* ---------- the scene ---------- */
 const sec = $("#story"), stage = $("#stage"), cv = $("#scene");
 if (sec && cv){
-  const g = cv.getContext("2d"), T = [...document.querySelectorAll("#story [data-from]")], tag = $("#storyTag");
+  const g = cv.getContext("2d"), T = [...document.querySelectorAll("#story [data-from]")];
   const im = {}, load = (k, src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { im[k] = i; ok(); }; i.onerror = no; i.src = "/try/" + src; });
-  let W = 0, H = 0, D = 1, phone = false, flip = false, O, S, E, room, p = 0, tp = 0, intro = RM ? 1 : 0, t0 = 0, tl = 0, seen = true, dirty = true;
+  let W = 0, H = 0, D = 1, phone = false, flip = false, O, S, E, room, p = 0, run = 0, bare = 0, bareTo = 0, hung = false, tl = 0, seen = true, dirty = true;
   const mk = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
   const AW = 880, AH = 528, art = mk(AW, AH), ag = art.getContext("2d"), m1 = mk(AW / 2, AH / 2), m2 = mk(AW / 2, AH / 2), tmp = mk(AW, AH), tg = tmp.getContext("2d");
   let wet, linen;
@@ -133,7 +133,7 @@ if (sec && cv){
   }
 
   /* the can and the ribbon of paint are one photo. The ribbon is drawn row by row, so it can flow, sway, start and thin out */
-  const LIP = 432, LAND = 720, AX = 207, edge = [];
+  const LIP = 492, LAND = 780, AX = 200, RB = 664, edge = [];
   function ribbonEdges(){
     const w = im.can.naturalWidth, h = im.can.naturalHeight, c = mk(w, h), x = c.getContext("2d", {willReadFrequently: true}); x.drawImage(im.can, 0, 0); const d = x.getImageData(0, 0, w, h).data;
     for (let y = LIP - 4; y < h; y++){ let l = -1, r = -1; for (let i = 0; i < w; i++) if (d[(y * w + i) * 4 + 3] > 110){ if (l < 0) l = i; r = i; } edge[y] = l < 0 ? edge[y - 1] : [l, r + 1]; }
@@ -143,8 +143,8 @@ if (sec && cv){
     for (let pass = 0; pass < 2; pass++){
       const ph = (time * .55 + pass * .5) % 1, al = pass ? 1 - Math.abs(ph * 2 - 1) : 1;
       for (let y = LIP - 2; y < end; y += step){
-        const n = (y - LIP) / (LAND - LIP), sy = cl(y - (ph - .5) * 90 * cl(n * 3), LIP, 1200), e = edge[y | 0], o = edge[sy | 0];
-        let hw = Math.max((e[1] - e[0]) / 2, 25 + Math.sin(y * .03 - time * 3) * 1.6); const cx = (e[0] + e[1]) / 2 + Math.sin(time * 2.1 - y * .011) * 4 * n * n;
+        const n = (y - LIP) / (LAND - LIP), ry = lerp(LIP, RB, cl(n)), sy = cl(ry - (ph - .5) * 60 * cl(n * 3), LIP, RB), e = edge[ry | 0], o = edge[sy | 0];
+        let hw = Math.max((e[1] - e[0]) / 2, 16 + Math.sin(y * .03 - time * 3) * 1.6); const cx = (e[0] + e[1]) / 2 + Math.sin(time * 2.1 - y * .011) * 4 * n * n;
         if (head < 1) hw *= Math.sqrt(cl((end - y) / 46));
         hw *= cl(1.25 - tail * (1.9 - n * .6)); if (hw < .8) continue;
         g.globalAlpha = al * cl((LAND + 14 - y) / 16);
@@ -158,7 +158,7 @@ if (sec && cv){
     g.setTransform(D, 0, 0, D, 0, 0);
     const h = io(seg(p, .81, .95)), cam = io(seg(p, .37, .48)), lift = 1 - h, z = lerp(1.16, 1, h);
     /* the wall; the home comes up from below as the painting goes up on it */
-    const rw = room.w * z, rh = room.h * z, rx = room.x - (rw - room.w) * .5, ry = room.y + lift * H * (phone ? .5 : .4), R = phone ? im.roomP : im.room;
+    const rw = room.w * z, rh = room.h * z, rx = room.x - (rw - room.w) * .5, ry = room.y + lift * H * (phone ? .5 : .4), R = roomNow();
     g.save(); if (flip){ g.translate(W, 0); g.scale(-1, 1); }
     g.drawImage(R, rx, ry, rw, rh);
     if (ry > 0){ g.save(); g.translate(0, ry + 1); g.scale(1, -1); g.drawImage(R, rx, 0, rw, rh); g.restore(); }
@@ -168,11 +168,16 @@ if (sec && cv){
     /* the painting */
     const hop = Math.sin(Math.PI * h) * H * .035, drop = Math.sin(seg(p, .945, .995) * Math.PI) * 3;
     const aw = lerp(O.w, S.w, cam), w = lerp(aw, E.w, h), x = lerp(lerp(O.x, S.x, cam), E.x, h), y = lerp(lerp(O.y, S.y, cam), E.y, h) - hop + drop, ah = w * .6, L = x - w / 2, Y = y - ah / 2;
-    paintArt(p, time);
-    g.save(); g.shadowColor = `rgba(45,28,14,${lerp(.34, .5, h)})`; g.shadowBlur = lerp(38, 20, h) * D; g.shadowOffsetX = (flip ? -1 : 1) * lerp(6, 9, h) * D; g.shadowOffsetY = lerp(22, 12, h) * D; g.fillStyle = "#cdbfa8"; g.fillRect(L, Y, w, ah); g.restore();
-    g.drawImage(art, L, Y, w, ah);
-    g.strokeStyle = "rgba(255,250,240,.35)"; g.lineWidth = 1; g.strokeRect(L + .5, Y + .5, w - 1, ah - 1);
-    if (tag){ tag.style.transform = `translate(${x}px,${Y + ah + 12}px) translateX(-50%)`; }
+    if (bare < 1) paintArt(p, time);
+    /* the other brushes, waiting behind the canvas */
+    const up = out(seg(p, .03, .1)) * (1 - io(seg(p, .37, .44)));
+    if (up > 0){ const m = flip ? -1 : 1, tw = w * (phone ? .33 : .29), th = tw * im.brushes.naturalHeight / 556, tx = x - m * w * (phone ? .31 : .3);
+      g.save(); g.translate(tx, Y - th * .8 * up + th * .06); g.rotate(m * .05); g.shadowColor = "rgba(45,28,14,.3)"; g.shadowBlur = 14 * D; g.shadowOffsetX = 9 * D * m; g.shadowOffsetY = 10 * D; g.drawImage(im.brushes, -tw / 2, 0, tw, th); g.restore(); }
+    if (bare < 1){ g.save(); g.globalAlpha = 1 - bare; const by = bare * -10;
+    g.save(); g.shadowColor = `rgba(45,28,14,${lerp(.34, .5, h)})`; g.shadowBlur = lerp(38, 20, h) * D; g.shadowOffsetX = (flip ? -1 : 1) * lerp(6, 9, h) * D; g.shadowOffsetY = lerp(22, 12, h) * D; g.fillStyle = "#cdbfa8"; g.fillRect(L, Y + by, w, ah); g.restore();
+    g.drawImage(art, L, Y + by, w, ah);
+    g.strokeStyle = "rgba(255,250,240,.35)"; g.lineWidth = 1; g.strokeRect(L + .5, Y + by + .5, w - 1, ah - 1);
+    g.restore(); }
 
     /* the can */
     const s = flip ? -1 : 1, inn = out(seg(p, 0, .035)), leave = io(seg(p, .37, .47));
@@ -181,57 +186,66 @@ if (sec && cv){
       g.save(); g.translate(hx, ly); g.scale(s, 1); g.translate(-AX * k, 0);
       const can = shadow => { g.save(); g.translate(AX * k, LIP * k); g.rotate(-leave * .35); g.translate(-AX * k, -LIP * k);
         if (shadow) g.shadowColor = "rgba(45,28,14,.34)"; g.shadowBlur = 34 * D; g.shadowOffsetX = 14 * D * s; g.shadowOffsetY = 26 * D;
-      g.drawImage(im.can, 0, 0, im.can.naturalWidth, LIP, 0, 0, im.can.naturalWidth * k, LIP * k); g.restore(); };
+      g.drawImage(im.can, 0, 0, im.can.naturalWidth, LIP, 0, 0, im.can.naturalWidth * k, LIP * k);
+        g.shadowColor = "transparent"; g.translate(398 * k, 238 * k); g.scale(s, 1); g.rotate(-.426 * s); g.globalCompositeOperation = "multiply"; g.drawImage(im.logo, -62 * k, -51 * k, 124 * k, 103 * k); g.restore(); };   /* her logo on the label, never mirrored */
       can(true); if (head > 0 && tail < 1){ ribbon(k, head, tail, time); can(false); } g.restore();
     }
     /* the brush */
     const bi = out(seg(p, .4, .455)), bo = io(seg(p, .725, .8));
     if (bi > 0 && bo < 1){
-      const b = brushAt(seg(p, .45, .73) * 1.26), bw = S.w * .62, bk = bw / 790, sx = L + (flip ? 1 - b.u : b.u) * w, sy = Y + cl(b.y, 0, 1) * ah;
+      const b = brushAt(seg(p, .45, .73) * 1.26), bl = S.w * .8, bk = bl / im.brush.naturalHeight, sx = L + (flip ? 1 - b.u : b.u) * w, sy = Y + cl(b.y, 0, 1) * ah;
       const ax = lerp(W * (flip ? -.2 : 1.2), sx, bi) + s * bo * W * .4, ay = lerp(H * .1, sy, bi) - bo * H * .6;
-      g.save(); g.translate(ax, ay); g.scale(s, 1); g.rotate(b.dir * s * .13 + Math.sin(p * 90) * .015); g.shadowColor = "rgba(45,28,14,.32)"; g.shadowBlur = 16 * D; g.shadowOffsetX = 8 * D * s; g.shadowOffsetY = 18 * D; g.drawImage(im.brush, -70 * bk, -826 * bk, bw, im.brush.naturalHeight * bk); g.restore();
+      g.save(); g.translate(ax, ay); g.scale(s, 1); g.rotate(b.dir * s * .13 + Math.sin(p * 90) * .015); g.shadowColor = "rgba(45,28,14,.32)"; g.shadowBlur = 16 * D; g.shadowOffsetX = 8 * D * s; g.shadowOffsetY = 18 * D; g.rotate(Math.PI + .62); g.drawImage(im.brush, -54 * bk, -10 * bk, 108 * bk, bl); g.restore();
     }
   }
 
   function text(){ for (const el of T) el.classList.toggle("on", p >= +el.dataset.from && p <= +el.dataset.to); }
+  const asked = {}, roomNow = () => (phone ? im.roomP : im.room) || im.room || im.roomP;
   function size(){
     W = stage.clientWidth; H = stage.clientHeight; phone = W < 760 || W / H < .9; D = Math.min(devicePixelRatio || 1, 2); flip = !phone && document.documentElement.dir === "rtl";
     cv.width = W * D; cv.height = H * D;
-    const R = phone ? im.roomP : im.room, k = Math.max(W / R.naturalWidth, H / R.naturalHeight), rw = R.naturalWidth * k, rh = R.naturalHeight * k;
+    const want = phone ? "roomP" : "room"; if (!im[want] && !asked[want]){ asked[want] = 1; load(want, want === "room" ? "room.webp" : "room-p.webp").then(size); }
+    const R = roomNow(), k = Math.max(W / R.naturalWidth, H / R.naturalHeight), rw = R.naturalWidth * k, rh = R.naturalHeight * k;
     room = {w: rw, h: rh, x: (W - rw) / 2, y: (H - rh) * (phone ? .5 : .55)};
     const ex = room.x + rw * (phone ? .5 : .505);
     E = {x: flip ? W - ex : ex, y: room.y + rh * (phone ? .5 : .38), w: rw * (phone ? .58 : .36)};
     /* O: while the paint pours (closer), S: while the brush paints, E: on the wall */
-    const ow = phone ? Math.min(W * .87, H * .56) : Math.min(W * .5, H * .95), ot = phone ? H * .395 : H * .53;
+    const ot = phone ? H * (H < 620 ? .365 : .395) : H * .53, ow = phone ? Math.min(W * .87, H * .56, (H - 196 - ot) / .6) : Math.min(W * .5, H * .95);   /* on a phone the words keep their own strip under the canvas */
     O = {w: ow, x: phone ? W / 2 : W * (flip ? .34 : .66), y: ot + ow * .3};
     S = phone ? {w: Math.min(W * .88, H * .56), x: W / 2, y: H * .45} : {w: Math.min(W * .5, H * .98), x: W * (flip ? .345 : .655), y: H * .55};
+    /* where the other paintings hang, and how big a centimetre is there */
+    const f = room.y + rh * (phone ? .655 : .625);
+    stage.gkWall = {x: E.x, y: E.y, cm: E.w / 150, floor: f, top: phone ? H * .3 : 18, maxW: phone ? W * .8 : W * .42};
+    stage.style.setProperty("--py", (phone ? 0 : E.y) + "px"); stage.dispatchEvent(new Event("gk-wall"));
     dirty = true;
   }
+  /* seconds → p: the pour, the brush, then the wall */
+  const PLAY = [[0, 0], [3.8, .43], [6.7, .8], [8.2, 1]], END = 8.2;
+  const at = t => { for (let i = 1; i < PLAY.length; i++) if (t < PLAY[i][0]) return lerp(PLAY[i - 1][1], PLAY[i][1], (t - PLAY[i - 1][0]) / (PLAY[i][0] - PLAY[i - 1][0])); return 1; };
+  function done(){ if (hung) return; hung = true; setTimeout(() => { stage.classList.add("hung"); if (stage.ongkhung) stage.ongkhung(); }, RM ? 0 : 1500); }
+  stage.addEventListener("gk-bare", e => { bareTo = e.detail; });
   function frame(now){
-    requestAnimationFrame(frame); if (!seen) return;
-    const r = sec.getBoundingClientRect(), top = stage.offsetTop, len = sec.offsetHeight - H;
-    const top0 = parseFloat(getComputedStyle(stage).top) || 0; tp = RM ? 1 : cl((top0 - r.top) / len);
-    if (!RM && intro < 1){ if (!t0) t0 = now; intro = cl((now - t0 - 250) / 3400); }
-    const want = RM ? 1 : .15 * intro + .85 * tp, n = p + (want - p) * (1 - Math.exp(-Math.min(120, now - tl) / 95)); tl = now; const moved = Math.abs(want - p) > .00025; p = moved ? n : want;
-    if (moved || dirty || p < .74){ dirty = false; draw(now / 1000); text(); }
+    requestAnimationFrame(frame); const dt = Math.min(60, now - tl); tl = now; if (!seen) return;
+    const live = run < END || bare !== bareTo; if (run < END){ run += dt / 1000; p = at(run); if (run >= END){ p = 1; done(); } }
+    if (bare !== bareTo) bare = RM ? bareTo : bareTo > bare ? Math.min(bareTo, bare + dt / 420) : Math.max(bareTo, bare - dt / 420);
+    if (live || dirty){ dirty = false; draw(now / 1000); text(); }
   }
-  Promise.all([load("can", "can.webp?v=2"), load("brush", "brush.webp?v=2"), load("art", "art.webp"), load("room", "room.webp"), load("roomP", "room-p.webp")]).then(() => {
+  Promise.all([load("can", "can.webp?v=3"), load("brush", "brush.webp?v=3"), load("brushes", "brushes.webp"), load("logo", "../images/logo-mark.png"), load("art", "art.webp"), innerWidth < 760 || innerWidth / innerHeight < .9 ? load("roomP", "room-p.webp") : load("room", "room.webp")]).then(() => {
     wet = mk(AW, AH); const s = mk(26, 16); s.getContext("2d").drawImage(im.art, 0, 0, 26, 16); const wg = wet.getContext("2d"); wg.imageSmoothingQuality = "high"; wg.drawImage(s, 0, 0, AW, AH);
     for (let i = 0; i < 900; i++){ wg.fillStyle = rnd() > .5 ? "rgba(255,248,232,.07)" : "rgba(70,45,25,.06)"; wg.fillRect(rnd() * AW - 60, rnd() * AH, 90 + rnd() * 220, 1 + rnd() * 1.6); }
     linen = mk(AW, AH); const lg = linen.getContext("2d"); lg.fillStyle = "#f0e9dc"; lg.fillRect(0, 0, AW, AH);
     for (let y = 0; y < AH; y += 3){ lg.fillStyle = `rgba(120,95,65,${.03 + rnd() * .05})`; lg.fillRect(0, y, AW, 1); } for (let x = 0; x < AW; x += 3){ lg.fillStyle = `rgba(120,95,65,${.03 + rnd() * .05})`; lg.fillRect(x, 0, 1, AH); }
-    ribbonEdges(); setupGL(); size(); if (RM) p = 1; let ow = innerWidth;
+    ribbonEdges(); setupGL(); size(); if (RM){ p = 1; run = END; done(); }
     new ResizeObserver(size).observe(stage); new MutationObserver(size).observe(document.documentElement, {attributes: true, attributeFilter: ["dir"]});
     new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; }).observe(sec);
     sec.classList.add("ready"); requestAnimationFrame(frame);
   }).catch(() => sec.classList.add("plain"));
 }
 
-/* ---------- headings are written in once, and photos open softly, the first time they come into view ---------- */
+/* ---------- headings are written in once, the first time they come into view ---------- */
 if (!RM && "IntersectionObserver" in window){
   const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ o.unobserve(e.target); e.target.classList.add("in"); } }), {rootMargin: "0px 0px -8% 0px"});
   document.querySelectorAll("main section:not(#story) h2[data-i18n]").forEach(h => { h.classList.add("ink"); o.observe(h); });
-  const row = $("#best"); if (row){ row.classList.add("open"); o.observe(row); }
 }
 /* ---------- buttons: the colour spreads from where you touch ---------- */
 document.addEventListener("pointerover", e => { const b = e.target.closest && e.target.closest(".btn"); if (!b || b.contains(e.relatedTarget)) return; const r = b.getBoundingClientRect(); b.style.setProperty("--bx", e.clientX - r.left + "px"); b.style.setProperty("--by", e.clientY - r.top + "px"); });

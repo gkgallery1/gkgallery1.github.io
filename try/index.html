@@ -909,7 +909,7 @@ body.owner .fab{display:none}
 .gko-bar .plus{border-radius:21px;background:var(--gold);color:var(--on-gold)}
 @media (max-width:760px){.modal-box .body{padding-top:18px}.modal .actions>#mBuy,.modal .actions>#mWa,.modal .actions>#dvWa,.modal .actions>#cvWa,#mPrice,#cvPrice{display:none}}
 </style>
-<link rel="stylesheet" href="/try/try.css?v=17">
+<link rel="stylesheet" href="/try/try.css?v=24">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
@@ -967,13 +967,13 @@ body.owner .fab{display:none}
   <section class="story" id="story">
     <div class="stage" id="stage">
       <canvas id="scene" aria-hidden="true"></canvas>
-      <div class="st-txt" data-from="0" data-to=".21"><h1 data-i18n="hero.h1">Art made by <em>hand</em>, for the walls you live with.</h1></div>
-      <div class="st-txt" data-from=".24" data-to=".42"><p class="h" data-i18n="st.1">Every painting starts with colour.</p></div>
-      <div class="st-txt" data-from=".46" data-to=".77"><p class="h" data-i18n="st.2">Then a hand and a brush, one stroke after another.</p></div>
-      <div class="st-txt st-end" data-from=".93" data-to="1"><p class="h" data-i18n="st.3">Until it finds its place in your home.</p>
-        <div class="ctas"><a class="btn solid" href="#ready" data-i18n="st.go">See the paintings</a><a class="btn" href="#shop" data-i18n="hero.designs">Browse collections</a></div></div>
-      <button type="button" id="storyTag" data-from=".95" data-to="1"></button>
-      <a class="st-skip" href="#best" data-from="0" data-to=".9" data-i18n="st.skip">Skip to the paintings</a>
+      <div class="st-txt" data-from="0" data-to=".37"><h1 data-i18n="hero.h1">Art made by <em>hand</em>, for the walls you live with.</h1></div>
+      <div class="st-txt" data-from=".43" data-to=".79"><p class="h" data-i18n="st.2">Then a hand and a brush, one stroke after another.</p></div>
+      <div class="st-txt st-end" data-from=".88" data-to="1"><p class="h" data-i18n="st.3">Until it finds its place in your home.</p></div>
+      <div id="hang" hidden></div>
+      <div hidden><span data-i18n="hm.photo">Shop photo</span><span data-i18n="hm.home">See it at home</span><span data-i18n="hm.see">See it and order</span><span data-i18n="hm.prev">Previous painting</span><span data-i18n="hm.next">Next painting</span></div>
+      <div id="hangInfo" hidden></div>
+      <a class="st-skip" href="#best" data-from="0" data-to=".86" data-i18n="st.skip">Skip to the paintings</a>
     </div>
   </section>
 
@@ -1544,7 +1544,7 @@ const AR = {
   "brand.sub":"لوحات يدوية الصنع",
   "nav.ready":"جاهز فوري","nav.cols":"الأقسام","nav.carpets":"السجاد","nav.designs":"التصميمات","nav.custom":"اطلب تصميمك","nav.contact":"تواصل معنا",
   "bag.open":"افتح طلبك",
-  "s.more":"التفاصيل","st.1":"كل لوحة بتبدأ من اللون","st.2":"وبعدها إيد وفرشة، ضربة ورا ضربة","st.3":"لحد ما تاخد مكانها في بيتك","st.go":"شوف اللوحات","st.skip":"ادخل على اللوحات على طول",
+  "s.more":"التفاصيل","st.2":"وبعدها إيد وفرشة، ضربة ورا ضربة","st.3":"لحد ما تاخد مكانها في بيتك","hm.photo":"الصورة من المعرض","hm.home":"شوفها في البيت","hm.see":"شوفها واطلبها","hm.prev":"اللوحة اللي قبلها","hm.next":"اللوحة اللي بعدها","st.skip":"ادخل على اللوحات على طول",
   "hero.eyebrow":"لوحات يدوية · مصر",
   "hero.h1":"فنٌّ مصنوع <em>باليد</em> لجدران بيتك",
   "hero.lede":"لوحات مرسومة يدويًا، ولوحات بارزة، وخط عربي على سجاد تركي. اختر لوحة جاهزة تُعلَّق اليوم، أو صمّم لوحتك بالمقاس والألوان والكلمات التي تحبها.",
@@ -1967,6 +1967,106 @@ function renderChips(){
   }).join("");
 }
 const soldHint = () => NEWS_ON ? `<span class="back-hint">${tx("back.h")}</span>` : L().sold;
+/* ===== trial: every painting hangs in a home. The painting is cut from its own photo (corners in data/wall.json), never redrawn ===== */
+function squareTo(q, w, h, iw, ih){   /* CSS matrix that puts the four corners of the painting in the photo onto a w × h box */
+  const [x0, y0, x1, y1, x2, y2, x3, y3] = [0, 1, 2, 3, 4, 5, 6, 7].map(i => q[i] * (i % 2 ? ih : iw));
+  const ax = x1 - x2, bx = x3 - x2, cx = x0 - x1 + x2 - x3, ay = y1 - y2, by = y3 - y2, cy = y0 - y1 + y2 - y3, det = ax * by - bx * ay;
+  const g = (cx * by - bx * cy) / det, k = (ax * cy - cx * ay) / det;
+  const a = x1 - x0 + g * x1, b = x3 - x0 + k * x3, c = x0, d = y1 - y0 + g * y1, e = y3 - y0 + k * y3, f = y0;
+  const A = e - f * k, B = c * k - b, C = b * f - c * e, D2 = f * g - d, E2 = a - c * g, F = c * d - a * f, G = d * k - e * g, H = b * g - a * k, I = a * e - b * d;
+  return `matrix3d(${[A * w / I, D2 * h / I, 0, G / I, B * w / I, E2 * h / I, 0, H / I, 0, 0, 1, 0, C * w / I, F * h / I, 0, 1].map(v => +v.toFixed(9)).join(",")})`;
+}
+/* the four rooms, in a 400 × 500 picture: middle of the painting, top of the furniture, pixels in a centimetre, widest painting that suits it */
+const HOMES = [{x: 200, floor: 296, cm: 2.1, max: 300}, {x: 172, floor: 306, cm: 2, max: 215}, {x: 205, floor: 334, cm: 2, max: 310}, {x: 196, floor: 274, cm: 1.95, max: 250}];
+let WQ = null; const keyOf = u => "/" + String(u || "").replace(OWN.RAW, "").replace(/^https:\/\/gkgallery1\.github\.io/, "").replace(/^\//, "").replace(/\?.*$/, "");
+const quadOf = u => { const q = WQ && WQ[keyOf(u)]; if (!q || q.length > 8) return null; let a = 0; for (let i = 0; i < 4; i++){ const j = (i + 1) % 4; a += q[i * 2] * q[j * 2 + 1] - q[j * 2] * q[i * 2 + 1]; } return Math.abs(a / 2) < .3 ? null : q; };   /* small in its photo = already photographed in a home */
+function shape(q, im, w, h){   /* width ÷ height, and the size in cm */
+  const nw = im.naturalWidth, nh = im.naturalHeight, d = (a, b) => Math.hypot((q[a * 2] - q[b * 2]) * nw, (q[a * 2 + 1] - q[b * 2 + 1]) * nh);
+  let r = (d(0, 1) + d(3, 2)) / (d(0, 3) + d(1, 2)); if (w && h && Math.abs(Math.log(w / h / r)) < .4) r = w / h;
+  const long = w && h ? Math.max(w, h) : 105; return {r, w: r >= 1 ? long : long * r};
+}
+function putArt(box, im, q, W, H, k){   /* the photo laid so that only the painting shows, squared up, in a W × H box */
+  const [x0, y0, x1, y1] = q, iw = W * k / Math.max(.05, Math.hypot(x1 - x0, y1 - y0)), ih = iw * im.naturalHeight / im.naturalWidth;
+  box.style.width = W + "px"; box.style.height = H + "px"; im.style.cssText = `width:${iw}px;height:${ih}px;transform:${squareTo(q, W, H, iw, ih)}`;
+}
+/* light: a card asks for its own small copy (about 20 KB, already squared up) out of one pack. A painting with no small copy yet (just added) uses its full photo */
+const FLAT = [0, 0, 1, 0, 1, 1, 0, 1], SM = new Map(); let PK = null;
+const pack = () => PK || (PK = fetch("/try/small.json").then(r => r.ok ? r.json() : {}).catch(() => ({})));
+function small(u, tag = ""){
+  const key = keyOf(u) + tag; if (SM.has(key)) return SM.get(key);
+  const p = pack().then(async ix => { const e = ix[key]; if (!e) return null;
+    const r = await fetch(`/try/${e[3] ? "large" : "small"}.bin?v=${ix.v}`, {headers: {Range: `bytes=${e[0]}-${e[0] + e[1] - 1}`}}); if (r.status !== 206){ if (r.body) r.body.cancel(); return null; }
+    return {url: URL.createObjectURL(new Blob([await r.arrayBuffer()], {type: "image/webp"})), flat: !!e[2]}; }).catch(() => null);
+  SM.set(key, p); return p;
+}
+async function photo(im, u, tag){   /* → the corners of the painting in the photo now shown, or null to show the photo as it is */
+  const s = await small(u, tag) || (tag ? await small(u) : null);
+  if (s){ im.src = s.url; try { await im.decode(); return s.flat ? FLAT : null; } catch(_){} }
+  im.src = safeImg(u); try { await im.decode(); } catch(_){} if (!WQ) WQ = await wallCorners() || {}; return quadOf(u);
+}
+const homeTag = (img, w, h, code) => `<span class="home" data-src="${safeImg(img)}" data-w="${+w || ""}" data-h="${+h || ""}" data-n="${(String(code).match(/\d+/) || [0])[0] % 4}"><span class="hroom"><span class="hart"><img alt=""></span></span></span>`;
+const homeRO = "ResizeObserver" in window ? new ResizeObserver(es => es.forEach(e => e.target.style.setProperty("--s", e.contentRect.width / 400))) : null;
+function layHome(box, im, q){
+  box.classList.toggle("plain", !q); box.style.setProperty("--s", box.clientWidth / 400); if (homeRO) homeRO.observe(box);
+  if (!q){ im.style.cssText = ""; box.classList.add("up"); return; }
+  const s = shape(q, im, +box.dataset.w, +box.dataset.h); let n = +box.dataset.n; if (s.w * HOMES[n].cm > HOMES[n].max * 1.12) n = n % 2 ? 2 : 0; const R = HOMES[n];
+  let W = Math.min(s.w * R.cm, R.max), H = W / s.r; const top = 34, room = R.floor - 20 - top; if (H > room){ H = room; W = H * s.r; }
+  const a = box.querySelector(".hart"); putArt(a, im, q, W, H, box.classList.contains("big") ? 1.8 : 1.2);
+  a.style.left = R.x - W / 2 + "px"; a.style.top = Math.max(top, top + (room - H) * .56) + "px"; box.querySelector(".hroom").style.backgroundImage = `url(/try/home-${n + 1}.webp)`;
+  requestAnimationFrame(() => box.classList.add("up"));
+}
+async function hangHome(box){ const im = box.querySelector("img"), q = await photo(im, box.dataset.src); if (im.naturalWidth) layHome(box, im, q); }
+/* photos start loading only when their card is about to be seen */
+const homeIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ homeIO.unobserve(e.target); hangHome(e.target); } }), {rootMargin: "300px 0px"});
+["#bestRow", "#grid", "#cgrid", "#dgrid"].forEach(id => { const g = $(id); if (g) new MutationObserver(() => g.querySelectorAll(".home:not([data-on])").forEach(b => { b.dataset.on = 1; homeIO.observe(b); })).observe(g, {childList: true}); });
+/* section covers and the photos of homes: a lighter copy too */
+const lite = async (im, u) => { if (!u || im.dataset.u === u) return; im.dataset.u = u; const s = await small(u, "@t"); if (im.dataset.u === u) im.src = s ? s.url : safeImg(u); };
+const liteIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ liteIO.unobserve(e.target); lite(e.target, e.target.dataset.lite); } }), {rootMargin: "300px"});
+new MutationObserver(() => $("#rooms").querySelectorAll("img[data-lite]").forEach(i => liteIO.observe(i))).observe($("#rooms"), {childList: true});
+/* the open painting: in a home first, the shop photo one tap away */
+async function homeView(id, img, w, h, code){
+  const full = $(id), pic = full.closest(".pic"); let v = pic.querySelector(".vhome"); if (!v){ v = document.createElement("div"); v.className = "vhome"; pic.prepend(v); }
+  if (v.dataset.k === code + LANG) return; v.dataset.k = code + LANG; const mine = () => v.dataset.k === code + LANG;
+  pic.classList.add("athome"); v.innerHTML = homeTag(img, w, h, code).replace('class="home"', 'class="home big"') + `<button type="button" class="vsw" hidden>${tx("hm.photo")}</button>`;
+  const box = v.firstElementChild, sw = v.querySelector(".vsw"), im = box.querySelector("img"), q = await photo(im, img); if (!mine()) return;
+  if (!q){ pic.classList.remove("athome"); v.innerHTML = ""; return; }   /* already photographed in a home */
+  layHome(box, im, q); sw.hidden = false;
+  sw.onclick = e => { e.stopPropagation(); sw.textContent = tx(pic.classList.toggle("athome") ? "hm.photo" : "hm.home"); };
+  /* then the full photo takes over, for a sharp look */
+  if (!WQ) WQ = await wallCorners() || {}; const q2 = quadOf(img); if (!q2) return; try { await full.decode(); } catch(_){ return; } if (!mine() || im.src === full.src) return;
+  const b = new Image(); b.alt = ""; b.src = full.src; try { await b.decode(); } catch(_){ return; } if (mine()){ im.replaceWith(b); layHome(box, b, q2); }
+}
+/* the opening scene ends on a wall: her ready paintings hang there one after the other, each with its details beside it */
+var SHOW;
+function renderStory(){
+  const st = $("#stage"), box = $("#hang"), inf = $("#hangInfo"); if (!st || !box) return;
+  const list = PIECES.filter(p => !p.sold && p.w && p.h), i0 = list.findIndex(p => /IMG_2015\./.test(p.img)); if (i0 > 0) list.unshift(list.splice(i0, 1)[0]);
+  const old = SHOW; if (old) clearTimeout(old.t); if (!list.length){ inf.hidden = true; return; }
+  SHOW = {list, i: old ? Math.max(0, list.findIndex(p => p.code === old.code)) : 0, t: 0, held: old ? old.held : false, code: "", on: old ? old.on : false}; const S = SHOW;
+  const info = () => { const p = list[S.i]; S.code = p.code;
+    inf.innerHTML = `<h2 class="h">${esc(pTitle(p))}</h2><p class="num">${sizeHtml(p)}</p>${p.price ? `<p class="num pr">${fmt(p.price)}</p>` : ""}<div class="hg"><button type="button" class="ar" data-k="-1" aria-label="${tx("hm.prev")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="btn solid" data-o>${tx("hm.see")}</button><button type="button" class="ar" data-k="1" aria-label="${tx("hm.next")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div>`;
+    inf.classList.remove("w"); void inf.offsetWidth; inf.classList.add("w"); };
+  const place = () => { const im = box.querySelector("img:not(.out)"), a = im && im.parentElement, v = st.gkWall; if (!a || !v || !im.naturalWidth) return; const p = list[S.i], q = im.q || FLAT;
+    const s = shape(q, im, p.w, p.h); let W = s.w * v.cm, H = W / s.r; const m = Math.min(1, v.maxW / W, (v.floor - v.top) / H); W *= m; H *= m; putArt(a, im, q, W, H, 1.5);
+    a.style.left = v.x - W / 2 + "px"; a.style.top = Math.min(v.y - H / 2, v.floor - H) < v.top ? v.top + "px" : Math.min(v.y - H / 2, v.floor - H) + "px"; };
+  const show = async () => { const p = list[S.i], first = /IMG_2015\./.test(p.img);
+    [...box.children].forEach(c => { c.classList.add("bye"); c.querySelector("img").classList.add("out"); setTimeout(() => c.remove(), 650); });
+    if (first){ st.dispatchEvent(new CustomEvent("gk-bare", {detail: 0})); info(); return; }
+    const a = document.createElement("div"); a.className = "hart"; const im = new Image(); im.alt = ""; im.q = await photo(im, p.img, "@l"); if (S !== SHOW || list[S.i] !== p) return;
+    st.dispatchEvent(new CustomEvent("gk-bare", {detail: 1})); a.append(im); box.append(a); place(); void a.offsetWidth; a.classList.add("up"); info();
+    const nx = list[(S.i + 1) % list.length]; if (nx) small(nx.img, "@l"); };
+  const next = k => { S.i = (S.i + k + list.length) % list.length; show(); };
+  let turns = 0; const auto = () => { clearTimeout(S.t); if (S.held || turns > 4 || matchMedia("(prefers-reduced-motion: reduce)").matches) return; S.t = setTimeout(() => { if (S !== SHOW) return; const r = st.getBoundingClientRect(); if (!document.hidden && r.bottom > innerHeight * .4 && document.body.style.overflow !== "hidden"){ turns++; next(1); } auto(); }, 5200); };
+  const hold = () => { S.held = true; clearTimeout(S.t); };
+  inf.onpointerenter = inf.onfocusin = hold;
+  inf.onclick = e => { hold(); const k = e.target.closest("[data-k]"); if (k){ next(+k.dataset.k); track("تقليب اللوحات على الحيطة"); const f = +k.dataset.k; setTimeout(() => { const b = inf.querySelector(`[data-k="${f}"]`); if (b && document.activeElement === document.body) b.focus({preventScroll: true}); }, 500); } else if (e.target.closest("[data-o]")) openPiece(list[S.i].code); };
+  box.onclick = () => openPiece(list[S.i].code);
+  /* swipe on the wall */
+  let x0 = null; st.onpointerdown = e => { x0 = S.on ? e.clientX : null; }; st.onpointerup = e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 45 && !e.target.closest("button")){ hold(); next((d < 0) === (LANG !== "ar") ? 1 : -1); } };
+  st.ongkhung = () => { if (S.on) return; S.on = true; inf.hidden = false; box.hidden = false; show().then(auto); };
+  st.addEventListener("gk-wall", () => { if (S === SHOW) place(); });
+  if (S.on){ show(); auto(); } else if (st.classList.contains("hung")) st.ongkhung();
+}
 function renderGrid(){
   let list = PIECES.filter(p => filter === "All" || p.style === filter);
   if (sort === "low") list = [...list].sort((a,b) => a.price - b.price);
@@ -1975,7 +2075,7 @@ function renderGrid(){
   $("#grid").innerHTML = ownTile("ready") + (list.length ? list.map(p => `
     <div class="cell"><button class="card${p.sold ? " is-sold" : ""}${p.best === true ? " is-best" : ""}" type="button" data-code="${esc(p.code)}" aria-label="${esc(p.code)}, ${esc(pTitle(p))}, ${sizeTxt(p)}, ${p.sold ? L().sold : fmt(p.price)}">
       <div class="frame">
-        <div class="clip"><img src="${safeImg(p.img)}" alt="" loading="lazy"></div>
+        <div class="clip">${homeTag(p.img, p.w, p.h, p.code)}</div>
         <span class="badge${p.sold ? " sold" : ""}">${p.sold ? L().sold : L().ready}</span>
         <span class="code-tag ltr">${esc(p.code)}</span>
       </div>${bestTag(p)}
@@ -2009,7 +2109,7 @@ function renderDesigns(){
   $("#dgrid").setAttribute("aria-labelledby", "desH2");
   $("#dgrid").innerHTML = ownTile(dcat === "paintings" ? dkind || "abstract" : dcat) + (list.length ? list.slice(0, dshown).map((d, i) => `
     <div class="cell"><button class="dcard${dcat === "kids" && d.also ? " whole" : ""}${d.best ? " is-best" : ""}" type="button" data-i="${i}" aria-label="${esc(d.code + " · " + (d.cap || L().design))}">
-      <span class="ph"><img src="${safeImg(d.img)}" alt="" loading="lazy">
+      <span class="ph">${homeTag(d.img, 0, 0, d.code)}
       <em class="code-tag ltr">${esc(d.code)}</em>
       ${d.cap ? `<span class="cap">${esc(d.cap)}</span>` : ""}</span>${bestTag(d)}${goLine(LS[LANG].like)}
     </button>${quick(d.code)}</div>`).join("") : `<p class="empty">${L().noDesigns}</p>`);
@@ -2022,6 +2122,7 @@ function fillDesign(){
   const list = dList(), d = list[dindex]; if (!d) return;
   $("#dvBest").hidden = !d.best;
   $("#dvImg").src = safeImg(d.img); $("#dvImg").alt = d.cap || L().cat[dcat];
+  homeView("#dvImg", d.img, 0, 0, d.code);
   $("#dvCat").innerHTML = `${esc(L().cat[dcat])} · <span class="ltr">${esc(d.code)}</span>`;
   $("#dvTitle").textContent = d.cap || `${L().design} ${d.code}`;
   $("#dvCount").textContent = `${dindex + 1}${L().of}${list.length}`;
@@ -2058,7 +2159,7 @@ function renderCarpets(){
     const left = !sz.length ? "" : many ? L().sizesN(sz.length) : `${dims(sz[0].w, sz[0].h)} ${L().cm}`;
     const right = !sz.length ? L().onRequest : many ? L().from + fmt(min) : fmt(sz[0].price);
     return `<div class="cell"><button class="card ccard${it.best ? " is-best" : ""}" type="button" data-i="${i}" aria-label="${esc(it.code)}, ${esc(colName(CARPETS[it.ci]))}, ${esc(right)}">
-      <div class="frame"><div class="clip"><img src="${safeImg(it.img)}" alt="" loading="lazy"></div><span class="code-tag ltr">${esc(it.code)}</span></div>${bestTag(it)}
+      <div class="frame"><div class="clip">${homeTag(it.img, it.w, it.h, it.code)}</div><span class="code-tag ltr">${esc(it.code)}</span></div>${bestTag(it)}
       <div class="info"><span class="col">${esc(colName(CARPETS[it.ci]))}</span>${cNote(it) ? `<span class="cnote">${esc(cNote(it))}</span>` : ""}
         <div class="meta"><span class="num">${left}</span><span class="price num">${right}</span></div>${goLine(LS[LANG].see)}</div>
     </button>${quick(it.code)}</div>`; }).join("") : `<p class="empty">${L().carpetsEmpty}</p>`);
@@ -2070,6 +2171,7 @@ $("#cgrid").addEventListener("click", e => { const c = e.target.closest(".ccard"
 function fillCarpet(){
   const list = cList(), it = list[cidx]; if (!it) return;
   $("#cvImg").src = safeImg(it.img); $("#cvImg").alt = colName(CARPETS[it.ci]) + " " + it.code;
+  homeView("#cvImg", it.img, it.w, it.h, it.code);
   $("#cvCode").textContent = it.code; $("#cvBest").hidden = !it.best;
   $("#cvTitle").textContent = colName(CARPETS[it.ci]);
   setDescText($("#cvNote"), $("#cvNoteLang"), lg => cNoteIn(it, lg) || (lg === LANG ? cNote(it) : ""));
@@ -2100,6 +2202,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#polic
 function fillPiece(){
   const p = current; if (!p) return;
   $("#mImg").src = safeImg(p.img); $("#mImg").alt = L().piece(tStyle(p.style)) + ", " + pTitle(p);
+  homeView("#mImg", p.img, p.w, p.h, p.code);
   $("#mBest").hidden = p.best !== true; $("#mCode").textContent = p.code; $("#mCode2").textContent = p.code;
   $("#mAr").textContent = pLine(p); $("#mAr").hidden = !pLine(p);
   $("#mTitle").textContent = pTitle(p); setDescText($("#mDesc"), $("#mDescLang"), lg => pDescIn(p, lg));
@@ -3002,7 +3105,7 @@ function renderSite(){
   $("#storeImg").src = safeImg(site.store);
   const rooms = (site.rooms || []).filter(r => safeImg(r.img));
   const cap = r => LANG === "ar" ? (r.caption_ar || L().rooms[r.caption] || "") : (r.caption || "");
-  $("#rooms").innerHTML = rooms.map(r => `<figure><img src="${safeImg(r.img)}" alt="${esc(cap(r) || "GK Gallery")}" loading="lazy"><figcaption>${esc(cap(r))}</figcaption></figure>`).join("");
+  $("#rooms").innerHTML = rooms.map(r => `<figure><img data-lite="${safeImg(r.img)}" alt="${esc(cap(r) || "GK Gallery")}" loading="lazy"><figcaption>${esc(cap(r))}</figcaption></figure>`).join("");
   $("#rooms").closest("section").hidden = !rooms.length;
   $("#fallbackNums").parentElement.hidden = !CONFIG.phones.filter(Boolean).length;
   $("#fallbackNums").innerHTML = CONFIG.phones.filter(Boolean).map(p => `<span class="num ltr" style="user-select:all">${esc(p)}</span>`).join(L().or);
@@ -3060,7 +3163,7 @@ if (location.hash === "#policy") setTimeout(openPolicy, 200);
 /* best sellers: whatever is ticked "Best seller" in Pages CMS, from any collection */
 function bestList(){
   return [
-    ...PIECES.filter(p => p.best === true).map(p => ({img: p.img, code: p.code, name: pTitle(p), sub: p.sold ? soldHint() : fmt(p.price), sold: p.sold, go: () => openPiece(p.code)})),
+    ...PIECES.filter(p => p.best === true).map(p => ({img: p.img, w: p.w, h: p.h, code: p.code, name: pTitle(p), sub: p.sold ? soldHint() : fmt(p.price), sold: p.sold, go: () => openPiece(p.code)})),
     ...CITEMS.map((it, k) => ({it, k})).filter(x => x.it.best).map(({it, k}) => ({img: it.img, code: it.code, name: L_C(it), sub: "", go(){ openCol("carpet", false); cfilter = -1; cshown = Math.max(cshown, k + 1); renderCarpets(); openCarpet(k); }})),
     ...["paintings", "calligraphy", "kids"].flatMap(cat => DESIGNS[cat].map((d, j) => ({d, j})).filter(x => x.d.best && (cat !== "kids" || x.d.kids)).map(({d, j}) => ({img: d.img, code: d.code, name: d.cap || L().cat[cat], sub: "", go(){ openCol(CATCOL[cat], false); openDesign(j); }})))
   ];
@@ -3071,7 +3174,7 @@ function renderBest(){
   BEST = bestList();
   $("#best").hidden = !BEST.length;
   $("#bestRow").innerHTML = BEST.map((b, i) => `<div class="cell"><button class="card is-best${b.sold ? " is-sold" : ""}" type="button" data-i="${i}">
-      <div class="frame"><div class="clip"><img src="${safeImg(b.img)}" alt="" loading="lazy"></div>${b.sold ? `<span class="badge sold">${L().sold}</span>` : ""}<span class="code-tag ltr">${esc(b.code)}</span></div>
+      <div class="frame"><div class="clip">${homeTag(b.img, b.w, b.h, b.code)}</div>${b.sold ? `<span class="badge sold">${L().sold}</span>` : ""}<span class="code-tag ltr">${esc(b.code)}</span></div>
       <div class="info"><h3>${esc(b.name)}</h3>${b.sub ? `<div class="meta"><span class="price num">${b.sub}</span></div>` : ""}</div>
     </button>${quick(b.code)}</div>`).join("");
 }
@@ -3130,10 +3233,6 @@ renderAll();
 /* ===== collections: one open at a time ===== */
 const COLS = {ready: "gallery", carpet: "carpets", painted: "designs", calligraphy: "designs", kids: "designs", abstract: "designs", figurative: "designs"};
 const DCOL = {painted: "paintings", abstract: "paintings", figurative: "paintings", calligraphy: "calligraphy", kids: "kids"};
-function renderStory(){   /* the label under the painting in the opening scene is a real piece: it opens it */
-  const t = $("#storyTag"), p = PIECES.find(x => /IMG_2015\./.test(x.img) && !x.sold); if (!t) return;
-  t.hidden = !p; if (p){ t.innerHTML = `<span>${esc(pTitle(p))}</span> ${sizeHtml(p)}`; t.onclick = () => openPiece(p.code); }
-}
 const OLD_HASH = {gallery: "ready", carpets: "carpet", designs: "painted"};
 var openColName = "";
 const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
@@ -3141,7 +3240,7 @@ function renderCols(){
   const cover = {ready: PIECES.find(p => !p.sold) || PIECES[0], carpet: CITEMS[0], painted: DESIGNS.paintings[0], calligraphy: DESIGNS.calligraphy[0], kids: DESIGNS.kids[0]};
   const count = {ready: PIECES.filter(p => !p.sold).length, carpet: CITEMS.length, painted: DESIGNS.paintings.length, calligraphy: DESIGNS.calligraphy.length, kids: DESIGNS.kids.length};
   $("#cols").classList.toggle("five", !!DESIGNS.kids.length); $('.col-tile[data-col="kids"]').hidden = !DESIGNS.kids.length;
-  document.querySelectorAll("[data-cover]").forEach(img => { const c = cover[img.dataset.cover]; if (c && c.img) img.src = safeImg(c.img); });
+  document.querySelectorAll("[data-cover]").forEach(img => { const c = cover[img.dataset.cover]; if (c && c.img) lite(img, c.img); });
   document.querySelectorAll("[data-count]").forEach(el => el.textContent = L().pieces(count[el.dataset.count]));
   document.querySelectorAll(".col-tile").forEach(t => t.setAttribute("aria-current", t.dataset.col === (/^(abstract|figurative)$/.test(openColName) ? "painted" : openColName)));
   document.body.classList.toggle("in-col", !!openColName);
@@ -3534,6 +3633,6 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
 })();
 </script>
 <script src="/try/lenis.min.js"></script>
-<script src="/try/scene.js?v=17"></script>
+<script src="/try/scene.js?v=24"></script>
 </body>
 </html>
