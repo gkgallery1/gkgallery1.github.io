@@ -471,7 +471,7 @@
     {
       "img": "/images/designs/ig-p-042.jpg",
       "code": "P-042",
-      "best": false,
+      "best": true,
       "caption": "",
       "caption_ar": "",
       "kids": false,
