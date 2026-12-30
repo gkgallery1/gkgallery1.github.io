@@ -909,7 +909,7 @@ body.owner .fab{display:none}
 .gko-bar .plus{border-radius:21px;background:var(--gold);color:var(--on-gold)}
 @media (max-width:760px){.modal-box .body{padding-top:18px}.modal .actions>#mBuy,.modal .actions>#mWa,.modal .actions>#dvWa,.modal .actions>#cvWa,#mPrice,#cvPrice{display:none}}
 </style>
-<link rel="stylesheet" href="/try/try.css?v=51">
+<link rel="stylesheet" href="/try/try.css?v=53">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
@@ -953,6 +953,7 @@ body.owner .fab{display:none}
     </button>
   </div>
   <nav class="secbar" id="secbar" aria-label="Sections" data-i18n-aria="sec.nav"><div>
+    <a href="#best" data-sec="best" data-i18n="best.h2" hidden>Best sellers</a>
     <a href="#ready" data-sec="ready" data-i18n="col.ready">Ready to ship</a>
     <a href="#carpet" data-sec="carpet" data-i18n="col.carpet">Carpet</a>
     <a href="#abstract" data-sec="abstract" data-i18n="k.abstract">Abstract</a>
@@ -976,16 +977,6 @@ body.owner .fab{display:none}
   </section>
 
 
-  <section class="sec" id="best" hidden>
-    <div class="wrap">
-      <div class="sec-head"><div>
-        <p class="eyebrow" data-i18n="best.eyebrow">Customer favourites</p>
-        <h2 data-i18n="best.h2">Best sellers</h2>
-      </div></div>
-      <div class="bwrap"><div class="rooms best" id="bestRow"></div><button type="button" class="bar" id="bestPrev" hidden aria-label="Previous" data-i18n-aria="hm.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="bar" id="bestNext" hidden aria-label="Next" data-i18n-aria="hm.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    </div>
-  </section>
-
   <section class="sec shop" id="shop">
     <div class="wrap">
       <div class="sec-head">
@@ -1001,6 +992,7 @@ body.owner .fab{display:none}
         <li><b>3</b><span data-i18n="ms.3">Send your order and we'll get back to you</span></li>
       </ol>
       <div class="cols" id="cols">
+        <a class="col-tile" href="#best" data-col="best" hidden><img alt="" data-cover="best"><span class="col-txt"><small class="num" data-count="best"></small><b data-i18n="best.h2">Best sellers</b><span data-i18n="col.best.sub">The paintings people order most</span></span></a>
         <a class="col-tile" href="#ready" data-col="ready"><img alt="" data-cover="ready"><span class="col-txt"><small class="num" data-count="ready"></small><b data-i18n="col.ready">Ready to ship</b><span data-i18n="col.ready.sub">Finished pieces with code, size and price</span></span></a>
         <a class="col-tile" href="#carpet" data-col="carpet"><img alt="" data-cover="carpet"><span class="col-txt"><small class="num" data-count="carpet"></small><b data-i18n="col.carpet">Carpet</b><span data-i18n="col.carpet.sub">Calligraphy on Turkish carpet, all sizes &amp; prices</span></span></a>
         <a class="col-tile" href="#painted" data-col="painted"><img alt="" data-cover="painted"><span class="col-txt"><small class="num" data-count="painted"></small><b data-i18n="col.painted">Hand-painted</b><span data-i18n="col.painted.sub">Abstract, flowers, birds, faces and more</span></span></a>
@@ -1056,17 +1048,20 @@ body.owner .fab{display:none}
     <div class="wrap"><div class="pros-in">
       <div>
         <p class="eyebrow" data-i18n="pro.eyebrow">For interior designers &amp; showrooms</p>
-        <h2 data-i18n="pro.h2">Working on a project?</h2>
-        <p data-i18n="pro.p">Put the pieces that suit your project in one list, with their photos, codes, sizes and prices, and send it to your client as a link or a PDF.</p>
+        <h2 data-i18n="pro.h2">For interior designers and furniture showrooms</h2>
+        <p data-i18n="pro.p">Working on a project? Tap the heart on the paintings that suit it, then send the list to your client as a link or a PDF.</p>
         <div class="row"><button class="btn solid" type="button" id="proList" data-i18n="pro.list">Open my list</button>
           <a class="btn" id="proChat" href="#" target="_blank" rel="noopener" data-i18n="pro.chat">Talk to us about a project</a></div>
       </div>
-      <ol>
-        <li><b>1</b><strong data-i18n="pro.1t">Tap the heart</strong><span data-i18n="pro.1">On every piece you like, from any section.</span></li>
-        <li><b>2</b><strong data-i18n="pro.2t">Share the list</strong><span data-i18n="pro.2">Your client opens it from the link, or you save it as a PDF.</span></li>
-        <li><b>3</b><strong data-i18n="pro.3t">Order it together</strong><span data-i18n="pro.3">Write the size and frame of each piece and send them to us in one go.</span></li>
-      </ol>
     </div></div>
+  </section>
+
+  <section class="sec panel" id="best" hidden>
+    <div class="wrap">
+      <a class="back-cols" href="#shop"><span aria-hidden="true" class="arr">←</span> <span data-i18n="back.cols">All collections</span></a>
+      <div class="sec-head"><div><h2 data-i18n="best.h2">Best sellers</h2></div></div>
+      <div class="grid shots" id="bestRow"></div>
+    </div>
   </section>
 
   <section class="sec panel" id="gallery" hidden>
@@ -1091,7 +1086,7 @@ body.owner .fab{display:none}
           </select>
         </label>
       </div>
-      <div class="grid" id="grid"><p class="empty">Loading the gallery…</p></div>
+      <div class="grid shots" id="grid"><p class="empty">Loading the gallery…</p></div>
     </div>
   </section>
 
@@ -1538,10 +1533,10 @@ const AR = {
   "bs":"★ الأكثر مبيعًا","nav.pros":"للمهندسين","sec.nav":"الأقسام",
   "ms.1":"اختار اللوحة","ms.2":"حدد المقاس ولون الفريم","ms.3":"ابعت طلبك، وإحنا نرد عليك",
   "k.abstract":"أبستراكت","k.abstract.sub":"ألوان متداخلة، وورق دهب، وملمس بارز","k.figurative":"رسومات وأشكال","k.figurative.sub":"ورد وطيور وحيوانات ووشوش وتكعيبي","k.all":"شوف الكل","k.all.sub":"النوعين مع بعض",
-  "pro.eyebrow":"لمهندسين الديكور والمعارض","pro.h2":"شغّال على مشروع؟","pro.p":"اجمع اللوحات اللي تناسب مشروعك في قايمة واحدة بالصور والأكواد والمقاسات والأسعار، وابعتها للعميل لينك أو PDF.",
+  "pro.eyebrow":"لمهندسين الديكور والمعارض","pro.h2":"لمهندسين الديكور ومعارض الأثاث","pro.p":"شغّال على مشروع؟ دوس على القلب على اللوحات اللي تناسبه، وابعت القايمة لعميلك لينك أو PDF.",
   "pro.list":"افتح قايمتي","pro.chat":"كلّمنا عن مشروعك","pro.1t":"دوس على القلب","pro.1":"على كل لوحة تعجبك، من أي قسم.","pro.2t":"ابعت القايمة","pro.2":"العميل يفتحها من اللينك، أو تحفظها PDF.","pro.3t":"اطلبهم مرة واحدة","pro.3":"اكتب مقاس وفريم كل لوحة، وابعتهم لنا مع بعض.",
   "fav.ask":"اطلب اللوحات دي","fav.share":"ابعت القايمة","fav.pdf":"احفظها PDF","sh.print":"اطبع / PDF","sh.fav":"ضيفهم للمفضلة",
-  "best.eyebrow":"اللي الناس بتحبه","best.h2":"الأكثر مبيعًا",
+  "best.eyebrow":"اللي الناس بتحبه","col.best.sub":"اللوحات اللي الناس بتطلبها أكتر","best.h2":"الأكثر مبيعًا",
   "news.h2":"اعرف الجديد قبل أي حد","news.p":"اللوحات الجديدة واللي بترجع تاني، توصلك على إيميلك.","news.ph":"الإيميل بتاعك","news.go":"اشترك","news.note":"إيميل واحد في اليوم بالكتير، وتقدر تلغي الاشتراك في أي وقت.",
   "news.offp":"نوقف كل إيميلات GK Gallery على العنوان ده؟","news.off":"إلغاء الاشتراك",
   "back.h":"🔔 بلّغني لما ترجع","back.p":"اكتب إيميلك، وهنبعتلك أول ما اللوحة دي ترجع متاحة.","back.go":"بلّغني",
@@ -1997,48 +1992,21 @@ function renderStory(){
   st.addEventListener("gk-wall", () => { if (S === SHOW) place(); });
   if (S.on){ show(); auto(); } else if (st.classList.contains("hung")) st.ongkhung();
 }
-/* ===== her paintings on a wall, each squared up in its own frame: the best sellers row and the ready-to-ship cards ===== */
-const hangTag = u => { const p = pieceOf(u); return `<div class="hw" style="--r:${p.w && p.h ? (p.w / p.h).toFixed(3) : 1}"><div class="hart" data-hang="${esc(u)}"></div></div>`; };
-/* best sellers that are not ready pieces: the frame is the one in her photo. TRIM leaves out the strip at the top that has a phone number written on it */
-const FRAME_ALSO = {"/images/carpets/c-01.jpg": "Black", "/images/designs/paint-02.jpg": "Gold"}, TRIM = {"/images/designs/paint-02.jpg": .085};
-const pieceOf = u => PIECES.find(p => p.img === u) || {img: u, frame: FRAME_ALSO[keyOf(u)]};
-const trimmed = (q, u) => { const k = TRIM[keyOf(u)]; if (!k) return q; q = q.slice(); for (const [a, b] of [[0, 6], [1, 7], [2, 4], [3, 5]]) q[a] += (q[b] - q[a]) * k; return q; };
-function hangFit(el){
-  const im = el.querySelector("img"), box = el.parentElement, W = box && box.clientWidth, H = box && box.clientHeight; if (!W || !H || !im || !im.naturalWidth) return;
-  const p = pieceOf(el.dataset.hang), q = trimmed(im.q || FLAT, el.dataset.hang), r = shape(q, im, p.w, p.h).r;
-  if (box.closest("#bestRow")){   /* on the shelf: all the same height, standing side by side, the same frame thickness */
-    const b = frameOf(p) ? (H < 170 ? 5 : 7) : 0, h = H - 2 * b, w = Math.round(h * r); box.style.width = w + 2 * b + "px"; putArt(el, im, q, w, h, 1.5); setFrame(el, p, w, b); el.style.left = el.style.top = 0; return; }
-  let w = W * .84, h = w / r; if (h > H * .84){ h = H * .84; w = h * r; }
-  putArt(el, im, q, w, h, 1.5); const b = setFrame(el, p, w); el.style.left = (W - w) / 2 - b + "px"; el.style.top = (H - h) / 2 - b + "px";
-}
-async function hangUp(el){
-  const u = el.dataset.hang, im = new Image(); im.alt = ""; const s = await small(u, "@l");
-  if (s) im.src = s.url; else { im.src = safeImg(u); const all = await wallCorners() || {}; im.q = all[keyOf(u)]; if (im.q && im.q.length > 8) im.q = null; }
-  try { await im.decode(); } catch(_){} if (!im.naturalWidth || !el.isConnected) return; el.replaceChildren(im); hangFit(el); el.classList.add("up");
-}
-const hangRO = new ResizeObserver(es => es.forEach(e => e.target.firstChild && hangFit(e.target.firstChild)));
-const hangIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const row = e.target.closest("#bestRow");   /* the shelf comes as one piece */
-  (row ? [...row.querySelectorAll(".hw")] : [e.target]).forEach(w => { if (w.dataset.w === "2") return; w.dataset.w = 2; hangIO.unobserve(w); hangRO.observe(w); hangUp(w.firstChild); }); }), {rootMargin: "300px"});
-["#bestRow", "#grid"].forEach(id => new MutationObserver(() => { $(id).querySelectorAll(".hw:not([data-w])").forEach(w => { w.dataset.w = 1; hangIO.observe(w); }); bestArrows(); }).observe($(id), {childList: true}));
-/* the arrows beside the best sellers: each one shows only while there is something more on its side */
-function bestArrows(){
-  const r = $("#bestRow"), max = r.scrollWidth - r.clientWidth, at = Math.abs(r.scrollLeft); $("#bestPrev").hidden = at < 12; $("#bestNext").hidden = at > max - 12;
-}
-$("#bestRow").addEventListener("scroll", bestArrows, {passive: true}); new ResizeObserver(bestArrows).observe($("#bestRow"));
-[["#bestPrev", -1], ["#bestNext", 1]].forEach(([id, k]) => $(id).addEventListener("click", () => { const r = $("#bestRow"), max = r.scrollWidth - r.clientWidth, to = (LANG === "ar" ? -1 : 1) * Math.max(0, Math.min(max, Math.abs(r.scrollLeft) + k * Math.max(200, r.clientWidth * .7)));
-  const go = () => r.scrollTo({left: to, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); go();
-  clearTimeout(bestArrows.t); bestArrows.t = setTimeout(() => { if (Math.abs(r.scrollLeft - to) > 20) go(); }, 650);   /* a painting that arrives on the way can stop the movement: finish it */
-}));
-["pointerdown", "wheel"].forEach(t => $("#bestRow").addEventListener(t, () => clearTimeout(bestArrows.t), {passive: true}));
+/* ===== best sellers and ready to ship: her own photos, whole, so each painting shows with its real frame. The photos of a line share one height ===== */
+const SHOT = {IMG_2032: 1.034, IMG_2014: .875, IMG_2010: 1.333, IMG_2017: 1.333, IMG_1472: .803, IMG_2015: 1.333, IMG_0752: 1.333, IMG_0777: 1.333, "c-01": .882, "paint-02": 1};   /* width ÷ height; any other photo starts at 3 to 4 and is corrected as it loads */
+const shotR = u => SHOT[String(u).split("/").pop().replace(/\.\w+$/, "")] || .75;
+["#grid", "#bestRow"].forEach(id => $(id).addEventListener("load", e => { const i = e.target, c = i.closest(".cell"); if (c && i.naturalWidth > 1) c.style.setProperty("--r", (i.naturalWidth / i.naturalHeight).toFixed(3)); }, true));
+/* a best seller that lives in another collection opens there; closing it comes back to the best sellers */
+let bestBack = false;
 function renderGrid(){
   let list = PIECES.filter(p => filter === "All" || p.style === filter);
   if (sort === "low") list = [...list].sort((a,b) => a.price - b.price);
   if (sort === "high") list = [...list].sort((a,b) => b.price - a.price);
   if (sort === "size") list = [...list].sort((a,b) => a.w*a.h - b.w*b.h);
   $("#grid").innerHTML = ownTile("ready") + (list.length ? list.map(p => `
-    <div class="cell"><button class="card${p.sold ? " is-sold" : ""}${p.best === true ? " is-best" : ""}" type="button" data-code="${esc(p.code)}" aria-label="${esc(p.code)}, ${esc(pTitle(p))}, ${sizeTxt(p)}, ${p.sold ? L().sold : fmt(p.price)}">
+    <div class="cell" style="--r:${shotR(p.img)}"><button class="card${p.sold ? " is-sold" : ""}${p.best === true ? " is-best" : ""}" type="button" data-code="${esc(p.code)}" aria-label="${esc(p.code)}, ${esc(pTitle(p))}, ${sizeTxt(p)}, ${p.sold ? L().sold : fmt(p.price)}">
       <div class="frame">
-        <div class="clip">${hangTag(p.img)}</div>
+        <div class="clip">${liteTag(p.img)}</div>
         <span class="badge${p.sold ? " sold" : ""}">${p.sold ? L().sold : L().ready}</span>
         <span class="code-tag ltr">${esc(p.code)}</span>
       </div>${bestTag(p)}
@@ -2155,7 +2123,7 @@ $("#cvCustom").addEventListener("click", () => { const it = cList()[cidx]; if (i
 let lastFocus = null, current = null;
 function showOverlay(el){ if ($("#scrim").hidden) lastFocus = document.activeElement; $("#scrim").hidden = false; el.hidden = false; document.body.style.overflow = "hidden"; const f = el.querySelector("[data-close]"); f && f.focus(); }
 function closeAll(){
-  ["#modal","#dview","#cview","#tview","#drawer","#fav","#scrim"].forEach(s => $(s).hidden = true); document.body.style.overflow = ""; lastFocus && lastFocus.focus && lastFocus.focus();
+  ["#modal","#dview","#cview","#tview","#drawer","#fav","#scrim"].forEach(s => $(s).hidden = true); document.body.style.overflow = ""; if (bestBack){ bestBack = false; openCol("best", false); } lastFocus && lastFocus.focus && lastFocus.focus();
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-close]") || e.target === $("#scrim") || e.target === $("#modal") || e.target === $("#dview") || e.target === $("#cview") || e.target === $("#tview")) closeAll(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#policy").open && !$("#own").open) closeAll(); });
@@ -2986,13 +2954,13 @@ const L_C = it => { const c = CARPETS[it.ci] || {}; return LANG === "ar" ? (c.na
 let BEST = [];
 function renderBest(){
   BEST = bestList();
-  $("#best").hidden = !BEST.length;
-  $("#bestRow").innerHTML = BEST.map((b, i) => `<div class="cell"><button class="card is-best${b.sold ? " is-sold" : ""}" type="button" data-i="${i}">
-      <div class="frame"><div class="clip">${hangTag(b.img)}</div>${b.sold ? `<span class="badge sold">${L().sold}</span>` : ""}<span class="code-tag ltr">${esc(b.code)}</span></div>
+  $('.col-tile[data-col="best"]').hidden = $('[data-sec="best"]').hidden = !BEST.length; $("#cols").classList.toggle("six", !!BEST.length);
+  $("#bestRow").innerHTML = BEST.map((b, i) => `<div class="cell" style="--r:${shotR(b.img)}"><button class="card is-best${b.sold ? " is-sold" : ""}" type="button" data-i="${i}">
+      <div class="frame"><div class="clip">${liteTag(b.img)}</div>${b.sold ? `<span class="badge sold">${L().sold}</span>` : ""}<span class="code-tag ltr">${esc(b.code)}</span></div>
       <div class="info"><h3>${esc(b.name)}</h3>${b.sub ? `<div class="meta"><span class="price num">${b.sub}</span></div>` : ""}</div>
     </button>${quick(b.code)}</div>`).join("");
 }
-$("#bestRow").addEventListener("click", e => { const c = e.target.closest(".card"); if (!c) return; track("الأكثر مبيعًا: " + BEST[+c.dataset.i].code); BEST[+c.dataset.i].go(); });
+$("#bestRow").addEventListener("click", e => { const c = e.target.closest(".card"); if (!c) return; track("الأكثر مبيعًا: " + BEST[+c.dataset.i].code); BEST[+c.dataset.i].go(); bestBack = openColName !== "best"; });
 
 /* email sign-up */
 const NT = {
@@ -3045,14 +3013,14 @@ document.getElementById("langBtn").addEventListener("click", () => {
 renderAll();
 
 /* ===== collections: one open at a time ===== */
-const COLS = {ready: "gallery", carpet: "carpets", painted: "designs", calligraphy: "designs", kids: "designs", abstract: "designs", figurative: "designs"};
+const COLS = {best: "best", ready: "gallery", carpet: "carpets", painted: "designs", calligraphy: "designs", kids: "designs", abstract: "designs", figurative: "designs"};
 const DCOL = {painted: "paintings", abstract: "paintings", figurative: "paintings", calligraphy: "calligraphy", kids: "kids"};
 const OLD_HASH = {gallery: "ready", carpets: "carpet", designs: "painted"};
 var openColName = "";
 const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 function renderCols(){
-  const cover = {ready: PIECES.find(p => !p.sold) || PIECES[0], carpet: CITEMS[0], painted: DESIGNS.paintings[0], calligraphy: DESIGNS.calligraphy[0], kids: DESIGNS.kids[0]};
-  const count = {ready: PIECES.filter(p => !p.sold).length, carpet: CITEMS.length, painted: DESIGNS.paintings.length, calligraphy: DESIGNS.calligraphy.length, kids: DESIGNS.kids.length};
+  const cover = {best: BEST[1] || BEST[0], ready: PIECES.find(p => !p.sold) || PIECES[0], carpet: CITEMS[0], painted: DESIGNS.paintings[0], calligraphy: DESIGNS.calligraphy[0], kids: DESIGNS.kids[0]};
+  const count = {best: BEST.length, ready: PIECES.filter(p => !p.sold).length, carpet: CITEMS.length, painted: DESIGNS.paintings.length, calligraphy: DESIGNS.calligraphy.length, kids: DESIGNS.kids.length};
   $("#cols").classList.toggle("five", !!DESIGNS.kids.length); $('.col-tile[data-col="kids"]').hidden = !DESIGNS.kids.length;
   document.querySelectorAll("[data-cover]").forEach(img => { const c = cover[img.dataset.cover]; if (c && c.img){ img.setAttribute("data-lite", ""); lite(img, c.img, "@t"); } });
   document.querySelectorAll("[data-count]").forEach(el => el.textContent = L().pieces(count[el.dataset.count]));
@@ -3063,7 +3031,7 @@ function renderCols(){
 }
 function openCol(name, scroll){
   if (!COLS[name]) return;
-  if (openColName !== name) track("فتح قسم: " + ({ready:"جاهز فوري", carpet:"سجاد", painted:"رسم يدوي", calligraphy:"حروف عربية", kids:"لغرف الأطفال", abstract:"أبستراكت", figurative:"رسومات وأشكال"})[name]);
+  if (openColName !== name) track("فتح قسم: " + ({best:"الأكثر مبيعًا", ready:"جاهز فوري", carpet:"سجاد", painted:"رسم يدوي", calligraphy:"حروف عربية", kids:"لغرف الأطفال", abstract:"أبستراكت", figurative:"رسومات وأشكال"})[name]);
   openColName = name;
   Object.values(COLS).forEach(id => $("#" + id).hidden = id !== COLS[name]);
   if (DCOL[name]){ dcat = DCOL[name]; dkind = LS.en.kindH[name] ? name : ""; dshown = 24; renderDesigns(); }
@@ -3438,6 +3406,6 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
 })();
 </script>
 <script src="/try/lenis.min.js"></script>
-<script src="/try/scene.js?v=51"></script>
+<script src="/try/scene.js?v=53"></script>
 </body>
 </html>

@@ -114,26 +114,23 @@ img[data-lite]{opacity:0;transition:opacity .45s,transform .6s ease}img[data-lit
 @media (max-width:860px),(pointer:coarse){.st-stage:not(.has-photo) .st-art{pointer-events:none;touch-action:auto}.st-stage:not(.has-photo) .st-resize{display:none}}
 .fab{transition:opacity .25s,visibility .25s}
 
-/* her paintings on a wall, in their frames */
-.hw{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden}
-.hw .hart{opacity:0;transition:opacity .45s,transform .5s cubic-bezier(.2,.7,.2,1);box-shadow:0 1px 2px rgba(35,22,12,.45),4px 8px 14px rgba(45,28,14,.38),10px 20px 30px rgba(45,28,14,.22)}.hw .hart.up{opacity:1}
-.hw .hart img,.card:hover .hw .hart img{transition:none;aspect-ratio:auto;object-fit:fill}
-#grid .hw{aspect-ratio:4/5;background:radial-gradient(90% 70% at 50% 30%,#c6b49b,#a18c74)}
-/* best sellers: one shelf, all the same height, side by side */
-#best{--bh:176px;--bt:20px;position:relative;overflow:hidden;background:linear-gradient(#b7a48b,#ab9780);color:#2a2018;padding-block:clamp(26px,3.4vw,44px) clamp(26px,3vw,40px)}
-#best h2,#best .card h3{color:#2a2018}#best .card .price,#best .back-hint{color:#3b2c1f}
-#best .sec-head{margin-bottom:clamp(2px,1vw,10px)}
-.bwrap{position:relative}
-.bwrap::before,.bwrap::after{content:"";position:absolute;inset-inline:calc(50% - 50vw);pointer-events:none}
-.bwrap::before{top:calc(var(--bt) + var(--bh) - 5px);height:12px;background:linear-gradient(#a98c69,#d8c2a0)}
-.bwrap::after{top:calc(var(--bt) + var(--bh) + 7px);height:15px;background:linear-gradient(#ecdcc0,#cdb48f 14%,#b99c76);box-shadow:0 2px 3px rgba(45,28,14,.4),0 14px 22px rgba(45,28,14,.28)}
-#bestRow{position:relative;z-index:1;gap:clamp(16px,1.9vw,26px);margin-inline:calc(50% - 50vw);padding:var(--bt) calc(50vw - 50%) 0;scroll-snap-type:none;scrollbar-width:none}#bestRow::-webkit-scrollbar{display:none}
-.best .cell,.best .rooms .cell{flex:0 0 auto}.best .card{display:block}
-#best .hw{height:var(--bh);width:calc(var(--bh)*var(--r));aspect-ratio:auto;overflow:visible}#best .clip{overflow:visible}
-#best .hart{transform-origin:50% 100%;box-shadow:0 2px 2px rgba(35,22,12,.5),5px 0 10px rgba(45,28,14,.36),12px -2px 26px rgba(45,28,14,.24)}
-.best .card .info{width:0;min-width:100%;padding-top:36px;text-align:center;justify-items:center}.best .card h3{line-height:1.3}.best .card .meta{justify-content:center}
-#best .code-tag{display:none}#best .quick{top:4px;inset-inline-end:4px}
-@media (hover:hover){.best .card:hover .hart{transform:scale(1.06)}#grid .card:hover .hart{transform:scale(1.04)}}
-.bar{position:absolute;z-index:2;top:calc(var(--bt) + var(--bh)/2);width:48px;height:48px;margin-top:-24px;border:0;border-radius:50%;background:#2a2018;color:#f6ecdb;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(40,26,14,.35)}.bar[hidden]{display:none}.bar svg{width:21px}
-#bestNext{inset-inline-end:-10px}#bestPrev{inset-inline-start:-10px}[dir=rtl] .bar svg{transform:scaleX(-1)}
-@media (max-width:760px){#best{--bh:132px;--bt:16px}.best .card h3{font-size:.87rem;white-space:nowrap}.bar{width:44px;height:44px;margin-top:-22px}#bestNext{inset-inline-end:-6px}#bestPrev{inset-inline-start:-6px}}
+/* best sellers and ready to ship: whole photos, every line at one height */
+.shots{--rh:250px;display:flex;flex-wrap:wrap;gap:clamp(20px,2.4vw,34px) clamp(12px,1.5vw,20px)}
+.shots::after{content:"";flex:1000 0 0;margin-inline-start:-20px}
+.shots>.cell{flex:calc(var(--r,.75)*100) 1 calc(var(--r,.75)*var(--rh));min-width:0}.shots .card{width:100%}
+.shots .frame img{aspect-ratio:var(--r,.75);height:auto}
+.shots .empty{flex:1 1 100%}
+#best{padding-block:clamp(16px,2vw,28px) clamp(56px,8vw,104px)}
+@media (max-width:760px){.shots{--rh:145px}}
+
+/* six collections: the best sellers first */
+@media (min-width:861px){.cols.six{grid-template-columns:repeat(6,1fr);gap:12px}.six .col-txt{padding:14px}.six .col-txt b{font-size:1.45rem}}
+@media (min-width:861px) and (max-width:1100px){.cols.six{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:860px){.cols.six.five .col-tile.wide{grid-column:auto;aspect-ratio:3/4}}
+
+/* designers and showrooms: one short strip */
+#pros .pros-in{display:block;padding-block:clamp(20px,2.4vw,28px);border-block:1px solid var(--line-soft)}
+#pros .pros-in>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 40px;align-items:center}
+#pros .pros-in h2{margin:0;font-size:clamp(1.35rem,2vw,1.75rem)}#pros .pros-in p{margin:0;max-width:62ch}
+#pros .pros-in .row{grid-column:2;grid-row:1/span 3;margin:0}
+@media (max-width:860px){#pros .pros-in>div{display:block}#pros .pros-in p{margin-top:6px}#pros .pros-in .row{margin-top:14px}#pros .pros-in .btn{width:auto;flex:1 1 auto;padding-inline:1em}}
