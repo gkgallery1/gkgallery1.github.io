@@ -909,7 +909,7 @@ body.owner .fab{display:none}
 .gko-bar .plus{border-radius:21px;background:var(--gold);color:var(--on-gold)}
 @media (max-width:760px){.modal-box .body{padding-top:18px}.modal .actions>#mBuy,.modal .actions>#mWa,.modal .actions>#dvWa,.modal .actions>#cvWa,#mPrice,#cvPrice{display:none}}
 </style>
-<link rel="stylesheet" href="/try/try.css?v=47">
+<link rel="stylesheet" href="/try/try.css?v=51">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
@@ -1944,9 +1944,9 @@ const FRAME_SIDES = {Gold: ["#dcbb7c", "#ab8447", "#93703a", "#c8a261"], Black: 
 /* two frames are written in another colour than the one in her photo; the photo wins until she changes what is written */
 const FRAME_SEEN = {IMG_1472: ["Silver", "Black"], IMG_0750: ["Black", "Champagne"]}, FLOATS = /IMG_(2015|0727|0750|0752)\./;   /* FLOATS: a thin dark gap between the painting and its frame */
 const frameOf = p => { const k = Object.keys(FRAME_SEEN).find(k => String(p.img).includes(k + ".")), f = k && FRAME_SEEN[k][0] === p.frame ? FRAME_SEEN[k][1] : p.frame; return FRAME_SIDES[f] ? f : ""; };
-function setFrame(el, p, w){   /* w = the painting's width on screen; gives back how thick the frame is there */
+function setFrame(el, p, w, fix){   /* w = the painting's width on screen; gives back how thick the frame is there */
   const f = p && frameOf(p); if (!f){ el.style.border = ""; el.classList.remove("framed"); return 0; }
-  const cm = w / (p.w || 80), b = Math.max(2.5, Math.min(12, 2.8 * cm)); el.classList.add("framed"); el.style.border = b + "px solid"; el.style.borderColor = FRAME_SIDES[f].join(" ");
+  const cm = w / (p.w || 80), b = fix || Math.max(2.5, Math.min(12, 2.8 * cm)); el.classList.add("framed"); el.style.border = b + "px solid"; el.style.borderColor = FRAME_SIDES[f].join(" ");
   el.style.setProperty("--gap", (FLOATS.test(p.img) ? Math.max(1, .8 * cm) : 0) + "px"); return b;
 }
 /* light: a card asks for a small copy of the same photo out of a pack. A painting with no small copy yet (just added) uses its full photo */
@@ -1998,11 +1998,17 @@ function renderStory(){
   if (S.on){ show(); auto(); } else if (st.classList.contains("hung")) st.ongkhung();
 }
 /* ===== her paintings on a wall, each squared up in its own frame: the best sellers row and the ready-to-ship cards ===== */
-const hangTag = u => `<div class="hw"><div class="hart" data-hang="${esc(u)}"></div></div>`;
-const pieceOf = u => PIECES.find(p => p.img === u) || {img: u};
+const hangTag = u => { const p = pieceOf(u); return `<div class="hw" style="--r:${p.w && p.h ? (p.w / p.h).toFixed(3) : 1}"><div class="hart" data-hang="${esc(u)}"></div></div>`; };
+/* best sellers that are not ready pieces: the frame is the one in her photo. TRIM leaves out the strip at the top that has a phone number written on it */
+const FRAME_ALSO = {"/images/carpets/c-01.jpg": "Black", "/images/designs/paint-02.jpg": "Gold"}, TRIM = {"/images/designs/paint-02.jpg": .085};
+const pieceOf = u => PIECES.find(p => p.img === u) || {img: u, frame: FRAME_ALSO[keyOf(u)]};
+const trimmed = (q, u) => { const k = TRIM[keyOf(u)]; if (!k) return q; q = q.slice(); for (const [a, b] of [[0, 6], [1, 7], [2, 4], [3, 5]]) q[a] += (q[b] - q[a]) * k; return q; };
 function hangFit(el){
   const im = el.querySelector("img"), box = el.parentElement, W = box && box.clientWidth, H = box && box.clientHeight; if (!W || !H || !im || !im.naturalWidth) return;
-  const p = pieceOf(el.dataset.hang), q = im.q || FLAT, r = shape(q, im, p.w, p.h).r; let w = W * .84, h = w / r; if (h > H * .84){ h = H * .84; w = h * r; }
+  const p = pieceOf(el.dataset.hang), q = trimmed(im.q || FLAT, el.dataset.hang), r = shape(q, im, p.w, p.h).r;
+  if (box.closest("#bestRow")){   /* on the shelf: all the same height, standing side by side, the same frame thickness */
+    const b = frameOf(p) ? (H < 170 ? 5 : 7) : 0, h = H - 2 * b, w = Math.round(h * r); box.style.width = w + 2 * b + "px"; putArt(el, im, q, w, h, 1.5); setFrame(el, p, w, b); el.style.left = el.style.top = 0; return; }
+  let w = W * .84, h = w / r; if (h > H * .84){ h = H * .84; w = h * r; }
   putArt(el, im, q, w, h, 1.5); const b = setFrame(el, p, w); el.style.left = (W - w) / 2 - b + "px"; el.style.top = (H - h) / 2 - b + "px";
 }
 async function hangUp(el){
@@ -2011,14 +2017,19 @@ async function hangUp(el){
   try { await im.decode(); } catch(_){} if (!im.naturalWidth || !el.isConnected) return; el.replaceChildren(im); hangFit(el); el.classList.add("up");
 }
 const hangRO = new ResizeObserver(es => es.forEach(e => e.target.firstChild && hangFit(e.target.firstChild)));
-const hangIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ hangIO.unobserve(e.target); hangRO.observe(e.target); hangUp(e.target.firstChild); } }), {rootMargin: "300px"});
+const hangIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const row = e.target.closest("#bestRow");   /* the shelf comes as one piece */
+  (row ? [...row.querySelectorAll(".hw")] : [e.target]).forEach(w => { if (w.dataset.w === "2") return; w.dataset.w = 2; hangIO.unobserve(w); hangRO.observe(w); hangUp(w.firstChild); }); }), {rootMargin: "300px"});
 ["#bestRow", "#grid"].forEach(id => new MutationObserver(() => { $(id).querySelectorAll(".hw:not([data-w])").forEach(w => { w.dataset.w = 1; hangIO.observe(w); }); bestArrows(); }).observe($(id), {childList: true}));
 /* the arrows beside the best sellers: each one shows only while there is something more on its side */
 function bestArrows(){
   const r = $("#bestRow"), max = r.scrollWidth - r.clientWidth, at = Math.abs(r.scrollLeft); $("#bestPrev").hidden = at < 12; $("#bestNext").hidden = at > max - 12;
 }
 $("#bestRow").addEventListener("scroll", bestArrows, {passive: true}); new ResizeObserver(bestArrows).observe($("#bestRow"));
-[["#bestPrev", -1], ["#bestNext", 1]].forEach(([id, k]) => $(id).addEventListener("click", () => { const r = $("#bestRow"); r.scrollBy({left: k * (LANG === "ar" ? -1 : 1) * Math.max(200, r.clientWidth * .7), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }));
+[["#bestPrev", -1], ["#bestNext", 1]].forEach(([id, k]) => $(id).addEventListener("click", () => { const r = $("#bestRow"), max = r.scrollWidth - r.clientWidth, to = (LANG === "ar" ? -1 : 1) * Math.max(0, Math.min(max, Math.abs(r.scrollLeft) + k * Math.max(200, r.clientWidth * .7)));
+  const go = () => r.scrollTo({left: to, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); go();
+  clearTimeout(bestArrows.t); bestArrows.t = setTimeout(() => { if (Math.abs(r.scrollLeft - to) > 20) go(); }, 650);   /* a painting that arrives on the way can stop the movement: finish it */
+}));
+["pointerdown", "wheel"].forEach(t => $("#bestRow").addEventListener(t, () => clearTimeout(bestArrows.t), {passive: true}));
 function renderGrid(){
   let list = PIECES.filter(p => filter === "All" || p.style === filter);
   if (sort === "low") list = [...list].sort((a,b) => a.price - b.price);
@@ -3427,6 +3438,6 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
 })();
 </script>
 <script src="/try/lenis.min.js"></script>
-<script src="/try/scene.js?v=47"></script>
+<script src="/try/scene.js?v=51"></script>
 </body>
 </html>
