@@ -43,6 +43,17 @@
           "hidden": false
         },
         {
+          "img": "/images/designs/ig-v-033.jpg",
+          "code": "A-039",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": "",
+          "best": false,
+          "hidden": false
+        },
+        {
           "img": "/images/carpets/c-72.jpg",
           "code": "C-72",
           "w": null,
@@ -237,6 +248,28 @@
       "name_ar": "سجاد مع خلفية حروف",
       "sizes": [],
       "items": [
+        {
+          "img": "/images/designs/ig-v-019.jpg",
+          "code": "A-025",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": "",
+          "best": true,
+          "hidden": false
+        },
+        {
+          "img": "/images/designs/ig-v-020.jpg",
+          "code": "A-026",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": "",
+          "best": true,
+          "hidden": false
+        },
         {
           "img": "/images/carpets/c-75.jpg",
           "code": "C-75",
@@ -503,6 +536,17 @@
       "name_ar": "سجاد كلاسيك",
       "sizes": [],
       "items": [
+        {
+          "img": "/images/designs/ig-v-040.jpg",
+          "code": "A-046",
+          "w": null,
+          "h": null,
+          "price": null,
+          "note": "",
+          "note_ar": "",
+          "best": false,
+          "hidden": false
+        },
         {
           "img": "/images/carpets/c-81.jpg",
           "code": "C-81",

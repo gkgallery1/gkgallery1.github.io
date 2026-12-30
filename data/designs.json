@@ -4596,26 +4596,6 @@
       "hidden": false
     },
     {
-      "img": "/images/designs/ig-v-019.jpg",
-      "code": "A-025",
-      "best": true,
-      "caption": "",
-      "caption_ar": "",
-      "kids": false,
-      "kids_also": false,
-      "hidden": false
-    },
-    {
-      "img": "/images/designs/ig-v-020.jpg",
-      "code": "A-026",
-      "best": true,
-      "caption": "",
-      "caption_ar": "",
-      "kids": false,
-      "kids_also": false,
-      "hidden": false
-    },
-    {
       "img": "/images/designs/ig-v-021.jpg",
       "code": "A-027",
       "best": false,
@@ -4736,16 +4716,6 @@
       "hidden": true
     },
     {
-      "img": "/images/designs/ig-v-033.jpg",
-      "code": "A-039",
-      "best": false,
-      "caption": "",
-      "caption_ar": "",
-      "kids": false,
-      "kids_also": false,
-      "hidden": false
-    },
-    {
       "img": "/images/designs/ig-v-034.jpg",
       "code": "A-040",
       "best": false,
@@ -4804,16 +4774,6 @@
       "kids": false,
       "kids_also": false,
       "hidden": true
-    },
-    {
-      "img": "/images/designs/ig-v-040.jpg",
-      "code": "A-046",
-      "best": false,
-      "caption": "",
-      "caption_ar": "",
-      "kids": false,
-      "kids_also": false,
-      "hidden": false
     },
     {
       "img": "/images/designs/ig-v-041.jpg",
