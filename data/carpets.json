@@ -205,7 +205,7 @@
           "price": null,
           "note": "",
           "note_ar": "",
-          "best": false,
+          "best": true,
           "hidden": false
         },
         {
