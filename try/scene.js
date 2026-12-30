@@ -115,6 +115,13 @@ if (sec && cv){
     ag.drawImage(white, 0, 0); if (!U){ spread(wet, q * 1.5, .07); spread(im.art, q * 1.75 - .45, .3); }
   }
 
+  /* the frame closes around the painting as it goes up on the wall: four mitred sides (top, right, bottom, left) and the dark gap inside */
+  function frame4(F, x, y, w, h, b){
+    if (b < .3) return; const X = x + w, Y = y + h, q = [[x, y, X, y, X + b, y - b, x - b, y - b], [X, y, X, Y, X + b, Y + b, X + b, y - b], [x, Y, X, Y, X + b, Y + b, x - b, Y + b], [x, y, x, Y, x - b, Y + b, x - b, y - b]];
+    g.save(); g.globalAlpha = 1 - bare; q.forEach((p, i) => { g.fillStyle = flip && i % 2 ? F[4 - i] : F[i]; g.beginPath(); g.moveTo(p[0], p[1]); for (let k = 2; k < 8; k += 2) g.lineTo(p[k], p[k + 1]); g.closePath(); g.fill(); });
+    const d = Math.max(1, b * .28); g.strokeStyle = "#17120d"; g.lineWidth = d; g.strokeRect(x + d / 2, y + d / 2, w - d, h - d); g.restore();
+  }
+
   function draw(){
     g.setTransform(D, 0, 0, D, 0, 0);
     const h = io(seg(t, H0, H1)), lift = 1 - h, z = lerp(1.16, 1, h);
@@ -131,6 +138,7 @@ if (sec && cv){
     g.save(); g.shadowColor = `rgba(45,28,14,${lerp(.34, .5, h)})`; g.shadowBlur = lerp(38, 20, h) * D; g.shadowOffsetX = (flip ? -1 : 1) * lerp(6, 9, h) * D; g.shadowOffsetY = lerp(22, 12, h) * D; g.fillStyle = "#cdbfa8"; g.fillRect(L, Y, w, ah); g.restore();
     g.drawImage(art, L, Y, w, ah);
     g.strokeStyle = "rgba(255,250,240,.35)"; g.lineWidth = 1; g.strokeRect(L + .5, Y + .5, w - 1, ah - 1); g.restore();
+    const F = stage.gkFrame; if (F) frame4(F, L, Y, w, ah, Math.max(2.5, w * 2.8 / 150) * io(seg(t, 3.45, 4.3)));
     if (U && t > C0 && t < C1) pour(L, Y, w, ah);
   }
 

@@ -909,7 +909,7 @@ body.owner .fab{display:none}
 .gko-bar .plus{border-radius:21px;background:var(--gold);color:var(--on-gold)}
 @media (max-width:760px){.modal-box .body{padding-top:18px}.modal .actions>#mBuy,.modal .actions>#mWa,.modal .actions>#dvWa,.modal .actions>#cvWa,#mPrice,#cvPrice{display:none}}
 </style>
-<link rel="stylesheet" href="/try/try.css?v=44">
+<link rel="stylesheet" href="/try/try.css?v=47">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
@@ -976,27 +976,13 @@ body.owner .fab{display:none}
   </section>
 
 
-  <section class="gv" id="visitIn" hidden>
-    <div class="gv-pin" id="gvPin">
-      <div class="gv-in" id="gvIn"><img alt="" id="gvInImg"></div>
-      <div class="gv-out" id="gvOut"><img alt="GK Gallery" id="gvOutImg"><img class="gv-glass" alt="" id="gvGlass"></div>
-      <p class="gv-cap" id="gvCap1" data-i18n="gv.out">Our gallery in Nasr City. Scroll and come in with us.</p>
-      <p class="gv-cap" id="gvCap2" data-i18n="gv.in">Welcome, come on in.</p>
-      <div class="gv-hall" id="gvHall">
-        <h2 data-i18n="gv.h2">Ready to take home</h2>
-        <div class="gv-row" id="gvRow"></div>
-        <div class="gv-info" id="gvInfo"></div>
-      </div>
-    </div>
-  </section>
-
   <section class="sec" id="best" hidden>
     <div class="wrap">
       <div class="sec-head"><div>
         <p class="eyebrow" data-i18n="best.eyebrow">Customer favourites</p>
         <h2 data-i18n="best.h2">Best sellers</h2>
       </div></div>
-      <div class="rooms best" id="bestRow"></div>
+      <div class="bwrap"><div class="rooms best" id="bestRow"></div><button type="button" class="bar" id="bestPrev" hidden aria-label="Previous" data-i18n-aria="hm.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="bar" id="bestNext" hidden aria-label="Next" data-i18n-aria="hm.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
   </section>
 
@@ -1511,7 +1497,7 @@ const AR = {
   "brand.sub":"لوحات يدوية الصنع",
   "nav.ready":"جاهز فوري","nav.cols":"الأقسام","nav.carpets":"السجاد","nav.designs":"التصميمات","nav.custom":"اعرف مقاسك","nav.contact":"تواصل معنا",
   "bag.open":"افتح طلبك",
-  "s.more":"التفاصيل","st.2":"ألوان أكريليك عالية الجودة، بتتحوّل قدامك لتحفة فنية","gv.out":"ده الجاليري بتاعنا في مدينة نصر. انزل وادخل معانا","gv.in":"اتفضل، نوّرتنا","gv.h2":"لوحات جاهزة فوري","hm.see":"شوفها واطلبها","hm.prev":"اللوحة اللي قبلها","hm.next":"اللوحة اللي بعدها",
+  "s.more":"التفاصيل","st.2":"ألوان أكريليك عالية الجودة، بتتحوّل قدامك لتحفة فنية","hm.see":"شوفها واطلبها","hm.prev":"اللوحة اللي قبلها","hm.next":"اللوحة اللي بعدها",
   "hero.eyebrow":"لوحات يدوية · مصر",
   "hero.h1":"لوحات فنية مصنوعة <em>بإيد مصرية</em>",
   "hero.lede":"لوحات مرسومة يدويًا، ولوحات بارزة، وخط عربي على سجاد تركي. اختر لوحة جاهزة تُعلَّق اليوم، أو صمّم لوحتك بالمقاس والألوان والكلمات التي تحبها.",
@@ -1953,6 +1939,16 @@ function putArt(box, im, q, W, H, k){   /* the photo laid so that only the paint
   const [x0, y0, x1, y1] = q, iw = W * k / Math.max(.05, Math.hypot(x1 - x0, y1 - y0)), ih = iw * im.naturalHeight / im.naturalWidth;
   box.style.width = W + "px"; box.style.height = H + "px"; im.style.cssText = `width:${iw}px;height:${ih}px;transform:${squareTo(q, W, H, iw, ih)}`;
 }
+/* the frame around a ready painting, in its own colour: the four sides catch the light differently (top, right, bottom, left) */
+const FRAME_SIDES = {Gold: ["#dcbb7c", "#ab8447", "#93703a", "#c8a261"], Black: ["#413e3b", "#1b1a19", "#100f0f", "#2b2927"], White: ["#fbfaf7", "#dedbd4", "#cfcbc2", "#f0eee8"], Silver: ["#e0e2e4", "#a7abaf", "#93979b", "#c8cbce"], Champagne: ["#ebe2d0", "#bdb096", "#a99c81", "#d9cdb6"]};
+/* two frames are written in another colour than the one in her photo; the photo wins until she changes what is written */
+const FRAME_SEEN = {IMG_1472: ["Silver", "Black"], IMG_0750: ["Black", "Champagne"]}, FLOATS = /IMG_(2015|0727|0750|0752)\./;   /* FLOATS: a thin dark gap between the painting and its frame */
+const frameOf = p => { const k = Object.keys(FRAME_SEEN).find(k => String(p.img).includes(k + ".")), f = k && FRAME_SEEN[k][0] === p.frame ? FRAME_SEEN[k][1] : p.frame; return FRAME_SIDES[f] ? f : ""; };
+function setFrame(el, p, w){   /* w = the painting's width on screen; gives back how thick the frame is there */
+  const f = p && frameOf(p); if (!f){ el.style.border = ""; el.classList.remove("framed"); return 0; }
+  const cm = w / (p.w || 80), b = Math.max(2.5, Math.min(12, 2.8 * cm)); el.classList.add("framed"); el.style.border = b + "px solid"; el.style.borderColor = FRAME_SIDES[f].join(" ");
+  el.style.setProperty("--gap", (FLOATS.test(p.img) ? Math.max(1, .8 * cm) : 0) + "px"); return b;
+}
 /* light: a card asks for a small copy of the same photo out of a pack. A painting with no small copy yet (just added) uses its full photo */
 const FLAT = [0, 0, 1, 0, 1, 1, 0, 1], SM = new Map(); let PK = null;
 const pack = () => PK || (PK = fetch("/try/small.json").then(r => r.ok ? r.json() : {}).catch(() => ({})));
@@ -1973,105 +1969,56 @@ const liteIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersec
 var SHOW;
 function renderStory(){
   const st = $("#stage"), box = $("#hang"), inf = $("#hangInfo"); if (!st || !box) return;
-  const list = PIECES.filter(p => !p.sold && p.w && p.h), i0 = list.findIndex(p => /IMG_2015\./.test(p.img)); if (i0 > 0) list.unshift(list.splice(i0, 1)[0]);
+  const list = PIECES.filter(p => !p.sold && p.w && p.h), i0 = list.findIndex(p => /IMG_2015\./.test(p.img)); if (i0 > 0) list.unshift(list.splice(i0, 1)[0]); list.splice(1);   /* one painting only: the one the colours leave behind */
+  const one = list[0] && /IMG_2015\./.test(list[0].img) ? frameOf(list[0]) : ""; st.gkFrame = one ? FRAME_SIDES[one] : null;   /* the scene paints the first one, frame and all */
   const old = SHOW; if (old) clearTimeout(old.t); if (!list.length){ inf.hidden = true; return; }
   SHOW = {list, i: old ? Math.max(0, list.findIndex(p => p.code === old.code)) : 0, t: 0, held: old ? old.held : false, code: "", on: old ? old.on : false}; const S = SHOW;
   const info = () => { const p = list[S.i]; S.code = p.code;
-    inf.innerHTML = `<h2 class="h">${esc(pTitle(p))}</h2><p class="num">${sizeHtml(p)}</p>${p.price ? `<p class="num pr">${fmt(p.price)}</p>` : ""}<div class="hg"><button type="button" class="ar" data-k="-1" aria-label="${tx("hm.prev")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="btn solid" data-o>${tx("hm.see")}</button><button type="button" class="ar" data-k="1" aria-label="${tx("hm.next")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div>`;
+    inf.innerHTML = `<h2 class="h">${esc(pTitle(p))}</h2><p class="num">${sizeHtml(p)}</p>${p.price ? `<p class="num pr">${fmt(p.price)}</p>` : ""}<div class="hg">${list.length < 2 ? "" : `<button type="button" class="ar" data-k="-1" aria-label="${tx("hm.prev")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>`}<button type="button" class="btn solid" data-o>${tx("hm.see")}</button>${list.length < 2 ? "" : `<button type="button" class="ar" data-k="1" aria-label="${tx("hm.next")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>`}</div>`;
     inf.classList.remove("w"); void inf.offsetWidth; inf.classList.add("w"); };
   const place = () => { const im = box.querySelector("img:not(.out)"), a = im && im.parentElement, v = st.gkWall; if (!a || !v || !im.naturalWidth) return; const p = list[S.i], q = im.q || FLAT;
-    const s = shape(q, im, p.w, p.h); let W = s.w * v.cm, H = W / s.r; const m = Math.min(1, v.maxW / W, (v.floor - v.top) / H); W *= m; H *= m; putArt(a, im, q, W, H, 1.5);
-    a.style.left = v.x - W / 2 + "px"; a.style.top = Math.min(v.y - H / 2, v.floor - H) < v.top ? v.top + "px" : Math.min(v.y - H / 2, v.floor - H) + "px"; };
+    const s = shape(q, im, p.w, p.h); let W = s.w * v.cm, H = W / s.r; const m = Math.min(1, v.maxW / W, (v.floor - v.top) / H); W *= m; H *= m; putArt(a, im, q, W, H, 1.5); const b = setFrame(a, p, W);
+    a.style.left = v.x - W / 2 - b + "px"; a.style.top = Math.max(v.top, Math.min(v.y - H / 2, v.floor - H)) - b + "px"; };
   let way = 1; const show = async () => { const p = list[S.i], dir = way * (LANG === "ar" ? -1 : 1), first = /IMG_2015\./.test(p.img);
     [...box.children].forEach(c => { c.style.setProperty("--d", dir); c.classList.add("bye"); c.querySelector("img").classList.add("out"); setTimeout(() => c.remove(), 900); });
     if (first){ st.dispatchEvent(new CustomEvent("gk-bare", {detail: {to: 0, d: dir}})); info(); return; }
     const a = document.createElement("div"); a.className = "hart"; a.style.setProperty("--d", dir); const im = new Image(); im.alt = ""; const sm = await small(p.img, "@l"); if (sm) im.src = sm.url; else { im.src = safeImg(p.img); const all = await wallCorners() || {}; im.q = all[keyOf(p.img)]; if (im.q && im.q.length > 8) im.q = null; } try { await im.decode(); } catch(_){} if (S !== SHOW || list[S.i] !== p) return;
     st.dispatchEvent(new CustomEvent("gk-bare", {detail: {to: 1, d: dir}})); a.append(im); box.append(a); place(); void a.offsetWidth; a.classList.add("up"); info();
-    const nx = list[(S.i + 1) % list.length]; if (nx) small(nx.img, "@l"); };
+    const nx = list[S.i + 1]; if (nx) small(nx.img, "@l"); };
   const next = k => { way = k; S.i = (S.i + k + list.length) % list.length; show(); };
-  let turns = 0; const auto = () => { clearTimeout(S.t); if (S.held || turns > 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return; S.t = setTimeout(() => { if (S !== SHOW) return; const r = st.getBoundingClientRect(); if (!document.hidden && r.bottom > innerHeight * .4 && document.body.style.overflow !== "hidden"){ turns++; next(1); } auto(); }, 5200); };
+  let turns = 0; const auto = () => { clearTimeout(S.t); if (list.length < 2 || S.held || turns > 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return; S.t = setTimeout(() => { if (S !== SHOW) return; const r = st.getBoundingClientRect(); if (!document.hidden && r.bottom > innerHeight * .4 && document.body.style.overflow !== "hidden"){ turns++; next(1); } auto(); }, 5200); };
   const hold = () => { S.held = true; clearTimeout(S.t); };
   inf.onpointerenter = inf.onfocusin = hold;
   inf.onclick = e => { hold(); const k = e.target.closest("[data-k]"); if (k){ next(+k.dataset.k); track("تقليب اللوحات على الحيطة"); const f = +k.dataset.k; setTimeout(() => { const b = inf.querySelector(`[data-k="${f}"]`); if (b && document.activeElement === document.body) b.focus({preventScroll: true}); }, 500); } else if (e.target.closest("[data-o]")) openPiece(list[S.i].code); };
   box.onclick = () => openPiece(list[S.i].code);
   /* swipe on the wall */
-  let x0 = null; st.onpointerdown = e => { x0 = S.on ? e.clientX : null; }; st.onpointerup = e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 45 && !e.target.closest("button")){ hold(); next((d < 0) === (LANG !== "ar") ? 1 : -1); } };
+  let x0 = null; st.onpointerdown = e => { x0 = S.on && list.length > 1 ? e.clientX : null; }; st.onpointerup = e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 45 && !e.target.closest("button")){ hold(); next((d < 0) === (LANG !== "ar") ? 1 : -1); } };
   st.ongkhung = () => { if (S.on) return; S.on = true; inf.hidden = false; box.hidden = false; show().then(auto); };
   st.addEventListener("gk-wall", () => { if (S === SHOW) place(); });
   if (S.on){ show(); auto(); } else if (st.classList.contains("hung")) st.ongkhung();
 }
-/* ===== the visit: the shop front, in through the door, then her ready paintings pass by one at a time ===== */
-var GV = {n: 0, pos: 0, to: 0, cards: [], on: false, held: false};
-function renderVisit(){
-  const sec = $("#visitIn"), row = $("#gvRow"); if (!sec) return;
-  const list = PIECES.filter(p => !p.sold && p.w && p.h); sec.hidden = list.length < 3; if (sec.hidden) return;
-  const now = GV.list && GV.list[GV.at]; GV.list = list; GV.n = list.length; GV.pos = GV.to = now ? Math.max(0, list.findIndex(p => p.code === now.code)) : 0; GV.at = -1;
-  row.innerHTML = ""; GV.cards = list.map((p, i) => { const el = document.createElement("div"); el.className = "gv-c"; el.innerHTML = '<div class="hart"></div>'; el.dataset.i = i; row.append(el); return {el, box: el.firstChild, p, im: null}; });
-  if (!GV.ready){ GV.ready = true; visitScroll(); visitRow(); }
-  GV.size();
+/* ===== her paintings on a wall, each squared up in its own frame: the best sellers row and the ready-to-ship cards ===== */
+const hangTag = u => `<div class="hw"><div class="hart" data-hang="${esc(u)}"></div></div>`;
+const pieceOf = u => PIECES.find(p => p.img === u) || {img: u};
+function hangFit(el){
+  const im = el.querySelector("img"), box = el.parentElement, W = box && box.clientWidth, H = box && box.clientHeight; if (!W || !H || !im || !im.naturalWidth) return;
+  const p = pieceOf(el.dataset.hang), q = im.q || FLAT, r = shape(q, im, p.w, p.h).r; let w = W * .84, h = w / r; if (h > H * .84){ h = H * .84; w = h * r; }
+  putArt(el, im, q, w, h, 1.5); const b = setFrame(el, p, w); el.style.left = (W - w) / 2 - b + "px"; el.style.top = (H - h) / 2 - b + "px";
 }
-/* one painting, squared up, in a frame that fits its real shape */
-async function gvLoad(c){
-  if (c.im) return; const im = c.im = new Image(), p = c.p; im.alt = "";
-  const s = await small(p.img, "@l"); if (s) im.src = s.url; else { im.src = safeImg(p.img); const all = await wallCorners() || {}; im.q = all[keyOf(p.img)]; if (im.q && im.q.length > 8) im.q = null; }
-  try { await im.decode(); } catch(_){} if (!im.naturalWidth) return; c.box.append(im); c.box.classList.add("up"); gvFit(c);
+async function hangUp(el){
+  const u = el.dataset.hang, im = new Image(); im.alt = ""; const s = await small(u, "@l");
+  if (s) im.src = s.url; else { im.src = safeImg(u); const all = await wallCorners() || {}; im.q = all[keyOf(u)]; if (im.q && im.q.length > 8) im.q = null; }
+  try { await im.decode(); } catch(_){} if (!im.naturalWidth || !el.isConnected) return; el.replaceChildren(im); hangFit(el); el.classList.add("up");
 }
-function gvFit(c){
-  const im = c.im; if (!GV.mw || !im || !im.naturalWidth) return; const q = im.q || FLAT, r = shape(q, im, c.p.w, c.p.h).r;
-  let w = GV.mw, h = w / r; if (h > GV.mh){ h = GV.mh; w = h * r; } putArt(c.box, im, q, w, h, 1.5); c.w = w; c.box.style.left = -w / 2 + "px"; c.box.style.top = -h / 2 + "px";
+const hangRO = new ResizeObserver(es => es.forEach(e => e.target.firstChild && hangFit(e.target.firstChild)));
+const hangIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ hangIO.unobserve(e.target); hangRO.observe(e.target); hangUp(e.target.firstChild); } }), {rootMargin: "300px"});
+["#bestRow", "#grid"].forEach(id => new MutationObserver(() => { $(id).querySelectorAll(".hw:not([data-w])").forEach(w => { w.dataset.w = 1; hangIO.observe(w); }); bestArrows(); }).observe($(id), {childList: true}));
+/* the arrows beside the best sellers: each one shows only while there is something more on its side */
+function bestArrows(){
+  const r = $("#bestRow"), max = r.scrollWidth - r.clientWidth, at = Math.abs(r.scrollLeft); $("#bestPrev").hidden = at < 12; $("#bestNext").hidden = at > max - 12;
 }
-function visitRow(){
-  const row = $("#gvRow"), inf = $("#gvInfo"), mod = (a, n) => ((a % n) + n) % n, still = matchMedia("(prefers-reduced-motion: reduce)").matches; let raf = 0, last = 0, timer = 0, turns = 0;
-  const info = () => { const p = GV.list[GV.at];
-    inf.innerHTML = `<h3 class="h">${esc(pTitle(p))}</h3><p class="num">${sizeHtml(p)}${p.price ? `<b>${fmt(p.price)}</b>` : ""}</p><div class="hg"><button type="button" class="ar" data-k="-1" aria-label="${tx("hm.prev")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="btn solid" data-o>${tx("hm.see")}</button><button type="button" class="ar" data-k="1" aria-label="${tx("hm.next")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div>`; };
-  const lay = () => { const n = GV.n, dir = LANG === "ar" ? -1 : 1, W = GV.W, ph = W < 760, at = mod(Math.round(GV.pos), n);
-    if (at !== GV.at){ const k = document.activeElement && inf.contains(document.activeElement) ? document.activeElement.dataset : null; GV.at = at; info(); if (k){ const b = inf.querySelector(k.k ? `[data-k="${k.k}"]` : "[data-o]"); if (b) b.focus({preventScroll: true}); } }
-    GV.cards.forEach((c, i) => { let d = mod(i - GV.pos + n / 2, n) - n / 2; const a = Math.abs(d), s = Math.sign(d) * dir; c.d = d;
-      if (a > 2.2){ c.el.style.visibility = "hidden"; return; } if (GV.on) gvLoad(c);
-      const one = Math.min(a, 1), more = Math.max(0, a - 1), e = one * one * (3 - 2 * one), x = s * (e * W * (ph ? .62 : .41) + more * W * (ph ? .3 : .2));
-      c.el.style.cssText = `visibility:visible;z-index:${9 - Math.round(a * 3)};opacity:${(1 - more).toFixed(3)};transform:translate3d(${x.toFixed(1)}px,0,${(-400 * e - 160 * more).toFixed(1)}px) rotateY(${(-s * 24 * e).toFixed(2)}deg);--dk:${(.62 * e).toFixed(3)}`; });
-    inf.style.setProperty("--o", Math.max(0, 1 - Math.abs(GV.pos - Math.round(GV.pos)) * 3.2).toFixed(2)); };
-  const step = t => { const dt = Math.min(50, t - last); last = t; const d = GV.to - GV.pos; if (still || Math.abs(d) < .0008){ GV.pos = GV.to; raf = 0; lay(); return; } GV.pos += d * (1 - Math.exp(-dt / 190)); lay(); raf = requestAnimationFrame(step); };
-  const run = () => { if (!raf){ last = performance.now(); raf = requestAnimationFrame(step); } };
-  const go = k => { GV.to = Math.round(GV.to) + k; run(); };
-  const auto = () => { clearTimeout(timer); if (still || GV.held || !GV.on || turns > 6) return; timer = setTimeout(() => { if (GV.on && !document.hidden && document.body.style.overflow !== "hidden"){ turns++; go(1); } auto(); }, 3800); };
-  const hold = () => { GV.held = true; clearTimeout(timer); };
-  GV.size = () => { const p = $("#gvPin"), W = GV.W = p.clientWidth, H = p.clientHeight, ph = W < 760; if (!W) return; GV.mw = W * (ph ? .74 : .4); GV.mh = H * (ph ? .42 : .52); GV.cards.forEach(gvFit); lay(); };
-  GV.show = on => { if (on === GV.on) return; GV.on = on; if (on){ lay(); auto(); } else clearTimeout(timer); };
-  inf.addEventListener("click", e => { hold(); const k = e.target.closest("[data-k]"); if (k){ go(+k.dataset.k); track("تقليب اللوحات الجاهزة"); } else if (e.target.closest("[data-o]")) openPiece(GV.list[GV.at].code); });
-  /* a finger moves them along; up and down still scrolls the page */
-  let g0 = null; row.addEventListener("pointerdown", e => { if (e.button) return; g0 = {x: e.clientX, p: GV.pos, m: 0, t: performance.now()}; });
-  row.addEventListener("pointermove", e => { if (!g0) return; const d = e.clientX - g0.x; if (!g0.m && Math.abs(d) < 7) return; if (!g0.m){ hold(); try { row.setPointerCapture(e.pointerId); } catch(_){} } g0.m = d; GV.to = GV.pos = g0.p - d / (GV.W * (GV.W < 760 ? .62 : .41)) * (LANG === "ar" ? -1 : 1); lay(); });
-  const end = e => { if (!g0) return; const g = g0; g0 = null; const dir = LANG === "ar" ? -1 : 1;
-    if (g.m){ const quick = Math.abs(g.m) > 30 && performance.now() - g.t < 350; GV.to = quick ? Math.round(g.p) - Math.sign(g.m) * dir : Math.round(GV.pos); return run(); }
-    if (e.type !== "pointerup") return; const el = document.elementFromPoint(e.clientX, e.clientY), c = el && el.closest(".gv-c"); if (!c) return; hold(); const d = Math.round(GV.cards[+c.dataset.i].d); d ? go(d) : openPiece(GV.list[GV.at].code); };
-  row.addEventListener("pointerup", end); row.addEventListener("pointercancel", end);
-  new ResizeObserver(() => { GV.size(); GV.scroll && GV.scroll(); }).observe($("#gvPin"));
-}
-/* the way in follows the scroll. The door of the shop front is cut out of its photo, so the inside shows through it as you come closer */
-function visitScroll(){
-  const sec = $("#visitIn"), pin = $("#gvPin"), out = $("#gvOut"), ins = $("#gvIn"), hall = $("#gvHall"), c1 = $("#gvCap1"), c2 = $("#gvCap2"), glass = $("#gvGlass"), oi = $("#gvOutImg"), ii = $("#gvInImg");
-  const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, sg = (p, a, b) => cl((p - a) / (b - a)), io = t => t * t * (3 - 2 * t), RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const OUT = {w: 1280, h: 1234, x: 838, y: 745, fx: 850}, IN = [{w: 1280, h: 563, x: 697, y: 300, src: "g-in.webp"}, {w: 786, h: 1397, x: 401, y: 700, src: "g-in-p.webp"}]; let q = 0, near = false;
-  if (RM){ sec.classList.add("still"); new IntersectionObserver(e => GV.show(e[e.length - 1].isIntersecting), {rootMargin: "200px"}).observe(sec); return; }
-  /* cover the screen with a photo, with one point of it (the door) kept in reach */
-  const cover = (el, P, W, H, fx, fy) => { const k = Math.max(W / P.w, H / P.h), w = P.w * k, h = P.h * k, l = Math.min(0, Math.max(W - w, W / 2 - fx * k)), t = Math.min(0, Math.max(H - h, H * .5 - fy * k)); Object.assign(el.style, {width: w + "px", height: h + "px", left: l + "px", top: t + "px", transformOrigin: `${P.x * k}px ${P.y * k}px`}); return {cx: l + P.x * k, cy: t + P.y * k}; };
-  GV.scroll = () => { q = 0;
-    const W = pin.clientWidth, H = pin.clientHeight, r = sec.getBoundingClientRect(), hd = parseFloat(getComputedStyle(pin).top) || 0; if (!W || !H) return;
-    const p = cl((hd - r.top) / Math.max(1, r.height - H)), seen = r.top < innerHeight && r.bottom > 0;
-    if (!near && r.top < innerHeight * 2.5){ near = true; oi.src = glass.src = "/try/g-out.webp"; }
-    const I = IN[W < 760 || W / H < .9 ? 1 : 0]; if (near && !ii.src.endsWith(I.src)) ii.src = "/try/" + I.src;
-    document.body.classList.toggle("in-visit", r.top < innerHeight * .45 && r.bottom > innerHeight * .7);
-    if (!seen) return GV.show(false);
-    const o = cover(out, OUT, W, H, OUT.fx, 560), a = sg(p, 0, .5), z = Math.exp(1.35 * a * a), mv = io(sg(p, .05, .42));
-    out.style.transform = `translate3d(${(W / 2 - o.cx) * mv}px,${(H / 2 - o.cy) * mv}px,0) scale(${z})`; out.style.opacity = 1 - sg(p, .42, .5); out.style.visibility = p < .5 ? "" : "hidden"; glass.style.opacity = 1 - io(sg(p, .16, .32));
-    const n = cover(ins, I, W, H, I.x, I.y), b = io(sg(p, .54, .78)), z2 = (.88 + .13 * io(sg(p, .1, .3)) + .09 * sg(p, .3, .62)) * Math.exp(1.3 * b * b);
-    ins.style.transform = `translate3d(${(W / 2 - n.cx) * b}px,${(H / 2 - n.cy) * b}px,0) scale(${z2})`; ins.style.visibility = p > .14 && p < .84 ? "" : "hidden";
-    const hl = io(sg(p, .6, .73)); hall.style.opacity = hl; hall.style.visibility = hl > 0 ? "visible" : "hidden"; hall.classList.toggle("on", p > .7); GV.show(p > .6);
-    c1.style.opacity = 1 - sg(p, .1, .22); c2.style.opacity = sg(p, .4, .48) * (1 - sg(p, .56, .63));
-  };
-  const ask = () => { if (!q) q = requestAnimationFrame(GV.scroll); }; addEventListener("scroll", ask, {passive: true}); addEventListener("resize", ask); ask();
-}
+$("#bestRow").addEventListener("scroll", bestArrows, {passive: true}); new ResizeObserver(bestArrows).observe($("#bestRow"));
+[["#bestPrev", -1], ["#bestNext", 1]].forEach(([id, k]) => $(id).addEventListener("click", () => { const r = $("#bestRow"); r.scrollBy({left: k * (LANG === "ar" ? -1 : 1) * Math.max(200, r.clientWidth * .7), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }));
 function renderGrid(){
   let list = PIECES.filter(p => filter === "All" || p.style === filter);
   if (sort === "low") list = [...list].sort((a,b) => a.price - b.price);
@@ -2080,7 +2027,7 @@ function renderGrid(){
   $("#grid").innerHTML = ownTile("ready") + (list.length ? list.map(p => `
     <div class="cell"><button class="card${p.sold ? " is-sold" : ""}${p.best === true ? " is-best" : ""}" type="button" data-code="${esc(p.code)}" aria-label="${esc(p.code)}, ${esc(pTitle(p))}, ${sizeTxt(p)}, ${p.sold ? L().sold : fmt(p.price)}">
       <div class="frame">
-        <div class="clip">${liteTag(p.img)}</div>
+        <div class="clip">${hangTag(p.img)}</div>
         <span class="badge${p.sold ? " sold" : ""}">${p.sold ? L().sold : L().ready}</span>
         <span class="code-tag ltr">${esc(p.code)}</span>
       </div>${bestTag(p)}
@@ -2730,7 +2677,7 @@ if (location.hash === "#custom") foldStudio(true);
 const slideRooms = d => { const r = $("#rooms"); r.scrollBy({left: d * r.clientWidth * .8 * (document.documentElement.dir === "rtl" ? -1 : 1), behavior: smooth()}); };
 $("#roomsPrev").addEventListener("click", () => slideRooms(-1));
 $("#roomsNext").addEventListener("click", () => slideRooms(1));
-$("#mWall").addEventListener("click", () => current && openWall({code: current.code, img: current.wall_img || current.img, r: current.w && current.h ? current.h / current.w : 0}));
+$("#mWall").addEventListener("click", () => current && openWall({piece: current, code: current.code, img: current.wall_img || current.img, r: current.w && current.h ? current.h / current.w : 0}));
 /* "See it on your wall": pick a photo of the wall and the painting is on it.
    data/wall.json holds the painting's four corners inside each of our photos, so only the painting hangs there, not its background. */
 let WALLQ = null;
@@ -2771,8 +2718,8 @@ function twDraw(){
   if ($("#twOn").hidden || !ph.naturalWidth) return;
   const k = Math.min(box.clientWidth / ph.naturalWidth, box.clientHeight / ph.naturalHeight), W = ph.naturalWidth * k, H = ph.naturalHeight * k;
   Object.assign(st.style, {width: W + "px", height: H + "px"});
-  const w = W * TW.s / 100, h = w * TW.r;
-  Object.assign(a.style, {width: w + "px", height: h + "px", left: TW.x * W - w / 2 + "px", top: TW.y * H - h / 2 + "px"});
+  const w = W * TW.s / 100, h = w * TW.r; TW.b = setFrame(a, TW.piece, w);
+  Object.assign(a.style, {width: w + "px", height: h + "px", left: TW.x * W - w / 2 - TW.b + "px", top: TW.y * H - h / 2 - TW.b + "px"});
   $("#twSize").value = TW.s;
 }
 function twShow(){   /* the photo step, or the painting on the wall if we already have the photo */
@@ -2793,7 +2740,7 @@ async function openWall(it){
   $("#twSize").setAttribute("aria-label", T.size); $("#twMinus").setAttribute("aria-label", T.less); $("#twPlus").setAttribute("aria-label", T.more);
   const phone = matchMedia("(pointer:coarse)").matches;   /* a computer has no camera to point at the wall */
   $("#twCam").hidden = !phone; $("#twUp").classList.toggle("solid", !phone);
-  TW.back = document.activeElement; TW.art = null; $("#twArt").replaceChildren(); $("#twThumb").replaceChildren();
+  TW.back = document.activeElement; TW.art = null; TW.piece = it.piece || null; $("#twArt").replaceChildren(); $("#twThumb").replaceChildren();
   $("#twArt").hidden = true; $("#tw").hidden = false; twShow();
   (TW.url ? $("#twDone") : phone ? $("#twCam") : $("#twUp")).focus({preventScroll: true});
   track("جرّبها على حيطتك: " + it.code);
@@ -2957,7 +2904,7 @@ if (/^https:\/\//.test(CONFIG.instagram || "")) ["#igBrowse","#igBand-link"].for
 $("#yr").textContent = new Date().getFullYear();
 function renderSite(){
   const site = STATE.site || {};
-  renderStory(); renderVisit();
+  renderStory();
   $("#storeImg").src = safeImg(site.store);
   const rooms = (site.rooms || []).filter(r => safeImg(r.img));
   const cap = r => LANG === "ar" ? (r.caption_ar || L().rooms[r.caption] || "") : (r.caption || "");
@@ -3030,7 +2977,7 @@ function renderBest(){
   BEST = bestList();
   $("#best").hidden = !BEST.length;
   $("#bestRow").innerHTML = BEST.map((b, i) => `<div class="cell"><button class="card is-best${b.sold ? " is-sold" : ""}" type="button" data-i="${i}">
-      <div class="frame"><div class="clip">${liteTag(b.img)}</div>${b.sold ? `<span class="badge sold">${L().sold}</span>` : ""}<span class="code-tag ltr">${esc(b.code)}</span></div>
+      <div class="frame"><div class="clip">${hangTag(b.img)}</div>${b.sold ? `<span class="badge sold">${L().sold}</span>` : ""}<span class="code-tag ltr">${esc(b.code)}</span></div>
       <div class="info"><h3>${esc(b.name)}</h3>${b.sub ? `<div class="meta"><span class="price num">${b.sub}</span></div>` : ""}</div>
     </button>${quick(b.code)}</div>`).join("");
 }
@@ -3480,6 +3427,6 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
 })();
 </script>
 <script src="/try/lenis.min.js"></script>
-<script src="/try/scene.js?v=44"></script>
+<script src="/try/scene.js?v=47"></script>
 </body>
 </html>
