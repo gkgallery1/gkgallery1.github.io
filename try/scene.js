@@ -32,12 +32,12 @@ const sec = $("#story"), stage = $("#stage"), cv = $("#scene");
 if (sec && cv){
   const g = cv.getContext("2d"), T = [...document.querySelectorAll("#story [data-from]")];
   const im = {}, load = (k, src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { im[k] = i; ok(); }; i.onerror = no; i.src = "/try/" + src; });
-  let W = 0, H = 0, D = 1, phone = false, flip = false, S, E, room, t = 0, bare = 0, bareTo = 0, hung = false, tl = 0, seen = true, dirty = true;
+  let W = 0, H = 0, D = 1, phone = false, flip = false, S, E, room, t = .3, bare = 0, bareTo = 0, hung = false, tl = 0, seen = true, dirty = true;
   const mk = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
   const AW = 880, AH = 528, art = mk(AW, AH), ag = art.getContext("2d"), tmp = mk(AW, AH), tg = tmp.getContext("2d");
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   /* seconds: the wave, the painting settles out of it, the way up to the wall, the end */
-  const C0 = .45, C1 = 3.9, H0 = 5, H1 = 6.6, END = 6.7;
+  const C0 = .45, C1 = 3.9, H0 = 3.7, H1 = 5.1, END = 5.1, PACE = 1.75;   /* PACE: how much faster than these seconds it plays; the painting is up in under 3 s */
   const BAND = [.62, .30];   /* where the gold in the painting meets its left and right edges: the wave comes in there */
 
   /* the wave: a small WebGL picture in the painting's own colours. x runs from the edge where it comes in (0) to the far edge (1), y from top (0) to bottom (1) */
@@ -158,11 +158,11 @@ if (sec && cv){
     stage.gkWall = {x: E.x, y: E.y, cm: E.w / 150, floor: f, top: phone ? Math.max(H * .3, 178) : 18, maxW: phone ? W * .8 : W * .42};
     stage.dispatchEvent(new Event("gk-wall")); dirty = true;
   }
-  function done(){ if (hung) return; hung = true; setTimeout(() => { stage.classList.add("hung"); if (stage.ongkhung) stage.ongkhung(); }, RM ? 0 : 1300); }
+  function done(){ if (hung) return; hung = true; setTimeout(() => { stage.classList.add("hung"); if (stage.ongkhung) stage.ongkhung(); }, RM ? 0 : 1500); }
   stage.addEventListener("gk-bare", e => { bareTo = e.detail; });
   function frame(now){
     requestAnimationFrame(frame); const dt = Math.min(60, now - tl); tl = now; if (!seen) return;
-    const live = t < END || bare !== bareTo; if (t < END){ t += dt / 1000; if (t >= END){ t = END; done(); } }
+    const live = t < END || bare !== bareTo; if (t < END){ t += dt / 1000 * PACE; if (t >= END){ t = END; done(); } }
     if (bare !== bareTo) bare = RM ? bareTo : bareTo > bare ? Math.min(bareTo, bare + dt / 420) : Math.max(bareTo, bare - dt / 420);
     if (live || dirty){ dirty = false; draw(); text(); }
   }
