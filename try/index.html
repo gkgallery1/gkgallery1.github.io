@@ -908,7 +908,7 @@ body.owner .fab{display:none}
 .gko-bar .plus{border-radius:21px;background:var(--gold);color:var(--on-gold)}
 @media (max-width:760px){.modal-box .body{padding-top:18px}.modal .actions>#mBuy,.modal .actions>#mWa,.modal .actions>#dvWa,.modal .actions>#cvWa,#mPrice,#cvPrice{display:none}}
 </style>
-<link rel="stylesheet" href="/try/try.css?v=70">
+<link rel="stylesheet" href="/try/try.css?v=71">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
@@ -1060,6 +1060,7 @@ body.owner .fab{display:none}
           <p class="any-pill" data-i18n="any.pill">Any size available</p>
         </div>
         <p data-i18n="des.p">More of our work, made to order. Choose any design and we'll make it in your size and colours. Tap a photo to order one like it.</p>
+        <p class="p-note" data-i18n="p.varies">Prices depend on the size and the details of the painting.</p>
       </div>
       <div class="tabs" id="desTabs" hidden>
         <button class="tab" type="button" data-k="abstract"><b data-i18n="k.abstract">Abstract</b><small data-i18n="k.abstract.sub">Blended colours, gold leaf and texture</small><span class="cnt num"></span></button>
@@ -1576,7 +1577,7 @@ const AR = {
   "m.code":"الكود","m.frame":"الإطار","m.status":"الحالة","m.buy":"اشترِ الآن","m.like":"اطلب واحدة مثلها",
   "m.note":"تريدها بمقاس آخر أو بنص مختلف؟ اذكر ذلك في رسالتك.",
   "dv.prev":"التصميم السابق","dv.next":"التصميم التالي",
-  "dv.p":"عاجبك التصميم ده؟ اكتب المقاس اللي عايزه، اختار لون الفريم، وابعتهولنا. وإحنا هنرد عليك بالسعر.",
+  "p.varies":"الأسعار بتختلف حسب المقاس وحسب تفاصيل الرسمة.","dv.p":"عاجبك التصميم ده؟ اكتب المقاس اللي عايزه، اختار لون الفريم، وابعتهولنا. وإحنا هنرد عليك بالسعر.",
   "dv.order":"ابعت الطلب واعرف السعر","dv.custom":"عدّل عليها","dv.note":"نتفق معك على المقاس والألوان والسعر عبر واتساب قبل أن نبدأ.",
   "drawer":"طلبك","total":"الإجمالي","checkout":"إتمام الطلب",
   "f.name":"الاسم بالكامل *","f.phone":"رقم الموبايل *","f.phone2":"رقم موبايل تاني (احتياطي)","f.gov":"المحافظة *","f.area":"المدينة / المنطقة *","f.area.ph":"مثال: مدينة نصر",
@@ -2046,26 +2047,23 @@ function renderDesigns(){
     <div class="cell"><button class="dcard${dcat === "kids" && d.also ? " whole" : ""}${d.best ? " is-best" : ""}" type="button" data-i="${i}" aria-label="${esc(d.code + " · " + (d.cap || L().design))}">
       <span class="ph">${liteTag(d.img)}
       <em class="code-tag ltr">${esc(d.code)}</em>
-      ${d.cap ? `<span class="cap">${esc(d.cap)}</span>` : ""}</span>${bestTag(d)}${designPrice(d)}
+      ${d.cap ? `<span class="cap">${esc(d.cap)}</span>` : ""}</span>${bestTag(d)}${goLine(LS[LANG].like)}
     </button>${quick(d.code)}</div>`).join("") : `<p class="empty">${L().noDesigns}</p>`);
   $("#desMore").hidden = list.length <= dshown;
 }
 $("#desTabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) location.hash = b.dataset.k || "painted"; });
 $("#desMore").addEventListener("click", () => { dshown += 24; renderDesigns(); });
 $("#dgrid").addEventListener("click", e => { const c = e.target.closest(".dcard"); if (c) openDesign(+c.dataset.i); });
-/* made-to-order designs: the list of sizes and prices that belongs to this one, turned the way the painting hangs (tall or wide) */
+/* made-to-order designs: one list of sizes and prices for the whole section, turned the way the painting hangs (tall or wide) */
 function dSizes(d, cat){
   const P = STATE.prices || {}, has = k => (P[k] || []).includes(d.code);
-  if (d.kids || has("ask_codes")) return [];
-  const key = has("kursi_codes") ? "kursi" : has("relief_codes") ? "relief" : cat === "calligraphy" || /^A-/.test(d.code) ? "" : kindOf(d);
+  const key = d.kids ? "kids" : has("kursi_codes") || /الكرسي|kursi/i.test(d.caption + " " + d.caption_ar) ? "kursi" : cat === "calligraphy" || /^A-/.test(d.code) ? "calligraphy" : kindOf(d);
   const tall = has("tall"), wide = has("wide");
   return (P[key] || []).filter(z => z && z.w > 0 && z.h > 0 && z.price > 0).map(z => (tall && z.w > z.h) || (wide && z.w < z.h) ? {w: z.h, h: z.w, price: z.price} : {w: z.w, h: z.h, price: z.price}).sort((a, b) => a.price - b.price);
 }
-/* the line under a design's photo: its lowest price, or the usual words */
-function designPrice(d){
-  const sz = dSizes(d, dcat); if (!sz.length) return goLine(LS[LANG].like);
-  return `<span class="dp num">${esc(L().from + fmt(sz[0].price))}</span>${goLine(LS[LANG].see)}`;
-}
+/* only the carpets have exact prices: the others change with the details of the painting */
+const isAbout = code => (ITEM.get(code) || {}).kind === "design";
+const pfmt = (code, n) => (isAbout(code) ? PT().about : "") + fmt(n);
 function fillDesign(){
   const list = dList(), d = list[dindex]; if (!d) return;
   $("#dvBest").hidden = !d.best;
@@ -2105,10 +2103,10 @@ function renderCarpets(){
     const sz = cSizes(it), many = sz.length > 1, min = sz.length ? Math.min(...sz.map(x => x.price)) : null;
     const left = !sz.length ? "" : many ? L().sizesN(sz.length) : `${dims(sz[0].w, sz[0].h)} ${L().cm}`;
     const right = !sz.length ? L().onRequest : many ? L().from + fmt(min) : fmt(sz[0].price);
-    return `<div class="cell"><button class="card ccard${it.best ? " is-best" : ""}" type="button" data-i="${i}" aria-label="${esc(it.code)}, ${esc(colName(CARPETS[it.ci]))}, ${esc(right)}">
+    return `<div class="cell"><button class="card ccard${it.best ? " is-best" : ""}" type="button" data-i="${i}" aria-label="${esc(it.code)}, ${esc(colName(CARPETS[it.ci]))}">
       <div class="frame"><div class="clip">${liteTag(it.img)}</div><span class="code-tag ltr">${esc(it.code)}</span></div>${bestTag(it)}
       <div class="info"><span class="col">${esc(colName(CARPETS[it.ci]))}</span>${cNote(it) ? `<span class="cnote">${esc(cNote(it))}</span>` : ""}
-        <div class="meta"><span class="num">${left}</span><span class="price num">${right}</span></div>${goLine(LS[LANG].see)}</div>
+        ${goLine(LS[LANG].see)}</div>
     </button>${quick(it.code)}</div>`; }).join("") : `<p class="empty">${L().carpetsEmpty}</p>`);
   $("#carMore").hidden = list.length <= cshown;
 }
@@ -2169,7 +2167,7 @@ const BAR = {m: () => $("#mBuy").hidden ? $("#mWa") : $("#mBuy"), cv: () => $("#
 function barSync(){
   const set = (v, p, t) => { $(`#${v}BarP`).textContent = p; document.querySelector(`[data-bar="${v}"]`).textContent = t; };
   if (current) set("m", current.sold ? L().sold : fmt(current.price), $("#mBuy").hidden ? $("#mWa span").textContent : tx("m.buy"));
-  set("cv", $("#cvPrice").textContent, LS[LANG].order); set("dv", $("#dvPrice").textContent || LS[LANG].bySize, LS[LANG].order);
+  set("cv", $("#cvPrice").textContent || LS[LANG].bySize, LS[LANG].order); set("dv", $("#dvPrice").textContent || LS[LANG].bySize, LS[LANG].order);
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-bar]"); if (!b) return;
@@ -2319,16 +2317,16 @@ $("#bagBtn").addEventListener("click", () => openBag(1));
 /* ===== favourites, "add" on every photo, and the size / frame choices for anything made to order =====
    ready pieces go to the normal checkout; everything else is sent to us in the chat and we reply with the price */
 const PT = () => ({
-  en: {ready: "Ready to ship", made: "Made for you", hint: "Choose the size and frame for each one, then send them to us. If a size has no price here, we'll reply with it.",
-    size: "Size", listed: "Size & price", choose: "Choose", other: "Other size", w: "Width (cm)", h: "Height (cm)", frame: "Frame colour", note: "Notes", noteAdd: "Add a note (optional)", notePh: "Colours, text, anything to change…",
+  en: {about: "About ", varies: "Prices depend on the size and the details of the painting.", ready: "Ready to ship", made: "Made for you", hint: "Choose the size and frame for each one, then send them to us. If a size has no price here, we'll reply with it.",
+    size: "Size", listed: "Choose the size to see its price", choose: "Choose", other: "Other size", w: "Width (cm)", h: "Height (cm)", frame: "Frame colour", note: "Notes", noteAdd: "Add a note (optional)", notePh: "Colours, text, anything to change…",
     err: "Please write the width and height in cm (20 to 400) and choose the frame colour.", tbd: "We'll send you the price",
     addFav: "Add to favourites", inFav: "In your favourites", favOn: "Added to your favourites", favOff: "Removed from your favourites", favEmpty: "Nothing here yet. Tap the heart on any photo to keep it here.",
     add: "Add to order", inCart: "In your order", askOn: "Added. Choose the size and frame in your order.", off: "Removed from your order", full: "You can send up to 20 designs at a time.",
     sent: id => `Order no. ${id}. Didn't send it in the chat? Tap the button again. Already sent? You can remove the designs from here.`,
     hi: (n, priced) => "Hello GK Gallery, " + (priced ? "I'd like to order:" : n > 1 ? "I'd like pieces like these. How much would they cost?" : "I'd like a piece like this. How much would it cost?"),
     line: x => `Code: ${x.code} (${x.name})\nSize: ${x.size} cm (width × height)\nFrame: ${x.frame}` + (x.note ? `\nNotes: ${x.note}` : "") + (x.price ? `\nListed price: ${x.price}` : "") + `\n${x.url}`},
-  ar: {ready: "جاهز فوري", made: "حسب الطلب", hint: "اختار المقاس ولون الفريم لكل لوحة، وابعتهم لنا. ولو المقاس مالوش سعر هنا، هنرد عليك بسعره.",
-    size: "المقاس", listed: "المقاس والسعر", choose: "اختار", other: "مقاس تاني", w: "العرض (سم)", h: "الارتفاع (سم)", frame: "لون الفريم", note: "ملاحظات", noteAdd: "ضيف ملاحظة (اختياري)", notePh: "الألوان، النص، أي حاجة عايز تغيّرها…",
+  ar: {about: "حوالي ", varies: "الأسعار بتختلف حسب المقاس وحسب تفاصيل الرسمة.", ready: "جاهز فوري", made: "حسب الطلب", hint: "اختار المقاس ولون الفريم لكل لوحة، وابعتهم لنا. ولو المقاس مالوش سعر هنا، هنرد عليك بسعره.",
+    size: "المقاس", listed: "اختار المقاس يظهر لك السعر", choose: "اختار", other: "مقاس تاني", w: "العرض (سم)", h: "الارتفاع (سم)", frame: "لون الفريم", note: "ملاحظات", noteAdd: "ضيف ملاحظة (اختياري)", notePh: "الألوان، النص، أي حاجة عايز تغيّرها…",
     err: "من فضلك اكتب العرض والارتفاع بالسنتيمتر (من 20 لـ 400) واختار لون الفريم.", tbd: "هنبلغك بالسعر",
     addFav: "ضيف للمفضلة", inFav: "في المفضلة", favOn: "اتضافت للمفضلة", favOff: "اتشالت من المفضلة", favEmpty: "لسه مفيش حاجة هنا. دوس على القلب اللي على أي صورة عشان تحفظها.",
     add: "ضيف لطلبك", inCart: "في طلبك", askOn: "اتضافت. اختار المقاس ولون الفريم من طلبك.", off: "اتشالت من طلبك", full: "تقدر تبعت لحد 20 تصميم في المرة.",
@@ -2375,7 +2373,7 @@ asks.forEach(a => { if (a.w && !a.other && sizesOf(a.code).length && !listed(a))
 const priceOf = a => (listed(a) || {}).price || 0;
 function priceTxt(a){
   const sz = sizesOf(a.code), p = priceOf(a);
-  return p ? fmt(p) : sz.length && !a.other ? L().from + fmt(Math.min(...sz.map(z => z.price))) : PT().tbd;
+  return p ? pfmt(a.code, p) : !a.other && !a.w ? LS[LANG].bySize : PT().tbd;
 }
 /* full = the viewer (buttons), otherwise the compact form in the order */
 const frameTag = f => f ? `<i class="sw" style="background:${(FRAMES.find(x => x[0] === f) || [])[1]}"></i>${esc(tColour(f))}` : esc(PT().choose);
@@ -2385,13 +2383,13 @@ function pickForm(code, ns, full){
   const val = z => z.w + "x" + z.h, cur = a.other ? "other" : l ? val(l) : "";
   const rad = (f, v, html, on) => `<label class="opt"><input type="radio" name="${id(f)}" data-f="${f}" value="${v}"${on ? " checked" : ""}><span>${html}</span></label>`;
   const size = !sz.length ? "" : full
-    ? `<fieldset class="field" data-g="size"><legend>${esc(T.listed)}</legend><div class="sizes">${sz.map(z => rad("size", val(z), `<span class="num">${dims(z.w, z.h)} ${L().cm}</span><b class="num">${fmt(z.price)}</b>`, cur === val(z))).join("")}${rad("size", "other", `<span>${esc(T.other)}</span><b>${esc(T.tbd)}</b>`, a.other)}</div></fieldset>`
-    : `<div class="field"><label for="${id("size")}">${esc(T.listed)}</label><select id="${id("size")}" data-f="size" data-g="size"><option value="">${esc(T.choose)}</option>${sz.map(z => `<option value="${val(z)}"${cur === val(z) ? " selected" : ""}>${LRI(z.w + " × " + z.h)} ${L().cm} · ${fmt(z.price)}</option>`).join("")}<option value="other"${a.other ? " selected" : ""}>${esc(T.other)}</option></select></div>`;
+    ? `<fieldset class="field" data-g="size"><legend>${esc(T.listed)}</legend><div class="sizes">${sz.map(z => rad("size", val(z), `<span class="num">${dims(z.w, z.h)} ${L().cm}</span><b class="num">${pfmt(code, z.price)}</b>`, cur === val(z))).join("")}${rad("size", "other", `<span>${esc(T.other)}</span><b>${esc(T.tbd)}</b>`, a.other)}</div></fieldset>`
+    : `<div class="field"><label for="${id("size")}">${esc(T.listed)}</label><select id="${id("size")}" data-f="size" data-g="size"><option value="">${esc(T.choose)}</option>${sz.map(z => `<option value="${val(z)}"${cur === val(z) ? " selected" : ""}>${LRI(z.w + " × " + z.h)} ${L().cm}</option>`).join("")}<option value="other"${a.other ? " selected" : ""}>${esc(T.other)}</option></select></div>`;
   const side = f => `<div class="field"><label for="${id(f)}">${esc(T[f])}</label><input type="text" id="${id(f)}" data-f="${f}" inputmode="numeric" dir="ltr" maxlength="3" autocomplete="off" value="${esc(sz.length && !a.other ? "" : a[f])}"></div>`;
   const frame = full
     ? `<details class="fold" data-g="frame"><summary><span>${esc(T.frame)}</span><span class="fv">${frameTag(a.frame)}</span></summary><div class="opts">${FRAMES.map(([f, c]) => rad("frame", f, `<i class="sw" style="background:${c}"></i>${esc(tColour(f))}`, a.frame === f)).join("")}</div></details>`
     : `<div class="field"><label for="${id("frame")}">${esc(T.frame)}</label><select id="${id("frame")}" data-f="frame" data-g="frame"><option value="">${esc(T.choose)}</option>${FRAMES.map(([f]) => `<option value="${f}"${a.frame === f ? " selected" : ""}>${esc(tColour(f))}</option>`).join("")}</select></div>`;
-  return `<div class="pick" data-pick="${esc(code)}">${size}<div class="wh" data-wh${sz.length && !a.other ? " hidden" : ""}>${side("w")}${side("h")}</div>${frame}
+  return `<div class="pick" data-pick="${esc(code)}">${size}<div class="wh" data-wh${sz.length && !a.other ? " hidden" : ""}>${side("w")}${side("h")}</div>${full && isAbout(code) ? `<p class="p-note">${esc(T.varies)}</p>` : ""}${frame}
     ${full ? `<details class="fold"${a.note ? " open" : ""}><summary><span>${esc(T.noteAdd)}</span></summary>` : ""}<div class="field"><label${full ? ' class="vh"' : ""} for="${id("note")}">${esc(T.note)}</label><input type="text" id="${id("note")}" data-f="note" dir="auto" maxlength="300" placeholder="${esc(T.notePh)}" value="${esc(a.note)}"></div>${full ? "</details>" : ""}<p class="err" hidden></p></div>`;
 }
 function onPick(e){
@@ -2420,13 +2418,13 @@ function pickOk(box){
   return bad[0];
 }
 /* the message for the chat, and the same order for the order system */
-const askText = (list, k) => PT().hi(list.length, list.every(priceOf)) + "\n\n" + list.map((a, i) => (list.length > 1 ? (i + 1) + ") " : "") + PT().line({code: a.code, name: about(a.code).name, size: LRI((a.w || "…") + " × " + (a.h || "…")), frame: a.frame ? tColour(a.frame) : "…", note: a.note, price: priceOf(a) ? fmt(priceOf(a)) : "", url: codeUrl(a.code)})).join("\n\n") + webRef(k);
+const askText = (list, k) => PT().hi(list.length, list.every(priceOf)) + "\n\n" + list.map((a, i) => (list.length > 1 ? (i + 1) + ") " : "") + PT().line({code: a.code, name: about(a.code).name, size: LRI((a.w || "…") + " × " + (a.h || "…")), frame: a.frame ? tColour(a.frame) : "…", note: a.note, price: priceOf(a) ? pfmt(a.code, priceOf(a)) : "", url: codeUrl(a.code)})).join("\n\n") + webRef(k);
 function askPayload(list, k){
   return {id: WEBID[k], kind: list.every(a => ITEM.get(a.code).kind === "carpet") ? "carpet" : "design", items: list.map(a => {
     const x = ITEM.get(a.code), p = priceOf(a);
     const title = x.kind === "piece" ? (x.p.title_ar || x.p.title || "") : x.kind === "carpet" ? (CARPETS[x.it.ci].name_ar || CARPETS[x.it.ci].name) : W.ar.cat[x.cat] + (x.d.caption_ar || x.d.caption ? ": " + (x.d.caption_ar || x.d.caption) : "");
     return {code: a.code, title, style: x.kind === "piece" ? x.p.style : x.kind === "carpet" ? "Carpet" : x.cat === "calligraphy" ? "Relief" : "Hand-painted", w: a.w, h: a.h, frame: a.frame, price: p, img: absUrl(about(a.code).img), url: codeUrl(a.code),
-      details: [x.kind === "piece" ? "عايز واحدة زي اللوحة دي (الأصلية اتباعت)" : x.kind === "carpet" ? (x.it.note_ar || x.it.note || "") : "", a.note ? "📝 " + a.note : "", p ? "" : "💰 السعر: مستني نبلغه"].filter(Boolean).join("\n")};
+      details: [x.kind === "piece" ? "عايز واحدة زي اللوحة دي (الأصلية اتباعت)" : x.kind === "carpet" ? (x.it.note_ar || x.it.note || "") : "", a.note ? "📝 " + a.note : "", !p ? "💰 السعر: مستني نبلغه" : x.kind === "design" ? "💰 سعر تقريبي، حسب تفاصيل الرسمة" : ""].filter(Boolean).join("\n")};
   })};
 }
 /* which designs each send button sends */
@@ -2441,8 +2439,8 @@ function askLinks(){
   [["dvWa", "#dview"], ["cvWa", "#cview"], ["mWa", "#modal"], ["askSend", ""]].forEach(([id]) => {
     const o = askOf(id); if (!o || !o.list.length) return;
     const t = askText(o.list, o.k); $("#" + id).href = waLink(t);
-    if (id === "dvWa"){ const on = sizesOf(o.list[0].code).length > 0; $("#dvPrice").hidden = !on; $("#dvPrice").textContent = on ? priceTxt(o.list[0]) : ""; $("#dview .more").hidden = on; }
-    if (id === "cvWa"){ altIg("#cvIg", t); $("#cvPrice").textContent = priceTxt(o.list[0]); }
+    if (id === "dvWa"){ const a = o.list[0], sz = sizesOf(a.code).length > 0, on = sz && !!(priceOf(a) || a.other); $("#dvPrice").hidden = !on; $("#dvPrice").textContent = on ? priceTxt(a) : ""; $("#dview .more").hidden = sz; }
+    if (id === "cvWa"){ altIg("#cvIg", t); const a = o.list[0], on = !!(priceOf(a) || a.other); $("#cvPrice").hidden = !on; $("#cvPrice").textContent = on ? priceTxt(a) : ""; }
     barSync();
     if (id === "askSend") altIg("#askSendIg", t);
   });
@@ -2559,7 +2557,7 @@ let SHEET = [];
 function sheetPrice(code){
   const x = ITEM.get(code), row = (a, b) => `<small class="num"><span>${a}</span><span>${esc(b)}</span></small>`;
   if (x.kind === "piece") return row(sizeHtml(x.p), x.p.sold ? L().sold : fmt(x.p.price));
-  const sz = sizesOf(code); return sz.length ? sz.map(z => row(`${dims(z.w, z.h)} ${L().cm}`, fmt(z.price))).join("") : row(esc(LS[LANG].bySize), "");
+  const sz = sizesOf(code); return sz.length ? sz.map(z => row(`${dims(z.w, z.h)} ${L().cm}`, pfmt(code, z.price))).join("") : row(esc(LS[LANG].bySize), "");
 }
 function fillSheet(shared){
   const T = LS[LANG], c = CONFIG;
@@ -3009,7 +3007,7 @@ if (location.hash === "#policy") setTimeout(openPolicy, 200);
 /* best sellers: whatever is ticked "Best seller" in Pages CMS, from any collection */
 function bestList(){
   return [
-    ...PIECES.filter(p => p.best === true).map(p => ({img: p.img, code: p.code, name: pTitle(p), sub: p.sold ? soldHint() : fmt(p.price), sold: p.sold, go: () => openPiece(p.code)})),
+    ...PIECES.filter(p => p.best === true).map(p => ({img: p.img, code: p.code, name: pTitle(p), sub: p.sold ? soldHint() : "", sold: p.sold, go: () => openPiece(p.code)})),
     ...CITEMS.map((it, k) => ({it, k})).filter(x => x.it.best).map(({it, k}) => ({img: it.img, code: it.code, name: L_C(it), sub: "", go(){ openCol("carpet", false); cfilter = -1; cshown = Math.max(cshown, k + 1); renderCarpets(); openCarpet(k); }})),
     ...["paintings", "calligraphy", "kids"].flatMap(cat => DESIGNS[cat].map((d, j) => ({d, j})).filter(x => x.d.best && (cat !== "kids" || x.d.kids)).map(({d, j}) => ({img: d.img, code: d.code, name: d.cap || L().cat[cat], sub: "", go(){ openCol(CATCOL[cat], false); openDesign(j); }})))
   ];
@@ -3478,6 +3476,6 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
 })();
 </script>
 <script src="/try/lenis.min.js"></script>
-<script src="/try/scene.js?v=70"></script>
+<script src="/try/scene.js?v=71"></script>
 </body>
 </html>
