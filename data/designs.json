@@ -239,7 +239,7 @@
     {
       "img": "/images/designs/ig-p-021.jpg",
       "code": "P-021",
-      "best": false,
+      "best": true,
       "caption": "",
       "caption_ar": "",
       "kids": false,
