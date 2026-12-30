@@ -909,7 +909,7 @@ body.owner .fab{display:none}
 .gko-bar .plus{border-radius:21px;background:var(--gold);color:var(--on-gold)}
 @media (max-width:760px){.modal-box .body{padding-top:18px}.modal .actions>#mBuy,.modal .actions>#mWa,.modal .actions>#dvWa,.modal .actions>#cvWa,#mPrice,#cvPrice{display:none}}
 </style>
-<link rel="stylesheet" href="/try/try.css?v=26">
+<link rel="stylesheet" href="/try/try.css?v=34">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
@@ -967,9 +967,9 @@ body.owner .fab{display:none}
   <section class="story" id="story">
     <div class="stage" id="stage">
       <canvas id="scene" aria-hidden="true"></canvas>
-      <div class="st-txt" data-from="0" data-to="2.6"><h1 data-i18n="hero.h1">Art made by <em>hand</em>, for the walls you live with.</h1></div>
-      <div class="st-txt" data-from="2.9" data-to="4.6"><p class="h" data-i18n="st.2">Colour after colour, by hand.</p></div>
-      <div class="st-txt st-end" data-from="5" data-to="99"><p class="h" data-i18n="st.3">Until it finds its place in your home.</p></div>
+      <div class="st-txt" data-from="0" data-to="2.5"><h1 data-i18n="hero.h1">Art made by <em>hand</em>, for the walls you live with.</h1></div>
+      <div class="st-txt" data-from="2.7" data-to="5"><p class="h" data-i18n="st.2">Fine acrylic colours that come alive on the canvas.</p></div>
+      <div class="st-txt st-end" data-from="5.4" data-to="99"><p class="h" data-i18n="st.3">And give your wall a beauty of its own.</p></div>
       <div id="hang" hidden></div>
       <div hidden><span data-i18n="hm.see">See it and order</span><span data-i18n="hm.prev">Previous painting</span><span data-i18n="hm.next">Next painting</span></div>
       <div id="hangInfo" hidden></div>
@@ -1027,7 +1027,7 @@ body.owner .fab{display:none}
         <div class="st-view">
           <div class="st-stage" id="stStage">
             <img id="stPhoto" alt="" hidden>
-            <div id="stRoom"><div class="st-floor"></div><div class="st-furn" id="stFurn"><span id="stFurnL"></span></div></div>
+            <div id="stRoom"><img id="stRoomImg" alt=""><div class="st-wide" id="stWide"><span id="stFurnL"></span></div></div>
             <div class="st-art" id="stArt"><div class="st-pic" id="stPic"><span id="stPicT"></span></div><span class="st-tag" id="stTag"></span><button class="st-resize" type="button" id="stResize" aria-label="Resize"></button></div>
             <svg class="wv-ruler" id="stRuler" hidden><line id="stLine"/></svg>
             <button class="wv-h" type="button" id="stH1" hidden aria-label="Ruler start"></button>
@@ -1066,6 +1066,9 @@ body.owner .fab{display:none}
             <div id="stFree">
               <div class="st-wrow"><label class="note" for="stWIn" id="stWL"></label><button class="st-pm" type="button" id="stMinus" aria-label="Smaller">−</button><input type="number" id="stWIn" inputmode="numeric" min="20" max="400" step="1"><button class="st-pm" type="button" id="stPlus" aria-label="Bigger">+</button><span class="note" id="stWU"></span></div>
               <div class="st-w" style="margin-top:10px"><input type="range" id="stW" min="20" max="400" step="1" value="100" aria-label="Width"></div>
+              <div class="st-wrow st-hrow"><label class="note" for="stHIn" id="stHL"></label><button class="st-pm" type="button" id="stHMinus" aria-label="Shorter">−</button><input type="number" id="stHIn" inputmode="numeric" min="20" max="400" step="1"><button class="st-pm" type="button" id="stHPlus" aria-label="Taller">+</button><span class="note" id="stHU"></span></div>
+              <div class="st-w" style="margin-top:10px"><input type="range" id="stHR" min="20" max="400" step="1" value="70" aria-label="Height"></div>
+              <p class="note" id="stHNote" hidden><span id="stHNoteT"></span> <button class="link-btn" type="button" id="stHAuto"></button></p>
             </div>
             <p class="note" id="stAcc" hidden></p>
           </div></li>
@@ -1543,9 +1546,9 @@ const AR = {
   "brand.sub":"لوحات يدوية الصنع",
   "nav.ready":"جاهز فوري","nav.cols":"الأقسام","nav.carpets":"السجاد","nav.designs":"التصميمات","nav.custom":"اطلب تصميمك","nav.contact":"تواصل معنا",
   "bag.open":"افتح طلبك",
-  "s.more":"التفاصيل","st.2":"لون ورا لون، شغل إيد","st.3":"لحد ما تاخد مكانها في بيتك","hm.see":"شوفها واطلبها","hm.prev":"اللوحة اللي قبلها","hm.next":"اللوحة اللي بعدها",
+  "s.more":"التفاصيل","st.2":"ألوان أكريليك عالية الجودة، بتتحوّل قدامك لتحفة فنية","st.3":"ولمسة جمال تكمّل بيتك","hm.see":"شوفها واطلبها","hm.prev":"اللوحة اللي قبلها","hm.next":"اللوحة اللي بعدها",
   "hero.eyebrow":"لوحات يدوية · مصر",
-  "hero.h1":"فنٌّ مصنوع <em>باليد</em> لجدران بيتك",
+  "hero.h1":"لوحات فنية مصنوعة <em>بإيد مصرية</em>",
   "hero.lede":"لوحات مرسومة يدويًا، ولوحات بارزة، وخط عربي على سجاد تركي. اختر لوحة جاهزة تُعلَّق اليوم، أو صمّم لوحتك بالمقاس والألوان والكلمات التي تحبها.",
   "hero.shop":"جاهز فوري","hero.designs":"تصفّح الأقسام",
   "fact.ready":"لوحة جاهزة الآن","fact.designs":"تصميم تختار منه","fact.any":"أي","fact.size":"مقاس ونص ولون",
@@ -1734,7 +1737,7 @@ document.querySelectorAll("[data-i18n-alt]").forEach(el => EN_TEXT[el.dataset.i1
 let LANG = (() => {
   const q = new URLSearchParams(location.search).get("lang");
   if (q === "ar" || q === "en") return q;
-  try { return localStorage.getItem("gk-lang") === "ar" ? "ar" : "en"; } catch(e){ return "en"; }
+  try { return sessionStorage.getItem("gk-lang-now") === "ar" ? "ar" : "en"; } catch(e){ return "en"; }
 })();
 const L = () => W[LANG];
 /* while no WhatsApp number is set, orders go to Instagram: the message is copied and the Instagram chat opens */
@@ -2593,59 +2596,74 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#sheet
 const FRAME_BG = {Gold:"linear-gradient(135deg,#8c6a2c,#e9cf8c 28%,#b48c46 52%,#f1dc9e 74%,#9a7633)",
   Black:"linear-gradient(135deg,#050505,#2b2b2b 45%,#0b0b0b)", White:"linear-gradient(135deg,#dcd8d0,#fbfaf7 45%,#e6e2da)",
   Silver:"linear-gradient(135deg,#7d8186,#eef0f2 30%,#9da1a6 55%,#f4f5f6 78%,#868a8f)", Champagne:"linear-gradient(135deg,#b59e74,#f0e2c2 35%,#c9b183 60%,#efe0bf)"};
-const pr = k => /سرير|بوفيه/.test(k) ? "ه" : "ها";   /* Arabic: عرضه / عرضها */
+const pr = k => /سرير|كونسول|عمود/.test(k) ? "ه" : "ها";   /* Arabic: عرضه / عرضها */
 const ST = {
   en: {cap: "Drag the painting to move it, or drag its gold corner to resize. Your photos stay on your phone; we don't upload or keep them.",
     s1h: "Choose the design", s1p: "Upload a photo of any design you like, or pick one of our pieces.", art: "Upload a design", pick: "🖼 Pick from our pieces", artClear: "Remove", cropOpen: "✂️ Adjust the edges",
     cropTip: "Drag the gold corners until the box sits exactly on the painting. Only what's inside the box goes in the frame.", cropTipLock: "Drag the box onto the painting and the gold corners to its edges.", cropDone: "Done", cropAll: "Use the whole photo",
     s2h: "Take a photo of your wall", s2p: "The wall you'll hang it on. No photo? Skip this step and we'll show it in a sample room.", wall: "Photo of my wall", wallClear: "Remove the wall photo",
-    s3h: "What will it hang over, and how wide is it?", cmL: "Width", cm: "cm",
-    s3room: "Measure it with a tape measure and write the width. The room above is drawn to that exact scale.",
+    s3h: "Where will it hang, and how wide is that spot?", cmL: "Width", cm: "cm",
+    s3room: "Pick the spot and write its width. The painting is then shown at its true size next to it, so choosing the size is easy.",
     s3photo: kind => `In the photo, put the two gold dots exactly on both ends of the ${kind}, write its real width (measured with a tape measure), then tap Done.`,
     hint: kind => `Put the two gold dots exactly on both ends of the ${kind}`,
     mdone: "Done", re: "Mark it again", measured: "✓ Measured. The painting is now drawn at its real size on your wall.", mneed: "Write the real width first.",
-    s4h: "Choose the size", s4p: "Write the width, or use + and −, the slider, or the gold corner on the painting. The height follows the design.", wL: "Width",
+    s4h: "Choose the size", s4p: "Make the width and the height whatever you like. Until you change the height, it follows the design.", wL: "Width", hL: "Height", hNote: "The design is trimmed a little at the edges so it never looks stretched.", hAuto: "Match the design again",
     acc: "To see the exact size on your photo, mark the ends of your sofa (or bed) in step 3 first.",
     fixed: (w, h) => `This piece is ready to ship. Its size is ${w} × ${h} cm.`,
     s5h: "Pick the frame colour", s6h: "Send us your order", s6p: "When the chat opens, send us the design photo too (and a screenshot of it on your wall if you like). We'll reply with the price.",
     orderPiece: "Order this piece", tryWall: "See it on your wall",
     tw: {t: "See it on your wall", p: "Add a photo of your wall and the painting hangs on it right away.", cam: "Take a photo of your wall", up: "🖼 Upload a photo of your wall", priv: "Your photo stays on your device. We never see it.",
       tip: "Drag the painting to move it, and use the bar to make it bigger or smaller. The size here is approximate.", done: "Back to the painting", again: "Another photo", bad: "This photo couldn't be opened. Please try another one.", wait: "One moment…", size: "Size on the photo", less: "Smaller", more: "Bigger"},
-    kinds: {sofa: "Sofa", bed: "Bed", console: "Sideboard", wall: "The whole wall"}, kindsS: {sofa: "sofa", bed: "bed", console: "sideboard", wall: "wall"}, kindsN: {sofa: "sofa", bed: "bed", console: "sideboard", wall: "wall"},
+    kinds: {sofa: "Sofa", bed: "Bed", console: "Console", column: "Column", wall: "Empty wall"}, kindsS: {sofa: "sofa", bed: "bed", console: "console", column: "column", wall: "wall"}, kindsN: {sofa: "sofa", bed: "bed", console: "console", column: "column", wall: "empty wall"},
     sample: "Example", pic: "Your design", size: (w, h) => `${w} × ${h} cm`, mine: "Your design",
     pkTitle: "Pick one of our pieces", pkTabs: {paintings: "Paintings", calligraphy: "Arabic calligraphy", kids: "Kids' rooms", carpets: "Carpets", ready: "Ready to ship"},
-    msg: o => (o.ref ? "Hello GK Gallery, I'd like this design made for me:" : "Hello GK Gallery, I'd like a painting made from my own design:") + `\nSize: ${o.size} cm\nFrame: ${o.frame}` + (o.over ? `\nIt will hang over: ${o.over}` : "") + (o.ref ? `\nDesign: ${o.ref}` : "\nI'll send the design photo in the chat."),
+    msg: o => (o.ref ? "Hello GK Gallery, I'd like this design made for me:" : "Hello GK Gallery, I'd like a painting made from my own design:") + `\nSize: ${o.size} cm\nFrame: ${o.frame}` + (o.over ? `\nWhere it will hang: ${o.over}` : "") + (o.ref ? `\nDesign: ${o.ref}` : "\nI'll send the design photo in the chat."),
     over: (kind, cm) => `${kind}, ${cm} cm wide`, added: "Adjust the edges of the design, then take a photo of your wall."},
   ar: {cap: "اسحب اللوحة بصباعك عشان تحركها، واسحب الركن الدهبي عشان تكبّرها أو تصغّرها. صورك بتفضل على موبايلك، إحنا مش بنرفعها ولا بنحتفظ بيها.",
     s1h: "اختار الرسمة", s1p: "ارفع صورة أي رسمة عجباك، أو اختار من لوحاتنا.", art: "ارفع رسمة من عندك", pick: "🖼 اختار من لوحاتنا", artClear: "شيلها", cropOpen: "✂️ ظبّط حدود الرسمة",
     cropTip: "اسحب الأركان الدهبي لحد ما المربع يبقى على الرسمة بالظبط. اللي جوه المربع بس هو اللي هيتحط في البرواز.", cropTipLock: "اسحب المربع على اللوحة، والأركان الدهبي على حدودها.", cropDone: "تمام", cropAll: "استخدم الصورة كلها",
     s2h: "صوّر الحيطة بتاعتك", s2p: "الحيطة اللي هتعلّق عليها اللوحة. مش معاك صورة؟ عدّي الخطوة دي وهنوريهالك في أوضة كمثال.", wall: "صورة الحيطة", wallClear: "شيل صورة الحيطة",
-    s3h: "اللوحة هتتعلّق فوق إيه؟ وعرضه كام؟", cmL: "العرض", cm: "سم",
-    s3room: "قيسه بالمتر واكتب العرض. الأوضة اللي فوق مرسومة بنفس المقاس بالظبط.",
+    s3h: "هتعلّقها فين؟ وعرض المكان كام؟", cmL: "العرض", cm: "سم",
+    s3room: "اختار المكان واكتب عرضه، واللوحة هتظهرلك بحجمها الحقيقي جنبه، فتعرف تختار المقاس بسهولة.",
     s3photo: kind => `في الصورة، حط النقطتين الدهبي على طرفين ${kind} بالظبط، واكتب العرض الحقيقي (اقيسه بالمتر)، ودوس تمام.`,
     hint: kind => `حط النقطتين الدهبي على طرفين ${kind} بالظبط`,
     mdone: "تمام", re: "علّم تاني", measured: "✓ تمام، اللوحة دلوقتي مرسومة بحجمها الحقيقي على حيطتك.", mneed: "اكتب العرض الحقيقي الأول.",
-    s4h: "اختار المقاس", s4p: "اكتب العرض، أو استخدم + و −، أو الشريط، أو الركن الدهبي اللي على اللوحة. والطول بيتظبط لوحده على حسب الرسمة.", wL: "العرض",
+    s4h: "اختار المقاس", s4p: "زوّد أو قلّل العرض والطول براحتك. ولو ما غيّرتش الطول، بيتظبط لوحده على حسب الرسمة.", wL: "العرض", hL: "الطول", hNote: "الرسمة بتتقص حاجة بسيطة من الأطراف عشان شكلها ما يتمطّش.", hAuto: "رجّع الطول على حسب الرسمة",
     acc: "عشان المقاس يبان مظبوط على صورتك، علّم على طرفين الكنبة (أو السرير) في خطوة 3 الأول.",
     fixed: (w, h) => `اللوحة دي جاهزة للشحن، ومقاسها ${w} × ${h} سم.`,
     s5h: "اختار لون البرواز", s6h: "ابعت طلبك", s6p: "لما الشات يفتح، ابعت لنا صورة الرسمة كمان (ولو تحب سكرين شوت من شكلها على حيطتك). وإحنا هنرد عليك بالسعر.",
     orderPiece: "اطلب اللوحة دي", tryWall: "جرّبها على حيطتك",
     tw: {t: "شوفها على حيطتك", p: "حط صورة حيطتك، واللوحة هتتعلّق عليها على طول.", cam: "صوّر الحيطة دلوقتي", up: "🖼 ارفع صورة الحيطة", priv: "صورتك بتفضل على جهازك، إحنا مش بنشوفها.",
       tip: "اسحب اللوحة عشان تحرّكها، وكبّرها أو صغّرها من الشريط. الحجم هنا تقريبي.", done: "ارجع للوحة", again: "صورة تانية", bad: "الصورة دي مش راضية تفتح. جرّب صورة تانية.", wait: "ثواني…", size: "الحجم على الصورة", less: "أصغر", more: "أكبر"},
-    kinds: {sofa: "كنبة", bed: "سرير", console: "بوفيه", wall: "الحيطة كلها"}, kindsS: {sofa: "الكنبة", bed: "السرير", console: "البوفيه", wall: "الحيطة"}, kindsN: {sofa: "كنبة", bed: "سرير", console: "بوفيه", wall: "حيطة"},
+    kinds: {sofa: "كنبة", bed: "سرير", console: "كونسول", column: "عمود", wall: "حيطة فاضية"}, kindsS: {sofa: "الكنبة", bed: "السرير", console: "الكونسول", column: "العمود", wall: "الحيطة"}, kindsN: {sofa: "كنبة", bed: "سرير", console: "كونسول", column: "عمود", wall: "حيطة فاضية"},
     sample: "مثال", pic: "رسمتك هنا", size: (w, h) => `${w} × ${h} سم`, mine: "رسمتك",
     pkTitle: "اختار من لوحاتنا", pkTabs: {paintings: "رسومات", calligraphy: "خط عربي", kids: "لغرف الأطفال", carpets: "سجاد", ready: "لوحات جاهزة"},
-    msg: o => (o.ref ? "مرحبًا GK Gallery، عايز لوحة بالتصميم ده:" : "مرحبًا GK Gallery، عايز لوحة بتصميم من عندي:") + `\nالمقاس: ${o.size} سم\nالبرواز: ${o.frame}` + (o.over ? `\nهتتعلّق فوق: ${o.over}` : "") + (o.ref ? `\nالتصميم: ${o.ref}` : "\nهبعت صورة الرسمة في الشات."),
+    msg: o => (o.ref ? "مرحبًا GK Gallery، عايز لوحة بالتصميم ده:" : "مرحبًا GK Gallery، عايز لوحة بتصميم من عندي:") + `\nالمقاس: ${o.size} سم\nالبرواز: ${o.frame}` + (o.over ? `\nمكان اللوحة: ${o.over}` : "") + (o.ref ? `\nالتصميم: ${o.ref}` : "\nهبعت صورة الرسمة في الشات."),
     over: (kind, cm) => `${kind} عرض${pr(kind)} ${cm} سم`, added: "ظبّط حدود الرسمة، وبعدين صوّر حيطتك."}
 };
 const sx = () => ST[LANG] || ST.en;
-const FURN_H = {sofa: 85, bed: 110, console: 80};
+/* the five spots a painting can hang: x0/x1 = where the furniture (or column, or wall) starts and ends in its photo, top = its top edge, cut = floor left out, zoom, cm = the example width */
+const ROOM = {sofa: {x0: .123, x1: .866, top: .663, cut: .03, zoom: 1, cm: 220}, bed: {x0: .216, x1: .777, top: .703, cut: 0, zoom: 1.06, cm: 180},
+  console: {x0: .21, x1: .791, top: .638, cut: .03, zoom: 1.04, cm: 160}, column: {x0: .36, x1: .643, top: .875, cut: .06, zoom: 1.5, cm: 120, on: 1}, wall: {x0: 0, x1: 1, top: .92, cut: 0, zoom: 1, cm: 300, on: 1}};
+function roomBox(SW, SH){ const r = ROOM[S.kind], iw = Math.max(SW * r.zoom, SH / (1 - r.cut)); return {iw, w: (r.x1 - r.x0) * iw, l: clamp(SW / 2 - (r.x0 + r.x1) / 2 * iw, SW - iw, 0), t: SH - iw * (1 - r.cut)}; }
+function roomDraw(SW, SH){   /* lays the photo of the room so that its furniture has the width the visitor wrote; gives back the height of its top edge */
+  const r = ROOM[S.kind], b = roomBox(SW, SH), im = $("#stRoomImg"), src = `/try/r-${S.kind}.webp`, cm = S.cm || r.cm, x0 = Math.max(10, b.l + r.x0 * b.iw), x1 = Math.min(SW - 10, b.l + r.x1 * b.iw);
+  if (im.getAttribute("src") !== src){ im.classList.remove("on"); im.onload = () => im.classList.add("on"); im.src = src; }
+  Object.assign(im.style, {width: b.iw + "px", height: b.iw + "px", left: b.l + "px", top: b.t + "px"});
+  Object.assign($("#stWide").style, {left: x0 + "px", width: x1 - x0 + "px"});
+  $("#stFurnL").textContent = (S.cm ? "" : sx().sample + ": ") + sx().kinds[S.kind] + (LANG === "ar" ? "، " : ", ") + cm + " " + sx().cm; $("#stCm").placeholder = r.cm;
+  return b.t + r.top * b.iw;
+}
 const S = {art: "", blob: false, ref: "", name: "", iw: 0, ih: 0, crop: {x: 0, y: 0, w: 1, h: 1}, lock: 0, cropping: false, fixed: null,
   photo: "", kind: "sofa", cm: 0, w: 100, frame: "Gold", x: .5, y: null, ppc: 0, measured: false, measuring: false, m: {x1: .3, y1: .75, x2: .7, y2: .75}};
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 /* height / width of the painting: from the crop box (real pixels), or fixed for a ready piece */
 const stRatio = () => S.lock || (S.iw && S.ih ? (S.crop.h * S.ih) / (S.crop.w * S.iw) : .7);
-const stDims = () => S.fixed ? [S.fixed.w, S.fixed.h] : [S.w, Math.max(1, Math.round(S.w * stRatio()))];
+const stDims = () => S.fixed ? [S.fixed.w, S.fixed.h] : [S.w, S.h || Math.max(1, Math.round(S.w * stRatio()))];
+function stView(){   /* the part of the crop that shows at this width and height */
+  const c = S.crop; if (!S.h || !S.iw || !S.ih) return c; const a = c.h * S.ih / (c.w * S.iw), k = S.h / S.w / a;
+  return k > 1 ? {x: c.x + c.w * (1 - 1 / k) / 2, y: c.y, w: c.w / k, h: c.h} : {x: c.x, y: c.y + c.h * (1 - k) / 2, w: c.w, h: c.h * k};
+}
 function radio(name, value, label, checked, extra="", raw=false){
   const id = `${name}-${value}`.replace(/[^a-z0-9-]/gi,"");
   return `<label class="opt" for="${id}"><input type="radio" id="${id}" name="${name}" value="${esc(value)}"${checked ? " checked" : ""}><span>${extra}${raw ? label : esc(label)}</span></label>`;
@@ -2663,7 +2681,7 @@ function renderStudio(){
   $("#cropTip").textContent = S.lock ? T.cropTipLock : T.cropTip; $("#cropDone").textContent = T.cropDone; $("#cropAll").textContent = T.cropAll; $("#cropAll").hidden = !!S.lock;
   $("#st2h").textContent = T.s2h; $("#st2p").textContent = T.s2p; $("#wallBtn").textContent = T.wall; $("#wallClear").textContent = T.wallClear; $("#wallClear").hidden = !S.photo;
   $("#st3h").textContent = T.s3h; $("#stCmL").textContent = T.cmL; $("#stCmU").textContent = T.cm;
-  $("#stKinds").innerHTML = Object.keys(T.kinds).map(k => radio("stkind", k, T.kinds[k], k === S.kind)).join("");
+  $("#stKinds").innerHTML = Object.keys(T.kinds).map((k, i) => radio("stkind", k, T.kinds[k], k === S.kind, `<i class="rk" style="background-image:url(/try/r-icons.webp);background-position:${i * 25}% 0"></i>`)).join("");
   $("#st3p").textContent = S.photo ? (S.measured && !S.measuring ? T.measured : T.s3photo(T.kindsS[S.kind])) : T.s3room;
   $("#stMDone").textContent = T.mdone; $("#stMDone").hidden = !(S.photo && S.measuring);
   $("#stRe").textContent = T.re; $("#stRe").hidden = !(S.photo && !S.measuring);
@@ -2672,6 +2690,8 @@ function renderStudio(){
   $("#stSize").innerHTML = `<bdi dir="ltr">${w} × ${h}</bdi> ${esc(T.cm)}`;
   $("#stWL").textContent = T.wL; $("#stWU").textContent = T.cm;
   if (document.activeElement !== $("#stWIn")) $("#stWIn").value = S.w;
+  $("#stHL").textContent = T.hL; $("#stHU").textContent = T.cm; if (document.activeElement !== $("#stHIn")) $("#stHIn").value = h; $("#stHR").value = h;
+  $("#stHNote").hidden = !S.h; $("#stHNoteT").textContent = T.hNote; $("#stHAuto").textContent = T.hAuto;
   $("#stW").value = S.w;
   $("#stAcc").textContent = T.acc; $("#stAcc").hidden = !(S.photo && !S.measured);
   $("#st5").hidden = fx; $("#st5h").textContent = T.s5h;
@@ -2693,7 +2713,7 @@ function stSend(){ const t = stMsg() + webRef("custom"); $("#sendCustom").href =
 function stScale(){
   const st = $("#stStage"), SW = st.clientWidth;
   if (S.photo && $("#stPhoto").naturalWidth) return S.measured ? S.ppc * SW : SW / 300;
-  return SW * (S.kind === "wall" ? .85 : .62) / (S.cm || 200);
+  return roomBox(SW, st.clientHeight).w / (S.cm || ROOM[S.kind].cm);
 }
 function stDraw(){
   const st = $("#stStage"), ph = $("#stPhoto"), photo = !!S.photo && ph.naturalWidth;
@@ -2702,16 +2722,9 @@ function stDraw(){
   const T = sx(), [w, h] = stDims(), ppx = stScale();
   let top0 = SH * .4;
   if (!photo){
-    const cm = S.cm || 200, wall = S.kind === "wall", f = $("#stFurn");
-    f.hidden = wall; top0 = SH * .91;
-    if (!wall){
-      const fh = FURN_H[S.kind] * ppx;
-      Object.assign(f.style, {width: cm * ppx + "px", height: fh + "px", left: "50%"});
-      $("#stFurnL").textContent = (S.cm ? "" : T.sample + ": ") + T.kinds[S.kind] + " · " + cm + " " + T.cm;
-      top0 = SH * .91 - fh;
-    }
+    top0 = roomDraw(SW, SH);
   }
-  const Wd = w * ppx, Hd = h * ppx, ft = S.fixed ? 0 : Math.max(2, 3.5 * ppx), a = $("#stArt"), pic = $("#stPic"), c = S.crop;
+  const Wd = w * ppx, Hd = h * ppx, ft = S.fixed ? 0 : Math.max(2, 3.5 * ppx), a = $("#stArt"), pic = $("#stPic"), c = stView();
   Object.assign(a.style, {width: Wd + "px", height: Hd + "px", background: S.fixed ? "transparent" : FRAME_BG[S.frame]});
   Object.assign(pic.style, {inset: ft + "px", backgroundImage: S.art ? `url("${S.art}")` : "",
     backgroundSize: `${100 / c.w}% ${100 / c.h}%`, backgroundPosition: `${c.w < 1 ? c.x / (1 - c.w) * 100 : 0}% ${c.h < 1 ? c.y / (1 - c.h) * 100 : 0}%`});
@@ -2720,7 +2733,7 @@ function stDraw(){
   $("#stResize").hidden = !!S.fixed;
   a.classList.toggle("dim", S.measuring && !!photo);
   let cx, cy;
-  if (S.y == null){ cx = SW / 2; cy = photo ? SH * .4 : Math.max(Hd / 2 + 6, top0 - 25 * ppx - Hd / 2); }
+  if (S.y == null){ cx = SW / 2; cy = photo ? SH * .4 : ROOM[S.kind].on ? Math.max(Hd / 2 + 6, top0 * .46) : Math.max(Hd / 2 + 6, top0 - Math.min(20 * ppx, Math.max(6, (top0 - Hd) / 2)) - Hd / 2); }
   else { cx = S.x * SW; cy = S.y * SH; }
   a.style.left = (cx - Wd / 2) + "px"; a.style.top = (cy - Hd / 2) + "px";
   const on = !!photo && S.measuring;
@@ -2750,7 +2763,7 @@ const pickImage = (input, done) => input.addEventListener("change", e => {
 /* o: {ref, name, blob, lock, aspect, w, fixed} */
 function setArt(url, o = {}){
   if (S.art && S.blob) URL.revokeObjectURL(S.art);
-  Object.assign(S, {art: url, ref: o.ref || "", name: o.name || "", blob: !!o.blob, lock: o.lock || 0, fixed: o.fixed || null, cropping: !!url, crop: {x: 0, y: 0, w: 1, h: 1}, iw: 0, ih: 0});
+  Object.assign(S, {art: url, ref: o.ref || "", name: o.name || "", blob: !!o.blob, lock: o.lock || 0, fixed: o.fixed || null, cropping: !!url, h: 0, rk: 0, crop: {x: 0, y: 0, w: 1, h: 1}, iw: 0, ih: 0});
   if (o.w) S.w = clamp(Math.round(o.w), 20, 400);
   if (url) $("#cropImg").src = url;
   renderStudio();
@@ -2974,7 +2987,7 @@ pickImage($("#wallFile"), f => {
   track("صمّم: صورة حيطة");
 });
 $("#wallClear").addEventListener("click", () => { if (S.photo) URL.revokeObjectURL(S.photo); S.photo = ""; S.measured = S.measuring = false; S.y = null; $("#stPhoto").removeAttribute("src"); renderStudio(); });
-$("#stKinds").addEventListener("change", e => { if (e.target.name !== "stkind") return; S.kind = e.target.value; if (!S.photo) S.y = null; renderStudio(); });
+$("#stKinds").addEventListener("change", e => { if (e.target.name !== "stkind") return; (S.cms = S.cms || {})[S.kind] = S.cm; S.kind = e.target.value; if (!S.photo){ S.y = null; S.cm = S.cms[S.kind] || 0; $("#stCm").value = S.cm || ""; } renderStudio(); });
 $("#stCm").addEventListener("input", e => {
   const v = +e.target.value; S.cm = v >= 20 && v <= 2000 ? Math.round(v) : 0;
   if (!S.photo) S.y = null;
@@ -2990,7 +3003,14 @@ $("#stMDone").addEventListener("click", () => {
 });
 $("#stRe").addEventListener("click", () => { S.measuring = true; renderStudio(); });
 /* size: exact to the centimetre */
-const setW = v => { if (!isFinite(v)) return; S.w = clamp(Math.round(v), 20, 400); renderStudio(); };
+const setW = v => { if (!isFinite(v)) return; S.rk = 0; S.w = clamp(Math.round(v), 20, 400); renderStudio(); };
+const setH = v => { if (!isFinite(v)) return; S.rk = 0; S.h = clamp(Math.round(v), 20, 400); renderStudio(); };
+$("#stHR").addEventListener("input", e => setH(+e.target.value));
+$("#stHIn").addEventListener("input", e => { const v = +e.target.value; if (v >= 20 && v <= 400) setH(v); });
+$("#stHIn").addEventListener("change", e => { const v = +e.target.value; if (v && v !== stDims()[1]) setH(v); e.target.value = stDims()[1]; });
+$("#stHMinus").addEventListener("click", () => setH(stDims()[1] - 1));
+$("#stHPlus").addEventListener("click", () => setH(stDims()[1] + 1));
+$("#stHAuto").addEventListener("click", () => { S.h = S.rk = 0; renderStudio(); });
 $("#stW").addEventListener("input", e => setW(+e.target.value));
 $("#stWIn").addEventListener("input", e => { const v = +e.target.value; if (v >= 20 && v <= 400) setW(v); });
 $("#stWIn").addEventListener("change", e => { setW(+e.target.value || S.w); e.target.value = S.w; });
@@ -3011,7 +3031,8 @@ $("#frameOpts").addEventListener("change", e => { if (e.target.name === "frame")
   let acc = 0;
   drag($("#stResize"), (dx, dy, px) => {   /* the painting stays centred, so its width changes by twice the corner's move */
     if (S.fixed) return; pin(); acc += 2 * px / stScale();
-    const step = Math.trunc(acc); if (!step) return; acc -= step; setW(S.w + step);
+    const step = Math.trunc(acc); if (!step) return; acc -= step; if (!S.h) return setW(S.w + step);
+    const k = S.rk || S.h / S.w, w = clamp(S.w + step, Math.ceil(Math.max(20, 20 / k)), Math.floor(Math.min(400, 400 / k))); S.w = w; S.h = Math.round(w * k); S.rk = k; renderStudio();
   });
   drag($("#stH1"), (dx, dy) => { S.m.x1 = cl(S.m.x1 + dx); S.m.y1 = cl(S.m.y1 + dy); stDraw(); });
   drag($("#stH2"), (dx, dy) => { S.m.x2 = cl(S.m.x2 + dx); S.m.y2 = cl(S.m.y2 + dy); stDraw(); });
@@ -3186,7 +3207,7 @@ function renderAll(){
 }
 document.getElementById("langBtn").addEventListener("click", () => {
   LANG = LANG === "ar" ? "en" : "ar"; DESC_LANG = null;
-  try { localStorage.setItem("gk-lang", LANG); } catch(e){}
+  try { sessionStorage.setItem("gk-lang-now", LANG); } catch(e){}
   if (/[?&]lang=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
   applyStatic(); renderAll(); renderCols();
 });
@@ -3595,6 +3616,6 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
 })();
 </script>
 <script src="/try/lenis.min.js"></script>
-<script src="/try/scene.js?v=26"></script>
+<script src="/try/scene.js?v=34"></script>
 </body>
 </html>

@@ -22,6 +22,7 @@ html.lenis{scroll-behavior:auto}
   .st-txt{inset-inline:var(--gutter-l) var(--gutter-r);width:auto;top:var(--tt,66%);bottom:auto;transform:none;text-align:center}
   .st-txt h1,.st-txt .h,[dir=rtl] .st-txt h1,[dir=rtl] .st-txt .h{font-size:clamp(1.6rem,7vw,2.3rem)}
   .st-end{top:22px;bottom:auto;margin:0}
+  .stage{height:clamp(430px,68svh,600px);min-height:0}
   }
 @media (prefers-reduced-motion:reduce){#hangInfo.w>*,#hang .hart{animation:none!important;transition:none!important}.st-txt h1,.st-txt .h{-webkit-mask:none;mask:none}.st-txt>*{transform:none;filter:none}}
 
@@ -71,3 +72,16 @@ img[data-lite]{opacity:0;transition:opacity .45s,transform .6s ease}img[data-lit
   #hangInfo{margin:0;inset-inline:var(--gutter-l) var(--gutter-r);width:auto;top:16px;justify-items:center;text-align:center;grid-template-columns:auto auto;justify-content:center;column-gap:14px;row-gap:2px;align-items:baseline}
   #hangInfo .h,#hangInfo .hg{grid-column:1/-1}#hangInfo .h{font-size:clamp(1.6rem,7vw,2.1rem)}#hangInfo .pr{font-size:1.1rem}#hangInfo .hg{margin-top:8px;gap:12px}
 }
+
+/* design studio: the spot where the painting will hang */
+#stRoom{position:absolute;inset:0;overflow:hidden;background:#b9aa95}
+#stRoom #stRoomImg{position:absolute;max-width:none;max-height:none;opacity:0;transition:opacity .35s}#stRoom #stRoomImg.on{opacity:1}
+.st-wide{position:absolute;bottom:9px;height:20px;display:grid;place-items:center;border-inline:1.5px solid #2a2018}
+.st-wide::before{content:"";position:absolute;inset-inline:0;top:50%;border-top:1.5px solid #2a2018}
+.st-wide span{position:relative;background:#2a2018;color:#f6ecdb;font-size:.76rem;line-height:1.5;padding:.1em .8em;white-space:nowrap}
+#stKinds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#stKinds .opt span{display:grid;gap:7px;justify-items:center;width:100%;padding:5px 5px 8px;text-align:center;font-size:.84rem;line-height:1.25;height:100%;align-content:start}
+.rk{display:block;width:100%;aspect-ratio:10/7;background-size:500% 100%}
+@media (max-width:900px){.st-view{--stH:min(41vh,330px)!important}}
+@media (max-width:520px){#stKinds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.st-wrow>label{min-width:3.4em}.st-hrow{margin-top:14px}#stHNote{margin-top:10px}
