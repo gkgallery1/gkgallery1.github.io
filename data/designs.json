@@ -107,7 +107,7 @@
     {
       "img": "/images/designs/ig-p-009.jpg",
       "code": "P-009",
-      "best": false,
+      "best": true,
       "caption": "",
       "caption_ar": "",
       "kids": false,
