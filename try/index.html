@@ -908,7 +908,7 @@ body.owner .fab{display:none}
 .gko-bar .plus{border-radius:21px;background:var(--gold);color:var(--on-gold)}
 @media (max-width:760px){.modal-box .body{padding-top:18px}.modal .actions>#mBuy,.modal .actions>#mWa,.modal .actions>#dvWa,.modal .actions>#cvWa,#mPrice,#cvPrice{display:none}}
 </style>
-<link rel="stylesheet" href="/try/try.css?v=53">
+<link rel="stylesheet" href="/try/try.css?v=57">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
@@ -1136,6 +1136,7 @@ body.owner .fab{display:none}
 
   <section class="sec" style="padding-top:0">
     <div class="wrap">
+      <div class="homes"><div class="homes-l">
       <div class="sec-head">
         <div>
           <p class="eyebrow" data-i18n="rooms.eyebrow">On real walls</p>
@@ -1144,6 +1145,16 @@ body.owner .fab{display:none}
         <div class="rooms-nav"><button type="button" id="roomsPrev" aria-label="Previous photos" data-i18n-aria="rooms.prev">←</button><button type="button" id="roomsNext" aria-label="More photos" data-i18n-aria="rooms.next">→</button></div>
       </div>
       <div class="rooms" id="rooms"></div>
+      </div>
+        <div class="revbox" id="reviews">
+          <div class="rev-head"><h2 data-i18n="rev.h2">What our customers say</h2></div>
+          <div class="revs" id="revs" tabindex="0" role="group" aria-label="Customer reviews" data-i18n-aria="rev.aria"></div>
+          <div class="rev-foot">
+            <a class="rev-ig" id="revIg" href="https://www.instagram.com/stories/highlights/18006432083903794/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r=".6" fill="currentColor"/></svg><span data-i18n="rev.more">See all reviews on Instagram</span></a>
+            <div class="rooms-nav rev-nav"><span class="num" id="revN" aria-hidden="true"></span><button type="button" id="revPrev" aria-label="Previous review" data-i18n-aria="rev.prev">←</button><button type="button" id="revNext" aria-label="Next review" data-i18n-aria="rev.next">→</button></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1539,7 +1550,7 @@ const AR = {
   "news.h2":"اعرف الجديد قبل أي حد","news.p":"اللوحات الجديدة واللي بترجع تاني، توصلك على إيميلك.","news.ph":"الإيميل بتاعك","news.go":"اشترك","news.note":"إيميل واحد في اليوم بالكتير، وتقدر تلغي الاشتراك في أي وقت.",
   "news.offp":"نوقف كل إيميلات GK Gallery على العنوان ده؟","news.off":"إلغاء الاشتراك",
   "back.h":"🔔 بلّغني لما ترجع","back.p":"اكتب إيميلك، وهنبعتلك أول ما اللوحة دي ترجع متاحة.","back.go":"بلّغني",
-  "rooms.eyebrow":"على جدران حقيقية","rooms.h2":"كيف تبدو في البيوت","rooms.prev":"الصور اللي قبلها","rooms.next":"صور أكتر","cus.open":"جرّب","cus.close":"اقفل",
+  "rev.h2":"آراء عملائنا","rev.aria":"آراء العملاء","rev.more":"شوف كل الآراء على إنستجرام","rev.prev":"الرأي اللي قبله","rev.next":"الرأي اللي بعده","rooms.eyebrow":"على جدران حقيقية","rooms.h2":"كيف تبدو في البيوت","rooms.prev":"الصور اللي قبلها","rooms.next":"صور أكتر","cus.open":"جرّب","cus.close":"اقفل",
   "cus.eyebrow":"حسب الطلب","cus.h2":"اختار المقاس المظبوط",
   "cus.p":"شوف اللوحة هتبان قد إيه على الحيطة، قبل ما تطلب.",
   "cus.style":"النوع","cus.size":"المقاس","cus.frame":"لون الإطار",
@@ -2652,6 +2663,28 @@ $("#cusEnd").addEventListener("click", () => { foldStudio(false); $("#custom").s
 document.addEventListener("click", e => { if (e.target.closest('a[href="#custom"]')) foldStudio(true); });
 window.addEventListener("hashchange", () => { if (location.hash === "#custom") foldStudio(true); });
 if (location.hash === "#custom") foldStudio(true);
+/* ===== what customers wrote, word for word from the shop's own "Review 3" highlight on Instagram (no names or profile pictures) ===== */
+const REV_LINK = "https://www.instagram.com/stories/highlights/18006432083903794/";
+const REVIEWS = [
+  ["تسلم ايدك انتي والهي كل اللي شاف التابلوهات عجبتهم واخدو رقمكم", "Bless your hands. Everyone who saw the paintings loved them and took your number."],
+  ["بجد شغلكم حلو جداً جداً والالوان والاشكال البارزة بالمعجون تحفة. انا بخاف من الاونلاين عموماً بس كنت واثقة فيكم مليون ف المية", "Your work is really beautiful, and the colours and raised shapes are stunning. I'm usually afraid of buying online, but I trusted you a million percent."],
+  ["اللوحه وصلتني تسلم ايديكم. الشغل تحففففه و عجبت كل اللي شافوها. ربنا يباركلكم والله", "The painting arrived, bless your hands. The work is stunning and everyone who saw it loved it."],
+  ["وصلتي ف الميعاد ال قلتوا عليه بالظبط للمنصوره، وبصراحه شكله شيك اوي مع البيت. سعر مقابل قيمه بصراحه", "It reached me in Mansoura exactly when you said it would, and honestly it looks so chic in the house. Honestly worth the price."],
+  ["بجد التابلوهات تحفه ماشاء الله شكل وفينش. تابلوه تقيل جدا خامه روعه حقيقي. بأذن الله مش اخر تعامل", "The paintings are truly stunning, in looks and in finish. Very solid, wonderful material. God willing, not my last order."],
+  ["انا بحب الريسبشن بسبب الحلاوة دى. ربنا يحسن ما بين ايديكى دايما يارب", "I love my reception room because of this beauty. May God always bless the work of your hands."],
+  ["مشاء الله بجد. تسلم اديكم. الحاجة بعد ما تعلقت مشاء الله عليها", "Mashallah, really. Bless your hands. It looks lovely now that it's up on the wall."],
+  ["التابلوه حقيقي تحفه. ان شاء الله مش اخر مره هشتري حاجه من عندكم", "The painting is truly stunning. God willing, it won't be the last thing I buy from you."]
+];
+function renderReviews(){
+  $("#revs").innerHTML = REVIEWS.map((r, i) => `<figure class="rev"><img src="/try/rev-${i + 1}.webp" width="560" height="560" loading="lazy" alt=""><blockquote><p lang="ar" dir="rtl">${r[0]}</p>${LANG === "ar" ? "" : `<p class="rev-en">${r[1]}</p>`}</blockquote></figure>`).join("");
+  $("#revs").scrollLeft = 0; revCount();
+}
+function revCount(){ const r = $("#revs"); $("#revN").textContent = Math.min(REVIEWS.length, Math.round(Math.abs(r.scrollLeft) / (r.firstElementChild ? r.firstElementChild.offsetWidth + 14 : 1)) + 1) + (LANG === "ar" ? " من " : " / ") + REVIEWS.length; }
+const slideRev = d => { const r = $("#revs"), w = r.firstElementChild.offsetWidth + 14, max = r.scrollWidth - r.clientWidth, x = Math.abs(r.scrollLeft), to = d > 0 && x > max - 8 ? 0 : d < 0 && x < 8 ? max : x + d * w;
+  r.scrollTo({left: to * (document.documentElement.dir === "rtl" ? -1 : 1), behavior: smooth()}); };
+$("#revs").addEventListener("scroll", () => requestAnimationFrame(revCount), {passive: true});
+$("#revPrev").addEventListener("click", () => slideRev(-1));
+$("#revNext").addEventListener("click", () => slideRev(1));
 const slideRooms = d => { const r = $("#rooms"); r.scrollBy({left: d * r.clientWidth * .8 * (document.documentElement.dir === "rtl" ? -1 : 1), behavior: smooth()}); };
 $("#roomsPrev").addEventListener("click", () => slideRooms(-1));
 $("#roomsNext").addEventListener("click", () => slideRooms(1));
@@ -2887,7 +2920,8 @@ function renderSite(){
   const rooms = (site.rooms || []).filter(r => safeImg(r.img));
   const cap = r => LANG === "ar" ? (r.caption_ar || L().rooms[r.caption] || "") : (r.caption || "");
   $("#rooms").innerHTML = rooms.map(r => `<figure><img src="${BLANK}" data-lite="${safeImg(r.img)}" alt="${esc(cap(r) || "GK Gallery")}" loading="lazy"><figcaption>${esc(cap(r))}</figcaption></figure>`).join("");
-  $("#rooms").closest("section").hidden = !rooms.length;
+  $(".homes-l").hidden = !rooms.length;
+  renderReviews();
   $("#fallbackNums").parentElement.hidden = !CONFIG.phones.filter(Boolean).length;
   $("#fallbackNums").innerHTML = CONFIG.phones.filter(Boolean).map(p => `<span class="num ltr" style="user-select:all">${esc(p)}</span>`).join(L().or);
   $("#fab").href = waLink(L().wa.fab);
@@ -3405,6 +3439,6 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
 })();
 </script>
 <script src="/try/lenis.min.js"></script>
-<script src="/try/scene.js?v=53"></script>
+<script src="/try/scene.js?v=57"></script>
 </body>
 </html>
