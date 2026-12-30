@@ -199,3 +199,7 @@ img[data-lite]{opacity:0;transition:opacity .45s,transform .6s ease}img[data-lit
 @media (min-width:1001px){.rev-in .rev{flex-basis:calc(50% - 7px)}}
 @media (max-width:760px){.homes .revbox{padding:0}.rev-head{padding:10px 14px;gap:12px}.rev-th img{width:44px;height:44px}.rev-th img:last-child{display:none}.rev-head h2{font-size:1.16rem}.rev-in{padding:4px 0 16px 14px}[dir=rtl] .rev-in{padding:4px 14px 16px 0}.rev-in .rev{flex-basis:74%;grid-template-columns:1fr}.rev-in .rev:last-child{margin-inline-end:14px}.rev-in .rev-foot{padding-inline-end:14px}}
 @media (prefers-reduced-motion:reduce){.revbox[open] .rev-in{animation:none}}
+
+/* made-to-order designs with a price list */
+.dcard .dp{display:block;padding:9px 6px 0;text-align:center;color:var(--gold-hi);font-size:1rem}.dcard .dp+.go{padding-top:3px;border-top:0}
+#dvPrice[hidden],#dview .more[hidden]{display:none}@media (max-width:760px){#dvPrice{display:none}}

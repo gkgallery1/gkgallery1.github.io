@@ -908,7 +908,7 @@ body.owner .fab{display:none}
 .gko-bar .plus{border-radius:21px;background:var(--gold);color:var(--on-gold)}
 @media (max-width:760px){.modal-box .body{padding-top:18px}.modal .actions>#mBuy,.modal .actions>#mWa,.modal .actions>#dvWa,.modal .actions>#cvWa,#mPrice,#cvPrice{display:none}}
 </style>
-<link rel="stylesheet" href="/try/try.css?v=69">
+<link rel="stylesheet" href="/try/try.css?v=70">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
@@ -1360,6 +1360,7 @@ body.owner .fab{display:none}
       <h3 id="dvTitle"></h3>
       <p class="note num" id="dvCount"></p>
       <p class="any-size" data-i18n="any.size">✦ Available in any size you want</p>
+      <p class="big-price num" id="dvPrice" hidden></p>
       <div id="dvPick"></div>
       <div id="dvOwn"></div>
       <div class="actions">
@@ -2045,13 +2046,26 @@ function renderDesigns(){
     <div class="cell"><button class="dcard${dcat === "kids" && d.also ? " whole" : ""}${d.best ? " is-best" : ""}" type="button" data-i="${i}" aria-label="${esc(d.code + " · " + (d.cap || L().design))}">
       <span class="ph">${liteTag(d.img)}
       <em class="code-tag ltr">${esc(d.code)}</em>
-      ${d.cap ? `<span class="cap">${esc(d.cap)}</span>` : ""}</span>${bestTag(d)}${goLine(LS[LANG].like)}
+      ${d.cap ? `<span class="cap">${esc(d.cap)}</span>` : ""}</span>${bestTag(d)}${designPrice(d)}
     </button>${quick(d.code)}</div>`).join("") : `<p class="empty">${L().noDesigns}</p>`);
   $("#desMore").hidden = list.length <= dshown;
 }
 $("#desTabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) location.hash = b.dataset.k || "painted"; });
 $("#desMore").addEventListener("click", () => { dshown += 24; renderDesigns(); });
 $("#dgrid").addEventListener("click", e => { const c = e.target.closest(".dcard"); if (c) openDesign(+c.dataset.i); });
+/* made-to-order designs: the list of sizes and prices that belongs to this one, turned the way the painting hangs (tall or wide) */
+function dSizes(d, cat){
+  const P = STATE.prices || {}, has = k => (P[k] || []).includes(d.code);
+  if (d.kids || has("ask_codes")) return [];
+  const key = has("kursi_codes") ? "kursi" : has("relief_codes") ? "relief" : cat === "calligraphy" || /^A-/.test(d.code) ? "" : kindOf(d);
+  const tall = has("tall"), wide = has("wide");
+  return (P[key] || []).filter(z => z && z.w > 0 && z.h > 0 && z.price > 0).map(z => (tall && z.w > z.h) || (wide && z.w < z.h) ? {w: z.h, h: z.w, price: z.price} : {w: z.w, h: z.h, price: z.price}).sort((a, b) => a.price - b.price);
+}
+/* the line under a design's photo: its lowest price, or the usual words */
+function designPrice(d){
+  const sz = dSizes(d, dcat); if (!sz.length) return goLine(LS[LANG].like);
+  return `<span class="dp num">${esc(L().from + fmt(sz[0].price))}</span>${goLine(LS[LANG].see)}`;
+}
 function fillDesign(){
   const list = dList(), d = list[dindex]; if (!d) return;
   $("#dvBest").hidden = !d.best;
@@ -2155,7 +2169,7 @@ const BAR = {m: () => $("#mBuy").hidden ? $("#mWa") : $("#mBuy"), cv: () => $("#
 function barSync(){
   const set = (v, p, t) => { $(`#${v}BarP`).textContent = p; document.querySelector(`[data-bar="${v}"]`).textContent = t; };
   if (current) set("m", current.sold ? L().sold : fmt(current.price), $("#mBuy").hidden ? $("#mWa span").textContent : tx("m.buy"));
-  set("cv", $("#cvPrice").textContent, LS[LANG].order); set("dv", LS[LANG].bySize, LS[LANG].order);
+  set("cv", $("#cvPrice").textContent, LS[LANG].order); set("dv", $("#dvPrice").textContent || LS[LANG].bySize, LS[LANG].order);
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-bar]"); if (!b) return;
@@ -2305,7 +2319,7 @@ $("#bagBtn").addEventListener("click", () => openBag(1));
 /* ===== favourites, "add" on every photo, and the size / frame choices for anything made to order =====
    ready pieces go to the normal checkout; everything else is sent to us in the chat and we reply with the price */
 const PT = () => ({
-  en: {ready: "Ready to ship", made: "Made for you", hint: "Write the size and choose the frame for each one, then send them to us. We'll reply with the price.",
+  en: {ready: "Ready to ship", made: "Made for you", hint: "Choose the size and frame for each one, then send them to us. If a size has no price here, we'll reply with it.",
     size: "Size", listed: "Size & price", choose: "Choose", other: "Other size", w: "Width (cm)", h: "Height (cm)", frame: "Frame colour", note: "Notes", noteAdd: "Add a note (optional)", notePh: "Colours, text, anything to change…",
     err: "Please write the width and height in cm (20 to 400) and choose the frame colour.", tbd: "We'll send you the price",
     addFav: "Add to favourites", inFav: "In your favourites", favOn: "Added to your favourites", favOff: "Removed from your favourites", favEmpty: "Nothing here yet. Tap the heart on any photo to keep it here.",
@@ -2313,7 +2327,7 @@ const PT = () => ({
     sent: id => `Order no. ${id}. Didn't send it in the chat? Tap the button again. Already sent? You can remove the designs from here.`,
     hi: (n, priced) => "Hello GK Gallery, " + (priced ? "I'd like to order:" : n > 1 ? "I'd like pieces like these. How much would they cost?" : "I'd like a piece like this. How much would it cost?"),
     line: x => `Code: ${x.code} (${x.name})\nSize: ${x.size} cm (width × height)\nFrame: ${x.frame}` + (x.note ? `\nNotes: ${x.note}` : "") + (x.price ? `\nListed price: ${x.price}` : "") + `\n${x.url}`},
-  ar: {ready: "جاهز فوري", made: "حسب الطلب", hint: "اكتب المقاس واختار لون الفريم لكل لوحة، وابعتهم لنا. وإحنا هنرد عليك بالسعر.",
+  ar: {ready: "جاهز فوري", made: "حسب الطلب", hint: "اختار المقاس ولون الفريم لكل لوحة، وابعتهم لنا. ولو المقاس مالوش سعر هنا، هنرد عليك بسعره.",
     size: "المقاس", listed: "المقاس والسعر", choose: "اختار", other: "مقاس تاني", w: "العرض (سم)", h: "الارتفاع (سم)", frame: "لون الفريم", note: "ملاحظات", noteAdd: "ضيف ملاحظة (اختياري)", notePh: "الألوان، النص، أي حاجة عايز تغيّرها…",
     err: "من فضلك اكتب العرض والارتفاع بالسنتيمتر (من 20 لـ 400) واختار لون الفريم.", tbd: "هنبلغك بالسعر",
     addFav: "ضيف للمفضلة", inFav: "في المفضلة", favOn: "اتضافت للمفضلة", favOff: "اتشالت من المفضلة", favEmpty: "لسه مفيش حاجة هنا. دوس على القلب اللي على أي صورة عشان تحفظها.",
@@ -2338,7 +2352,7 @@ function about(code){
 const forSale = code => { const x = ITEM.get(code); return !!x && x.kind === "piece" && !x.p.sold && x.p.price > 0; };
 const canAsk = code => { const x = ITEM.get(code); return !!x && (x.kind !== "piece" || x.p.sold); };
 const canAdd = code => forSale(code) || canAsk(code);
-const sizesOf = code => { const x = ITEM.get(code); return x && x.kind === "carpet" ? cSizes(x.it) : []; };
+const sizesOf = code => { const x = ITEM.get(code); return !x ? [] : x.kind === "carpet" ? cSizes(x.it) : x.kind === "design" ? dSizes(x.d, x.cat) : []; };
 let favs = store.get("gk-fav", []).filter(c => ITEM.has(c));
 let asks = store.get("gk-ask", []).filter(a => a && canAsk(a.code));
 let askSent = store.get("gk-ask-sent", false) && asks.length > 0;
@@ -2357,6 +2371,7 @@ function pickOf(code){
 }
 const okSide = v => Number.isInteger(v) && v >= 20 && v <= 400;
 const listed = a => sizesOf(a.code).find(z => z.w === a.w && z.h === a.h);
+asks.forEach(a => { if (a.w && !a.other && sizesOf(a.code).length && !listed(a)) a.other = true; });   /* an order kept from before the prices */
 const priceOf = a => (listed(a) || {}).price || 0;
 function priceTxt(a){
   const sz = sizesOf(a.code), p = priceOf(a);
@@ -2426,6 +2441,7 @@ function askLinks(){
   [["dvWa", "#dview"], ["cvWa", "#cview"], ["mWa", "#modal"], ["askSend", ""]].forEach(([id]) => {
     const o = askOf(id); if (!o || !o.list.length) return;
     const t = askText(o.list, o.k); $("#" + id).href = waLink(t);
+    if (id === "dvWa"){ const on = sizesOf(o.list[0].code).length > 0; $("#dvPrice").hidden = !on; $("#dvPrice").textContent = on ? priceTxt(o.list[0]) : ""; $("#dview .more").hidden = on; }
     if (id === "cvWa"){ altIg("#cvIg", t); $("#cvPrice").textContent = priceTxt(o.list[0]); }
     barSync();
     if (id === "askSend") altIg("#askSendIg", t);
@@ -2516,7 +2532,7 @@ function toggleAdd(code, quiet){
 }
 function renderFav(){
   $("#favItems").innerHTML = favs.length ? favs.map(c => { const x = about(c), it = ITEM.get(c), p = it.p;
-    const sub = p ? (p.sold ? L().sold : fmt(p.price)) : it.kind === "carpet" ? priceTxt({code: c}) : PT().tbd;
+    const sub = p ? (p.sold ? L().sold : fmt(p.price)) : priceTxt({code: c});
     return `<div class="item"><button class="fav-ph" type="button" data-open="${esc(c)}" aria-label="${esc(x.name)}"><img src="${safeImg(x.img)}" alt=""></button>
       <div><b>${esc(x.name)}</b><small class="num"><span class="ltr">${esc(c)}</span> · ${esc(sub)}</small>${canAdd(c) ? `<button class="link-btn" type="button" data-add="${esc(c)}"><span class="t"></span></button>` : ""}</div>
       <button class="rm" type="button" data-fav-rm="${esc(c)}">${L().remove}</button></div>`; }).join("") : `<p class="note" style="padding:24px 0">${esc(PT().favEmpty)}</p>`;
@@ -3424,7 +3440,7 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
   const v = "?v=" + Date.now();
   const get = u => fetch(u + v, {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
   const opt = u => get(u).catch(() => ({}));
-  Promise.all([get("/data/pieces.json"), get("/data/site.json"), opt("/data/designs.json"), opt("/data/carpets.json")]).then(([pd, s, dd, cd]) => {
+  Promise.all([get("/data/pieces.json"), get("/data/site.json"), opt("/data/designs.json"), opt("/data/carpets.json"), opt("/data/prices.json")]).then(([pd, s, dd, cd, prices]) => {
     OWN.patch(pd, dd, cd);
     const pieces = autoCode((pd.pieces || []).filter(p => p && p.img), "", 1).map(p => ({...p, code: String(p.code).trim(), w: +p.w || 0, h: +p.h || 0, price: +p.price || 0, status: p.status || "available", style: p.style || "Carpet", frame: p.frame || "Gold"})).filter(p => p.hidden !== true);
     function autoCode(list, prefix, width){
@@ -3451,6 +3467,7 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
       /* "kids": shown in the Kids' rooms section only. "kids_also": shown there and in its own section. Newest first */
       designs: (([p, a]) => ({paintings: p.filter(d => !d.kids), calligraphy: a.filter(d => !d.kids), kids: [d => d.kids, d => d.also && !d.kids].flatMap(f => [...p, ...a].filter(f).reverse())}))([dl(dd.paintings, "P-"), dl(dd.calligraphy, "A-")]),
       carpets,
+      prices,
       site: {hero: s.hero, store: s.store, rooms: s.rooms || []}
     });
     document.documentElement.classList.remove("loading");
@@ -3461,6 +3478,6 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
 })();
 </script>
 <script src="/try/lenis.min.js"></script>
-<script src="/try/scene.js?v=69"></script>
+<script src="/try/scene.js?v=70"></script>
 </body>
 </html>
