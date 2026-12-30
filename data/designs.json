@@ -4663,7 +4663,7 @@
     {
       "img": "/images/designs/ig-v-026.jpg",
       "code": "A-032",
-      "best": false,
+      "best": true,
       "caption": "",
       "caption_ar": "",
       "kids": false,
