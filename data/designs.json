@@ -1351,7 +1351,7 @@
     {
       "img": "/images/designs/ig-p-124.jpg",
       "code": "P-122",
-      "best": false,
+      "best": true,
       "caption": "",
       "caption_ar": "",
       "kids": false,
