@@ -877,7 +877,7 @@
     {
       "img": "/images/designs/ig-p-079.jpg",
       "code": "P-079",
-      "best": false,
+      "best": true,
       "caption": "",
       "caption_ar": "",
       "kids": false,
