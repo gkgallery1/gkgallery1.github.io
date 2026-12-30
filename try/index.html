@@ -908,7 +908,7 @@ body.owner .fab{display:none}
 .gko-bar .plus{border-radius:21px;background:var(--gold);color:var(--on-gold)}
 @media (max-width:760px){.modal-box .body{padding-top:18px}.modal .actions>#mBuy,.modal .actions>#mWa,.modal .actions>#dvWa,.modal .actions>#cvWa,#mPrice,#cvPrice{display:none}}
 </style>
-<link rel="stylesheet" href="/try/try.css?v=64">
+<link rel="stylesheet" href="/try/try.css?v=67">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
@@ -971,37 +971,25 @@ body.owner .fab{display:none}
       <div hidden><span data-i18n="hm.t">Hand-painted wall art</span><span data-i18n="hm.p">It gives your home a look of its own.</span><span data-i18n="hm.see">See it and order</span><span data-i18n="hm.prev">Previous painting</span><span data-i18n="hm.next">Next painting</span></div>
       <div id="hangInfo" hidden></div>
     </div>
-    <a class="st-go" href="#materials"><span data-i18n="st.go">Choose your painting</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
+    <a class="st-go" href="#shop"><span data-i18n="st.go">Choose your painting</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
   </section>
 
-
-  <section class="sec ways" id="materials">
-    <div class="wrap">
-      <div class="sec-head"><div><h2 data-i18n="mat.h2">Three ways we make</h2></div><p data-i18n="mat.sub">Pick the one you like and see its paintings.</p></div>
-      <div class="ways-row">
-        <a class="way" href="#painted"><img alt="" data-way="Hand-painted"><span class="way-t"><b data-i18n="s.Hand-painted">Hand-painted</b><span data-i18n="mat.hp">Painted on canvas with acrylics and touches of gold leaf.</span><i data-i18n="mat.go">See the paintings</i></span></a>
-        <a class="way" href="#calligraphy"><img alt="" data-way="Relief"><span class="way-t"><b data-i18n="s.Relief">Relief</b><span data-i18n="mat.relief">Raised letters and patterns you can feel with your hand.</span><i data-i18n="mat.go">See the paintings</i></span></a>
-        <a class="way" href="#carpet"><img alt="" data-way="Carpet"><span class="way-t"><b data-i18n="s.Carpet">Carpet</b><span data-i18n="mat.carpet">Arabic calligraphy cut from wood, on soft Turkish carpet.</span><i data-i18n="mat.go">See the paintings</i></span></a>
-      </div>
-    </div>
-  </section>
 
   <section class="sec shop" id="shop">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow" data-i18n="shop.eyebrow">Our collections</p>
-          <h2 data-i18n="shop.h2">Or browse by collection</h2>
+          <h2 data-i18n="shop.h2">What are you looking for?</h2>
         </div>
-        <p data-i18n="shop.p">Choose a collection to see everything in it.</p>
+        <p data-i18n="shop.p">Tap one to see all its paintings.</p>
       </div>
       <div class="cols" id="cols">
-        <a class="col-tile" href="#best" data-col="best" hidden><img alt="" data-cover="best"><span class="col-txt"><small class="num" data-count="best"></small><b data-i18n="best.h2">Best sellers</b><span data-i18n="col.best.sub">The paintings people order most</span></span></a>
-        <a class="col-tile" href="#ready" data-col="ready"><img alt="" data-cover="ready"><span class="col-txt"><small class="num" data-count="ready"></small><b data-i18n="col.ready">Ready to ship</b><span data-i18n="col.ready.sub">Finished pieces with code, size and price</span></span></a>
-        <a class="col-tile" href="#carpet" data-col="carpet"><img alt="" data-cover="carpet"><span class="col-txt"><small class="num" data-count="carpet"></small><b data-i18n="col.carpet">Carpet</b><span data-i18n="col.carpet.sub">Calligraphy on Turkish carpet, all sizes &amp; prices</span></span></a>
-        <a class="col-tile" href="#painted" data-col="painted"><img alt="" data-cover="painted"><span class="col-txt"><small class="num" data-count="painted"></small><b data-i18n="col.painted">Hand-painted</b><span data-i18n="col.painted.sub">Abstract, flowers, birds, faces and more</span></span></a>
-        <a class="col-tile" href="#calligraphy" data-col="calligraphy"><img alt="" data-cover="calligraphy"><span class="col-txt"><small class="num" data-count="calligraphy"></small><b data-i18n="col.callig">Arabic calligraphy</b><span data-i18n="col.callig.sub">Arabic letters and verses on painted and relief art</span></span></a>
-        <a class="col-tile wide" href="#kids" data-col="kids" hidden><img alt="" data-cover="kids"><span class="col-txt"><small class="num" data-count="kids"></small><b data-i18n="col.kids">Kids' rooms</b><span data-i18n="col.kids.sub">Simple, cheerful paintings for children's rooms</span></span></a>
+        <a class="col-tile" href="#ready" data-col="ready"><img alt="" data-cover="ready"><span class="col-txt"><b><span data-i18n="col.ready">Ready to ship</span></b><span data-i18n="col.ready.sub">Finished pieces with code, size and price</span><small class="num" data-count="ready"></small></span></a>
+        <a class="col-tile" href="#best" data-col="best" hidden><img alt="" data-cover="best"><span class="col-txt"><b><span data-i18n="best.h2">Best sellers</span><svg class="col-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.600 9.500l6.500-.9z"/></svg></b><span data-i18n="col.best.sub">The paintings people order most</span><small class="num" data-count="best"></small></span></a>
+        <a class="col-tile" href="#carpet" data-col="carpet"><img alt="" data-cover="carpet"><span class="col-txt"><b><span data-i18n="col.carpet">Carpet</span></b><span data-i18n="col.carpet.sub">Calligraphy cut from wood, on soft Turkish carpet</span><small class="num" data-count="carpet"></small></span></a>
+        <a class="col-tile" href="#painted" data-col="painted"><img alt="" data-cover="painted"><span class="col-txt"><b><span data-i18n="col.painted">Hand-painted</span></b><span data-i18n="col.painted.sub">Painted on canvas with acrylics and touches of gold leaf</span><small class="num" data-count="painted"></small></span></a>
+        <a class="col-tile" href="#calligraphy" data-col="calligraphy"><img alt="" data-cover="calligraphy"><span class="col-txt"><b><span data-i18n="col.callig">Arabic calligraphy</span></b><span data-i18n="col.callig.sub">Arabic letters and verses, painted or raised so you can feel them</span><small class="num" data-count="calligraphy"></small></span></a>
+        <a class="col-tile" href="#kids" data-col="kids" hidden><img alt="" data-cover="kids"><span class="col-txt"><b><span data-i18n="col.kids">Kids' rooms</span></b><span data-i18n="col.kids.sub">Simple, cheerful paintings for children's rooms</span><small class="num" data-count="kids"></small></span></a>
       </div>
       <form class="find" id="findCode" role="search">
         <label for="findIn" data-i18n="find.l">Have a code?</label>
@@ -1517,12 +1505,12 @@ const AR = {
   "gal.filter":"تصفية حسب النوع",
   "sort.label":"ترتيب","sort.featured":"المميزة","sort.low":"السعر: من الأقل للأعلى","sort.high":"السعر: من الأعلى للأقل","sort.size":"المقاس: من الأصغر للأكبر",
   "des.eyebrow":"حسب الطلب",
-  "shop.eyebrow":"أقسامنا","shop.h2":"أو اتفرج على كل الأقسام","shop.p":"اختار قسم وشوف كل اللي فيه.",
+  "shop.eyebrow":"أقسامنا","shop.h2":"بتدوّر على إيه؟","shop.p":"دوس على القسم وشوف كل لوحاته.",
   "col.ready":"جاهز فوري","col.ready.sub":"لوحات جاهزة بالكود والمقاس والسعر",
-  "col.carpet":"سجاد","col.carpet.sub":"خط عربي على سجاد تركي بكل المقاسات والأسعار",
-  "col.painted":"رسم يدوي","col.painted.sub":"أبستراكت، وورد وطيور ووشوش ورسومات",
+  "col.carpet":"سجاد","col.carpet.sub":"خط عربي مقصوص من الخشب، على سجاد تركي ناعم",
+  "col.painted":"رسم يدوي","col.painted.sub":"مرسومة على كانفس بألوان أكريليك ولمسات ورق دهب",
   "col.kids":"لغرف الأطفال","col.kids.sub":"لوحات بسيطة ومبهجة لأوض الأولاد والبنات",
-  "col.callig":"حروف عربية","col.callig.sub":"حروف وآيات على لوحات مرسومة وبارزة",
+  "col.callig":"حروف عربية","col.callig.sub":"حروف وآيات، مرسومة أو بارزة تحسّها بإيدك",
   "own.b":"صمّم لوحتك","own.p":"ارفع رسمتك، اختار المقاس والبرواز، وشوفها على حيطتك قبل ما تطلب.","own.cta":"ابدأ التصميم",
   "back.cols":"كل الأقسام",
   "des.p":"من أعمالنا التي نصنعها حسب الطلب. اختر أي تصميم وسنصنعه لك بالمقاس والألوان التي تناسبك. اضغط على الصورة لتطلب مثلها.",
@@ -1553,7 +1541,7 @@ const AR = {
   "news.h2":"اعرف الجديد قبل أي حد","news.p":"اللوحات الجديدة واللي بترجع تاني، توصلك على إيميلك.","news.ph":"الإيميل بتاعك","news.go":"اشترك","news.note":"إيميل واحد في اليوم بالكتير، وتقدر تلغي الاشتراك في أي وقت.",
   "news.offp":"نوقف كل إيميلات GK Gallery على العنوان ده؟","news.off":"إلغاء الاشتراك",
   "back.h":"🔔 بلّغني لما ترجع","back.p":"اكتب إيميلك، وهنبعتلك أول ما اللوحة دي ترجع متاحة.","back.go":"بلّغني",
-  "rev.h2":"آراء عملائنا","rev.aria":"آراء العملاء","rev.more":"شوف كل الآراء على إنستجرام","rev.prev":"الرأي اللي قبله","rev.next":"الرأي اللي بعده","st.go":"اختار لوحتك","nav.home":"الرئيسية","hm.t":"لوحات مرسومة بالإيد","hm.p":"بتدي للبيت شكل تاني خالص.","mat.sub":"اختار النوع اللي يعجبك وشوف لوحاته.","mat.go":"شوف اللوحات","v.order":"اطلبها الآن","v.trust":"نص المبلغ دلوقتي والنص لما تستلم، وضمان سنة كاملة.","f.more":"ضيف رقم تاني أو ملاحظة (اختياري)","go.fin":"كمّل طلبك","cf.h":"أكّد طلبك","cf.p":"الشات بتاعنا هيفتح دلوقتي. ابعت لنا الطلب فيه وهنأكد معاك كل حاجة.","cf.go":"ابعت طلبي","cf.back":"عايز أغيّر حاجة","rooms.eyebrow":"على جدران حقيقية","rooms.h2":"كيف تبدو في البيوت","rooms.prev":"الصور اللي قبلها","rooms.next":"صور أكتر","cus.open":"جرّب","cus.close":"اقفل",
+  "rev.h2":"آراء عملائنا","rev.aria":"آراء العملاء","rev.more":"شوف كل الآراء على إنستجرام","rev.prev":"الرأي اللي قبله","rev.next":"الرأي اللي بعده","st.go":"اختار لوحتك","nav.home":"الرئيسية","hm.t":"لوحات مرسومة بالإيد","hm.p":"بتدي للبيت شكل تاني خالص.","v.order":"اطلبها الآن","v.trust":"نص المبلغ دلوقتي والنص لما تستلم، وضمان سنة كاملة.","f.more":"ضيف رقم تاني أو ملاحظة (اختياري)","go.fin":"كمّل طلبك","cf.h":"أكّد طلبك","cf.p":"الشات بتاعنا هيفتح دلوقتي. ابعت لنا الطلب فيه وهنأكد معاك كل حاجة.","cf.go":"ابعت طلبي","cf.back":"عايز أغيّر حاجة","rooms.eyebrow":"على جدران حقيقية","rooms.h2":"كيف تبدو في البيوت","rooms.prev":"الصور اللي قبلها","rooms.next":"صور أكتر","cus.open":"جرّب","cus.close":"اقفل",
   "cus.eyebrow":"حسب الطلب","cus.h2":"اختار المقاس المظبوط",
   "cus.p":"شوف اللوحة هتبان قد إيه على الحيطة، قبل ما تطلب.",
   "cus.style":"النوع","cus.size":"المقاس","cus.frame":"لون الإطار",
@@ -1566,10 +1554,10 @@ const AR = {
   "cus.colours":"الألوان","cus.colours.ph":"مثال: نبيتي، كحلي، بيج","cus.letters":"لون الحروف",
   "sum.title":"لوحتك","sum.price":"السعر يبدأ من","sum.send":"أرسل التصميم على واتساب",
   "sum.note":"نؤكد معك السعر النهائي قبل أن نبدأ العمل. لديك صورة شاشة؟ أرسلها في محادثة واتساب بعد فتحها.",
-  "mat.eyebrow":"أعمالنا","mat.h2":"عندنا ٣ أنواع",
-  "mat.hp":"مرسومة على كانفس بألوان أكريليك ولمسات ورق دهب.",
-  "mat.relief":"حروف ونقوش بارزة تحسّها بإيدك.",
-  "mat.carpet":"خط عربي مقصوص من الخشب، على سجاد تركي ناعم.",
+  "mat.eyebrow":"أعمالنا","mat.h2":"ثلاثة أنواع نصنعها",
+  "mat.hp":"لوحات أصلية على كانفس: ورد وتجريدي وخط عربي، بلمسات من ورق الذهب والملمس البارز.",
+  "mat.relief":"أسطح منحوتة بارزة تشعر بها بيدك، بحروف ونقوش تلمع مع الضوء.",
+  "mat.carpet":"خلفية من السجاد التركي الناعم، وإطار خشبي متين بخمسة ألوان، وحروف مقصوصة من الخشب. سهلة التنظيف.",
   "how.eyebrow":"طريقة الطلب","how.h2":"كيف تطلب",
   "how.1t":"اختر","how.1":"اختر لوحة جاهزة بالكود الخاص بها، أو تصميمًا من المعرض.",
   "how.2t":"أكّد","how.2":"اللوحات الجاهزة: اكتب بياناتك واطلبها من هنا مباشرة. اللوحات الخاصة: أرسل لنا التصميم ونتفق معك على المقاس والسعر.",
@@ -2945,7 +2933,7 @@ function renderSite(){
   const cap = r => LANG === "ar" ? (r.caption_ar || L().rooms[r.caption] || "") : (r.caption || "");
   $("#rooms").innerHTML = rooms.map(r => `<figure><img src="${BLANK}" data-lite="${safeImg(r.img)}" alt="${esc(cap(r) || "GK Gallery")}" loading="lazy"><figcaption>${esc(cap(r))}</figcaption></figure>`).join("");
   $(".homes-l").hidden = !rooms.length;
-  renderReviews(); renderWays();
+  renderReviews();
   $("#fallbackNums").parentElement.hidden = !CONFIG.phones.filter(Boolean).length;
   $("#fallbackNums").innerHTML = CONFIG.phones.filter(Boolean).map(p => `<span class="num ltr" style="user-select:all">${esc(p)}</span>`).join(L().or);
   $("#fab").href = waLink(L().wa.fab);
@@ -3077,6 +3065,7 @@ var openColName = "";
 const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 function renderCols(){
   const cover = {best: BEST[1] || BEST[0], ready: PIECES.find(p => !p.sold) || PIECES[0], carpet: CITEMS[0], painted: DESIGNS.paintings[0], calligraphy: DESIGNS.calligraphy[0], kids: DESIGNS.kids[0]};
+  const taken = Object.entries(cover).filter(([k, c]) => k !== "best" && c).map(([, c]) => c.img); cover.best = BEST.find(c => !taken.includes(c.img)) || cover.best;   /* no photo twice in the list */
   const count = {best: BEST.length, ready: PIECES.filter(p => !p.sold).length, carpet: CITEMS.length, painted: DESIGNS.paintings.length, calligraphy: DESIGNS.calligraphy.length, kids: DESIGNS.kids.length};
   $("#cols").classList.toggle("five", !!DESIGNS.kids.length); $('.col-tile[data-col="kids"]').hidden = !DESIGNS.kids.length;
   document.querySelectorAll("[data-cover]").forEach(img => { const c = cover[img.dataset.cover]; if (c && c.img){ img.setAttribute("data-lite", ""); lite(img, c.img, "@t"); } });
@@ -3094,12 +3083,6 @@ function openCol(name, scroll){
   if (DCOL[name]){ dcat = DCOL[name]; dkind = LS.en.kindH[name] ? name : ""; dshown = 24; renderDesigns(); }
   renderCols();
   if (scroll !== false){ const el = $("#" + COLS[name]); window.GKScroll ? window.GKScroll(el) : el.scrollIntoView({behavior: smooth()}); }
-}
-/* the three kinds at the top: a photo of hers for each */
-function renderWays(){
-  const by = s => PIECES.find(p => p.style === s && !p.sold) || PIECES.find(p => p.style === s);
-  const pic = {"Hand-painted": by("Hand-painted") || DESIGNS.paintings[0], Relief: by("Relief") || DESIGNS.calligraphy[0], Carpet: CITEMS[0]};
-  document.querySelectorAll("[data-way]").forEach(im => { const p = pic[im.dataset.way]; if (p && p.img){ im.setAttribute("data-lite", ""); lite(im, p.img); } });
 }
 /* Home: close the open section and go back to the very start */
 document.addEventListener("click", e => {
@@ -3475,6 +3458,6 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
 })();
 </script>
 <script src="/try/lenis.min.js"></script>
-<script src="/try/scene.js?v=64"></script>
+<script src="/try/scene.js?v=67"></script>
 </body>
 </html>

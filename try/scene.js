@@ -33,11 +33,12 @@ if (sec && cv){
   const g = cv.getContext("2d"), T = [...document.querySelectorAll("#story [data-from]")];
   const im = {}, load = (k, src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { im[k] = i; ok(); }; i.onerror = no; i.src = "/try/" + src; });
   let W = 0, H = 0, D = 1, phone = false, flip = false, S, E, room, t = .3, bare = 0, bareTo = 0, bareD = 1, hung = false, tl = 0, seen = true, dirty = true;
+  const narrow = matchMedia("(max-width:759px),(max-aspect-ratio:9/11)");   /* the same line as in try.css */
   const mk = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
   const AW = 880, AH = 528, art = mk(AW, AH), ag = art.getContext("2d"), tmp = mk(AW, AH), tg = tmp.getContext("2d");
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   /* seconds: the wave, the painting settles out of it, the way up to the wall, the end */
-  const C0 = .45, C1 = 3.9, H0 = 3.7, H1 = 5.1, END = 5.1, PACE = 1.75;   /* PACE: how much faster than these seconds it plays; the painting is up in under 3 s */
+  const C0 = .45, C1 = 3.9, H0 = 3.7, H1 = 5.1, END = 5.1, PACE = 1.3;   /* PACE: how much faster than these seconds it plays; slow enough to read the words */
   /* the paint: a small WebGL picture. x runs across the canvas (0 to 1), y down it (0 = its top edge, below 0 = the air above it). Four streams in the shop's colours */
   const gc = document.createElement("canvas"), gl = gc.getContext("webgl", {alpha: true, premultipliedAlpha: true, antialias: false}); let U = null;
   const FRAG = `precision highp float;varying vec2 v;uniform sampler2D A;uniform vec4 box;uniform vec2 res;uniform float t,hd,tl,sp,cm,out1;
@@ -145,23 +146,23 @@ if (sec && cv){
   function text(){ for (const el of T) el.classList.toggle("on", t >= +el.dataset.from && t <= +el.dataset.to); }
   const asked = {}, roomNow = () => (phone ? im.roomP : im.room) || im.room || im.roomP;
   function size(){
-    W = stage.clientWidth; H = stage.clientHeight; phone = W < 760 || W / H < .9; D = Math.min(devicePixelRatio || 1, 2); flip = !phone && document.documentElement.dir === "rtl";
+    W = stage.clientWidth; H = stage.clientHeight; phone = narrow.matches; D = Math.min(devicePixelRatio || 1, 2); flip = !phone && document.documentElement.dir === "rtl";
     cv.width = W * D; cv.height = H * D;
     const want = phone ? "roomP" : "room"; if (!im[want] && !asked[want]){ asked[want] = 1; load(want, want === "room" ? "room.webp" : "room-p.webp").then(size); }
     const R = roomNow(), k = Math.max(W / R.naturalWidth, H / R.naturalHeight), rw = R.naturalWidth * k, rh = R.naturalHeight * k;
-    room = {w: rw, h: rh, x: (W - rw) / 2, y: (H - rh) * (phone ? .5 : .55)};
+    room = {w: rw, h: rh, x: (W - rw) / 2, y: phone ? Math.max(H - rh, Math.min(0, H * .7 - rh * .745)) : (H - rh) * .55};   /* phone: the whole sofa sits at the bottom of the square */
     const ex = room.x + rw * (phone ? .5 : .505);
     /* S: the canvas at the start, E: on the wall */
     E = {x: flip ? W - ex : ex, y: room.y + rh * (phone ? .5 : .38), w: rw * (phone ? .58 : .36)};
-    S = phone ? {w: Math.min(W * .7, H * .72), x: W / 2, y: H * .38} : {w: Math.min(W * .41, H * .95), x: W * (flip ? .37 : .63), y: H * .48};
+    S = phone ? {w: Math.min(W * .7, H * .72), x: W / 2, y: H * .36} : {w: Math.min(W * .41, H * .95), x: W * (flip ? .37 : .63), y: H * .48};
     stage.style.setProperty("--tt", S.y + S.w * .3 + H * .06 + "px");
     /* where the other paintings hang, and how big a centimetre is there */
-    const f = room.y + rh * (phone ? .655 : .625);
-    if (phone) E.y = Math.max(E.y, Math.max(H * .3, 178) + E.w * .3);   /* clear of the button above it */
-    stage.gkWall = {x: E.x, y: E.y, cm: E.w / 150, floor: f, top: phone ? Math.max(H * .3, 178) : 18, maxW: phone ? W * .8 : W * .42};
+    const f = room.y + rh * (phone ? .72 : .625);
+    const sofa = room.y + rh * .745, words = 100; if (phone){ E.w = Math.min(rw * .56, (sofa - words - 34) / .6); E.y = (words + sofa) / 2; }   /* phone: halfway between the words and the sofa */
+    stage.gkWall = {x: E.x, y: E.y, cm: E.w / 150, floor: f, top: phone ? 108 : 18, maxW: phone ? W * .8 : W * .42};
     stage.dispatchEvent(new Event("gk-wall")); dirty = true;
   }
-  function done(){ if (hung) return; hung = true; setTimeout(() => { stage.classList.add("hung"); if (stage.ongkhung) stage.ongkhung(); }, RM ? 0 : 1500); }
+  function done(){ if (hung) return; hung = true; setTimeout(() => { stage.classList.add("hung"); if (stage.ongkhung) stage.ongkhung(); }, RM ? 0 : 2000); }
   /* the first painting slides away to the side, or comes back in from it */
   stage.addEventListener("gk-bare", e => { const o = e.detail; if (o.to !== bareTo) bareD = o.to ? o.d : -o.d; bareTo = o.to; });
   function frame(now){
@@ -170,7 +171,7 @@ if (sec && cv){
     if (bare !== bareTo) bare = RM ? bareTo : bareTo > bare ? Math.min(bareTo, bare + dt / 620) : Math.max(bareTo, bare - dt / 620);
     if (live || dirty){ dirty = false; draw(); text(); }
   }
-  Promise.all([load("art", "art.webp"), innerWidth < 760 || innerWidth / innerHeight < .9 ? load("roomP", "room-p.webp") : load("room", "room.webp")]).then(() => {
+  Promise.all([load("art", "art.webp"), narrow.matches ? load("roomP", "room-p.webp") : load("room", "room.webp")]).then(() => {
     const s = mk(13, 8); s.getContext("2d").drawImage(im.art, 0, 0, 13, 8); wet = mk(AW, AH); const wg = wet.getContext("2d"); wg.imageSmoothingQuality = "high"; wg.drawImage(s, 0, 0, AW, AH); wg.fillStyle = "rgba(255,240,214,.2)"; wg.fillRect(0, 0, AW, AH);
     white = mk(AW, AH); const lg = white.getContext("2d"); lg.fillStyle = "#fbf9f5"; lg.fillRect(0, 0, AW, AH);
     for (let y = 0; y < AH; y += 3){ lg.fillStyle = `rgba(120,105,85,${.015 + rnd() * .03})`; lg.fillRect(0, y, AW, 1); } for (let x = 0; x < AW; x += 3){ lg.fillStyle = `rgba(120,105,85,${.015 + rnd() * .03})`; lg.fillRect(x, 0, 1, AH); }
