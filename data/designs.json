@@ -2604,7 +2604,7 @@
     {
       "img": "/images/designs/ig-p-258.jpg",
       "code": "P-236",
-      "best": false,
+      "best": true,
       "caption": "",
       "caption_ar": "",
       "kids": false,
