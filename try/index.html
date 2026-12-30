@@ -908,7 +908,7 @@ body.owner .fab{display:none}
 .gko-bar .plus{border-radius:21px;background:var(--gold);color:var(--on-gold)}
 @media (max-width:760px){.modal-box .body{padding-top:18px}.modal .actions>#mBuy,.modal .actions>#mWa,.modal .actions>#dvWa,.modal .actions>#cvWa,#mPrice,#cvPrice{display:none}}
 </style>
-<link rel="stylesheet" href="/try/try.css?v=57">
+<link rel="stylesheet" href="/try/try.css?v=61">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
@@ -973,6 +973,7 @@ body.owner .fab{display:none}
       <div hidden><span data-i18n="hm.see">See it and order</span><span data-i18n="hm.prev">Previous painting</span><span data-i18n="hm.next">Next painting</span></div>
       <div id="hangInfo" hidden></div>
     </div>
+    <a class="st-go" href="#shop"><span data-i18n="st.go">Choose your painting</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
   </section>
 
 
@@ -985,11 +986,6 @@ body.owner .fab{display:none}
         </div>
         <p data-i18n="shop.p">Choose a collection to see everything in it.</p>
       </div>
-      <ol class="mini-steps">
-        <li><b>1</b><span data-i18n="ms.1">Pick a painting</span></li>
-        <li><b>2</b><span data-i18n="ms.2">Choose the size and frame</span></li>
-        <li><b>3</b><span data-i18n="ms.3">Send your order and we'll get back to you</span></li>
-      </ol>
       <div class="cols" id="cols">
         <a class="col-tile" href="#best" data-col="best" hidden><img alt="" data-cover="best"><span class="col-txt"><small class="num" data-count="best"></small><b data-i18n="best.h2">Best sellers</b><span data-i18n="col.best.sub">The paintings people order most</span></span></a>
         <a class="col-tile" href="#ready" data-col="ready"><img alt="" data-cover="ready"><span class="col-txt"><small class="num" data-count="ready"></small><b data-i18n="col.ready">Ready to ship</b><span data-i18n="col.ready.sub">Finished pieces with code, size and price</span></span></a>
@@ -1004,55 +1000,6 @@ body.owner .fab{display:none}
         <button class="btn" type="submit" data-i18n="find.b">Show</button>
       </form>
     </div>
-  </section>
-
-  <section class="sec" id="custom">
-    <div class="wrap">
-      <h2 class="cus-hd"><button type="button" class="own cus-bar" id="cusBar" aria-expanded="false" aria-controls="cusBody">
-        <span><b data-i18n="cus.h2">Choose the right size</b><span data-i18n="cus.p">See how big it will look on the wall, before you order.</span></span>
-        <span class="btn solid cus-o" data-i18n="cus.open">Try it</span><span class="btn cus-c" data-i18n="cus.close">Close</span>
-      </button></h2>
-      <div id="cusBody" hidden>
-      <div class="studio sizer">
-        <section class="st" id="st2"><div class="st-b">
-          <h3 id="st2h"></h3>
-          <div class="opts" id="stKinds"></div>
-          <div class="st-row" id="stCmRow"><label class="note" for="stCm" id="stCmL"></label><input type="number" id="stCm" inputmode="numeric" min="20" max="2000"><button class="btn solid" type="button" id="stMDone" hidden></button></div>
-          <div class="st-row" id="stPhRow" hidden><span class="note" id="stAcc"></span><button class="link-btn" type="button" id="stRe"></button><button class="link-btn" type="button" id="wallClear"></button></div>
-          <input class="vh" type="file" id="wallFile" accept="image/*" tabindex="-1" aria-hidden="true">
-        </div></section>
-        <div class="st-view" id="stView">
-          <div class="st-stage" id="stStage">
-            <img id="stPhoto" alt="" hidden>
-            <div id="stRoom"><img id="stRoomImg" alt=""><div class="st-wide" id="stWide"><span id="stFurnL"></span></div></div>
-            <div class="st-art" id="stArt"><div class="st-pic" id="stPic"><span id="stPicT"></span></div><button class="st-resize" type="button" id="stResize" aria-label="Resize"></button></div>
-            <svg class="wv-ruler" id="stRuler" hidden><line id="stLine"/></svg>
-            <button class="wv-h" type="button" id="stH1" hidden aria-label="Ruler start"></button>
-            <button class="wv-h" type="button" id="stH2" hidden aria-label="Ruler end"></button>
-            <p class="st-hint" id="stHint" hidden></p>
-          </div>
-          <div class="st-ctl"><div class="st-dims">
-            <div class="st-dim"><label for="stWIn" id="stWL"></label><div><button class="st-pm" type="button" id="stMinus">−</button><input type="number" id="stWIn" inputmode="numeric" min="20" max="400" step="1"><button class="st-pm" type="button" id="stPlus">+</button></div></div>
-            <div class="st-dim"><label for="stHIn" id="stHL"></label><div><button class="st-pm" type="button" id="stHMinus">−</button><input type="number" id="stHIn" inputmode="numeric" min="20" max="400" step="1"><button class="st-pm" type="button" id="stHPlus">+</button></div></div>
-          </div></div>
-        </div>
-        <div class="st-res" id="stRes"><p><span id="stResL"></span> <b class="num" id="stResV"></b></p><p class="note" id="stResP"></p></div>
-      </div>
-      <button class="btn cus-end" type="button" id="cusEnd" data-i18n="cus.close">Close</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="pros" style="padding-top:0;scroll-margin-top:calc(var(--hdr) + 14px)">
-    <div class="wrap"><div class="pros-in">
-      <div>
-        <p class="eyebrow" data-i18n="pro.eyebrow">For interior designers &amp; showrooms</p>
-        <h2 data-i18n="pro.h2">For interior designers and furniture showrooms</h2>
-        <p data-i18n="pro.p">Working on a project? Tap the heart on the paintings that suit it, then send the list to your client as a link or a PDF.</p>
-        <div class="row"><button class="btn solid" type="button" id="proList" data-i18n="pro.list">Open my list</button>
-          <a class="btn" id="proChat" href="#" target="_blank" rel="noopener" data-i18n="pro.chat">Talk to us about a project</a></div>
-      </div>
-    </div></div>
   </section>
 
   <section class="sec panel" id="best" hidden>
@@ -1150,10 +1097,59 @@ body.owner .fab{display:none}
           <div class="rev-head"><h2 data-i18n="rev.h2">What our customers say</h2></div>
           <div class="revs" id="revs" tabindex="0" role="group" aria-label="Customer reviews" data-i18n-aria="rev.aria"></div>
           <div class="rev-foot">
-            <a class="rev-ig" id="revIg" href="https://www.instagram.com/stories/highlights/18006432083903794/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r=".6" fill="currentColor"/></svg><span data-i18n="rev.more">See all reviews on Instagram</span></a>
+            <a class="btn solid rev-ig" id="revIg" href="https://www.instagram.com/stories/highlights/18006432083903794/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r=".6" fill="currentColor"/></svg><span data-i18n="rev.more">See all reviews on Instagram</span></a>
             <div class="rooms-nav rev-nav"><span class="num" id="revN" aria-hidden="true"></span><button type="button" id="revPrev" aria-label="Previous review" data-i18n-aria="rev.prev">←</button><button type="button" id="revNext" aria-label="Next review" data-i18n-aria="rev.next">→</button></div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec slim" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow" data-i18n="how.eyebrow">Ordering</p><h2 data-i18n="how.h2">How it works</h2></div></div>
+      <ol class="steps">
+        <li><h3 data-i18n="how.1t">Choose</h3><p data-i18n="how.1">Pick a ready piece by its code, or choose a design from the gallery.</p></li>
+        <li><h3 data-i18n="how.2t">Confirm</h3><p data-i18n="how.2">Ready pieces: add your details and place your order right here. Custom pieces: send us the design and we agree on the size and price with you.</p></li>
+        <li><h3 data-i18n="how.3t">Receive</h3><p data-i18n="how.3">We call you to confirm the deposit and delivery to your area, then your piece is on its way.</p></li>
+      </ol>
+      <div class="how-go"><a class="btn solid" href="#shop" data-i18n="st.go">Choose your painting</a><a class="how-pol" href="#policy" data-policy data-i18n="pol.link">Read our order &amp; exchange policy</a></div>
+    </div>
+  </section>
+
+  <section class="sec" id="custom">
+    <div class="wrap">
+      <h2 class="cus-hd"><button type="button" class="own cus-bar" id="cusBar" aria-expanded="false" aria-controls="cusBody">
+        <span><b data-i18n="cus.h2">Choose the right size</b><span data-i18n="cus.p">See how big it will look on the wall, before you order.</span></span>
+        <span class="btn solid cus-o" data-i18n="cus.open">Try it</span><span class="btn cus-c" data-i18n="cus.close">Close</span>
+      </button></h2>
+      <div id="cusBody" hidden>
+      <div class="studio sizer">
+        <section class="st" id="st2"><div class="st-b">
+          <h3 id="st2h"></h3>
+          <div class="opts" id="stKinds"></div>
+          <div class="st-row" id="stCmRow"><label class="note" for="stCm" id="stCmL"></label><input type="number" id="stCm" inputmode="numeric" min="20" max="2000"><button class="btn solid" type="button" id="stMDone" hidden></button></div>
+          <div class="st-row" id="stPhRow" hidden><span class="note" id="stAcc"></span><button class="link-btn" type="button" id="stRe"></button><button class="link-btn" type="button" id="wallClear"></button></div>
+          <input class="vh" type="file" id="wallFile" accept="image/*" tabindex="-1" aria-hidden="true">
+        </div></section>
+        <div class="st-view" id="stView">
+          <div class="st-stage" id="stStage">
+            <img id="stPhoto" alt="" hidden>
+            <div id="stRoom"><img id="stRoomImg" alt=""><div class="st-wide" id="stWide"><span id="stFurnL"></span></div></div>
+            <div class="st-art" id="stArt"><div class="st-pic" id="stPic"><span id="stPicT"></span></div><button class="st-resize" type="button" id="stResize" aria-label="Resize"></button></div>
+            <svg class="wv-ruler" id="stRuler" hidden><line id="stLine"/></svg>
+            <button class="wv-h" type="button" id="stH1" hidden aria-label="Ruler start"></button>
+            <button class="wv-h" type="button" id="stH2" hidden aria-label="Ruler end"></button>
+            <p class="st-hint" id="stHint" hidden></p>
+          </div>
+          <div class="st-ctl"><div class="st-dims">
+            <div class="st-dim"><label for="stWIn" id="stWL"></label><div><button class="st-pm" type="button" id="stMinus">−</button><input type="number" id="stWIn" inputmode="numeric" min="20" max="400" step="1"><button class="st-pm" type="button" id="stPlus">+</button></div></div>
+            <div class="st-dim"><label for="stHIn" id="stHL"></label><div><button class="st-pm" type="button" id="stHMinus">−</button><input type="number" id="stHIn" inputmode="numeric" min="20" max="400" step="1"><button class="st-pm" type="button" id="stHPlus">+</button></div></div>
+          </div></div>
+        </div>
+        <div class="st-res" id="stRes"><p><span id="stResL"></span> <b class="num" id="stResV"></b></p><p class="note" id="stResP"></p></div>
+      </div>
+      <button class="btn cus-end" type="button" id="cusEnd" data-i18n="cus.close">Close</button>
       </div>
     </div>
   </section>
@@ -1171,18 +1167,6 @@ body.owner .fab{display:none}
         <div><h3 data-i18n="s.Relief">Relief</h3><p data-i18n="mat.relief">Sculpted, raised surfaces you can feel, with letters and patterns that catch the light.</p></div>
         <div><h3 data-i18n="s.Carpet">Carpet</h3><p data-i18n="mat.carpet">A soft Turkish carpet background, a durable wooden frame in five colours, and calligraphy cut from wood. Easy to clean.</p></div>
       </div>
-    </div>
-  </section>
-
-  <section class="sec slim" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head"><div><p class="eyebrow" data-i18n="how.eyebrow">Ordering</p><h2 data-i18n="how.h2">How it works</h2></div></div>
-      <ol class="steps">
-        <li><h3 data-i18n="how.1t">Choose</h3><p data-i18n="how.1">Pick a ready piece by its code, or choose a design from the gallery.</p></li>
-        <li><h3 data-i18n="how.2t">Confirm</h3><p data-i18n="how.2">Ready pieces: add your details and place your order right here. Custom pieces: send us the design and we agree on the size and price with you.</p></li>
-        <li><h3 data-i18n="how.3t">Receive</h3><p data-i18n="how.3">We call you to confirm the deposit and delivery to your area, then your piece is on its way.</p></li>
-      </ol>
-      <a class="btn solid pol-btn" href="#policy" data-policy><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span data-i18n="pol.link">Read our order &amp; exchange policy</span></a>
     </div>
   </section>
 
@@ -1208,6 +1192,18 @@ body.owner .fab{display:none}
         <div class="contacts" id="contacts"></div>
       </div>
     </div>
+  </section>
+
+  <section class="sec" id="pros" style="padding-top:0;scroll-margin-top:calc(var(--hdr) + 14px)">
+    <div class="wrap"><div class="pros-in">
+      <div>
+        <p class="eyebrow" data-i18n="pro.eyebrow">For interior designers &amp; showrooms</p>
+        <h2 data-i18n="pro.h2">For interior designers and furniture showrooms</h2>
+        <p data-i18n="pro.p">Working on a project? Tap the heart on the paintings that suit it, then send the list to your client as a link or a PDF.</p>
+        <div class="row"><button class="btn solid" type="button" id="proList" data-i18n="pro.list">Open my list</button>
+          <a class="btn" id="proChat" href="#" target="_blank" rel="noopener" data-i18n="pro.chat">Talk to us about a project</a></div>
+      </div>
+    </div></div>
   </section>
 
   <section class="sec news" id="news" hidden>
@@ -1240,6 +1236,7 @@ body.owner .fab{display:none}
   </div>
 </footer>
 
+<button class="go-bar" id="goBar" type="button" hidden><span id="goBarN"></span><b data-i18n="go.fin">Finish your order</b></button>
 <a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" data-i18n-aria="fab"><svg><use href="#i-wa"/></svg></a>
 
 <!-- piece detail -->
@@ -1260,8 +1257,8 @@ body.owner .fab{display:none}
       <div id="mOwn"></div>
       <div class="actions">
         <button class="btn solid" type="button" id="mBuy" data-i18n="m.buy">Buy now</button>
-        <div class="agree-box" id="mAgreeBox"><label class="agree" for="mAgree"><input type="checkbox" id="mAgree" data-agree><span><span data-i18n="pol.agree">I've read and agree to the</span> <a href="#policy" data-policy data-i18n="pol.name">order &amp; exchange policy</a></span></label><p class="err agree-err" role="alert" hidden></p></div>
-<a class="btn" id="mWa" href="#" target="_blank" rel="noopener" hidden><svg><use href="#i-wa"/></svg><span data-i18n="m.like">Ask for one like it</span></a>
+<a class="btn" id="mWa" href="#" target="_blank" rel="noopener" hidden><span data-i18n="m.like">Ask for one like it</span></a>
+        <p class="note v-trust" data-i18n="v.trust">Pay half now and half when it arrives. Guaranteed for one year.</p>
       </div>
       <div class="tools"><button class="tool" type="button" id="mAdd">Add to selection</button><button class="tool" type="button" id="mFav" data-fav=""><svg fill="none"><use href="#i-heart"/></svg><span class="t"></span></button><button class="tool" type="button" id="mWall">See it on your wall</button></div>
       <details class="more"><summary data-i18n="s.more">Details</summary><div class="more-in">
@@ -1309,9 +1306,9 @@ body.owner .fab{display:none}
       <div id="cvOwn"></div>
       <p class="big-price num" id="cvPrice"></p>
       <div class="actions">
-        <div class="agree-box" id="cvAgreeBox"><label class="agree" for="cvAgree"><input type="checkbox" id="cvAgree" data-agree><span><span data-i18n="pol.agree">I've read and agree to the</span> <a href="#policy" data-policy data-i18n="pol.name">order &amp; exchange policy</a></span></label><p class="err agree-err" role="alert" hidden></p></div>
-<a class="btn solid" id="cvWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="car.order">Order on WhatsApp</span></a>
+<a class="btn solid" id="cvWa" href="#" target="_blank" rel="noopener"><span data-i18n="v.order">Order now</span></a>
         <a class="link-btn alt-ig" id="cvIg" href="#" target="_blank" rel="noopener" hidden data-i18n="alt.ig">Or send it on Instagram</a>
+        <p class="note v-trust" data-i18n="v.trust">Pay half now and half when it arrives. Guaranteed for one year.</p>
       </div>
       <div class="tools"><button class="tool" type="button" id="cvAdd" data-add=""><svg><use href="#i-bag"/></svg><span class="t"></span></button><button class="tool" type="button" id="cvFav" data-fav=""><svg fill="none"><use href="#i-heart"/></svg><span class="t"></span></button><button class="tool" type="button" id="cvCustom">See it on your wall</button></div>
       <details class="more"><summary data-i18n="s.more">Details</summary><div class="more-in">
@@ -1383,8 +1380,8 @@ body.owner .fab{display:none}
       <div id="dvPick"></div>
       <div id="dvOwn"></div>
       <div class="actions">
-        <div class="agree-box" id="dvAgreeBox"><label class="agree" for="dvAgree"><input type="checkbox" id="dvAgree" data-agree><span><span data-i18n="pol.agree">I've read and agree to the</span> <a href="#policy" data-policy data-i18n="pol.name">order &amp; exchange policy</a></span></label><p class="err agree-err" role="alert" hidden></p></div>
-<a class="btn solid" id="dvWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="dv.order">Send it and get the price</span></a>
+<a class="btn solid" id="dvWa" href="#" target="_blank" rel="noopener"><span data-i18n="v.order">Order now</span></a>
+        <p class="note v-trust" data-i18n="v.trust">Pay half now and half when it arrives. Guaranteed for one year.</p>
       </div>
       <div class="tools"><button class="tool" type="button" id="dvAdd" data-add=""><svg><use href="#i-bag"/></svg><span class="t"></span></button><button class="tool" type="button" id="dvFav" data-fav=""><svg fill="none"><use href="#i-heart"/></svg><span class="t"></span></button><button class="tool" type="button" id="dvCustom">See it on your wall</button></div>
       <details class="more"><summary data-i18n="s.more">Details</summary><div class="more-in">
@@ -1395,6 +1392,18 @@ body.owner .fab{display:none}
   </div>
   <div class="buybar"><b class="num" id="dvBarP"></b><button class="btn solid" type="button" data-bar="dv"></button></div>
 </div>
+
+<!-- the last step of an order sent in the chat: what is ordered, the policy tick, then send -->
+<dialog id="cf" aria-labelledby="cfT">
+  <button class="x" type="button" id="cfX" aria-label="Close" data-i18n-aria="close">×</button>
+  <h3 id="cfT" data-i18n="cf.h">Confirm your order</h3>
+  <div id="cfL"></div>
+  <p class="note" data-i18n="cf.p">Our chat opens next. Send us the order there and we'll confirm everything with you.</p>
+  <div class="agree-box" id="cfAgreeBox"><label class="agree" for="cfAgree"><input type="checkbox" id="cfAgree" data-agree><span><span data-i18n="pol.agree">I've read and agree to the</span> <a href="#policy" data-policy data-i18n="pol.name">order &amp; exchange policy</a></span></label><p class="err agree-err" role="alert" hidden></p></div>
+  <button class="btn solid" type="button" id="cfGo" data-i18n="cf.go">Send my order</button>
+  <button class="link-btn" type="button" id="cfIg" hidden data-i18n="alt.ig">Or send it on Instagram</button>
+  <button class="link-btn" type="button" id="cfBack" data-i18n="cf.back">Change something</button>
+</dialog>
 
 <!-- favourites -->
 <aside class="drawer" id="fav" hidden aria-label="Your favourites" data-i18n-aria="fav.h">
@@ -1428,7 +1437,6 @@ body.owner .fab{display:none}
     <footer>
       <div class="total"><span class="note" data-i18n="total">Total</span><b class="num" id="bagTotal">0 EGP</b></div>
       <button class="btn solid" type="button" id="toDetails" data-i18n="checkout">Checkout</button>
-      <div class="agree-box" id="askAgreeBox"><label class="agree" for="askAgree"><input type="checkbox" id="askAgree" data-agree><span><span data-i18n="pol.agree">I've read and agree to the</span> <a href="#policy" data-policy data-i18n="pol.name">order &amp; exchange policy</a></span></label><p class="err agree-err" role="alert" hidden></p></div>
 <a class="btn" id="askSend" href="#" target="_blank" rel="noopener" hidden><svg><use href="#i-wa"/></svg><span data-i18n="ask.send">Send designs and get the price</span></a>
       <a class="link-btn alt-ig" id="askSendIg" href="#" target="_blank" rel="noopener" hidden data-i18n="alt.ig">Or send it on Instagram</a>
       <p class="note" id="askNote" role="status" hidden></p>
@@ -1441,11 +1449,13 @@ body.owner .fab{display:none}
       <div class="mini" id="mini"></div>
       <div class="field"><label for="bName" data-i18n="f.name">Full name *</label><input type="text" id="bName" dir="auto" autocomplete="name" required></div>
       <div class="field"><label for="bPhone" data-i18n="f.phone">Phone number *</label><input type="text" id="bPhone" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></div>
-      <div class="field"><label for="bPhone2" data-i18n="f.phone2">Second phone number (backup)</label><input type="text" id="bPhone2" dir="ltr" inputmode="tel" autocomplete="off" maxlength="20" placeholder="01xxxxxxxxx"></div>
       <div class="field"><label for="bGov" data-i18n="f.gov">Governorate *</label><select id="bGov" autocomplete="address-level1" required></select></div>
       <div class="field"><label for="bArea" data-i18n="f.area">City / area *</label><input type="text" id="bArea" dir="auto" maxlength="55" autocomplete="address-level2" placeholder="e.g. Nasr City" data-i18n-ph="f.area.ph" required></div>
       <div class="field"><label for="bAddr" data-i18n="f.addr">Street address *</label><input type="text" id="bAddr" dir="auto" maxlength="280" autocomplete="street-address" placeholder="Street, building, floor, flat" data-i18n-ph="f.addr.ph" required></div>
+      <details class="fold" id="bMore"><summary><span data-i18n="f.more">Add a second number or a note (optional)</span></summary>
+      <div class="field"><label for="bPhone2" data-i18n="f.phone2">Second phone number (backup)</label><input type="text" id="bPhone2" dir="ltr" inputmode="tel" autocomplete="off" maxlength="20" placeholder="01xxxxxxxxx"></div>
       <div class="field"><label for="bNotes" data-i18n="f.notes">Notes</label><input type="text" id="bNotes" dir="auto" maxlength="280" placeholder="Best time to call, gift wrapping…" data-i18n-ph="f.notes.ph"></div>
+      </details>
       <fieldset class="pay" id="payBox"><legend data-i18n="pay.h">How would you like to pay? *</legend>
         <div class="opts">
           <label class="opt"><input type="radio" name="pay" value="instapay"><span>InstaPay</span></label>
@@ -1550,7 +1560,7 @@ const AR = {
   "news.h2":"اعرف الجديد قبل أي حد","news.p":"اللوحات الجديدة واللي بترجع تاني، توصلك على إيميلك.","news.ph":"الإيميل بتاعك","news.go":"اشترك","news.note":"إيميل واحد في اليوم بالكتير، وتقدر تلغي الاشتراك في أي وقت.",
   "news.offp":"نوقف كل إيميلات GK Gallery على العنوان ده؟","news.off":"إلغاء الاشتراك",
   "back.h":"🔔 بلّغني لما ترجع","back.p":"اكتب إيميلك، وهنبعتلك أول ما اللوحة دي ترجع متاحة.","back.go":"بلّغني",
-  "rev.h2":"آراء عملائنا","rev.aria":"آراء العملاء","rev.more":"شوف كل الآراء على إنستجرام","rev.prev":"الرأي اللي قبله","rev.next":"الرأي اللي بعده","rooms.eyebrow":"على جدران حقيقية","rooms.h2":"كيف تبدو في البيوت","rooms.prev":"الصور اللي قبلها","rooms.next":"صور أكتر","cus.open":"جرّب","cus.close":"اقفل",
+  "rev.h2":"آراء عملائنا","rev.aria":"آراء العملاء","rev.more":"شوف كل الآراء على إنستجرام","rev.prev":"الرأي اللي قبله","rev.next":"الرأي اللي بعده","st.go":"اختار لوحتك","v.order":"اطلبها الآن","v.trust":"نص المبلغ دلوقتي والنص لما تستلم، وضمان سنة كاملة.","f.more":"ضيف رقم تاني أو ملاحظة (اختياري)","go.fin":"كمّل طلبك","cf.h":"أكّد طلبك","cf.p":"الشات بتاعنا هيفتح دلوقتي. ابعت لنا الطلب فيه وهنأكد معاك كل حاجة.","cf.go":"ابعت طلبي","cf.back":"عايز أغيّر حاجة","rooms.eyebrow":"على جدران حقيقية","rooms.h2":"كيف تبدو في البيوت","rooms.prev":"الصور اللي قبلها","rooms.next":"صور أكتر","cus.open":"جرّب","cus.close":"اقفل",
   "cus.eyebrow":"حسب الطلب","cus.h2":"اختار المقاس المظبوط",
   "cus.p":"شوف اللوحة هتبان قد إيه على الحيطة، قبل ما تطلب.",
   "cus.style":"النوع","cus.size":"المقاس","cus.frame":"لون الإطار",
@@ -1709,7 +1719,7 @@ const IG_TXT = {
     "fab":"Message us on Instagram", "car.order":"Order on Instagram",
     "dv.note":"We confirm the size, colours and price with you before we start.",
     "done.p":"Your order hasn't reached us yet, maybe because of the connection. Tap the button below: your order is copied and our Instagram chat opens. Paste it there and send, and we'll confirm it with you.",
-    "send":"Send order on Instagram", "fallback":"Instagram didn't open? Call us with your order number on"
+    "cf.p":"Your order is copied and our Instagram chat opens. Paste it there and send.", "send":"Send order on Instagram", "fallback":"Instagram didn't open? Call us with your order number on"
   },
   ar:{
     "car.p":"تصميمات السجاد بمقاساتها وأسعارها، ولكل لوحة كود خاص بها. اضغط على أي لوحة لتطلبها عبر إنستجرام. ويمكن عمل أي تصميم بمقاس أو لون أو نص مختلف.",
@@ -1721,7 +1731,7 @@ const IG_TXT = {
     "fab":"راسلنا على إنستجرام", "car.order":"اطلب عبر إنستجرام",
     "dv.note":"نتفق معك على المقاس والألوان والسعر قبل أن نبدأ.",
     "done.p":"طلبك لسه ما وصلناش، ممكن بسبب النت. اضغط على الزر اللي تحت: طلبك هيتنسخ ومحادثتنا على إنستجرام هتفتح. الصقه هناك وابعته، وهنأكده معاك.",
-    "send":"أرسل الطلب على إنستجرام", "fallback":"لم يفتح إنستجرام؟ اتصل بنا برقم طلبك على"
+    "cf.p":"طلبك هيتنسخ لوحده والشات بتاعنا على إنستجرام هيفتح. الصقه هناك وابعته.", "send":"أرسل الطلب على إنستجرام", "fallback":"لم يفتح إنستجرام؟ اتصل بنا برقم طلبك على"
   }
 };
 const tx = k => (NO_WA && IG_TXT[LANG][k] != null) ? IG_TXT[LANG][k] : (LANG === "ar" && AR[k] != null) ? AR[k] : (EN_TEXT[k] != null ? EN_TEXT[k] : k);
@@ -2136,7 +2146,7 @@ function closeAll(){
   ["#modal","#dview","#cview","#tview","#drawer","#fav","#scrim"].forEach(s => $(s).hidden = true); document.body.style.overflow = ""; if (bestBack){ bestBack = false; openCol("best", false); } lastFocus && lastFocus.focus && lastFocus.focus();
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-close]") || e.target === $("#scrim") || e.target === $("#modal") || e.target === $("#dview") || e.target === $("#cview") || e.target === $("#tview")) closeAll(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#policy").open && !$("#own").open) closeAll(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#policy").open && !$("#own").open && !$("#cf").open) closeAll(); });
 
 function fillPiece(){
   const p = current; if (!p) return;
@@ -2152,7 +2162,7 @@ function fillPiece(){
   $("#mFav").dataset.fav = p.code; syncQuick(); $("#mOwn").innerHTML = ownRow(p.code, 1);
   if (!p.sold && !p.price) $("#mWa").href = waLink(L().askMsg(p.code, codeUrl(p.code)));
   $("#mWa span").textContent = p.sold ? tx("m.like") : L().askPrice;
-  $("#mWa").hidden = !p.sold && p.price > 0; $("#mAgreeBox").hidden = !p.sold;
+  $("#mWa").hidden = !p.sold && p.price > 0;
   $("#mBack").hidden = !(NEWS_ON && p.sold);
   $("#mBuy").hidden = p.sold || !p.price; $("#mAdd").hidden = !canAdd(p.code);
   $("#mAdd").textContent = inCart(p.code) ? L().inBag : L().addBag; barSync();
@@ -2169,6 +2179,7 @@ document.addEventListener("click", e => {
   const v = b.dataset.bar, box = $(`#${v}Pick`).querySelector("[data-pick]"), a = box && pickOf(box.dataset.pick);
   /* size and frame first: take the visitor there */
   if (a && !$(`#${v}Pick`).hidden && (!a.frame || !((sizesOf(a.code).length && !a.other) ? listed(a) : okSide(a.w) && okSide(a.h)))){
+    if (!a.frame && ((sizesOf(a.code).length && !a.other) ? listed(a) : okSide(a.w) && okSide(a.h))) box.querySelector(".fold").open = true;
     box.scrollIntoView({block: "start", behavior: smooth()}); box.classList.remove("look"); void box.offsetWidth; box.classList.add("look"); return;
   }
   BAR[v]().click();
@@ -2221,8 +2232,8 @@ function renderBag(){
   $("#bagTotal").textContent = $("#bagTotal2").textContent = fmt(bagTotal());
   $("#toDetails").disabled = !n;
   $("#toDetails").hidden = $("#bagTotal").parentElement.hidden = !n && asks.length > 0;
-  $("#askSend").hidden = $("#askAgreeBox").hidden = !asks.length; $("#askSend").classList.toggle("solid", !n);
-  store.set("gk-bag", bag); askLinks(); syncQuick();
+  $("#askSend").hidden = !asks.length; $("#askSend").classList.toggle("solid", !n);
+  store.set("gk-bag", bag); askLinks(); syncQuick(); goBar();
 }
 function openBag(s){ if (!bag.length) s = 1; goStep(s || 1); showOverlay($("#drawer")); }
 $("#items").addEventListener("click", e => { const k = e.target.closest("[data-ask-rm]"); if (k) return toggleAdd(k.dataset.askRm, true); const b = e.target.closest("[data-rm]"); if (!b) return; bag = bag.filter(c => c !== b.dataset.rm); renderBag(); });
@@ -2275,7 +2286,7 @@ $("#step2").addEventListener("submit", async e => {
   $("#bPhone2").removeAttribute("aria-invalid"); bad.forEach(id => $(id).setAttribute("aria-invalid", "true"));
   const pay = payWay();
   if (missing.length){ say(L().pleaseAdd + missing.map(m => L().need[m[1]]).join(L().and) + "."); $(missing[0][0]).focus(); return; }
-  if (bad.length){ say(L().badPhone); $(bad[0]).focus(); return; }
+  if (bad.length){ if (bad[0] === "#bPhone2") $("#bMore").open = true; say(L().badPhone); $(bad[0]).focus(); return; }
   if (!pay){ $("#payBox").setAttribute("aria-invalid", "true"); say(L().needPay); return; }
   if (!$("#bAgree").checked){ say(L().needAgree); return; }
   $("#formErr").hidden = true;
@@ -2312,7 +2323,7 @@ $("#bagBtn").addEventListener("click", () => openBag(1));
    ready pieces go to the normal checkout; everything else is sent to us in the chat and we reply with the price */
 const PT = () => ({
   en: {ready: "Ready to ship", made: "Made for you", hint: "Write the size and choose the frame for each one, then send them to us. We'll reply with the price.",
-    size: "Size", listed: "Size & price", choose: "Choose", other: "Other size", w: "Width (cm)", h: "Height (cm)", frame: "Frame colour", note: "Notes", notePh: "Colours, text, anything to change…",
+    size: "Size", listed: "Size & price", choose: "Choose", other: "Other size", w: "Width (cm)", h: "Height (cm)", frame: "Frame colour", note: "Notes", noteAdd: "Add a note (optional)", notePh: "Colours, text, anything to change…",
     err: "Please write the width and height in cm (20 to 400) and choose the frame colour.", tbd: "We'll send you the price",
     addFav: "Add to favourites", inFav: "In your favourites", favOn: "Added to your favourites", favOff: "Removed from your favourites", favEmpty: "Nothing here yet. Tap the heart on any photo to keep it here.",
     add: "Add to order", inCart: "In your order", askOn: "Added. Choose the size and frame in your order.", off: "Removed from your order", full: "You can send up to 20 designs at a time.",
@@ -2320,7 +2331,7 @@ const PT = () => ({
     hi: (n, priced) => "Hello GK Gallery, " + (priced ? "I'd like to order:" : n > 1 ? "I'd like pieces like these. How much would they cost?" : "I'd like a piece like this. How much would it cost?"),
     line: x => `Code: ${x.code} (${x.name})\nSize: ${x.size} cm (width × height)\nFrame: ${x.frame}` + (x.note ? `\nNotes: ${x.note}` : "") + (x.price ? `\nListed price: ${x.price}` : "") + `\n${x.url}`},
   ar: {ready: "جاهز فوري", made: "حسب الطلب", hint: "اكتب المقاس واختار لون الفريم لكل لوحة، وابعتهم لنا. وإحنا هنرد عليك بالسعر.",
-    size: "المقاس", listed: "المقاس والسعر", choose: "اختار", other: "مقاس تاني", w: "العرض (سم)", h: "الارتفاع (سم)", frame: "لون الفريم", note: "ملاحظات", notePh: "الألوان، النص، أي حاجة عايز تغيّرها…",
+    size: "المقاس", listed: "المقاس والسعر", choose: "اختار", other: "مقاس تاني", w: "العرض (سم)", h: "الارتفاع (سم)", frame: "لون الفريم", note: "ملاحظات", noteAdd: "ضيف ملاحظة (اختياري)", notePh: "الألوان، النص، أي حاجة عايز تغيّرها…",
     err: "من فضلك اكتب العرض والارتفاع بالسنتيمتر (من 20 لـ 400) واختار لون الفريم.", tbd: "هنبلغك بالسعر",
     addFav: "ضيف للمفضلة", inFav: "في المفضلة", favOn: "اتضافت للمفضلة", favOff: "اتشالت من المفضلة", favEmpty: "لسه مفيش حاجة هنا. دوس على القلب اللي على أي صورة عشان تحفظها.",
     add: "ضيف لطلبك", inCart: "في طلبك", askOn: "اتضافت. اختار المقاس ولون الفريم من طلبك.", off: "اتشالت من طلبك", full: "تقدر تبعت لحد 20 تصميم في المرة.",
@@ -2369,6 +2380,8 @@ function priceTxt(a){
   return p ? fmt(p) : sz.length && !a.other ? L().from + fmt(Math.min(...sz.map(z => z.price))) : PT().tbd;
 }
 /* full = the viewer (buttons), otherwise the compact form in the order */
+const frameTag = f => f ? `<i class="sw" style="background:${(FRAMES.find(x => x[0] === f) || [])[1]}"></i>${esc(tColour(f))}` : esc(PT().choose);
+let byKey = false; document.addEventListener("pointerdown", () => byKey = false, true); document.addEventListener("keydown", () => byKey = true, true);
 function pickForm(code, ns, full){
   const a = pickOf(code), T = PT(), sz = sizesOf(code), l = listed(a), id = f => `pk-${ns}-${f}`;
   const val = z => z.w + "x" + z.h, cur = a.other ? "other" : l ? val(l) : "";
@@ -2378,10 +2391,10 @@ function pickForm(code, ns, full){
     : `<div class="field"><label for="${id("size")}">${esc(T.listed)}</label><select id="${id("size")}" data-f="size" data-g="size"><option value="">${esc(T.choose)}</option>${sz.map(z => `<option value="${val(z)}"${cur === val(z) ? " selected" : ""}>${LRI(z.w + " × " + z.h)} ${L().cm} · ${fmt(z.price)}</option>`).join("")}<option value="other"${a.other ? " selected" : ""}>${esc(T.other)}</option></select></div>`;
   const side = f => `<div class="field"><label for="${id(f)}">${esc(T[f])}</label><input type="text" id="${id(f)}" data-f="${f}" inputmode="numeric" dir="ltr" maxlength="3" autocomplete="off" value="${esc(sz.length && !a.other ? "" : a[f])}"></div>`;
   const frame = full
-    ? `<fieldset class="field" data-g="frame"><legend>${esc(T.frame)}</legend><div class="opts">${FRAMES.map(([f, c]) => rad("frame", f, `<i class="sw" style="background:${c}"></i>${esc(tColour(f))}`, a.frame === f)).join("")}</div></fieldset>`
+    ? `<details class="fold" data-g="frame"><summary><span>${esc(T.frame)}</span><span class="fv">${frameTag(a.frame)}</span></summary><div class="opts">${FRAMES.map(([f, c]) => rad("frame", f, `<i class="sw" style="background:${c}"></i>${esc(tColour(f))}`, a.frame === f)).join("")}</div></details>`
     : `<div class="field"><label for="${id("frame")}">${esc(T.frame)}</label><select id="${id("frame")}" data-f="frame" data-g="frame"><option value="">${esc(T.choose)}</option>${FRAMES.map(([f]) => `<option value="${f}"${a.frame === f ? " selected" : ""}>${esc(tColour(f))}</option>`).join("")}</select></div>`;
   return `<div class="pick" data-pick="${esc(code)}">${size}<div class="wh" data-wh${sz.length && !a.other ? " hidden" : ""}>${side("w")}${side("h")}</div>${frame}
-    <div class="field"><label for="${id("note")}">${esc(T.note)}</label><input type="text" id="${id("note")}" data-f="note" dir="auto" maxlength="300" placeholder="${esc(T.notePh)}" value="${esc(a.note)}"></div><p class="err" hidden></p></div>`;
+    ${full ? `<details class="fold"${a.note ? " open" : ""}><summary><span>${esc(T.noteAdd)}</span></summary>` : ""}<div class="field"><label${full ? ' class="vh"' : ""} for="${id("note")}">${esc(T.note)}</label><input type="text" id="${id("note")}" data-f="note" dir="auto" maxlength="300" placeholder="${esc(T.notePh)}" value="${esc(a.note)}"></div>${full ? "</details>" : ""}<p class="err" hidden></p></div>`;
 }
 function onPick(e){
   const box = e.target.closest("[data-pick]"), f = e.target.dataset.f; if (!box || !f) return;
@@ -2393,6 +2406,7 @@ function onPick(e){
     if (e.type === "change" && a.other) wh.querySelectorAll("input").forEach(i => i.value = "");
   } else if (f === "w" || f === "h") a[f] = /^\d+$/.test(digits(v)) ? +digits(v) : "";
   else a[f] = f === "note" ? v.trim() : v;
+  if (f === "frame"){ const d = e.target.closest("details"); if (d){ d.querySelector(".fv").innerHTML = frameTag(v); if (!byKey) d.open = false; } }
   (e.target.closest("[data-g]") || e.target).removeAttribute("aria-invalid"); box.querySelector(".err").hidden = true;
   saveAsks(); askLinks();
 }
@@ -2402,7 +2416,7 @@ function pickOk(box){
   const a = pickOf(box.dataset.pick), bad = [], g = n => box.querySelector(`[data-g="${n}"]`), i = n => box.querySelector(`[data-f="${n}"]`);
   if (sizesOf(a.code).length && !a.other){ if (!listed(a)) bad.push(g("size")); }
   else ["w", "h"].forEach(n => { if (!okSide(a[n])) bad.push(i(n)); });
-  if (!a.frame) bad.push(g("frame"));
+  if (!a.frame){ const d = g("frame"); if (d.matches("details")) d.open = true; bad.push(d); }
   bad.forEach(el => el.setAttribute("aria-invalid", "true"));
   const er = box.querySelector(".err"); er.hidden = !bad.length; er.textContent = PT().err;
   return bad[0];
@@ -2452,16 +2466,31 @@ function agreeOk(boxId){
   b.querySelector(".agree").classList.add("bad"); const p = b.querySelector(".agree-err"); p.textContent = L().needAgree; p.hidden = false;
   b.scrollIntoView({block: "center"}); i.focus({preventScroll: true}); return false;
 }
-const AGREE_BOX = {askSend: "askAgreeBox", askSendIg: "askAgreeBox", dvWa: "dvAgreeBox", cvWa: "cvAgreeBox", cvIg: "cvAgreeBox", mWa: "mAgreeBox"};
 /* size and frame first: runs before anything else reacts to the send buttons */
 window.addEventListener("click", e => {
   const el = e.target.closest && e.target.closest("#askSend,#askSendIg,#dvWa,#cvWa,#cvIg,#mWa"); if (!el) return;
   const cus = /Custom/.test(el.id), o = cus ? null : askOf(el.id); if (!cus && !o) return;
   const bad = cus ? null : [...o.root.querySelectorAll("[data-pick]")].map(pickOk).filter(Boolean)[0];
-  if (!bad){ if (!agreeOk(AGREE_BOX[el.id])){ e.preventDefault(); e.stopImmediatePropagation(); } return; }
+  if (!bad){ if (!CF.go){ e.preventDefault(); e.stopImmediatePropagation(); cfOpen(el, o); } return; }
   e.preventDefault(); e.stopImmediatePropagation();
   bad.scrollIntoView({block: "center"}); (bad.matches("input,select") ? bad : bad.querySelector("input")).focus({preventScroll: true});
 }, true);
+/* the last step for anything sent in the chat: a short summary, the policy tick, then the real send button is pressed */
+const CF = {el: null, go: false};
+function cfOpen(el, o){
+  CF.el = el; const T = PT();
+  $("#cfL").innerHTML = o.list.map(a => { const x = about(a.code); return `<div class="cf-i"><img src="${safeImg(x.img)}" alt=""><div><b>${esc(x.name)}</b><small><span class="ltr">${esc(a.code)}</span></small><small class="num">${dims(a.w, a.h)} ${L().cm}</small><small>${esc(T.frame)}: ${esc(tColour(a.frame))}</small></div><span class="num">${esc(priceTxt(a))}</span></div>`; }).join("");
+  const ig = {cvWa: "#cvIg", askSend: "#askSendIg"}[el.id]; $("#cfIg").hidden = !ig || $(ig).hidden;
+  if (!$("#cf").open) $("#cf").showModal(); track("خطوة تأكيد الطلب");
+}
+function cfSend(el){ if (!agreeOk("cfAgreeBox")) return; CF.go = true; el.click(); CF.go = false; $("#cf").close(); goBar.n = asks.length; goBar(); }
+$("#cfGo").addEventListener("click", () => CF.el && cfSend(CF.el));
+$("#cfIg").addEventListener("click", () => CF.el && cfSend($(CF.el.id === "cvWa" ? "#cvIg" : "#askSendIg")));
+["#cfX", "#cfBack"].forEach(i => $(i).addEventListener("click", () => $("#cf").close()));
+$("#cf").addEventListener("click", e => { if (e.target === $("#cf")) $("#cf").close(); });
+/* a painting waiting in the order: one bar at the bottom takes the visitor back to finish it */
+function goBar(){ goBar.n = Math.min(goBar.n == null ? asks.length : goBar.n, asks.length); const n = bag.length + (askSent && asks.length <= goBar.n ? 0 : asks.length); $("#goBar").hidden = !n; document.body.classList.toggle("has-bag", !!n); if (n) $("#goBarN").textContent = LS[LANG].n(n); }
+$("#goBar").addEventListener("click", () => openBag(bag.length && !asks.length ? 2 : 1));
 function viewerPick(v, code){
   $(`#${v}Pick`).innerHTML = pickForm(code, v, true);
   $(`#${v}Fav`).dataset.fav = code; if (v !== "m") $(`#${v}Add`).dataset.add = code;
@@ -2663,20 +2692,20 @@ $("#cusEnd").addEventListener("click", () => { foldStudio(false); $("#custom").s
 document.addEventListener("click", e => { if (e.target.closest('a[href="#custom"]')) foldStudio(true); });
 window.addEventListener("hashchange", () => { if (location.hash === "#custom") foldStudio(true); });
 if (location.hash === "#custom") foldStudio(true);
-/* ===== what customers wrote, word for word from the shop's own "Review 3" highlight on Instagram (no names or profile pictures) ===== */
+/* ===== what customers wrote, word for word from the shop's own "Review 3" and "Review 2" highlights on Instagram (no names or profile pictures) ===== */
 const REV_LINK = "https://www.instagram.com/stories/highlights/18006432083903794/";
 const REVIEWS = [
   ["تسلم ايدك انتي والهي كل اللي شاف التابلوهات عجبتهم واخدو رقمكم", "Bless your hands. Everyone who saw the paintings loved them and took your number."],
-  ["بجد شغلكم حلو جداً جداً والالوان والاشكال البارزة بالمعجون تحفة. انا بخاف من الاونلاين عموماً بس كنت واثقة فيكم مليون ف المية", "Your work is really beautiful, and the colours and raised shapes are stunning. I'm usually afraid of buying online, but I trusted you a million percent."],
+  ["تسلم ايدك على التابلوه الجميل الرائع. انا كنت متأكدة حيطلع تحفه كيدا عشان هو مرسوم بحب وتفاني. شكرا جايالك من بغداد لمصر", "Bless your hands for this beautiful painting. I was sure it would be a masterpiece, because it's painted with love and dedication. A thank you from Baghdad to Egypt."],
   ["اللوحه وصلتني تسلم ايديكم. الشغل تحففففه و عجبت كل اللي شافوها. ربنا يباركلكم والله", "The painting arrived, bless your hands. The work is stunning and everyone who saw it loved it."],
-  ["وصلتي ف الميعاد ال قلتوا عليه بالظبط للمنصوره، وبصراحه شكله شيك اوي مع البيت. سعر مقابل قيمه بصراحه", "It reached me in Mansoura exactly when you said it would, and honestly it looks so chic in the house. Honestly worth the price."],
-  ["بجد التابلوهات تحفه ماشاء الله شكل وفينش. تابلوه تقيل جدا خامه روعه حقيقي. بأذن الله مش اخر تعامل", "The paintings are truly stunning, in looks and in finish. Very solid, wonderful material. God willing, not my last order."],
+  ["بجد التابلوهات خطيرة دي كلمة قليلة. زي ما كنت عاوزاهم طلعوا بالظبط تسلم ايديكوا بجد. The best bsraha quality and prices", "Calling the paintings amazing is an understatement. They came out exactly the way I wanted. Honestly the best quality and prices."],
+  ["التابلوه وصل وبجد تحفة تحفة. رائع جدا. والناس اللي علقوه محترمين جدا", "The painting arrived and it's truly stunning. Wonderful. And the people who hung it were very respectful."],
   ["انا بحب الريسبشن بسبب الحلاوة دى. ربنا يحسن ما بين ايديكى دايما يارب", "I love my reception room because of this beauty. May God always bless the work of your hands."],
   ["مشاء الله بجد. تسلم اديكم. الحاجة بعد ما تعلقت مشاء الله عليها", "Mashallah, really. Bless your hands. It looks lovely now that it's up on the wall."],
-  ["التابلوه حقيقي تحفه. ان شاء الله مش اخر مره هشتري حاجه من عندكم", "The painting is truly stunning. God willing, it won't be the last thing I buy from you."]
+  ["Thank you soooo much bgd. To7faaa to7fa ما شاء الله", "Thank you so much, really. It's a masterpiece, mashallah."]
 ];
 function renderReviews(){
-  $("#revs").innerHTML = REVIEWS.map((r, i) => `<figure class="rev"><img src="/try/rev-${i + 1}.webp" width="560" height="560" loading="lazy" alt=""><blockquote><p lang="ar" dir="rtl">${r[0]}</p>${LANG === "ar" ? "" : `<p class="rev-en">${r[1]}</p>`}</blockquote></figure>`).join("");
+  $("#revs").innerHTML = REVIEWS.map((r, i) => `<figure class="rev"><img src="/try/rv-${i + 1}.webp" width="560" height="560" loading="lazy" alt=""><blockquote><p lang="ar" dir="rtl">${r[0]}</p>${LANG === "ar" ? "" : `<p class="rev-en">${r[1]}</p>`}</blockquote></figure>`).join("");
   $("#revs").scrollLeft = 0; revCount();
 }
 function revCount(){ const r = $("#revs"); $("#revN").textContent = Math.min(REVIEWS.length, Math.round(Math.abs(r.scrollLeft) / (r.firstElementChild ? r.firstElementChild.offsetWidth + 14 : 1)) + 1) + (LANG === "ar" ? " من " : " / ") + REVIEWS.length; }
@@ -3439,6 +3468,6 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
 })();
 </script>
 <script src="/try/lenis.min.js"></script>
-<script src="/try/scene.js?v=57"></script>
+<script src="/try/scene.js?v=61"></script>
 </body>
 </html>
