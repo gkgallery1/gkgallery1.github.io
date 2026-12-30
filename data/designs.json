@@ -4923,7 +4923,7 @@
     {
       "img": "/images/designs/ig-v-052.jpg",
       "code": "A-058",
-      "best": false,
+      "best": true,
       "caption": "",
       "caption_ar": "",
       "kids": false,
