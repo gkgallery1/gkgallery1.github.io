@@ -908,7 +908,7 @@ body.owner .fab{display:none}
 .gko-bar .plus{border-radius:21px;background:var(--gold);color:var(--on-gold)}
 @media (max-width:760px){.modal-box .body{padding-top:18px}.modal .actions>#mBuy,.modal .actions>#mWa,.modal .actions>#dvWa,.modal .actions>#cvWa,#mPrice,#cvPrice{display:none}}
 </style>
-<link rel="stylesheet" href="/try/try.css?v=67">
+<link rel="stylesheet" href="/try/try.css?v=69">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
@@ -1090,14 +1090,16 @@ body.owner .fab{display:none}
       </div>
       <div class="rooms" id="rooms"></div>
       </div>
-        <div class="revbox" id="reviews">
-          <div class="rev-head"><h2 data-i18n="rev.h2">What our customers say</h2></div>
+        <details class="revbox" id="reviews">
+          <summary class="rev-head"><span class="rev-th" aria-hidden="true"><img src="/try/rv-9.webp" width="56" height="56" loading="lazy" alt=""><img src="/try/rv-10.webp" width="56" height="56" loading="lazy" alt=""><img src="/try/rv-1.webp" width="56" height="56" loading="lazy" alt=""></span><span class="rev-t"><h2 data-i18n="rev.h2">What our customers say</h2><small id="revTot"></small></span></summary>
+          <div class="rev-in">
           <div class="revs" id="revs" tabindex="0" role="group" aria-label="Customer reviews" data-i18n-aria="rev.aria"></div>
           <div class="rev-foot">
             <a class="btn solid rev-ig" id="revIg" href="https://www.instagram.com/stories/highlights/18006432083903794/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r=".6" fill="currentColor"/></svg><span data-i18n="rev.more">See all reviews on Instagram</span></a>
             <div class="rooms-nav rev-nav"><span class="num" id="revN" aria-hidden="true"></span><button type="button" id="revPrev" aria-label="Previous review" data-i18n-aria="rev.prev">←</button><button type="button" id="revNext" aria-label="Next review" data-i18n-aria="rev.next">→</button></div>
           </div>
-        </div>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -2689,7 +2691,7 @@ const REVIEWS = [   /* photo number (try/rv-N.webp), then the customer's own wor
 ];
 function renderReviews(){
   $("#revs").innerHTML = REVIEWS.map(([n, t]) => `<figure class="rev"><img src="/try/rv-${n}.webp" width="560" height="560" loading="lazy" alt=""><blockquote><p lang="ar" dir="rtl">${t}</p></blockquote></figure>`).join("");
-  $("#revs").scrollLeft = 0; revCount();
+  $("#revs").scrollLeft = 0; revCount(); $("#revTot").textContent = LANG === "ar" ? `${REVIEWS.length} آراء بالصور` : `${REVIEWS.length} reviews with photos`;
 }
 function revCount(){ const r = $("#revs"); $("#revN").textContent = Math.min(REVIEWS.length, Math.round(Math.abs(r.scrollLeft) / (r.firstElementChild ? r.firstElementChild.offsetWidth + 14 : 1)) + 1) + (LANG === "ar" ? " من " : " / ") + REVIEWS.length; }
 const slideRev = d => { const r = $("#revs"), w = r.firstElementChild.offsetWidth + 14, max = r.scrollWidth - r.clientWidth, x = Math.abs(r.scrollLeft), to = d > 0 && x > max - 8 ? 0 : d < 0 && x < 8 ? max : x + d * w;
@@ -2697,6 +2699,7 @@ const slideRev = d => { const r = $("#revs"), w = r.firstElementChild.offsetWidt
 $("#revs").addEventListener("scroll", () => requestAnimationFrame(revCount), {passive: true});
 $("#revPrev").addEventListener("click", () => slideRev(-1));
 $("#revNext").addEventListener("click", () => slideRev(1));
+$("#reviews").addEventListener("toggle", revCount);
 const slideRooms = d => { const r = $("#rooms"); r.scrollBy({left: d * r.clientWidth * .8 * (document.documentElement.dir === "rtl" ? -1 : 1), behavior: smooth()}); };
 $("#roomsPrev").addEventListener("click", () => slideRooms(-1));
 $("#roomsNext").addEventListener("click", () => slideRooms(1));
@@ -3458,6 +3461,6 @@ if (startCode) setTimeout(() => findCode(startCode), 60);
 })();
 </script>
 <script src="/try/lenis.min.js"></script>
-<script src="/try/scene.js?v=67"></script>
+<script src="/try/scene.js?v=69"></script>
 </body>
 </html>
