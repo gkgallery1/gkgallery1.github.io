@@ -4333,7 +4333,7 @@
     {
       "img": "/images/designs/new-a-088.jpg",
       "code": "A-088",
-      "best": false,
+      "best": true,
       "caption": "",
       "caption_ar": "",
       "kids": false,
